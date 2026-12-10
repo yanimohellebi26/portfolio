@@ -127,8 +127,11 @@ production build on every push to `main` and on pull requests.
    *Settings → Environment Variables*, then redeploy.
 4. The custom domain `www.yanimohellebi.tech` is attached under *Settings → Domains*.
 
-## Credits
+## Credits and license
 
 This site started from the open-source portfolio template by
 [Soumyajit Behera](https://github.com/soumyajit4419) (MIT), and has since been
 largely rewritten (design, pages, data, chat assistant).
+
+Code under the [MIT License](LICENSE). The texts, photos, résumé and reports under
+`src/Assets/` describe me and my work: please do not reuse them as your own.
