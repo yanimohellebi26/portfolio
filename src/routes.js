@@ -1,4 +1,7 @@
 import React, { lazy } from "react";
+import Home from "./components/Home/Home";
+import Projects from "./components/Projects/Projects";
+import ResumeNew from "./components/Resume/ResumeNew";
 
 /**
  * Code-split pages that can be preloaded.
@@ -23,11 +26,24 @@ function lazyWithPreload(factory) {
   return Page;
 }
 
+/**
+ * The landing, projects and résumé pages ship in the main bundle: as lazy chunks they could
+ * only be requested once main.js had run, a second round trip before their title or button
+ * (the LCP) could render. The projects page adds ~1.5 kB gzipped (its cards and data are
+ * already in main.js for the home page), the résumé page under 1 kB: its PDF viewer (pdf.js,
+ * ~450 KB) stays a separate chunk, fetched once the page has painted (see ResumeNew.js).
+ */
+function eager(Component) {
+  const Page = (props) => <Component {...props} />;
+  Page.preload = () => Promise.resolve();
+  return Page;
+}
+
 export const pages = {
-  "/": lazyWithPreload(() => import("./components/Home/Home")),
+  "/": eager(Home),
   "/about": lazyWithPreload(() => import("./components/About/About")),
-  "/project": lazyWithPreload(() => import("./components/Projects/Projects")),
-  "/resume": lazyWithPreload(() => import("./components/Resume/ResumeNew")),
+  "/project": eager(Projects),
+  "/resume": eager(ResumeNew),
   "/contact": lazyWithPreload(() => import("./components/Contact/Contact")),
   "/blog": lazyWithPreload(() => import("./components/Blog/Blog")),
 };
@@ -38,16 +54,9 @@ export function preloadRoute(path) {
   if (page) page.preload().catch(() => {});
 }
 
-// The résumé page embeds pdf.js (~450 KB): it is only fetched on intent
-// (hover / focus / touch of its link), never in the background.
-const HEAVY = ["/resume"];
-
-/** Once the current page is idle, quietly fetch the light pages so later clicks are instant. */
+/** Once the current page is idle, quietly fetch the other pages so later clicks are instant. */
 export function preloadAllWhenIdle() {
-  const run = () =>
-    Object.keys(pages)
-      .filter((path) => !HEAVY.includes(path))
-      .forEach(preloadRoute);
+  const run = () => Object.keys(pages).forEach(preloadRoute);
   if ("requestIdleCallback" in window) window.requestIdleCallback(run, { timeout: 3000 });
   else setTimeout(run, 1500);
 }

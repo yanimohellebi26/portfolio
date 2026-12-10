@@ -3,9 +3,20 @@ import { BsGithub, BsLockFill, BsPlayFill } from "react-icons/bs";
 import { useLanguage } from "../../context/LanguageContext";
 import "./ProjectsFuturistic.css";
 
-function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo, demoLink, collabLink, category, featured, status }) {
+/**
+ * imagePriority: "high" for the page's first visible image (fetched first, it is often the
+ * Largest Contentful Paint), "eager" for the rest of the first row; lazy-loaded otherwise.
+ */
+function imageLoadingProps(imagePriority) {
+  if (imagePriority === "high") return { loading: "eager", fetchpriority: "high" };
+  if (imagePriority === "eager") return { loading: "eager" };
+  return { loading: "lazy" };
+}
+
+function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo, demoLink, collabLink, category, featured, status, imagePriority }) {
   const isFigure = imgFit === "figure";
   const { language } = useLanguage();
+  const loadingProps = imageLoadingProps(imagePriority);
 
   const labels = {
     en: {
@@ -74,7 +85,7 @@ function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo
             <img
               src={imgPath}
               alt={title}
-              loading="lazy"
+              {...loadingProps}
               className="h-52 w-full bg-white object-contain p-3 pt-10 transition-transform duration-700 group-hover:scale-105"
             />
           ) : (
@@ -82,7 +93,7 @@ function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo
               <img
                 src={imgPath}
                 alt={title}
-                loading="lazy"
+                {...loadingProps}
                 className="h-52 w-full object-cover object-center transform transition-all duration-700 group-hover:scale-110 group-hover:rotate-1"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0f0b22] via-[#0f0b22]/50 to-transparent opacity-60" />

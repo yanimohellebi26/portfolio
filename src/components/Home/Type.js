@@ -28,12 +28,14 @@ function Type({ language: languageOverride }) {
     [language]
   );
 
-  const [displayed, setDisplayed] = useState("");
+  // The first title is shown whole on arrival (it is the hero's largest text, so typing it
+  // letter by letter pushed Largest Contentful Paint back by ~3 s); the loop starts after it.
+  const [displayed, setDisplayed] = useState(strings[0]);
   const [stringIndex, setStringIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    setDisplayed("");
+    setDisplayed(strings[0]);
     setStringIndex(0);
     setIsDeleting(false);
   }, [strings]);

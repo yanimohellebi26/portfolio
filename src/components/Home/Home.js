@@ -51,19 +51,19 @@ function Home() {
             </p>
 
             <h1
-              className="animate-fade-in font-display text-5xl font-bold leading-[1.1] tracking-tight text-white sm:text-6xl lg:text-7xl"
+              className="animate-rise font-display text-5xl font-bold leading-[1.1] tracking-tight text-white sm:text-6xl lg:text-7xl"
               style={{ animationDelay: "0.15s" }}
             >
               Yani{" "}
               <span className="text-gradient-futuristic inline-block">Mohellebi</span>
             </h1>
 
-            <div className="animate-fade-in" style={{ animationDelay: "0.3s" }}>
+            <div className="animate-rise" style={{ animationDelay: "0.3s" }}>
               <Type language={language} />
             </div>
 
             <p
-              className="animate-fade-in max-w-lg text-base leading-relaxed text-brand-text/90"
+              className="animate-rise max-w-lg text-base leading-relaxed text-brand-text/90"
               style={{ animationDelay: "0.45s" }}
             >
               {isFrench ? (

@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect } from "react";
+import React, { Suspense, useEffect, useRef } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import AIBackground from "./components/AIBackground";
@@ -17,11 +17,18 @@ import BackToTop from "./components/BackToTop";
 import { LanguageProvider } from "./context/LanguageContext";
 import { pages, preloadAllWhenIdle } from "./routes";
 
-/** Routes wrapped in a keyed container so each page change gets a short fade-in. */
+/**
+ * Routes wrapped in a keyed container so each page change gets a short fade-in.
+ * The first page is not faded: it would sit at opacity 0 while it first paints,
+ * which delays Largest Contentful Paint on the landing page.
+ */
 function AnimatedRoutes() {
   const location = useLocation();
+  const landingPath = useRef(location.pathname);
+  const navigated = useRef(false);
+  if (location.pathname !== landingPath.current) navigated.current = true;
   return (
-    <div key={location.pathname} className="page-enter">
+    <div key={location.pathname} className={navigated.current ? "page-enter" : undefined}>
       <Routes location={location}>
         {Object.entries(pages).map(([path, Page]) => (
           <Route key={path} path={path} element={<Page />} />

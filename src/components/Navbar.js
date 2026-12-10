@@ -115,8 +115,10 @@ function NavBar() {
             type="button"
             onClick={openPalette}
             className="nav-link-futuristic ml-1 flex items-center gap-2 text-xs"
-            aria-label={language === "fr" ? "Rechercher (Ctrl+K)" : "Search (Ctrl+K)"}
-            title={language === "fr" ? "Rechercher (Ctrl+K)" : "Search (Ctrl+K)"}
+            // The accessible name contains the visible "⌘K" (WCAG 2.5.3, label in name).
+            aria-label={language === "fr" ? "Rechercher, ⌘K ou Ctrl+K" : "Search, ⌘K or Ctrl+K"}
+            aria-keyshortcuts="Control+K Meta+K"
+            title={language === "fr" ? "Rechercher, ⌘K ou Ctrl+K" : "Search, ⌘K or Ctrl+K"}
           >
             <FiSearch className="h-4 w-4 relative z-10" aria-hidden="true" />
             <kbd className="relative z-10 rounded border border-white/15 px-1.5 py-0.5 font-mono text-[10px] text-brand-muted">⌘K</kbd>
@@ -125,7 +127,9 @@ function NavBar() {
             type="button"
             onClick={toggleLanguage}
             className="nav-link-futuristic ml-1 flex items-center gap-1.5 text-xs uppercase tracking-widest"
-            aria-label={language === "fr" ? "Switch to English" : "Passer en français"}
+            // The accessible name starts with the visible text (WCAG 2.5.3, label in name),
+            // so voice-control users can say "click FR".
+            aria-label={language === "fr" ? "EN, switch to English" : "FR, passer en français"}
             title={language === "fr" ? "Switch to English" : "Passer en français"}
           >
             <span aria-hidden="true">🌐</span>

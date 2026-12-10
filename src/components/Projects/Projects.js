@@ -4,7 +4,8 @@ import { projects, CATEGORIES } from "../../data/projects";
 import { useLanguage } from "../../context/LanguageContext";
 import "./ProjectsFuturistic.css";
 
-/* ── categories ── */
+/* Cards in the first row of the grid (3 columns on wide screens). */
+const FIRST_ROW = 3;
 
 function Projects() {
   const { language } = useLanguage();
@@ -43,7 +44,7 @@ function Projects() {
         {/* En-tête */}
         <div className="mx-auto max-w-3xl space-y-6 text-center mb-12">
           <div className="relative inline-block">
-            <h1 className="text-4xl font-bold text-white sm:text-5xl lg:text-6xl animate-fade-in">
+            <h1 className="text-4xl font-bold text-white sm:text-5xl lg:text-6xl animate-rise">
               {text.heading.lead}{" "}
               <span className="relative inline-block">
                 <span className="bg-gradient-to-r from-brand-accent via-purple-400 to-pink-400 bg-clip-text text-transparent animate-gradient">
@@ -83,11 +84,14 @@ function Projects() {
         {/* ── Project grid ── */}
         {/* Screen readers get a section heading between the page title and the card titles. */}
         <h2 className="sr-only">{language === "fr" ? "Liste des projets" : "Project list"}</h2>
+        {/* The first row (up to 3 cards on wide screens) is visible on arrival: its images are
+            fetched first and it slides in without starting from opacity 0, so the first image
+            counts for Largest Contentful Paint as soon as it is drawn. */}
         <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((project, index) => (
             <div
               key={project.id}
-              className="animate-fade-in-up"
+              className={index < FIRST_ROW ? "animate-rise" : "animate-fade-in-up"}
               style={{ animationDelay: `${index * 0.08}s` }}
             >
               <ProjectCard
@@ -105,6 +109,7 @@ function Projects() {
                 }
                 featured={project.featured}
                 status={project.status}
+                imagePriority={index === 0 ? "high" : index < FIRST_ROW ? "eager" : undefined}
               />
             </div>
           ))}

@@ -64,7 +64,7 @@ function BlogCards({ id, title, description, content, date, ghLink, imgPath }) {
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
           aria-controls={contentId}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-brand-accent transition hover:text-white"
+          className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-brand-accent transition hover:text-white"
         >
           {expanded ? (fr ? "Réduire l’article" : "Collapse article") : fr ? "Lire l’article" : "Read article"}
           <FiChevronDown className={`transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />

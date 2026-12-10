@@ -149,6 +149,8 @@ function Home2({ language: languageOverride }) {
               />
               <img
                 src={myImg}
+                width={510}
+                height={489}
                 loading="lazy"
                 decoding="async"
                 alt="Yani Mohellebi"

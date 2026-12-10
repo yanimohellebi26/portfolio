@@ -41,6 +41,7 @@ src/
   data/projects.js       Project cards (texts FR/EN, links, images, categories)
   context/, hooks/, utils/
 public/                  index.html, sitemap.xml, robots.txt, social preview image
+vercel.json              Cache headers for the hashed build files
 ```
 
 ## Run locally
@@ -132,6 +133,9 @@ production build on every push to `main` and on pull requests.
 3. Add `OPENAI_API_KEY` (and optionally `OPENAI_MODEL`) under
    *Settings → Environment Variables*, then redeploy.
 4. The custom domain `www.yanimohellebi.tech` is attached under *Settings → Domains*.
+5. `vercel.json` only sets a one-year browser cache on `/static/*`: those file names carry
+   a content hash, so a new build gets new URLs. By default Vercel lets only its CDN keep
+   them (`s-maxage`), and browsers revalidate them on every visit.
 
 ## Credits and license
 

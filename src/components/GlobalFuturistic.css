@@ -172,6 +172,22 @@
   opacity: 0;
 }
 
+/* Entrance for the hero's main text: it moves into place but stays visible from the first
+   frame, so the name and tagline count for Largest Contentful Paint as soon as they render
+   (text that starts at opacity 0 is ignored by LCP until something repaints it). */
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
 .animate-slide-in-right {
   animation: slide-in-right 1s ease-out forwards;
   opacity: 0;

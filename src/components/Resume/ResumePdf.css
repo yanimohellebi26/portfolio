@@ -1,0 +1,14 @@
+/* On narrow screens the page (595 pt × scale) can be wider than the card: shrink it to the
+   available width and keep its proportions (react-pdf sets the canvas size inline, in px).
+   `> *` also covers the wrapper react-pdf puts around the loading placeholder
+   (.react-pdf__message): without it the placeholder kept its full width, and height, while
+   the document loaded, then the section shrank when the page was drawn. */
+.resume-pdf,
+.resume-pdf > * {
+  max-width: 100%;
+}
+
+.resume-pdf .react-pdf__Page__canvas {
+  max-width: 100%;
+  height: auto !important;
+}

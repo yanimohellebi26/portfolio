@@ -600,8 +600,8 @@ function Experience() {
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-shrink-0 text-brand-accent transition-colors hover:text-brand-accent/80"
-                          aria-label="GitHub repository"
+                          className="-m-2 flex-shrink-0 p-2 text-brand-accent transition-colors hover:text-brand-accent/80"
+                          aria-label={language === "fr" ? "Dépôt GitHub" : "GitHub repository"}
                           onClick={(e) => e.stopPropagation()}
                         >
                           <FaGithub className="text-xl" />
