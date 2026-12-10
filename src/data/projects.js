@@ -37,7 +37,6 @@ import movieQuotesImg from "../Assets/Projects/movie-quotes.webp";
 import hackathonImg from "../Assets/Projects/hackathon-mistral.webp";
 import poissonImg from "../Assets/Projects/poisson-opengl.webp";
 import question2Img from "../Assets/Projects/question2-ml.webp";
-import aportfolioImg from "../Assets/Projects/aportfolio.webp";
 import flowersImg from "../Assets/Projects/flowers.webp";
 
 export const CATEGORIES = [
@@ -291,18 +290,18 @@ export const projects = [
     privateRepo: true,
   },
   {
-    id: "aportfolio",
-    imgPath: aportfolioImg,
+    id: "portfolio",
     category: "deployed",
     title: {
-      en: "Aportfolio — Static Portfolio",
-      fr: "Aportfolio — Portfolio Statique",
+      en: "Portfolio — This Website with an AI Assistant",
+      fr: "Portfolio — Ce Site, avec Assistant IA",
     },
     description: {
-      en: "Personal portfolio website built from scratch with vanilla HTML, CSS, and JavaScript. Clean responsive design showcasing projects and skills.\n\n**Tech stack:** HTML, CSS, JavaScript",
-      fr: "Portfolio personnel créé de zéro en HTML, CSS et JavaScript. Design responsive épuré présentant projets et compétences.\n\n**Technologies utilisées :** HTML, CSS, JavaScript",
+      en: "The site you are browsing: bilingual FR/EN React app with code-split pages, a command palette (Ctrl+K), live GitHub activity and an in-browser résumé. Its chat assistant calls OpenAI through an Express server locally and a Vercel serverless function in production, with input validation and rate limiting.\n\n**Tech stack:** React, Tailwind CSS, Express, Vercel Functions, OpenAI API, react-pdf",
+      fr: "Le site que vous parcourez : application React bilingue FR/EN avec pages chargées à la demande, palette de commandes (Ctrl+K), activité GitHub en direct et CV consultable dans le navigateur. Son assistant conversationnel appelle OpenAI via un serveur Express en local et une fonction serverless Vercel en production, avec validation des entrées et limitation de débit.\n\n**Technologies utilisées :** React, Tailwind CSS, Express, Vercel Functions, OpenAI API, react-pdf",
     },
-    ghLink: "https://github.com/yanimohellebi26/Aportfolio",
+    ghLink: "https://github.com/yanimohellebi26/portfolio",
+    demoLink: "https://www.yanimohellebi.tech",
   },
   /* ── Agentic Workflow (cont.) ──────────── */
   {
