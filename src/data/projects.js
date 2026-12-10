@@ -9,7 +9,7 @@
  *   demoLink    live demo or video
  *   collabLink  "open an issue" link, only for public repositories
  */
-import spamRocImg from "../Assets/Projects/real/spam-roc.webp";
+import spamEvalImg from "../Assets/Projects/real/spam-eval.webp";
 import bookbotImg from "../Assets/Projects/real/bookbot-demo.webp";
 import lyonImg from "../Assets/Projects/real/lyonbynight-demo.webp";
 import moviecardImg from "../Assets/Projects/real/moviecard-demo.webp";
@@ -219,18 +219,18 @@ export const projects = [
   /* ── ML & NLP ──────────────────────────────────── */
   {
     id: "spam",
-    imgPath: spamRocImg,
+    imgPath: spamEvalImg,
     imgFit: "figure",
     category: "ml",
     title: {
-      en: "AI-Powered Spam Detector",
-      fr: "Détecteur de Spam avec IA",
+      en: "SMS Spam Detector + Telegram Bot",
+      fr: "Détecteur de spam SMS + bot Telegram",
     },
     description: {
-      en: "ML spam classifier trained on French SMS/email data with a Telegram bot interface for real-time classification. Logistic regression with TF-IDF, cross-validation, full performance metrics, and an additional R model variant.\n\n**Tech stack:** Python, Scikit-learn, Pandas, TF-IDF, Telegram Bot API, R",
-      fr: "Classifieur de spam entraîné sur des données SMS/e-mail en français avec une interface bot Telegram pour la classification temps réel. Régression logistique + TF-IDF, validation croisée, métriques complètes et variante en R.\n\n**Technologies utilisées :** Python, Scikit-learn, Pandas, TF-IDF, Telegram Bot API, R",
+      en: "SMS spam classifier served through a Telegram bot. Text cleaning (NLTK stopwords, Snowball stemming), TF-IDF unigrams and bigrams, and a class-balanced logistic regression trained on the SMS Spam Collection (5,572 English SMS). On a stratified 20% hold-out set: spam F1 0.94, ROC AUC 0.985; the bot's 0.6 decision threshold trades a little recall for fewer false alarms (3 false positives out of 966 legitimate messages). Runnable Colab notebook, pytest tests and GitHub Actions CI.\n\n**Tech stack:** Python, scikit-learn, NLTK, pandas, Matplotlib, python-telegram-bot, pytest, GitHub Actions",
+      fr: "Classifieur de spam SMS servi par un bot Telegram. Nettoyage du texte (mots vides NLTK, racinisation Snowball), TF-IDF sur unigrammes et bigrammes et régression logistique pondérée, entraînée sur la SMS Spam Collection (5 572 SMS en anglais). Sur 20 % des messages mis de côté : F1 spam 0,94, AUC ROC 0,985 ; le seuil de 0,6 du bot sacrifie un peu de rappel pour moins de fausses alertes (3 faux positifs sur 966 messages légitimes). Notebook Colab exécutable, tests pytest et CI GitHub Actions.\n\n**Technologies utilisées :** Python, scikit-learn, NLTK, pandas, Matplotlib, python-telegram-bot, pytest, GitHub Actions",
     },
-    ghLink: "https://github.com/yanimohellebi26/detecteur-spam.git",
+    ghLink: "https://github.com/yanimohellebi26/detecteur-spam",
   },
   {
     id: "neutraview",
