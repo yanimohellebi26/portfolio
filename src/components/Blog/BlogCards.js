@@ -1,101 +1,94 @@
-import React from "react";
+import React, { useState } from "react";
 import { BsGithub } from "react-icons/bs";
+import { FiChevronDown, FiClock, FiCalendar, FiExternalLink } from "react-icons/fi";
 import { useLanguage } from "../../context/LanguageContext";
 
-function BlogCards({ title, description, content, date, ghLink, imgPath }) {
+function BlogCards({ id, title, description, content, date, ghLink, imgPath }) {
   const { language } = useLanguage();
+  const [expanded, setExpanded] = useState(false);
+  const fr = language === "fr";
 
-  const labels = {
-    en: {
-      published: "Published on:",
-      github: "GitHub",
-    },
-    fr: {
-      published: "Publié le:",
-      github: "GitHub",
-    },
-  };
+  // Highlight phrases written between ** in the article source.
+  const formatContent = (text) =>
+    text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+      part.startsWith("**") && part.endsWith("**") ? (
+        <span key={index} className="font-semibold text-brand-accent">
+          {part.slice(2, -2)}
+        </span>
+      ) : (
+        <span key={index}>{part}</span>
+      ),
+    );
 
-  const text = labels[language] || labels.en;
-
-  // Fonction pour formater le texte avec style particulier pour les phrases entre **
-  const formatContent = (content) => {
-    const parts = content.split(/(\*\*[^*]+\*\*)/g);
-    return parts.map((part, index) => {
-      if (part.startsWith("**") && part.endsWith("**")) {
-        const styledText = part.slice(2, -2);
-        return (
-          <span key={index} className="font-semibold italic text-brand-accent">
-            {styledText}
-          </span>
-        );
-      }
-      return <span key={index}>{part}</span>;
-    });
-  };
-
-  // Fonction pour extraire le lien du contenu
-  const extractLink = (content) => {
-    const linkRegex = /\[(.*?)\]\((.*?)\)/;
-    const match = content.match(linkRegex);
-    if (match) {
-      return {
-        text: match[1],
-        url: match[2],
-        content: content.replace(linkRegex, "").trim(),
-      };
-    }
-    return null;
-  };
-
-  const linkInfo = extractLink(content);
+  // Optional [label](url) link inside the article.
+  const linkMatch = content.match(/\[(.*?)\]\((.*?)\)/);
+  const linkInfo = linkMatch
+    ? { text: linkMatch[1], url: linkMatch[2], content: content.replace(linkMatch[0], "").trim() }
+    : null;
+  const body = linkInfo ? linkInfo.content : content;
+  const paragraphs = body.split(/\n\s*\n/).filter((p) => p.trim());
+  const readingTime = Math.max(1, Math.round(body.split(/\s+/).length / 200));
+  const formattedDate = new Date(`${date}T12:00:00`).toLocaleDateString(fr ? "fr-FR" : "en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+  const contentId = `article-${id}`;
 
   return (
-    <article className="glass-card flex h-full flex-col overflow-hidden">
+    <article className="glass-card overflow-hidden">
       {imgPath && (
-        <div className="relative h-48 overflow-hidden">
-          <img
-            src={imgPath}
-            alt={title}
-            loading="lazy"
-            className="h-full w-full object-cover transition duration-500 hover:scale-105"
-          />
+        <div className="relative h-56 overflow-hidden">
+          <img src={imgPath} alt="" loading="lazy" className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-brand-bg/85 via-brand-bg/10 to-transparent" aria-hidden="true" />
         </div>
       )}
-      <div className="flex flex-1 flex-col gap-5 p-6">
-        <div>
-          <h3 className="text-xl font-semibold text-white">{title}</h3>
-          <p className="mt-2 text-sm text-brand-text/70">{description}</p>
-        </div>
-        <p className="flex-1 whitespace-pre-line text-sm leading-relaxed text-brand-text/85">
-          {formatContent(linkInfo ? linkInfo.content : content)}
-        </p>
-        <div className="flex flex-wrap items-center gap-3 text-xs text-brand-muted">
-          <span>
-            {text.published} {date}
+      <div className="space-y-5 p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-4 text-xs text-brand-muted">
+          <span className="inline-flex items-center gap-1.5">
+            <FiCalendar aria-hidden="true" />
+            <time dateTime={date}>{formattedDate}</time>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <FiClock aria-hidden="true" />
+            {readingTime} min {fr ? "de lecture" : "read"}
           </span>
         </div>
-        <div className="flex flex-wrap gap-2">
-          {linkInfo && (
-            <a
-              href={linkInfo.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-gradient"
-            >
-              {linkInfo.text}
-            </a>
-          )}
-          {ghLink && (
-            <a
-              href={ghLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-gradient"
-            >
-              <BsGithub /> {text.github}
-            </a>
+        <div>
+          <h2 className="font-display text-2xl font-semibold leading-snug text-white">{title}</h2>
+          <p className="mt-3 text-base leading-relaxed text-brand-text/75">{description}</p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          aria-controls={contentId}
+          className="inline-flex items-center gap-2 text-sm font-semibold text-brand-accent transition hover:text-white"
+        >
+          {expanded ? (fr ? "Réduire l’article" : "Collapse article") : fr ? "Lire l’article" : "Read article"}
+          <FiChevronDown className={`transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />
+        </button>
+
+        <div id={contentId} hidden={!expanded} className="space-y-4 border-t border-white/10 pt-6">
+          {paragraphs.map((paragraph, i) => (
+            <p key={i} className="whitespace-pre-line text-[15.5px] leading-[1.8] text-brand-text/85">
+              {formatContent(paragraph)}
+            </p>
+          ))}
+          {(linkInfo || ghLink) && (
+            <div className="flex flex-wrap gap-3 pt-2">
+              {linkInfo && (
+                <a href={linkInfo.url} target="_blank" rel="noopener noreferrer" className="btn-gradient">
+                  <FiExternalLink aria-hidden="true" /> {linkInfo.text}
+                </a>
+              )}
+              {ghLink && (
+                <a href={ghLink} target="_blank" rel="noopener noreferrer" className="btn-gradient">
+                  <BsGithub aria-hidden="true" /> GitHub
+                </a>
+              )}
+            </div>
           )}
         </div>
       </div>

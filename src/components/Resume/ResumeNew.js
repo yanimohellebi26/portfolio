@@ -1,17 +1,19 @@
-import React, { useEffect, useState } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import { AiOutlineDownload } from "react-icons/ai";
-import { Document, Page, pdfjs } from "react-pdf";
-import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import pdf from "../../Assets/CV.pdf";
 import { useLanguage } from "../../context/LanguageContext";
 import "../GlobalFuturistic.css";
-pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
+
+const ResumePdf = lazy(() => import("./ResumePdf"));
+// A4 page in PDF points: the preview area is reserved up-front so nothing jumps when it renders.
+const PAGE = { w: 595, h: 842 };
 
 function ResumeNew() {
   const [width, setWidth] = useState(1200);
   const { language } = useLanguage();
 
   const buttonLabel = language === "fr" ? "Télécharger le CV" : "Download CV";
+  const scale = width > 786 ? 1.5 : 0.55;
 
   useEffect(() => {
     setWidth(window.innerWidth);
@@ -35,14 +37,19 @@ function ResumeNew() {
         </a>
         
         <div className="glass-card-futuristic w-full overflow-hidden p-6 animate-fade-in-delay">
-          <Document file={pdf} className="flex justify-center" loading={null}>
-            <Page 
-              pageNumber={1} 
-              scale={width > 786 ? 1.5 : 0.55} 
-              renderTextLayer={false} 
-              renderAnnotationLayer={false} 
-            />
-          </Document>
+          <div className="flex justify-center" style={{ minHeight: Math.round(PAGE.h * scale) }}>
+            <Suspense
+              fallback={
+                <div
+                  className="animate-pulse rounded-xl bg-white/[0.06]"
+                  style={{ width: Math.round(PAGE.w * scale), height: Math.round(PAGE.h * scale), maxWidth: "100%" }}
+                  aria-label={language === "fr" ? "Chargement de l’aperçu du CV" : "Loading résumé preview"}
+                />
+              }
+            >
+              <ResumePdf file={pdf} scale={scale} />
+            </Suspense>
+          </div>
         </div>
         
         <a 

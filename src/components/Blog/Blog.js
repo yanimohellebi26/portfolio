@@ -252,10 +252,11 @@ Ce principe \u2014 rencontrer les utilisateurs l\u00e0 o\u00f9 ils sont, pas l\u
             {heading.subtitle}
           </p>
         </div>
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto mt-14 grid max-w-3xl gap-6">
           {articles.map((article) => (
             <BlogCards
               key={article.id}
+              id={article.id}
               title={article.title[language] || article.title.en}
               description={article.description[language] || article.description.en}
               content={article.content[language] || article.content.en}

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import './AIBackground.css';
+import { isScrolling } from '../utils/scrollIdle';
 
 const AIBackground = () => {
   const canvasRef = useRef(null);
@@ -11,6 +12,9 @@ const AIBackground = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     let animationFrameId;
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+    const RES = 0.5;
     let particles = [];
     let nodes = [];
     let mouseX = -1000;
@@ -34,8 +38,13 @@ const AIBackground = () => {
 
     // Redimensionner le canvas
     const resizeCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      // Drawn at half resolution: it sits under a 93% opaque overlay, so the difference
+      // is invisible while every frame costs ~4x fewer pixels. W/H stay in CSS pixels.
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.round(W * RES);
+      canvas.height = Math.round(H * RES);
+      ctx.setTransform(RES, 0, 0, RES, 0, 0);
       initParticles();
       initNodes();
       initMatrix();
@@ -51,8 +60,8 @@ const AIBackground = () => {
       }
 
       reset() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
+        this.x = Math.random() * W;
+        this.y = Math.random() * H;
         this.vx = (Math.random() - 0.5) * 0.5;
         this.vy = (Math.random() - 0.5) * 0.5;
         this.size = Math.random() * 2 + 1;
@@ -75,8 +84,8 @@ const AIBackground = () => {
         this.y += this.vy;
 
         // Rebond sur les bords
-        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+        if (this.x < 0 || this.x > W) this.vx *= -1;
+        if (this.y < 0 || this.y > H) this.vy *= -1;
 
         // Attraction vers la souris
         const dx = mouseX - this.x;
@@ -153,7 +162,7 @@ const AIBackground = () => {
     // Initialiser les particules
     const initParticles = () => {
       const maxParticles = isMobile ? 50 : 150;
-      const particleCount = Math.min(maxParticles, Math.floor((canvas.width * canvas.height) / 15000));
+      const particleCount = Math.min(maxParticles, Math.floor((W * H) / 15000));
       particles = [];
       for (let i = 0; i < particleCount; i++) {
         particles.push(new DataParticle());
@@ -165,11 +174,11 @@ const AIBackground = () => {
       nodes = [];
       const layers = 5;
       const nodesPerLayer = [8, 12, 15, 12, 8];
-      const spacing = canvas.width / (layers + 1);
+      const spacing = W / (layers + 1);
 
       for (let layer = 0; layer < layers; layer++) {
         const nodeCount = nodesPerLayer[layer];
-        const layerSpacing = canvas.height / (nodeCount + 1);
+        const layerSpacing = H / (nodeCount + 1);
         
         for (let i = 0; i < nodeCount; i++) {
           const x = spacing * (layer + 1);
@@ -183,7 +192,7 @@ const AIBackground = () => {
     class MatrixColumn {
       constructor(x) {
         this.x = x;
-        this.y = Math.random() * -canvas.height;
+        this.y = Math.random() * -H;
         this.speed = Math.random() * 3 + 2;
         this.chars = '01アイウエオカキクケコサシスセソABCDEFGHIJKLMNOPQRSTUVWXYZ';
         this.length = Math.floor(Math.random() * 15) + 10;
@@ -192,7 +201,7 @@ const AIBackground = () => {
 
       update() {
         this.y += this.speed;
-        if (this.y > canvas.height + this.length * 20) {
+        if (this.y > H + this.length * 20) {
           this.y = -this.length * 20;
           this.speed = Math.random() * 3 + 2;
         }
@@ -204,7 +213,7 @@ const AIBackground = () => {
           const y = this.y + i * 20;
           const opacity = (this.length - i) / this.length * this.opacity;
           
-          if (y > 0 && y < canvas.height) {
+          if (y > 0 && y < H) {
             ctx.fillStyle = i === 0 ? 
               `rgba(200, 255, 200, ${opacity})` : 
               `rgba(0, 255, 100, ${opacity * 0.6})`;
@@ -218,8 +227,8 @@ const AIBackground = () => {
     // ============ CLASSE 3D TENSORS ============
     class Tensor3D {
       constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
+        this.x = Math.random() * W;
+        this.y = Math.random() * H;
         this.z = Math.random() * 200;
         this.size = Math.random() * 40 + 30;
         this.rotationX = Math.random() * Math.PI * 2;
@@ -287,8 +296,8 @@ const AIBackground = () => {
     // ============ CLASSE KNOWLEDGE GRAPH ============
     class KnowledgeNode {
       constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
+        this.x = Math.random() * W;
+        this.y = Math.random() * H;
         this.size = Math.random() * 15 + 8;
         this.vx = (Math.random() - 0.5) * 0.3;
         this.vy = (Math.random() - 0.5) * 0.3;
@@ -303,8 +312,8 @@ const AIBackground = () => {
         this.x += this.vx;
         this.y += this.vy;
         
-        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+        if (this.x < 0 || this.x > W) this.vx *= -1;
+        if (this.y < 0 || this.y > H) this.vy *= -1;
       }
 
       draw() {
@@ -330,8 +339,8 @@ const AIBackground = () => {
       constructor() {
         this.points = [];
         const numPoints = Math.floor(Math.random() * 5) + 3;
-        let x = Math.random() * canvas.width;
-        let y = Math.random() * canvas.height;
+        let x = Math.random() * W;
+        let y = Math.random() * H;
         
         for (let i = 0; i < numPoints; i++) {
           this.points.push({x, y});
@@ -389,7 +398,7 @@ const AIBackground = () => {
     // ============ FONCTIONS D'INITIALISATION ============
     const initMatrix = () => {
       matrixColumns = [];
-      const columnCount = Math.floor(canvas.width / 20);
+      const columnCount = Math.floor(W / 20);
       for (let i = 0; i < columnCount; i++) {
         matrixColumns.push(new MatrixColumn(i * 20));
       }
@@ -397,7 +406,7 @@ const AIBackground = () => {
 
     const initTensors = () => {
       tensors = [];
-      const tensorCount = Math.min(15, Math.floor(canvas.width / 100));
+      const tensorCount = Math.min(15, Math.floor(W / 100));
       for (let i = 0; i < tensorCount; i++) {
         tensors.push(new Tensor3D());
       }
@@ -405,7 +414,7 @@ const AIBackground = () => {
 
     const initKnowledgeGraph = () => {
       knowledgeNodes = [];
-      const nodeCount = Math.min(25, Math.floor(canvas.width / 50));
+      const nodeCount = Math.min(25, Math.floor(W / 50));
       for (let i = 0; i < nodeCount; i++) {
         knowledgeNodes.push(new KnowledgeNode());
       }
@@ -413,7 +422,7 @@ const AIBackground = () => {
 
     const initCircuits = () => {
       circuitPaths = [];
-      const pathCount = Math.min(20, Math.floor(canvas.width / 80));
+      const pathCount = Math.min(20, Math.floor(W / 80));
       for (let i = 0; i < pathCount; i++) {
         circuitPaths.push(new CircuitPath());
       }
@@ -421,55 +430,66 @@ const AIBackground = () => {
 
     // Dessiner les connexions entre particules
     const drawConnections = () => {
+      // Batched by opacity level: 4 strokes per frame instead of one per close pair.
+      const LEVELS = 4;
+      const paths = Array.from({ length: LEVELS }, () => new Path2D());
+      const used = new Array(LEVELS).fill(false);
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < 120) {
-            const opacity = (1 - distance / 120) * 0.15;
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(199, 112, 240, ${opacity})`;
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 14400) {
+            const level = Math.min(LEVELS - 1, Math.floor((1 - Math.sqrt(d2) / 120) * LEVELS));
+            paths[level].moveTo(particles[i].x, particles[i].y);
+            paths[level].lineTo(particles[j].x, particles[j].y);
+            used[level] = true;
           }
         }
+      }
+      ctx.lineWidth = 0.5;
+      for (let level = 0; level < LEVELS; level++) {
+        if (!used[level]) continue;
+        ctx.strokeStyle = `rgba(199, 112, 240, ${(((level + 0.5) / LEVELS) * 0.15).toFixed(3)})`;
+        ctx.stroke(paths[level]);
       }
     };
 
     // Dessiner les connexions neuronales
     const drawNeuralConnections = () => {
+      // One path per source node (55) instead of one gradient + stroke per line (552).
+      // The lines are ≤7% opaque under a 93% overlay, so a flat violet reads the same.
+      const t = Date.now() * 0.001;
+      ctx.lineWidth = 0.5;
       for (let i = 0; i < nodes.length; i++) {
+        const pulse = Math.sin(t + i * 0.1) * 0.5 + 0.5;
+        ctx.beginPath();
+        let any = false;
         for (let j = 0; j < nodes.length; j++) {
           if (nodes[i].layer === nodes[j].layer - 1) {
-            const opacity = Math.random() * 0.05 + 0.02;
-            const pulse = Math.sin(Date.now() * 0.001 + i * 0.1) * 0.5 + 0.5;
-            
-            ctx.beginPath();
             ctx.moveTo(nodes[i].x, nodes[i].y);
             ctx.lineTo(nodes[j].x, nodes[j].y);
-            
-            const gradient = ctx.createLinearGradient(
-              nodes[i].x, nodes[i].y,
-              nodes[j].x, nodes[j].y
-            );
-            gradient.addColorStop(0, `rgba(199, 112, 240, ${opacity * pulse})`);
-            gradient.addColorStop(0.5, `rgba(165, 128, 255, ${opacity * pulse * 1.5})`);
-            gradient.addColorStop(1, `rgba(40, 198, 255, ${opacity * pulse})`);
-            
-            ctx.strokeStyle = gradient;
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
+            any = true;
           }
         }
+        if (!any) continue;
+        ctx.strokeStyle = `rgba(165, 128, 255, ${(0.06 * pulse).toFixed(3)})`;
+        ctx.stroke();
       }
     };
 
     // Animation principale avec système de modes alternés
-    const animate = () => {
+    // Perf: ambient motion at 30 fps is enough, and drawing is skipped while the
+    // user scrolls (the trail effect makes the pause invisible).
+    // Modest devices (≤ 4 cores) get 20 fps; the ambient motion still reads as smooth.
+    const FRAME_MS = 1000 / ((navigator.hardwareConcurrency || 8) <= 4 ? 20 : 30);
+    let lastFrame = 0;
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const animate = (timestamp = performance.now()) => {
+      if (!reduceMotion) animationFrameId = requestAnimationFrame(animate);
+      if (timestamp - lastFrame < FRAME_MS || isScrolling()) return;
+      lastFrame = timestamp;
       // Gestion du changement de mode
       const now = Date.now();
       if (now - lastModeChange > modeDuration) {
@@ -490,7 +510,7 @@ const AIBackground = () => {
 
       // Fond semi-transparent pour effet de traînée
       ctx.fillStyle = 'rgba(15, 11, 34, 0.05)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, W, H);
 
       // Sauvegarder l'opacité globale
       ctx.save();
@@ -517,7 +537,7 @@ const AIBackground = () => {
         ctx.fillStyle = 'rgba(199, 112, 240, 0.6)';
         ctx.font = '12px monospace';
         ctx.textAlign = 'right';
-        ctx.fillText('Neural Network', canvas.width - 20, 30);
+        ctx.fillText('Neural Network', W - 20, 30);
         
       } else if (mode === 'matrix') {
         // MODE MATRIX CODE
@@ -530,7 +550,7 @@ const AIBackground = () => {
         ctx.fillStyle = 'rgba(0, 255, 100, 0.6)';
         ctx.font = '12px monospace';
         ctx.textAlign = 'right';
-        ctx.fillText('Data Stream', canvas.width - 20, 30);
+        ctx.fillText('Data Stream', W - 20, 30);
         
       } else if (mode === 'tensors') {
         // MODE TENSEURS 3D
@@ -561,7 +581,7 @@ const AIBackground = () => {
         ctx.fillStyle = 'rgba(165, 128, 255, 0.6)';
         ctx.font = '12px monospace';
         ctx.textAlign = 'right';
-        ctx.fillText('Deep Learning Tensors', canvas.width - 20, 30);
+        ctx.fillText('Deep Learning Tensors', W - 20, 30);
         
       } else if (mode === 'knowledge') {
         // MODE GRAPHE DE CONNAISSANCES
@@ -593,7 +613,7 @@ const AIBackground = () => {
         ctx.fillStyle = 'rgba(40, 198, 255, 0.6)';
         ctx.font = '12px monospace';
         ctx.textAlign = 'right';
-        ctx.fillText('Knowledge Graph', canvas.width - 20, 30);
+        ctx.fillText('Knowledge Graph', W - 20, 30);
         
       } else if (mode === 'circuit') {
         // MODE CIRCUIT BOARD
@@ -606,18 +626,16 @@ const AIBackground = () => {
         ctx.fillStyle = 'rgba(40, 198, 255, 0.6)';
         ctx.font = '12px monospace';
         ctx.textAlign = 'right';
-        ctx.fillText('Circuit Board', canvas.width - 20, 30);
+        ctx.fillText('Circuit Board', W - 20, 30);
       }
 
       ctx.restore();
-      animationFrameId = requestAnimationFrame(animate);
     };
 
     // Pause animation when tab is not visible
     const handleVisibilityChange = () => {
-      if (document.hidden) {
-        cancelAnimationFrame(animationFrameId);
-      } else {
+      cancelAnimationFrame(animationFrameId);
+      if (!document.hidden) {
         lastModeChange = Date.now(); // Reset to avoid jump
         animate();
       }
@@ -634,21 +652,44 @@ const AIBackground = () => {
       mouseY = -1000;
     };
 
-    // Initialisation
+    // Debounced resize: on mobile the address bar fires resize events while scrolling,
+    // and every resize rebuilt all the particles. Ignore small height-only changes.
+    let resizeTimer;
+    let lastWidth = window.innerWidth;
+    let lastHeight = window.innerHeight;
+    const onResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        if (w === lastWidth && Math.abs(h - lastHeight) < 120) return;
+        lastWidth = w;
+        lastHeight = h;
+        resizeCanvas();
+      }, 200);
+    };
+
+    // Initialisation: first paint the page, then start the ambient animation when the
+    // browser is idle so it never competes with the initial render.
     resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('resize', onResize);
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mouseleave', handleMouseLeave);
     document.addEventListener('visibilitychange', handleVisibilityChange);
-    animate();
+    let idleHandle;
+    if ('requestIdleCallback' in window) idleHandle = window.requestIdleCallback(() => animate(), { timeout: 2500 });
+    else idleHandle = setTimeout(() => animate(), 1200);
 
     // Nettoyage
     return () => {
-      window.removeEventListener('resize', resizeCanvas);
+      window.removeEventListener('resize', onResize);
+      clearTimeout(resizeTimer);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       cancelAnimationFrame(animationFrameId);
+      if ('cancelIdleCallback' in window) window.cancelIdleCallback(idleHandle);
+      clearTimeout(idleHandle);
     };
   }, []);
 

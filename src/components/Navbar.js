@@ -8,6 +8,9 @@ import {
 } from "react-icons/ai";
 import { CgFileDocument } from "react-icons/cg";
 import { BsPencilSquare } from "react-icons/bs";
+import { FiSearch } from "react-icons/fi";
+import { openPalette } from "./CommandPalette";
+import { preloadRoute } from "../routes";
 import { useLanguage } from "../context/LanguageContext";
 import "./GlobalFuturistic.css";
 
@@ -72,6 +75,12 @@ function NavBar() {
         isScrolled ? "navbar-scrolled" : ""
       }`}
     >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-brand-accent focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-brand-bg"
+      >
+        {language === "fr" ? "Aller au contenu" : "Skip to content"}
+      </a>
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 md:px-8">
         <Link
           to="/"
@@ -91,6 +100,8 @@ function NavBar() {
               <Link
                 key={id}
                 to={to}
+                onMouseEnter={() => preloadRoute(to)}
+                onFocus={() => preloadRoute(to)}
                 className={`nav-link-futuristic ${
                   isActive ? "nav-link-active" : ""
                 }`}
@@ -102,6 +113,16 @@ function NavBar() {
           })}
           <button
             type="button"
+            onClick={openPalette}
+            className="nav-link-futuristic ml-1 flex items-center gap-2 text-xs"
+            aria-label={language === "fr" ? "Rechercher (Ctrl+K)" : "Search (Ctrl+K)"}
+            title={language === "fr" ? "Rechercher (Ctrl+K)" : "Search (Ctrl+K)"}
+          >
+            <FiSearch className="h-4 w-4 relative z-10" aria-hidden="true" />
+            <kbd className="relative z-10 rounded border border-white/15 px-1.5 py-0.5 font-mono text-[10px] text-brand-muted">⌘K</kbd>
+          </button>
+          <button
+            type="button"
             onClick={toggleLanguage}
             className="nav-link-futuristic ml-1 flex items-center gap-1.5 text-xs uppercase tracking-widest"
             aria-label={language === "fr" ? "Switch to English" : "Passer en français"}
@@ -111,6 +132,15 @@ function NavBar() {
             {language === "fr" ? "EN" : "FR"}
           </button>
         </nav>
+        <div className="flex items-center gap-2 md:hidden">
+        <button
+          type="button"
+          onClick={openPalette}
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white backdrop-blur-sm transition hover:border-brand-accent/40 hover:bg-brand-accent/10 hover:text-brand-accent"
+          aria-label={language === "fr" ? "Rechercher" : "Search"}
+        >
+          <FiSearch className="h-5 w-5" aria-hidden="true" />
+        </button>
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
@@ -136,11 +166,12 @@ function NavBar() {
             />
           </div>
         </button>
+        </div>
       </div>
       <div
         className={`md:hidden ${
-          isOpen ? "max-h-64 opacity-100" : "max-h-0 opacity-0"
-        } overflow-hidden px-5 pb-4 transition-all duration-300`}
+          isOpen ? "max-h-[32rem] opacity-100" : "max-h-0 opacity-0"
+        } overflow-hidden bg-brand-bg/95 px-5 pb-4 backdrop-blur-xl transition-all duration-300`}
       >
         <nav className="flex flex-col gap-2">
           {links.map(({ id, label, icon: Icon, to }) => {
@@ -149,6 +180,7 @@ function NavBar() {
               <Link
                 key={`mobile-${id}`}
                 to={to}
+                onTouchStart={() => preloadRoute(to)}
                 className={`glass-card-futuristic flex items-center gap-3 px-4 py-3 text-sm font-medium transition ${
                   isActive
                     ? "border-brand-accent/40 bg-brand-accent/15 text-brand-accent"

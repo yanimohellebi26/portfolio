@@ -14,16 +14,16 @@ function Type({ language: languageOverride }) {
     () =>
       language === "fr"
         ? [
-            "Étudiant en Master IA",
-            "Ingénieur R&D IA en Alternance chez Siemens DISW",
+            "Ingénieur R&D IA chez Siemens DISW",
+            "Agents LLM & systèmes RAG",
+            "Vision 3D & nuages de points",
             "Développeur Full Stack & IA",
-            "Passionné d'IA et de Cybersécurité",
           ]
         : [
-            "Master's Student in Artificial Intelligence",
-            "AI R&D Engineer Apprentice at Siemens DISW",
+            "AI R&D Engineer at Siemens DISW",
+            "LLM agents & RAG systems",
+            "3D vision & point clouds",
             "Full Stack & AI Developer",
-            "AI & Cybersecurity Enthusiast",
           ],
     [language]
   );
@@ -67,12 +67,13 @@ function Type({ language: languageOverride }) {
   }, [displayed, isDeleting, stringIndex, strings]);
 
   return (
-    <span className="flex items-center text-2xl font-semibold text-brand-accent md:text-3xl" aria-live="polite">
-      <span className="whitespace-nowrap">{displayed}</span>
-      <span
-        className="ml-2 inline-block h-6 w-[2px] animate-pulse bg-brand-accent/80"
-        aria-hidden="true"
-      />
+    <span className="flex min-h-[4.5rem] items-start text-2xl font-semibold text-brand-accent sm:min-h-0 sm:items-center md:text-3xl">
+      {/* Screen readers get the full list once instead of letter-by-letter updates. */}
+      <span className="sr-only">{strings.join(", ")}</span>
+      <span aria-hidden="true">
+        {displayed}
+        <span className="ml-2 inline-block h-6 w-[2px] translate-y-1 animate-pulse bg-brand-accent/80" />
+      </span>
     </span>
   );
 }

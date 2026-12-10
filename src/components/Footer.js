@@ -45,7 +45,7 @@ function Footer() {
   ];
 
   return (
-    <footer className="relative mt-auto border-t border-white/10 bg-brand-surface/80 backdrop-blur-2xl py-12">
+    <footer className="relative mt-auto border-t border-brand-accent/20 bg-brand-surfaceAlt/90 py-12">
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-6 text-sm text-brand-muted lg:flex-row lg:justify-between lg:px-8">
         <div className="space-y-2 text-center lg:text-left">
           <p className="text-brand-text/90 font-medium">{designedBy}</p>

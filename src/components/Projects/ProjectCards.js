@@ -1,8 +1,10 @@
 import React from "react";
 import { BsGithub, BsPlayFill } from "react-icons/bs";
 import { useLanguage } from "../../context/LanguageContext";
+import "./ProjectsFuturistic.css";
 
-function ProjectCards({ imgPath, title, description, ghLink, demoLink, collabLink, category, featured }) {
+function ProjectCards({ imgPath, imgFit, title, description, ghLink, demoLink, collabLink, category, featured }) {
+  const isFigure = imgFit === "figure";
   const { language } = useLanguage();
 
   const labels = {
@@ -49,13 +51,35 @@ function ProjectCards({ imgPath, title, description, ghLink, demoLink, collabLin
         {/* Image avec effet de parallax au hover */}
         <div className="relative overflow-hidden rounded-t-2xl">
           <div className="absolute inset-0 bg-gradient-to-br from-brand-accent/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-all duration-500 z-10 mix-blend-overlay" />
-          <img
-            src={imgPath}
-            alt={title}
-            loading="lazy"
-            className="h-52 w-full object-cover object-center transform transition-all duration-700 group-hover:scale-110 group-hover:rotate-1"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0f0b22] via-[#0f0b22]/50 to-transparent opacity-60" />
+          {!imgPath ? (
+            /* No genuine visual for this project: show its repository instead of a borrowed image */
+            <div className="flex h-52 flex-col justify-end gap-1 bg-gradient-to-br from-brand-accent/25 via-brand-surfaceAlt to-cyan-400/10 p-5">
+              <span className="font-mono text-xs text-brand-muted">
+                {(ghLink || "").match(/github\.com\/([^/]+)\//)?.[1] || "github"}/
+              </span>
+              <span className="font-mono text-lg font-semibold text-white break-all">
+                {(ghLink || "").match(/github\.com\/[^/]+\/([^/.#?]+)/)?.[1] || title}
+              </span>
+            </div>
+          ) : isFigure ? (
+            /* Real figures (curves, renders) stay readable: white plate, no dark overlay */
+            <img
+              src={imgPath}
+              alt={title}
+              loading="lazy"
+              className="h-52 w-full bg-white object-contain p-3 pt-10 transition-transform duration-700 group-hover:scale-105"
+            />
+          ) : (
+            <>
+              <img
+                src={imgPath}
+                alt={title}
+                loading="lazy"
+                className="h-52 w-full object-cover object-center transform transition-all duration-700 group-hover:scale-110 group-hover:rotate-1"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0f0b22] via-[#0f0b22]/50 to-transparent opacity-60" />
+            </>
+          )}
           
           {/* Category badge + Featured star */}
           <div className="absolute top-3 left-3 z-20 flex items-center gap-2">

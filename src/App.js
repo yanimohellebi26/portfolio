@@ -1,5 +1,4 @@
-import React, { useState, useEffect, Suspense, lazy } from "react";
-import Preloader from "./components/Pre";
+import React, { Suspense, useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import AIBackground from "./components/AIBackground";
@@ -8,57 +7,60 @@ import {
   BrowserRouter as Router,
   Route,
   Routes,
-  Navigate,
+  useLocation,
 } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
+import CommandPalette from "./components/CommandPalette";
+import PageMeta from "./components/PageMeta";
+import NotFound from "./components/NotFound";
+import BackToTop from "./components/BackToTop";
 import { LanguageProvider } from "./context/LanguageContext";
+import { pages, preloadAllWhenIdle } from "./routes";
 
-const Home = lazy(() => import("./components/Home/Home"));
-const About = lazy(() => import("./components/About/About"));
-const Projects = lazy(() => import("./components/Projects/Projects"));
-const Resume = lazy(() => import("./components/Resume/ResumeNew"));
-const Contact = lazy(() => import("./components/Contact/Contact"));
-const Blog = lazy(() => import("./components/Blog/Blog"));
+/** Routes wrapped in a keyed container so each page change gets a short fade-in. */
+function AnimatedRoutes() {
+  const location = useLocation();
+  return (
+    <div key={location.pathname} className="page-enter">
+      <Routes location={location}>
+        {Object.entries(pages).map(([path, Page]) => (
+          <Route key={path} path={path} element={<Page />} />
+        ))}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </div>
+  );
+}
 
 function App() {
-  const [load, updateLoad] = useState(true);
-
+  // Pages are code-split; fetch the others once the first one is idle so navigation is instant.
   useEffect(() => {
-    const timer = setTimeout(() => {
-      updateLoad(false);
-    }, 1200);
-
-    return () => clearTimeout(timer);
+    preloadAllWhenIdle();
   }, []);
 
   return (
     <LanguageProvider>
       <Router>
-        <Preloader load={load} />
         <AIBackground />
-        <div
-          className={`relative flex min-h-screen flex-col bg-transparent transition-opacity duration-500 ${
-            load ? "overflow-hidden" : "opacity-100"
-          }`}
-          id={load ? "no-scroll" : undefined}
-        >
+        <div className="relative flex min-h-screen flex-col bg-transparent">
           <Navbar />
           <ScrollToTop />
-          <main className="flex-1">
-            <Suspense fallback={<div className="flex min-h-[60vh] items-center justify-center"><div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-accent border-t-transparent" /></div>}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/project" element={<Projects />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/resume" element={<Resume />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/blog" element={<Blog />} />
-                <Route path="*" element={<Navigate to="/" />} />
-              </Routes>
+          <PageMeta />
+          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+            <Suspense
+              fallback={
+                <div className="flex min-h-screen items-center justify-center">
+                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-accent border-t-transparent" />
+                </div>
+              }
+            >
+              <AnimatedRoutes />
             </Suspense>
           </main>
           <Footer />
+          <BackToTop />
           <Chatbot />
+          <CommandPalette />
         </div>
       </Router>
     </LanguageProvider>

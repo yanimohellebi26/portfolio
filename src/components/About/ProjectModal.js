@@ -44,6 +44,8 @@ function ProjectModal({ project, onClose }) {
             <div className="overflow-hidden rounded-xl border border-white/10">
               <img
                 src={project.image}
+                loading="lazy"
+                decoding="async"
                 alt={language === "fr" ? project.name.fr : project.name.en}
                 className="h-auto w-full object-cover"
               />

@@ -3,7 +3,7 @@ import Tilt from "react-parallax-tilt";
 import { AiFillGithub, AiOutlineTwitter, AiFillInstagram, AiOutlineMail } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
 import { ImPointRight } from "react-icons/im";
-import myImg from "../../Assets/moi.png";
+import myImg from "../../Assets/moi.webp";
 import { useLanguage } from "../../context/LanguageContext";
 import useFadeIn from "../../hooks/useFadeIn";
 import "../GlobalFuturistic.css";
@@ -68,7 +68,7 @@ function Home2({ language: languageOverride }) {
           </p>
 
           {/* Domaines d'expertise */}
-          <div className="rounded-2xl border border-brand-accent/15 bg-white/[0.06] p-6 backdrop-blur-sm">
+          <div className="rounded-2xl border border-brand-accent/15 bg-white/[0.06] p-6">
             <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-white">
               <span className="text-brand-accent">⚡</span>
               {isFrench ? "Expertise technique" : "Technical expertise"}
@@ -149,6 +149,8 @@ function Home2({ language: languageOverride }) {
               />
               <img
                 src={myImg}
+                loading="lazy"
+                decoding="async"
                 alt="Yani Mohellebi"
                 className="w-full rounded-[32px] object-cover shadow-[0_35px_80px_rgba(16,8,40,0.55)]"
               />

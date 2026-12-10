@@ -78,7 +78,7 @@
 - **Impact** : Si un element est en-dessous du fold, l'animation est deja terminee quand l'utilisateur scrolle jusque-la. Il voit le contenu apparaitre sans transition.
 - **Solution** : Utiliser un `IntersectionObserver` (ou une lib comme `react-intersection-observer`) pour ajouter les classes d'animation uniquement quand l'element entre dans le viewport.
 
-### 3.2 Pas de transitions entre les pages
+### 3.2 ~~Pas de transitions entre les pages~~ RESOLU (2026-11-22) : fondu 280 ms, pages prechargees (plus de spinner), position de scroll restauree sur Retour/Suivant
 - **Probleme** : Le changement de route est instantane, sans aucune transition (fade, slide, etc.).
 - **Solution** : Ajouter `framer-motion` ou `react-transition-group` pour animer les changements de route (ex: fade-in/fade-out entre les pages).
 
@@ -148,7 +148,7 @@
 - **Probleme** : Les media queries ne couvrent que `max-width: 767px` ou `max-width: 768px`. Les tablettes (768-1024px) heritent des styles desktop qui peuvent etre trop espaces.
 - **Solution** : Ajouter des breakpoints `md:` (Tailwind) pour les tablettes.
 
-### 6.3 Navigation mobile : hauteur fixe
+### 6.3 ~~Navigation mobile : hauteur fixe~~ RESOLU (2026-11-22) : max-h-[32rem], panneau opaque
 - **Fichier** : `src/components/Navbar.js:131`
 - **Probleme** : `max-h-64` limite la hauteur du menu mobile. Si des liens sont ajoutes, ils pourraient etre caches.
 - **Solution** : Utiliser `max-h-screen` ou calculer dynamiquement.
@@ -162,12 +162,12 @@
 
 ## 7. Performance
 
-### 7.1 AIBackground initialise TOUS les modes a chaque resize
+### 7.1 ~~AIBackground initialise TOUS les modes a chaque resize~~ RESOLU (2026-11-22) : resize debounce, variations de hauteur (barre d'adresse mobile) ignorees
 - **Fichier** : `src/components/AIBackground.js:36-40`
 - **Probleme** : A chaque resize du window, les 5 systemes (particles, nodes, matrix, tensors, knowledge, circuits) sont TOUS reinitialises, meme si seul le mode actuel est affiche.
 - **Solution** : N'initialiser que le mode actuel et lazy-init les autres quand le mode change.
 
-### 7.2 O(n^2) sur les connexions de particules
+### 7.2 O(n^2) sur les connexions de particules : ATTENUE (2026-11-22) : canvas limite a 30 fps et en pause pendant le scroll
 - **Fichier** : `AIBackground.js:418-436`
 - **Probleme** : Double boucle sur toutes les particules pour calculer les distances. Avec 150 particules, c'est 11 000+ comparaisons par frame.
 - **Solution** : Utiliser un spatial hash ou reduire le nombre de particules.
@@ -189,7 +189,7 @@
 - **Note** : Le pattern `:not(:hover) { will-change: auto }` est deja present dans GlobalFuturistic.css, mais pas dans ProjectsFuturistic.css.
 - **Solution** : Appliquer `will-change` uniquement au hover ou via JS.
 
-### 7.6 Trop de backdrop-filter
+### 7.6 ~~Trop de backdrop-filter~~ RESOLU (2026-11-22) : garde seulement sur navbar, chatbot et overlays
 - **Probleme** : `backdrop-filter: blur()` est utilise sur navbar, cards, boutons, inputs, mobile nav, chatbot... C'est couteux en rendu, surtout sur mobile.
 - **Solution** : Limiter le backdrop-filter aux elements vraiment importants (navbar, modals). Pour les cards, utiliser un fond semi-opaque sans blur.
 
@@ -207,11 +207,11 @@
 - **Probleme** : Les messages par defaut, le placeholder, le system prompt, et les labels sont tous en francais, meme quand la langue est "en".
 - **Solution** : Integrer le `useLanguage()` context dans le chatbot et fournir des traductions.
 
-### 8.3 Skip-to-content link manquant
+### 8.3 ~~Skip-to-content link manquant~~ RESOLU (2026-11-22)
 - **Probleme** : Pas de lien "Skip to main content" pour la navigation au clavier.
 - **Solution** : Ajouter un lien cache qui apparait au focus, pointant vers `<main>`.
 
-### 8.4 Focus indicators faibles
+### 8.4 ~~Focus indicators faibles~~ RESOLU (2026-11-22) : contour violet visible au clavier
 - **Probleme** : Les styles de focus sont souvent supprimes (`outline: 0`, `box-shadow: none`) sans remplacement visible.
 - **Solution** : Ajouter des `focus-visible` styles clairs (ex: `ring-2 ring-brand-accent`).
 
@@ -236,7 +236,7 @@
 - **Probleme** : 10 projets affiches dans une grille sans filtre par technologie, type, ou recherche par mot-cle.
 - **Solution** : Ajouter des filtres par tags technologiques (Python, React, PyTorch, etc.).
 
-### 9.4 Articles de blog sans temps de lecture estime
+### 9.4 ~~Articles de blog sans temps de lecture estime~~ RESOLU (2026-11-22)
 - **Probleme** : Les articles ont un contenu long mais pas d'indication du temps de lecture.
 - **Solution** : Calculer le temps de lecture (mots / 200) et l'afficher.
 
@@ -254,7 +254,7 @@
 
 ## 10. SEO & Meta tags
 
-### 10.1 Description meta obsolete
+### 10.1 ~~Description meta obsolete~~ RESOLU (2026-11-22)
 - **Fichier** : `public/index.html:12`
 - **Probleme** : `content="...etudiant en informatique specialise en developpement web avec React.js"` - ne reflete plus le profil actuel (Master IA, R&D Siemens).
 - **Solution** : Mettre a jour la description pour refleter le profil IA/ML actuel.
@@ -263,7 +263,7 @@
 - **Probleme** : Les meta tags (Open Graph, Twitter, Google) sont uniquement en francais.
 - **Solution** : Au minimum, ecrire les meta en anglais (langue internationale) ou dynamiser selon la langue active.
 
-### 10.3 `<html lang="fr">` fixe
+### 10.3 ~~`<html lang="fr">` fixe~~ RESOLU : mis a jour selon la langue
 - **Fichier** : `public/index.html:2`
 - **Probleme** : L'attribut `lang` est fixe a "fr" meme si l'utilisateur choisit l'anglais. Les lecteurs d'ecran liront le contenu anglais avec la prosodie francaise.
 - **Solution** : Mettre a jour dynamiquement `document.documentElement.lang` quand la langue change.
@@ -298,30 +298,49 @@
 
 ---
 
+## Mesures de fluidite (2026-11-22, build de prod, CPU ralenti x4)
+
+| | Avant | Apres |
+|---|---|---|
+| Contenu visible a l'arrivee | 1492 ms (preloader force 1,2 s) | 323 ms |
+| Spinner au changement de page | About, CV | jamais |
+| Scroll page d'accueil | 13 fps, 98 % d'images lentes | 52 fps, 9 % |
+
+Causes principales trouvees par elimination : backdrop-filter sur les cartes, halos `filter: blur(140px)` + `mix-blend-mode` animes, animations en boucle sur des grandes zones (bordures des cartes, icones sociales, grille 1440x4250), overlay plein ecran anime.
+
+### Lighthouse (build de prod local sans compression, mobile simule)
+
+| Page | Performance | Accessibilite | Bonnes pratiques | SEO |
+|---|---|---|---|---|
+| Accueil | 30 -> 73 | 100 | 100 | 100 |
+| Projets | 29 -> 69 | 98 -> 100 | 100 | 100 |
+
+Le score performance local est penalise d'environ 2 s par l'absence de compression (Vercel compresse automatiquement).
+
 ## 12. Resume des priorites
 
 | Priorite | Categorie | Element | Impact |
 |----------|-----------|---------|--------|
 | ~~P0~~ | ~~Securite~~ | ~~API key OpenAI exposee~~ | ~~RESOLU~~ |
 | ~~P0~~ | ~~Bug~~ | ~~EmailJS placeholder dans index.html~~ | ~~RESOLU~~ |
-| P1 | CSS | Supprimer les duplications dans GlobalFuturistic.css et ProjectsFuturistic.css | Haut |
-| P1 | CSS | Nettoyer style.css des regles inutilisees | Haut |
-| P1 | UX | Contact form feedback (success/error) | Haut |
-| P1 | UX | Toggle langue dans la navbar | Haut |
-| P1 | SEO | Mettre a jour meta description | Haut |
+| ~~P1~~ | ~~CSS~~ | ~~Supprimer les duplications dans GlobalFuturistic.css et ProjectsFuturistic.css~~ | RESOLU (2026-11-22) : 31 regles + 6 keyframes fusionnees, styles calcules identiques avant/apres |
+| ~~P1~~ | ~~CSS~~ | ~~Nettoyer style.css des regles inutilisees~~ | RESOLU (2026-11-22) : fichier supprime (plus importe nulle part) |
+| ~~P1~~ | ~~UX~~ | ~~Contact form feedback (success/error)~~ | RESOLU : messages de statut (role status/alert) |
+| ~~P1~~ | ~~UX~~ | ~~Toggle langue dans la navbar~~ | RESOLU |
+| ~~P1~~ | ~~SEO~~ | ~~Mettre a jour meta description~~ | RESOLU (2026-11-22) : domaine reel, image de partage 1200x630, JSON-LD Person, titres/descriptions par page, sitemap.xml |
 | P2 | Animations | Intersection Observer pour les animations scroll | Moyen |
-| P2 | Performance | Code splitting (React.lazy) | Moyen |
-| P2 | Performance | Lazy loading des images | Moyen |
+| ~~P2~~ | ~~Performance~~ | ~~Code splitting (React.lazy)~~ | RESOLU : pages lazy + prechargement en arriere-plan (src/routes.js) |
+| ~~P2~~ | ~~Performance~~ | ~~Lazy loading des images~~ | RESOLU (2026-11-22) : + images projets en WebP 800 px (24,5 Mo -> 1,0 Mo) |
 | P2 | a11y | Chatbot bilingue | Moyen |
 | P2 | a11y | Ameliorer le contraste texte secondaire | Moyen |
 | P2 | Visual | Unifier le style des icones sociales | Moyen |
 | P2 | Visual | Supprimer Particle.js du Blog | Moyen |
-| P3 | UX | Page 404 personnalisee | Bas |
-| P3 | UX | Filtres sur les projets | Bas |
-| P3 | UX | Bouton back-to-top | Bas |
-| P3 | Performance | Optimiser AIBackground | Bas |
+| ~~P3~~ | ~~UX~~ | ~~Page 404 personnalisee~~ | RESOLU (2026-11-22) |
+| ~~P3~~ | ~~UX~~ | ~~Filtres sur les projets~~ | RESOLU |
+| ~~P3~~ | ~~UX~~ | ~~Bouton back-to-top~~ | RESOLU (2026-11-22) |
+| ~~P3~~ | ~~Performance~~ | ~~Optimiser AIBackground~~ | RESOLU (2026-11-22) : demi-resolution, demarrage differe, traits regroupes ; temps bloquant 5,1 s -> 0,4 s |
 | P3 | Code | Upgrader React 18 | Bas |
-| P3 | Code | Extraire les constantes partagees | Bas |
+| P3 | Code | Extraire les constantes partagees | En partie (2026-11-22) : donnees projets dans src/data/projects.js |
 
 ---
 
