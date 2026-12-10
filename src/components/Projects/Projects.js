@@ -25,9 +25,7 @@ function Projects() {
 
   const text = copy[language] || copy.en;
 
-  /* ══════════════════════════════════════════════
-     PROJECT DATA — 38 projects, 5 categories
-     ══════════════════════════════════════════════ */
+  /* Project data lives in src/data/projects.js (already ordered: AI work first). */
 
   /* ── filter logic ── */
   const filtered = activeFilter === "all"
@@ -106,6 +104,7 @@ function Projects() {
                   CATEGORIES.find((c) => c.id === project.category)?.en
                 }
                 featured={project.featured}
+                status={project.status}
               />
             </div>
           ))}

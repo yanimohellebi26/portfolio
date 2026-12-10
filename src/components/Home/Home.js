@@ -12,7 +12,7 @@ import { projects, CATEGORIES } from "../../data/projects";
 import { useLanguage } from "../../context/LanguageContext";
 import "../GlobalFuturistic.css";
 
-const FEATURED = ["angry-geopol", "rag", "cine-agent"];
+const FEATURED = ["angry-geopol", "rag", "hackathon"];
 
 function SectionTitle({ lead, highlight, subtitle }) {
   return (
@@ -218,6 +218,7 @@ function Home() {
               collabLink={project.collabLink}
               category={categoryLabel(project.category)}
               featured={project.featured}
+              status={project.status}
             />
           ))}
         </div>

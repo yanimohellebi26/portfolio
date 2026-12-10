@@ -50,7 +50,7 @@ export const CATEGORIES = [
 ];
 
 export const projects = [
-  /* ── Agentic Workflow ────────────────────── */
+  /* ── Agentic AI, LLM & RAG ─────────────────────── */
   {
     id: "angry-geopol",
     imgPath: angryGeoImg,
@@ -63,20 +63,6 @@ export const projects = [
     description: {
       en: "Multi-agent geopolitical debate with 12 AI agents from 7 providers. Real-time media corpus scraping (60+ sources), 3-layer RAG pipeline, and a live dashboard tracking convergence, polarisation, entropy, and influence graphs.\n\n**Tech stack:** Python, FastAPI, React, Next.js, PostgreSQL, Redis, Qdrant, Scrapy, Playwright, LiteLLM, D3.js",
       fr: "Débat géopolitique multi-agents avec 12 IA de 7 fournisseurs. Scraping de corpus médiatique en temps réel (60+ sources), pipeline RAG à 3 couches, et dashboard live mesurant convergence, polarisation, entropie et graphes d'influence.\n\n**Technologies utilisées :** Python, FastAPI, React, Next.js, PostgreSQL, Redis, Qdrant, Scrapy, Playwright, LiteLLM, D3.js",
-    },
-    privateRepo: true,
-  },
-  {
-    id: "angry-repro",
-    imgPath: angryReproImg,
-    category: "agentic",
-    title: {
-      en: "12 Angry Men — Computational Jury Reproduction",
-      fr: "12 Angry Men — Reproduction Computationnelle du Jury",
-    },
-    description: {
-      en: "Computational reproduction of jury dynamics from the film '12 Angry Men' using LLM agents. Tests different models and configurations, measures fidelity via DTW/Spearman correlation, and detects persuasion tipping points.\n\n**Tech stack:** Python, FastAPI, PostgreSQL, LangGraph, NumPy, NetworkX, SciPy",
-      fr: "Reproduction computationnelle de la dynamique du jury du film '12 Angry Men' avec des agents LLM. Teste différents modèles, mesure la fidélité via DTW/Spearman et détecte les points de basculement de persuasion.\n\n**Technologies utilisées :** Python, FastAPI, PostgreSQL, LangGraph, NumPy, NetworkX, SciPy",
     },
     privateRepo: true,
   },
@@ -96,103 +82,61 @@ export const projects = [
     ghLink: "https://github.com/yanimohellebi26/RAG-Master1",
   },
   {
-    id: "cine-agent",
-    imgPath: cineAgentImg,
+    id: "hackathon",
+    imgPath: hackathonImg,
     category: "agentic",
     featured: true,
     title: {
-      en: "CineAgent — AI Alternate Film Endings",
-      fr: "CineAgent — Fins Alternatives de Films par IA",
+      en: "Amazigh Odyssey — AI RPG with Mistral",
+      fr: "Amazigh Odyssey — RPG IA avec Mistral",
     },
     description: {
-      en: "AI-powered platform generating alternate film endings. Multi-agent backend (LangGraph) analyses narrative structure and generates endings in creative modes: Butterfly Effect, Genre Swap, and more. Full-stack with FastAPI + Next.js.\n\n**Tech stack:** Python, FastAPI, LangGraph, PostgreSQL, Celery, Redis, Next.js 14, Tailwind, Tavily",
-      fr: "Plateforme IA générant des fins de films alternatives. Backend multi-agents (LangGraph) analysant la structure narrative pour produire des fins en modes créatifs : Effet Papillon, Genre Swap, etc. Full-stack FastAPI + Next.js.\n\n**Technologies utilisées :** Python, FastAPI, LangGraph, PostgreSQL, Celery, Redis, Next.js 14, Tailwind, Tavily",
+      en: "AI narrative RPG set in mythologised North Africa (Numidia). Mistral AI acts as Game Master with MCP servers for world state, combat, inventory, and lore. Tifinagh-based magic system, Amazigh mythology pantheon, and QLoRA fine-tuning on Amazigh lore. Built for Mistral Hackathon 2026.\n\n**Tech stack:** Python, Mistral AI, Godot, MCP Servers, QLoRA (HuggingFace TRL), W&B, Tamazight",
+      fr: "RPG narratif IA dans une Numidie mythologisée. Mistral AI est Maître du Jeu avec des serveurs MCP pour l'état du monde, le combat, l'inventaire et le lore. Système magique en Tifinagh, panthéon amazigh et fine-tuning QLoRA sur le folklore amazigh. Réalisé pour le Mistral Hackathon 2026.\n\n**Technologies utilisées :** Python, Mistral AI, Godot, Serveurs MCP, QLoRA (HuggingFace TRL), W&B, Tamazight",
     },
     privateRepo: true,
   },
   {
-    id: "neutraview",
-    imgPath: neutraviewImg,
-    category: "ml",
+    id: "lyon",
+    imgPath: lyonImg,
+    category: "deployed",
     title: {
-      en: "NeutraView — Neutral Cultural Reviews",
-      fr: "NeutraView — Analyse Neutre d'Avis Culturels",
+      en: "LyonByNight — Interactive Nightlife PWA",
+      fr: "LyonByNight — PWA de Découverte Nocturne",
     },
     description: {
-      en: "Neutral review aggregation platform for films and cultural works. BERT/TextBlob sentiment analysis, T5/BART spoiler-free summaries, and a conversational \"Find your story\" recommendation feature. All via OpenAI GPT-4o.\n\n**Tech stack:** FastAPI, React, OpenAI GPT-4o, BERT, TextBlob, T5/BART, MongoDB, Docker",
-      fr: "Plateforme d'agrégation d'avis neutres pour films et œuvres culturelles. Analyse de sentiment BERT/TextBlob, résumés sans spoiler via T5/BART, et fonctionnalité conversationnelle \"Trouve ton histoire\". Propulsé par OpenAI GPT-4o.\n\n**Technologies utilisées :** FastAPI, React, OpenAI GPT-4o, BERT, TextBlob, T5/BART, MongoDB, Docker",
+      en: "Interactive nightlife guide for Lyon with 183 geocoded venues on a clustered Mapbox map. Features an AI chatbot (RAG + GPT-4o), event calendar, 4-way venue comparator, and bilingual FR/EN support.\n\n**Tech stack:** Next.js 16, TypeScript, Tailwind CSS v4, shadcn/ui, Supabase, Mapbox GL JS, OpenAI GPT-4o, next-intl, Vitest",
+      fr: "Guide de la vie nocturne lyonnaise avec 183 lieux géocodés sur une carte Mapbox avec clustering. Chatbot IA (RAG + GPT-4o), calendrier d'événements, comparateur de 4 lieux simultanés et support bilingue FR/EN.\n\n**Technologies utilisées :** Next.js 16, TypeScript, Tailwind CSS v4, shadcn/ui, Supabase, Mapbox GL JS, OpenAI GPT-4o, next-intl, Vitest",
     },
-    privateRepo: true,
+    ghLink: "https://github.com/yanimohellebi26/LyonByNight",
+    demoLink: "https://lyon-inky.vercel.app/fr",
   },
   {
-    id: "spam",
-    imgPath: spamRocImg,
-    imgFit: "figure",
-    category: "ml",
+    id: "pontifex",
+    imgPath: pontifexImg,
+    category: "deployed",
     title: {
-      en: "AI-Powered Spam Detector",
-      fr: "Détecteur de Spam avec IA",
+      en: "Pontifex — Solitaire Cipher + RAG Assistant",
+      fr: "Pontifex — Chiffre de Solitaire + Assistant RAG",
     },
     description: {
-      en: "ML spam classifier trained on French SMS/email data with a Telegram bot interface for real-time classification. Logistic regression with TF-IDF, cross-validation, full performance metrics, and an additional R model variant.\n\n**Tech stack:** Python, Scikit-learn, Pandas, TF-IDF, Telegram Bot API, R",
-      fr: "Classifieur de spam entraîné sur des données SMS/e-mail en français avec une interface bot Telegram pour la classification temps réel. Régression logistique + TF-IDF, validation croisée, métriques complètes et variante en R.\n\n**Technologies utilisées :** Python, Scikit-learn, Pandas, TF-IDF, Telegram Bot API, R",
+      en: "Complete Solitaire cipher implementation with a Streamlit UI, a RAG-powered crypto assistant (ChromaDB + Gemini), vulnerability demonstrations, and card visualisations.\n\n**Tech stack:** Python, Streamlit, Google Gemini, ChromaDB, Sentence-Transformers, Plotly, NumPy, SciPy",
+      fr: "Implémentation complète du chiffre de Solitaire avec UI Streamlit, assistant RAG crypto (ChromaDB + Gemini), démonstrations de vulnérabilités et visualisation de cartes.\n\n**Technologies utilisées :** Python, Streamlit, Google Gemini, ChromaDB, Sentence-Transformers, Plotly, NumPy, SciPy",
     },
-    ghLink: "https://github.com/yanimohellebi26/detecteur-spam.git",
+    ghLink: "https://github.com/yanimohellebi26/crypto",
+    demoLink: "https://crypto-master1.streamlit.app/",
   },
   {
-    id: "cheat",
-    imgPath: cheatImg,
-    category: "ml",
+    id: "linkedin-chat",
+    imgPath: linkedinImg,
+    category: "agentic",
     title: {
-      en: "Video-Based Exam Cheating Detection",
-      fr: "Détection de Triche aux Examens (vidéo)",
+      en: "LinkedIn AI Chatbot",
+      fr: "Chatbot IA LinkedIn",
     },
     description: {
-      en: "Full-stack academic cheating and plagiarism detection app with an ML model training pipeline, backend REST API, frontend UI, and Docker Compose deployment. Video motion analysis flags suspicious exam behaviour.\n\n**Tech stack:** Python, OpenCV, PyTorch, FastAPI, React, Docker Compose",
-      fr: "Application full-stack de détection de triche et plagiat avec pipeline d'entraînement ML, API backend, frontend et déploiement Docker Compose. Analyse vidéo par détection de mouvement pour signaler les comportements suspects aux examens.\n\n**Technologies utilisées :** Python, OpenCV, PyTorch, FastAPI, React, Docker Compose",
-    },
-    ghLink: "https://github.com/yanimohellebi26/detection_triche.git",
-    collabLink: "https://github.com/yanimohellebi26/detection_triche/issues/new?assignees=&labels=collaboration&template=collaboration_request.md",
-  },
-  {
-    id: "subsense",
-    imgPath: subsenseImg,
-    category: "ml",
-    title: {
-      en: "SUBSENSE — Instagram Video Analysis",
-      fr: "SUBSENSE — Analyse de Vidéos Instagram",
-    },
-    description: {
-      en: "Full web app for deep analysis of Instagram videos. Extracts audio, generates multilingual transcripts with Whisper, then evaluates speaker personalities and content with NLP models.\n\n**Tech stack:** FastAPI, React, Whisper, FFmpeg, yt-dlp, GPT-4, PyTorch, SentenceTransformer",
-      fr: "Application web pour l'analyse approfondie de vidéos Instagram. Extraction audio, transcription multilingue Whisper, puis évaluation des personnalités et du contenu par NLP.\n\n**Technologies utilisées :** FastAPI, React, Whisper, FFmpeg, yt-dlp, GPT-4, PyTorch, SentenceTransformer",
-    },
-    privateRepo: true,
-  },
-  {
-    id: "nutrimind",
-    imgPath: nutrimindImg,
-    category: "ml",
-    title: {
-      en: "NUTRI-MIND — Nutrition AI for Student Lifters",
-      fr: "NUTRI-MIND — IA Nutritionnelle Musculation Étudiante",
-    },
-    description: {
-      en: "End-to-end app for budget-conscious strength athletes. Computes daily macros, generates a weekly meal plan, a budget-aware shopping list, and simple recipes.\n\n**Tech stack:** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
-      fr: "Application complète pour pratiquants de musculation à petit budget. Calcul de macros, menu hebdomadaire, liste de courses budgétée et recettes simples.\n\n**Technologies utilisées :** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
-    },
-    privateRepo: true,
-  },
-  {
-    id: "rawview",
-    imgPath: rawviewImg,
-    category: "ml",
-    title: {
-      en: "RAWVIEW — Disconnected Review Interface",
-      fr: "RAWVIEW — Interface d'Avis Déconnectés",
-    },
-    description: {
-      en: "Blind cultural review platform: discover a work (film, book, music) without knowing what it is, submit anonymous reviews, and let AI analyse sincerity, subjectivity, and social bias. Includes review matching and \"guess the work\" challenges.\n\n**Tech stack:** React, FastAPI, PostgreSQL, HuggingFace Transformers, spaCy, Sentence Transformers, Docker Compose",
-      fr: "Plateforme de critique culturelle en aveugle : découvrez une œuvre sans savoir ce que c'est, soumettez un avis anonyme, et laissez l'IA analyser sincérité, subjectivité et biais social. Inclut le matching d'avis et des défis 'devine l'œuvre'.\n\n**Technologies utilisées :** React, FastAPI, PostgreSQL, HuggingFace Transformers, spaCy, Sentence Transformers, Docker Compose",
+      en: "AI assistant for LinkedIn users to craft personalised connection requests, follow-ups, and engagement posts. LLM maintains professional tone with real-time streaming dialogue.\n\n**Tech stack:** Python, FastAPI, React, Vite, OpenAI API, LLM Prompt Engineering",
+      fr: "Assistant IA pour LinkedIn : demandes de connexion, relances et publications personnalisées. LLM avec ton professionnel et dialogue en streaming temps réel.\n\n**Technologies utilisées :** Python, FastAPI, React, Vite, OpenAI API, Prompt Engineering",
     },
     privateRepo: true,
   },
@@ -211,143 +155,7 @@ export const projects = [
     demoLink: "https://recommendation-livre.vercel.app/",
     privateRepo: true,
   },
-  /* books-ai removed — same project as book-rec (Smart Book Recommendation) */
-  {
-    id: "linkedin-chat",
-    imgPath: linkedinImg,
-    category: "agentic",
-    title: {
-      en: "LinkedIn AI Chatbot",
-      fr: "Chatbot IA LinkedIn",
-    },
-    description: {
-      en: "AI assistant for LinkedIn users to craft personalised connection requests, follow-ups, and engagement posts. LLM maintains professional tone with real-time streaming dialogue.\n\n**Tech stack:** Python, FastAPI, React, Vite, OpenAI API, LLM Prompt Engineering",
-      fr: "Assistant IA pour LinkedIn : demandes de connexion, relances et publications personnalisées. LLM avec ton professionnel et dialogue en streaming temps réel.\n\n**Technologies utilisées :** Python, FastAPI, React, Vite, OpenAI API, Prompt Engineering",
-    },
-    privateRepo: true,
-  },
-  /* ── Deployed ──────────────────────────── */
-  {
-    id: "lyon",
-    imgPath: lyonImg,
-    category: "deployed",
-    title: {
-      en: "LyonByNight — Interactive Nightlife PWA",
-      fr: "LyonByNight — PWA de Découverte Nocturne",
-    },
-    description: {
-      en: "Interactive nightlife guide for Lyon with 183 geocoded venues on a clustered Mapbox map. Features an AI chatbot (RAG + GPT-4o), event calendar, 4-way venue comparator, and bilingual FR/EN support.\n\n**Tech stack:** Next.js 16, TypeScript, Tailwind CSS v4, shadcn/ui, Supabase, Mapbox GL JS, OpenAI GPT-4o, next-intl, Vitest",
-      fr: "Guide de la vie nocturne lyonnaise avec 183 lieux géocodés sur une carte Mapbox avec clustering. Chatbot IA (RAG + GPT-4o), calendrier d'événements, comparateur de 4 lieux simultanés et support bilingue FR/EN.\n\n**Technologies utilisées :** Next.js 16, TypeScript, Tailwind CSS v4, shadcn/ui, Supabase, Mapbox GL JS, OpenAI GPT-4o, next-intl, Vitest",
-    },
-    ghLink: "https://github.com/yanimohellebi26/LyonByNight",
-    demoLink: "https://lyon-inky.vercel.app/fr",
-  },
-  /* bars-lyon removed — same project as LyonByNight */
-  /* paris nightlife removed */
-  {
-    id: "ecommerce",
-    imgPath: ecommerceImg,
-    category: "academic",
-    title: {
-      en: "Multi-Role E-Commerce Platform",
-      fr: "Plateforme E-Commerce Multi-Rôles",
-    },
-    description: {
-      en: "Group PHP MVC e-commerce platform with three user roles (customer, vendor, admin), each with dedicated dashboards. Custom MVC in vanilla PHP/MySQL with role-based access, shopping cart, and order tracking.\n\n**Tech stack:** PHP, MySQL, PDO, JavaScript, jQuery, CSS, MVC",
-      fr: "Plateforme e-commerce PHP MVC réalisée en groupe, avec trois rôles (client, vendeur, admin) et tableaux de bord dédiés. Architecture MVC en PHP/MySQL avec contrôle d'accès, panier et suivi des commandes.\n\n**Technologies utilisées :** PHP, MySQL, PDO, JavaScript, jQuery, CSS, MVC",
-    },
-    privateRepo: true,
-    demoLink: "https://youtu.be/t0eva3XYQFA",
-  },
-  /* flowers removed — covered by multi-role e-commerce */
-  {
-    id: "movie-card",
-    imgPath: moviecardImg,
-    category: "deployed",
-    title: {
-      en: "MovieCard — Film Card Generator",
-      fr: "MovieCard — Générateur de Fiches Film",
-    },
-    description: {
-      en: "Movie card generation app with Supabase backend. Animated Next.js frontend with automatic metadata extraction, search, and shareable card layouts.\n\n**Tech stack:** Next.js 16, React 19, TypeScript, Supabase, Framer Motion, Lucide Icons",
-      fr: "Application de génération de fiches film avec backend Supabase. Frontend Next.js animé avec extraction automatique de métadonnées et mise en page partageable.\n\n**Technologies utilisées :** Next.js 16, React 19, TypeScript, Supabase, Framer Motion, Lucide Icons",
-    },
-    privateRepo: true,
-    demoLink: "https://moviecard-seven.vercel.app/",
-  },
-  {
-    id: "movie-quotes",
-    imgPath: movieQuotesImg,
-    category: "else",
-    title: {
-      en: "MovieQuotes — Quote Capture Extension",
-      fr: "MovieQuotes — Extension Capture de Citations",
-    },
-    description: {
-      en: "Chrome extension + companion app for capturing movie quotes from video players. AI-powered speech-to-text with Whisper, multi-phase roadmap: extension → desktop (Rust) → mobile → hardware.\n\n**Tech stack:** TypeScript, Next.js, Vercel Serverless, PostgreSQL (Neon), Whisper, Gemini",
-      fr: "Extension Chrome + app compagnon pour capturer des citations de films. Speech-to-text IA avec Whisper, roadmap multi-phases : extension → desktop (Rust) → mobile.\n\n**Technologies utilisées :** TypeScript, Next.js, Vercel Serverless, PostgreSQL (Neon), Whisper, Gemini",
-    },
-    privateRepo: true,
-  },
-  {
-    id: "portfolio",
-    category: "deployed",
-    title: {
-      en: "Portfolio — This Website with an AI Assistant",
-      fr: "Portfolio — Ce Site, avec Assistant IA",
-    },
-    description: {
-      en: "The site you are browsing: bilingual FR/EN React app with code-split pages, a command palette (Ctrl+K), live GitHub activity and an in-browser résumé. Its chat assistant calls OpenAI through an Express server locally and a Vercel serverless function in production, with input validation and rate limiting.\n\n**Tech stack:** React, Tailwind CSS, Express, Vercel Functions, OpenAI API, react-pdf",
-      fr: "Le site que vous parcourez : application React bilingue FR/EN avec pages chargées à la demande, palette de commandes (Ctrl+K), activité GitHub en direct et CV consultable dans le navigateur. Son assistant conversationnel appelle OpenAI via un serveur Express en local et une fonction serverless Vercel en production, avec validation des entrées et limitation de débit.\n\n**Technologies utilisées :** React, Tailwind CSS, Express, Vercel Functions, OpenAI API, react-pdf",
-    },
-    ghLink: "https://github.com/yanimohellebi26/portfolio",
-    demoLink: "https://www.yanimohellebi.tech",
-  },
-  /* ── Agentic Workflow (cont.) ──────────── */
-  {
-    id: "hackathon",
-    imgPath: hackathonImg,
-    category: "agentic",
-    featured: true,
-    title: {
-      en: "Amazigh Odyssey — AI RPG with Mistral",
-      fr: "Amazigh Odyssey — RPG IA avec Mistral",
-    },
-    description: {
-      en: "AI narrative RPG set in mythologised North Africa (Numidia). Mistral AI acts as Game Master with MCP servers for world state, combat, inventory, and lore. Tifinagh-based magic system, Amazigh mythology pantheon, and QLoRA fine-tuning on Amazigh lore. Built for Mistral Hackathon 2026.\n\n**Tech stack:** Python, Mistral AI, Godot, MCP Servers, QLoRA (HuggingFace TRL), W&B, Tamazight",
-      fr: "RPG narratif IA dans une Numidie mythologisée. Mistral AI est Maître du Jeu avec des serveurs MCP pour l'état du monde, le combat, l'inventaire et le lore. Système magique en Tifinagh, panthéon amazigh et fine-tuning QLoRA sur le folklore amazigh. Réalisé pour le Mistral Hackathon 2026.\n\n**Technologies utilisées :** Python, Mistral AI, Godot, Serveurs MCP, QLoRA (HuggingFace TRL), W&B, Tamazight",
-    },
-    privateRepo: true,
-  },
-  {
-    id: "mind",
-    imgPath: mindImg,
-    category: "academic",
-    title: {
-      en: "The Mind — AI & Network Communication",
-      fr: "The Mind — IA et Communication Réseau",
-    },
-    description: {
-      en: "Dual implementation of The Mind cooperative card game (players silently play numbered cards 1–100 in order): a Java web application (WAR/servlet) and a C/C++ native version with a Python scripting layer.\n\n**Tech stack:** Java (Servlet/WAR), C/C++, Python, Makefile",
-      fr: "Double implémentation du jeu coopératif The Mind (jouer en silence des cartes 1–100 dans l'ordre) : application web Java (WAR/servlet) et version native C/C++ avec couche scripting Python.\n\n**Technologies utilisées :** Java (Servlet/WAR), C/C++, Python, Makefile",
-    },
-    ghLink: "https://github.com/yanimohellebi26/the_mind",
-  },
-  {
-    id: "drol",
-    imgPath: drollImg,
-    category: "academic",
-    title: {
-      en: "Modernising the DROL Game",
-      fr: "Modernisation du Jeu DROL",
-    },
-    description: {
-      en: "Pirate-themed remake of the 90s Droll arcade game with a 3-level solo campaign. Partial network multiplayer implementation. Developed in Java on GNU/Linux.\n\n**Tech stack:** Java, Swing, UDP, Linux",
-      fr: "Refonte du jeu d'arcade DROL des années 90 sur le thème des pirates, avec une campagne solo de 3 niveaux. Multijoueur réseau partiellement implémenté. Java sous GNU/Linux.\n\n**Technologies utilisées :** Java, Swing, UDP, Linux",
-    },
-    ghLink: "https://github.com/yanimohellebi26/DROL-GAME",
-  },
-  /* ── ML & Data ──────────────────────── */
+  /* ── 3D vision & computer vision ───────────────── */
   {
     id: "seg-urban",
     imgPath: segUrbanImg,
@@ -394,34 +202,166 @@ export const projects = [
     ghLink: "https://github.com/yanimohellebi26/segmentation-face-cube",
   },
   {
-    id: "poisson-gl",
-    imgPath: poissonImg,
-    category: "academic",
+    id: "cheat",
+    imgPath: cheatImg,
+    category: "ml",
     title: {
-      en: "3D Fish — OpenGL Rendering",
-      fr: "Poisson 3D — Rendu OpenGL",
+      en: "Video-Based Exam Cheating Detection",
+      fr: "Détection de Triche aux Examens (vidéo)",
     },
     description: {
-      en: "3D fish model demonstrating OpenGL fundamentals: geometry, texturing, Phong shading, and real-time camera control with transformations.\n\n**Tech stack:** C++, OpenGL, GLUT (freeglut), Texture Mapping, Phong Shading",
-      fr: "Modèle de poisson 3D illustrant les fondamentaux OpenGL : géométrie, textures, éclairage Phong et contrôle caméra temps réel.\n\n**Technologies utilisées :** C++, OpenGL, GLUT (freeglut), Texture Mapping, Phong Shading",
+      en: "Full-stack academic cheating and plagiarism detection app with an ML model training pipeline, backend REST API, frontend UI, and Docker Compose deployment. Video motion analysis flags suspicious exam behaviour.\n\n**Tech stack:** Python, OpenCV, PyTorch, FastAPI, React, Docker Compose",
+      fr: "Application full-stack de détection de triche et plagiat avec pipeline d'entraînement ML, API backend, frontend et déploiement Docker Compose. Analyse vidéo par détection de mouvement pour signaler les comportements suspects aux examens.\n\n**Technologies utilisées :** Python, OpenCV, PyTorch, FastAPI, React, Docker Compose",
     },
-    ghLink: "https://github.com/yanimohellebi26/poisson-OPENGL",
+    ghLink: "https://github.com/yanimohellebi26/detection_triche.git",
+    collabLink: "https://github.com/yanimohellebi26/detection_triche/issues/new?assignees=&labels=collaboration&template=collaboration_request.md",
+  },
+  /* ── ML & NLP ──────────────────────────────────── */
+  {
+    id: "spam",
+    imgPath: spamRocImg,
+    imgFit: "figure",
+    category: "ml",
+    title: {
+      en: "AI-Powered Spam Detector",
+      fr: "Détecteur de Spam avec IA",
+    },
+    description: {
+      en: "ML spam classifier trained on French SMS/email data with a Telegram bot interface for real-time classification. Logistic regression with TF-IDF, cross-validation, full performance metrics, and an additional R model variant.\n\n**Tech stack:** Python, Scikit-learn, Pandas, TF-IDF, Telegram Bot API, R",
+      fr: "Classifieur de spam entraîné sur des données SMS/e-mail en français avec une interface bot Telegram pour la classification temps réel. Régression logistique + TF-IDF, validation croisée, métriques complètes et variante en R.\n\n**Technologies utilisées :** Python, Scikit-learn, Pandas, TF-IDF, Telegram Bot API, R",
+    },
+    ghLink: "https://github.com/yanimohellebi26/detecteur-spam.git",
   },
   {
-    id: "legendes",
-    imgPath: legendesImg,
-    category: "else",
+    id: "neutraview",
+    imgPath: neutraviewImg,
+    category: "ml",
     title: {
-      en: "Légendes Amazighes — AR/VR Experience",
-      fr: "Légendes Amazighes — Expérience AR/VR",
+      en: "NeutraView — Neutral Cultural Reviews",
+      fr: "NeutraView — Analyse Neutre d'Avis Culturels",
     },
     description: {
-      en: "Augmented and virtual reality interactive experience about Amazigh legends and mythology built in Unity. Spatial storytelling with immersive 3D environments.\n\n**Tech stack:** Unity, C#, AR/VR, Spatial Design",
-      fr: "Expérience interactive en réalité augmentée et virtuelle sur les légendes et la mythologie amazighes. Narration spatiale dans des environnements 3D immersifs.\n\n**Technologies utilisées :** Unity, C#, AR/VR, Design Spatial",
+      en: "Neutral review aggregation platform for films and cultural works. BERT/TextBlob sentiment analysis, T5/BART spoiler-free summaries, and a conversational \"Find your story\" recommendation feature. All via OpenAI GPT-4o.\n\n**Tech stack:** FastAPI, React, OpenAI GPT-4o, BERT, TextBlob, T5/BART, MongoDB, Docker",
+      fr: "Plateforme d'agrégation d'avis neutres pour films et œuvres culturelles. Analyse de sentiment BERT/TextBlob, résumés sans spoiler via T5/BART, et fonctionnalité conversationnelle \"Trouve ton histoire\". Propulsé par OpenAI GPT-4o.\n\n**Technologies utilisées :** FastAPI, React, OpenAI GPT-4o, BERT, TextBlob, T5/BART, MongoDB, Docker",
     },
-    ghLink: "https://github.com/yanimohellebi26/Legendes_Amazighes",
+    privateRepo: true,
   },
-  /* ── Academic ─────────────────────────── */
+  {
+    id: "rawview",
+    imgPath: rawviewImg,
+    category: "ml",
+    title: {
+      en: "RAWVIEW — Disconnected Review Interface",
+      fr: "RAWVIEW — Interface d'Avis Déconnectés",
+    },
+    description: {
+      en: "Blind cultural review platform: discover a work (film, book, music) without knowing what it is, submit anonymous reviews, and let AI analyse sincerity, subjectivity, and social bias. Includes review matching and \"guess the work\" challenges.\n\n**Tech stack:** React, FastAPI, PostgreSQL, HuggingFace Transformers, spaCy, Sentence Transformers, Docker Compose",
+      fr: "Plateforme de critique culturelle en aveugle : découvrez une œuvre sans savoir ce que c'est, soumettez un avis anonyme, et laissez l'IA analyser sincérité, subjectivité et biais social. Inclut le matching d'avis et des défis 'devine l'œuvre'.\n\n**Technologies utilisées :** React, FastAPI, PostgreSQL, HuggingFace Transformers, spaCy, Sentence Transformers, Docker Compose",
+    },
+    privateRepo: true,
+  },
+  {
+    id: "subsense",
+    imgPath: subsenseImg,
+    category: "ml",
+    title: {
+      en: "SUBSENSE — Instagram Video Analysis",
+      fr: "SUBSENSE — Analyse de Vidéos Instagram",
+    },
+    description: {
+      en: "Full web app for deep analysis of Instagram videos. Extracts audio, generates multilingual transcripts with Whisper, then evaluates speaker personalities and content with NLP models.\n\n**Tech stack:** FastAPI, React, Whisper, FFmpeg, yt-dlp, GPT-4, PyTorch, SentenceTransformer",
+      fr: "Application web pour l'analyse approfondie de vidéos Instagram. Extraction audio, transcription multilingue Whisper, puis évaluation des personnalités et du contenu par NLP.\n\n**Technologies utilisées :** FastAPI, React, Whisper, FFmpeg, yt-dlp, GPT-4, PyTorch, SentenceTransformer",
+    },
+    privateRepo: true,
+  },
+  {
+    id: "question2",
+    imgPath: question2Img,
+    category: "ml",
+    title: {
+      en: "ML Package & API — Python Pipeline",
+      fr: "Package ML & API — Pipeline Python",
+    },
+    description: {
+      en: "Complete Python ML walkthrough: custom OLS regression as a pip-installable package, exposed via a Flask REST API, served with Gunicorn, and containerised with Docker for reproducible deployment.\n\n**Tech stack:** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, Matplotlib, pip Packaging",
+      fr: "Parcours ML complet : régression OLS packagée pip, exposée via une API REST Flask, servie avec Gunicorn et conteneurisée Docker pour un déploiement reproductible.\n\n**Technologies utilisées :** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, Matplotlib, pip Packaging",
+    },
+    ghLink: "https://github.com/yanimohellebi26/question2_project",
+  },
+  {
+    id: "nutrimind",
+    imgPath: nutrimindImg,
+    category: "ml",
+    title: {
+      en: "NUTRI-MIND — Nutrition AI for Student Lifters",
+      fr: "NUTRI-MIND — IA Nutritionnelle Musculation Étudiante",
+    },
+    description: {
+      en: "End-to-end app for budget-conscious strength athletes. Computes daily macros, generates a weekly meal plan, a budget-aware shopping list, and simple recipes.\n\n**Tech stack:** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
+      fr: "Application complète pour pratiquants de musculation à petit budget. Calcul de macros, menu hebdomadaire, liste de courses budgétée et recettes simples.\n\n**Technologies utilisées :** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
+    },
+    privateRepo: true,
+  },
+  /* ── Data & full-stack ─────────────────────────── */
+  {
+    id: "ais",
+    category: "academic",
+    featured: true,
+    title: {
+      en: "AIS — Full-Stack Data Platform",
+      fr: "AIS — Plateforme Data Full-Stack",
+    },
+    description: {
+      en: "Full-stack data platform with a Vite+React frontend served by Nginx, a Spring Boot 3 (Java 17) backend, a Python ETL pipeline, and PostgreSQL 16. All services orchestrated with Docker Compose.\n\n**Tech stack:** Java 17, Spring Boot 3, React, Vite, Python, PostgreSQL 16, Docker Compose, Nginx",
+      fr: "Plateforme data full-stack avec frontend Vite+React servi par Nginx, backend Spring Boot 3 (Java 17), pipeline ETL Python et PostgreSQL 16. Tous les services orchestrés via Docker Compose.\n\n**Technologies utilisées :** Java 17, Spring Boot 3, React, Vite, Python, PostgreSQL 16, Docker Compose, Nginx",
+    },
+    ghLink: "https://github.com/yanimohellebi26/ais",
+  },
+  {
+    id: "movie-card",
+    imgPath: moviecardImg,
+    category: "deployed",
+    title: {
+      en: "MovieCard — Film Card Generator",
+      fr: "MovieCard — Générateur de Fiches Film",
+    },
+    description: {
+      en: "Movie card generation app with Supabase backend. Animated Next.js frontend with automatic metadata extraction, search, and shareable card layouts.\n\n**Tech stack:** Next.js 16, React 19, TypeScript, Supabase, Framer Motion, Lucide Icons",
+      fr: "Application de génération de fiches film avec backend Supabase. Frontend Next.js animé avec extraction automatique de métadonnées et mise en page partageable.\n\n**Technologies utilisées :** Next.js 16, React 19, TypeScript, Supabase, Framer Motion, Lucide Icons",
+    },
+    privateRepo: true,
+    demoLink: "https://moviecard-seven.vercel.app/",
+  },
+  {
+    id: "portfolio",
+    category: "deployed",
+    title: {
+      en: "Portfolio — This Website with an AI Assistant",
+      fr: "Portfolio — Ce Site, avec Assistant IA",
+    },
+    description: {
+      en: "The site you are browsing: bilingual FR/EN React app with code-split pages, a command palette (Ctrl+K), live GitHub activity and an in-browser résumé. Its chat assistant calls OpenAI through an Express server locally and a Vercel serverless function in production, with input validation and rate limiting.\n\n**Tech stack:** React, Tailwind CSS, Express, Vercel Functions, OpenAI API, react-pdf",
+      fr: "Le site que vous parcourez : application React bilingue FR/EN avec pages chargées à la demande, palette de commandes (Ctrl+K), activité GitHub en direct et CV consultable dans le navigateur. Son assistant conversationnel appelle OpenAI via un serveur Express en local et une fonction serverless Vercel en production, avec validation des entrées et limitation de débit.\n\n**Technologies utilisées :** React, Tailwind CSS, Express, Vercel Functions, OpenAI API, react-pdf",
+    },
+    ghLink: "https://github.com/yanimohellebi26/portfolio",
+    demoLink: "https://www.yanimohellebi.tech",
+  },
+  {
+    id: "ecommerce",
+    imgPath: ecommerceImg,
+    category: "academic",
+    title: {
+      en: "Multi-Role E-Commerce Platform",
+      fr: "Plateforme E-Commerce Multi-Rôles",
+    },
+    description: {
+      en: "Group PHP MVC e-commerce platform with three user roles (customer, vendor, admin), each with dedicated dashboards. Custom MVC in vanilla PHP/MySQL with role-based access, shopping cart, and order tracking.\n\n**Tech stack:** PHP, MySQL, PDO, JavaScript, jQuery, CSS, MVC",
+      fr: "Plateforme e-commerce PHP MVC réalisée en groupe, avec trois rôles (client, vendeur, admin) et tableaux de bord dédiés. Architecture MVC en PHP/MySQL avec contrôle d'accès, panier et suivi des commandes.\n\n**Technologies utilisées :** PHP, MySQL, PDO, JavaScript, jQuery, CSS, MVC",
+    },
+    privateRepo: true,
+    demoLink: "https://youtu.be/t0eva3XYQFA",
+  },
+  /* ── Algorithms & systems ──────────────────────── */
   {
     id: "bucket-sort",
     imgPath: bucketImg,
@@ -453,35 +393,45 @@ export const projects = [
     privateRepo: true,
   },
   {
-    id: "question2",
-    imgPath: question2Img,
-    category: "ml",
+    id: "oracle-bd",
+    category: "academic",
     title: {
-      en: "ML Package & API — Python Pipeline",
-      fr: "Package ML & API — Pipeline Python",
+      en: "Oracle Execution Plans — Query Optimisation",
+      fr: "Plans d'Exécution Oracle — Optimisation de Requêtes",
     },
     description: {
-      en: "Complete Python ML walkthrough: custom OLS regression as a pip-installable package, exposed via a Flask REST API, served with Gunicorn, and containerised with Docker for reproducible deployment.\n\n**Tech stack:** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, Matplotlib, pip Packaging",
-      fr: "Parcours ML complet : régression OLS packagée pip, exposée via une API REST Flask, servie avec Gunicorn et conteneurisée Docker pour un déploiement reproductible.\n\n**Technologies utilisées :** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, Matplotlib, pip Packaging",
+      en: "In-depth study of the Oracle optimiser: index vs full table scan thresholds, B-Tree vs Bitmap, multi-criteria AND/OR predicates. 20+ SQL scripts with cold-read protocol.\n\n**Tech stack:** Oracle Database, PL/SQL, SQL*Plus, AUTOTRACE, DBMS_STATS, DBMS_XPLAN, Bash",
+      fr: "Étude approfondie de l'optimiseur Oracle : seuils index vs full table scan, B-Tree vs Bitmap, prédicats AND/OR multi-critères. 20+ scripts SQL avec protocole cold-read.\n\n**Technologies utilisées :** Oracle Database, PL/SQL, SQL*Plus, AUTOTRACE, DBMS_STATS, DBMS_XPLAN, Bash",
     },
-    ghLink: "https://github.com/yanimohellebi26/question2_project",
+    privateRepo: true,
   },
-  /* ── Additional projects from MD ── */
-
   {
-    id: "pontifex",
-    imgPath: pontifexImg,
-    category: "deployed",
+    id: "mind",
+    imgPath: mindImg,
+    category: "academic",
     title: {
-      en: "Pontifex — Solitaire Cipher + RAG Assistant",
-      fr: "Pontifex — Chiffre de Solitaire + Assistant RAG",
+      en: "The Mind — AI & Network Communication",
+      fr: "The Mind — IA et Communication Réseau",
     },
     description: {
-      en: "Complete Solitaire cipher implementation with a Streamlit UI, a RAG-powered crypto assistant (ChromaDB + Gemini), vulnerability demonstrations, and card visualisations.\n\n**Tech stack:** Python, Streamlit, Google Gemini, ChromaDB, Sentence-Transformers, Plotly, NumPy, SciPy",
-      fr: "Implémentation complète du chiffre de Solitaire avec UI Streamlit, assistant RAG crypto (ChromaDB + Gemini), démonstrations de vulnérabilités et visualisation de cartes.\n\n**Technologies utilisées :** Python, Streamlit, Google Gemini, ChromaDB, Sentence-Transformers, Plotly, NumPy, SciPy",
+      en: "Dual implementation of The Mind cooperative card game (players silently play numbered cards 1–100 in order): a Java web application (WAR/servlet) and a C/C++ native version with a Python scripting layer.\n\n**Tech stack:** Java (Servlet/WAR), C/C++, Python, Makefile",
+      fr: "Double implémentation du jeu coopératif The Mind (jouer en silence des cartes 1–100 dans l'ordre) : application web Java (WAR/servlet) et version native C/C++ avec couche scripting Python.\n\n**Technologies utilisées :** Java (Servlet/WAR), C/C++, Python, Makefile",
     },
-    ghLink: "https://github.com/yanimohellebi26/crypto",
-    demoLink: "https://crypto-master1.streamlit.app/",
+    ghLink: "https://github.com/yanimohellebi26/the_mind",
+  },
+  {
+    id: "drol",
+    imgPath: drollImg,
+    category: "academic",
+    title: {
+      en: "Modernising the DROL Game",
+      fr: "Modernisation du Jeu DROL",
+    },
+    description: {
+      en: "Pirate-themed remake of the 90s Droll arcade game with a 3-level solo campaign. Partial network multiplayer implementation. Developed in Java on GNU/Linux.\n\n**Tech stack:** Java, Swing, UDP, Linux",
+      fr: "Refonte du jeu d'arcade DROL des années 90 sur le thème des pirates, avec une campagne solo de 3 niveaux. Multijoueur réseau partiellement implémenté. Java sous GNU/Linux.\n\n**Technologies utilisées :** Java, Swing, UDP, Linux",
+    },
+    ghLink: "https://github.com/yanimohellebi26/DROL-GAME",
   },
   {
     id: "boutique-fleurs",
@@ -498,31 +448,33 @@ export const projects = [
     ghLink: "https://github.com/yanimohellebi26/boutique-roses",
   },
   {
-    id: "oracle-bd",
+    id: "poisson-gl",
+    imgPath: poissonImg,
     category: "academic",
     title: {
-      en: "Oracle Execution Plans — Query Optimisation",
-      fr: "Plans d'Exécution Oracle — Optimisation de Requêtes",
+      en: "3D Fish — OpenGL Rendering",
+      fr: "Poisson 3D — Rendu OpenGL",
     },
     description: {
-      en: "In-depth study of the Oracle optimiser: index vs full table scan thresholds, B-Tree vs Bitmap, multi-criteria AND/OR predicates. 20+ SQL scripts with cold-read protocol.\n\n**Tech stack:** Oracle Database, PL/SQL, SQL*Plus, AUTOTRACE, DBMS_STATS, DBMS_XPLAN, Bash",
-      fr: "Étude approfondie de l'optimiseur Oracle : seuils index vs full table scan, B-Tree vs Bitmap, prédicats AND/OR multi-critères. 20+ scripts SQL avec protocole cold-read.\n\n**Technologies utilisées :** Oracle Database, PL/SQL, SQL*Plus, AUTOTRACE, DBMS_STATS, DBMS_XPLAN, Bash",
+      en: "3D fish model demonstrating OpenGL fundamentals: geometry, texturing, Phong shading, and real-time camera control with transformations.\n\n**Tech stack:** C++, OpenGL, GLUT (freeglut), Texture Mapping, Phong Shading",
+      fr: "Modèle de poisson 3D illustrant les fondamentaux OpenGL : géométrie, textures, éclairage Phong et contrôle caméra temps réel.\n\n**Technologies utilisées :** C++, OpenGL, GLUT (freeglut), Texture Mapping, Phong Shading",
     },
-    privateRepo: true,
+    ghLink: "https://github.com/yanimohellebi26/poisson-OPENGL",
   },
+  /* ── Games & creative ──────────────────────────── */
   {
-    id: "ais",
-    category: "academic",
-    featured: true,
+    id: "legendes",
+    imgPath: legendesImg,
+    category: "else",
     title: {
-      en: "AIS — Full-Stack Data Platform",
-      fr: "AIS — Plateforme Data Full-Stack",
+      en: "Légendes Amazighes — AR/VR Experience",
+      fr: "Légendes Amazighes — Expérience AR/VR",
     },
     description: {
-      en: "Full-stack data platform with a Vite+React frontend served by Nginx, a Spring Boot 3 (Java 17) backend, a Python ETL pipeline, and PostgreSQL 16. All services orchestrated with Docker Compose.\n\n**Tech stack:** Java 17, Spring Boot 3, React, Vite, Python, PostgreSQL 16, Docker Compose, Nginx",
-      fr: "Plateforme data full-stack avec frontend Vite+React servi par Nginx, backend Spring Boot 3 (Java 17), pipeline ETL Python et PostgreSQL 16. Tous les services orchestrés via Docker Compose.\n\n**Technologies utilisées :** Java 17, Spring Boot 3, React, Vite, Python, PostgreSQL 16, Docker Compose, Nginx",
+      en: "Augmented and virtual reality interactive experience about Amazigh legends and mythology built in Unity. Spatial storytelling with immersive 3D environments.\n\n**Tech stack:** Unity, C#, AR/VR, Spatial Design",
+      fr: "Expérience interactive en réalité augmentée et virtuelle sur les légendes et la mythologie amazighes. Narration spatiale dans des environnements 3D immersifs.\n\n**Technologies utilisées :** Unity, C#, AR/VR, Design Spatial",
     },
-    ghLink: "https://github.com/yanimohellebi26/ais",
+    ghLink: "https://github.com/yanimohellebi26/Legendes_Amazighes",
   },
   {
     id: "bowling",
@@ -537,16 +489,51 @@ export const projects = [
     },
     privateRepo: true,
   },
+  /* ── Concepts: code not written yet (status: "concept") ── */
   {
-    id: "date-game",
-    category: "else",
+    id: "cine-agent",
+    imgPath: cineAgentImg,
+    category: "agentic",
+    status: "concept",
     title: {
-      en: "Lapine & Bonbons — 2D Cross-Platform Game",
-      fr: "Lapine & Bonbons — Jeu 2D Cross-Platform",
+      en: "CineAgent — AI Alternate Film Endings",
+      fr: "CineAgent — Fins Alternatives de Films par IA",
     },
     description: {
-      en: "2D cross-platform mini-game built with LibGDX (desktop + HTML5). Character controller with candy collection, 6 thematic modals, emoji particles, and multi-platform builds.\n\n**Tech stack:** Java, LibGDX, Gradle, FreeType, SpriteBatch, GWT",
-      fr: "Mini-jeu 2D cross-platform avec LibGDX (desktop + HTML5). Character controller avec collecte de bonbons, 6 modals thématiques, particules emoji et builds multi-plateformes.\n\n**Technologies utilisées :** Java, LibGDX, Gradle, FreeType, SpriteBatch, GWT",
+      en: "Concept for a platform that generates alternate film endings: a multi-agent LangGraph back end would analyse the narrative structure and write endings in creative modes (Butterfly Effect, Genre Swap…). Implementation not started yet.\n\n**Planned stack:** Python, FastAPI, LangGraph, PostgreSQL, Celery, Redis, Next.js 14, Tailwind, Tavily",
+      fr: "Concept de plateforme qui génère des fins alternatives de films : un backend multi-agents LangGraph analyserait la structure narrative pour écrire des fins selon des modes créatifs (Effet Papillon, Genre Swap…). Implémentation pas encore commencée.\n\n**Technologies prévues :** Python, FastAPI, LangGraph, PostgreSQL, Celery, Redis, Next.js 14, Tailwind, Tavily",
     },
+    privateRepo: true,
   },
+  {
+    id: "angry-repro",
+    imgPath: angryReproImg,
+    category: "agentic",
+    status: "concept",
+    title: {
+      en: "12 Angry Men — Computational Jury Reproduction",
+      fr: "12 Angry Men — Reproduction Computationnelle du Jury",
+    },
+    description: {
+      en: "Concept for a research project: reproduce the jury dynamics of the film '12 Angry Men' with LLM agents, compare models and configurations, and measure fidelity to the film (DTW, Spearman correlation) and the tipping points of persuasion. Implementation not started yet.\n\n**Planned stack:** Python, FastAPI, PostgreSQL, LangGraph, NumPy, NetworkX, SciPy",
+      fr: "Concept de projet de recherche : reproduire la dynamique du jury du film « 12 Hommes en colère » avec des agents LLM, comparer modèles et configurations, et mesurer la fidélité au film (DTW, corrélation de Spearman) ainsi que les points de basculement de la persuasion. Implémentation pas encore commencée.\n\n**Technologies prévues :** Python, FastAPI, PostgreSQL, LangGraph, NumPy, NetworkX, SciPy",
+    },
+    privateRepo: true,
+  },
+  {
+    id: "movie-quotes",
+    imgPath: movieQuotesImg,
+    category: "else",
+    status: "concept",
+    title: {
+      en: "MovieQuotes — Quote Capture Extension",
+      fr: "MovieQuotes — Extension Capture de Citations",
+    },
+    description: {
+      en: "Concept for a Chrome extension and companion app that capture movie quotes from video players with Whisper speech-to-text, later extended to desktop (Rust) and mobile. Implementation not started yet.\n\n**Planned stack:** TypeScript, Next.js, Vercel Serverless, PostgreSQL (Neon), Whisper, Gemini",
+      fr: "Concept d'extension Chrome et d'application compagnon pour capturer des citations de films depuis les lecteurs vidéo grâce à la transcription Whisper, puis l'étendre au desktop (Rust) et au mobile. Implémentation pas encore commencée.\n\n**Technologies prévues :** TypeScript, Next.js, Vercel Serverless, PostgreSQL (Neon), Whisper, Gemini",
+    },
+    privateRepo: true,
+  },
+  /* date-game removed: empty repository */
 ];

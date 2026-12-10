@@ -3,7 +3,7 @@ import { BsGithub, BsLockFill, BsPlayFill } from "react-icons/bs";
 import { useLanguage } from "../../context/LanguageContext";
 import "./ProjectsFuturistic.css";
 
-function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo, demoLink, collabLink, category, featured }) {
+function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo, demoLink, collabLink, category, featured, status }) {
   const isFigure = imgFit === "figure";
   const { language } = useLanguage();
 
@@ -11,12 +11,16 @@ function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo
     en: {
       github: "GitHub",
       privateRepo: "Private repository",
+      concept: "Concept",
+      conceptHint: "Implementation not started yet",
       demo: "View demo",
       collaborate: "🤝 Collaborate",
     },
     fr: {
       github: "GitHub",
       privateRepo: "Dépôt privé",
+      concept: "Concept",
+      conceptHint: "Implémentation pas encore commencée",
       demo: "Voir la démo",
       collaborate: "🤝 Collaborer",
     },
@@ -92,6 +96,14 @@ function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo
             )}
             {featured && (
               <span className="featured-star" title="Featured">⭐</span>
+            )}
+            {status === "concept" && (
+              <span
+                className="rounded-full border border-amber-300/40 bg-amber-400/15 px-2.5 py-1 text-xs font-semibold text-amber-200 backdrop-blur"
+                title={text.conceptHint}
+              >
+                {text.concept}
+              </span>
             )}
           </div>
 

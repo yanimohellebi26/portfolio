@@ -18,6 +18,12 @@ test.each(projects.map((p) => [p.id, p]))("%s uses a known category", (_, p) => 
   expect(categoryIds).toContain(p.category);
 });
 
+test("concept cards (no code yet) are never featured", () => {
+  const concepts = projects.filter((p) => p.status !== undefined);
+  expect(concepts.map((p) => p.status).filter((s) => s !== "concept")).toEqual([]);
+  expect(concepts.filter((p) => p.featured).map((p) => p.id)).toEqual([]);
+});
+
 test.each(projects.map((p) => [p.id, p]))("%s has consistent links", (_, p) => {
   // A private repository answers 404 to visitors: it must not also get a GitHub link.
   expect(Boolean(p.ghLink && p.privateRepo)).toBe(false);

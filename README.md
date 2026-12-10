@@ -100,6 +100,10 @@ FR/EN `title` and `description`, and optional `imgPath`, `featured`, and links:
   link (a private repo answers 404 to visitors);
 - `demoLink`: live demo or video.
 
+`status: "concept"` marks a project whose code is not written yet: the card gets a
+"Concept" badge and cannot be featured. Cards are displayed in file order, grouped
+by theme (AI work first).
+
 `npm test` checks that ids are unique, texts exist in both languages and links are
 consistent.
 
@@ -112,7 +116,9 @@ CI=true npm run build     # production build; with CI=true, lint warnings fail i
 ```
 
 - `src/App.test.js` renders the whole app.
-- `src/data/projects.test.js` checks the project cards.
+- `src/data/projects.test.js` checks the project data (ids, FR/EN texts, links, concepts).
+- `src/components/Projects/Projects.test.js` renders the projects page (order, private
+  repository and concept badges).
 
 The GitHub Actions workflow (`.github/workflows/ci.yml`) runs lint, tests and the
 production build on every push to `main` and on pull requests.
