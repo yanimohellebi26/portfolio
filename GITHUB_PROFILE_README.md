@@ -6,7 +6,7 @@
 
 **Building AI systems that bridge academic research and industrial applications**
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-0f0b22?style=for-the-badge&logo=vercel&logoColor=white)](https://yani-mohellebi.vercel.app)
+[![Portfolio](https://img.shields.io/badge/Portfolio-0f0b22?style=for-the-badge&logo=vercel&logoColor=white)](https://www.yanimohellebi.tech)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yani-m/)
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:yanimohellebi@gmail.com)
 
@@ -110,7 +110,7 @@ Video-based system that flags suspicious behaviour during exams using motion det
 </tr>
 </table>
 
-> See all my projects on my [portfolio](https://yani-mohellebi.vercel.app).
+> See all my projects on my [portfolio](https://www.yanimohellebi.tech).
 
 ---
 
@@ -158,7 +158,7 @@ Video-based system that flags suspicious behaviour during exams using motion det
 
 > *"Artificial intelligence is not an end in itself, but a means to solve tomorrow's challenges."*
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-C770F0?style=for-the-badge&logo=vercel&logoColor=white)](https://yani-mohellebi.vercel.app)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-C770F0?style=for-the-badge&logo=vercel&logoColor=white)](https://www.yanimohellebi.tech)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yani-m/)
 
 ![Profile Views](https://komarev.com/ghpvc/?username=yanimohellebi26&color=C770F0&style=for-the-badge)
