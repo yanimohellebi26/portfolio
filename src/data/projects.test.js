@@ -20,11 +20,16 @@ test.each(projects.map((p) => [p.id, p]))("%s uses a known category", (_, p) => 
 
 test.each(projects.map((p) => [p.id, p]))("%s has consistent links", (_, p) => {
   // A private repository answers 404 to visitors: it must not also get a GitHub link.
-  expect(p.ghLink && p.privateRepo).toBeFalsy();
+  expect(Boolean(p.ghLink && p.privateRepo)).toBe(false);
   // Collaboration links open issues, which only exist on public repositories.
-  if (p.collabLink) expect(p.ghLink).toBeTruthy();
-  for (const url of [p.ghLink, p.demoLink, p.collabLink].filter(Boolean)) {
-    expect(url).toMatch(/^https:\/\//);
-  }
-  if (p.ghLink) expect(p.ghLink).toMatch(/^https:\/\/github\.com\/yanimohellebi26\/[\w.-]+$/);
+  expect(Boolean(p.collabLink && !p.ghLink)).toBe(false);
+  const urls = [p.ghLink, p.demoLink, p.collabLink].filter(Boolean);
+  expect(urls.filter((url) => !url.startsWith("https://"))).toEqual([]);
 });
+
+test.each(projects.filter((p) => p.ghLink).map((p) => [p.id, p.ghLink]))(
+  "%s links to a repository of the profile",
+  (_, ghLink) => {
+    expect(ghLink).toMatch(/^https:\/\/github\.com\/yanimohellebi26\/[\w.-]+$/);
+  },
+);
