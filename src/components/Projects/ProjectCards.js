@@ -1,20 +1,22 @@
 import React from "react";
-import { BsGithub, BsPlayFill } from "react-icons/bs";
+import { BsGithub, BsLockFill, BsPlayFill } from "react-icons/bs";
 import { useLanguage } from "../../context/LanguageContext";
 import "./ProjectsFuturistic.css";
 
-function ProjectCards({ imgPath, imgFit, title, description, ghLink, demoLink, collabLink, category, featured }) {
+function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo, demoLink, collabLink, category, featured }) {
   const isFigure = imgFit === "figure";
   const { language } = useLanguage();
 
   const labels = {
     en: {
       github: "GitHub",
+      privateRepo: "Private repository",
       demo: "View demo",
       collaborate: "🤝 Collaborate",
     },
     fr: {
       github: "GitHub",
+      privateRepo: "Dépôt privé",
       demo: "Voir la démo",
       collaborate: "🤝 Collaborer",
     },
@@ -54,9 +56,11 @@ function ProjectCards({ imgPath, imgFit, title, description, ghLink, demoLink, c
           {!imgPath ? (
             /* No genuine visual for this project: show its repository instead of a borrowed image */
             <div className="flex h-52 flex-col justify-end gap-1 bg-gradient-to-br from-brand-accent/25 via-brand-surfaceAlt to-cyan-400/10 p-5">
-              <span className="font-mono text-xs text-brand-muted">
-                {(ghLink || "").match(/github\.com\/([^/]+)\//)?.[1] || "github"}/
-              </span>
+              {ghLink && (
+                <span className="font-mono text-xs text-brand-muted">
+                  {ghLink.match(/github\.com\/([^/]+)\//)?.[1] || "github"}/
+                </span>
+              )}
               <span className="font-mono text-lg font-semibold text-white break-all">
                 {(ghLink || "").match(/github\.com\/[^/]+\/([^/.#?]+)/)?.[1] || title}
               </span>
@@ -121,6 +125,11 @@ function ProjectCards({ imgPath, imgFit, title, description, ghLink, demoLink, c
                   <BsGithub className="text-lg" /> {text.github}
                 </span>
               </a>
+            )}
+            {!ghLink && privateRepo && (
+              <span className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-gray-300">
+                <BsLockFill aria-hidden="true" /> {text.privateRepo}
+              </span>
             )}
             {demoLink && (
               <a

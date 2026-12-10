@@ -213,6 +213,7 @@ function Home() {
               title={project.title[language] || project.title.en}
               description={project.description[language] || project.description.en}
               ghLink={project.ghLink}
+              privateRepo={project.privateRepo}
               demoLink={project.demoLink}
               collabLink={project.collabLink}
               category={categoryLabel(project.category)}

@@ -235,7 +235,6 @@ L\u2019avenir des outils IA n\u2019est pas les interfaces chat. C\u2019est une *
 Ce principe \u2014 rencontrer les utilisateurs l\u00e0 o\u00f9 ils sont, pas l\u00e0 o\u00f9 on voudrait qu\u2019ils soient \u2014 est ce que je veux porter dans chaque syst\u00e8me que je construirai ensuite.`,
       },
       date: "2026-05-01",
-      ghLink: "https://github.com/yanimohellebi26/RAG-M1",
     },
   ];
 

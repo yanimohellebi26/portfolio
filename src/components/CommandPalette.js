@@ -115,7 +115,12 @@ export default function CommandPalette() {
       group: fr ? "Projets" : "Projects",
       icon: FiFolder,
       label: (p.title[language] || p.title.en).replace(/\s+[—–]\s+/, " · "),
-      run: () => window.open(p.demoLink || p.ghLink, "_blank", "noopener"),
+      // Private repos have no public link: fall back to the projects page.
+      run: () => {
+        const url = p.demoLink || p.ghLink;
+        if (url) window.open(url, "_blank", "noopener");
+        else navigate("/project");
+      },
     }));
     return [...pages, ...actions, ...proj];
   }, [fr, language, navigate, toggleLanguage]);

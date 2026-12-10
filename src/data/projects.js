@@ -1,5 +1,14 @@
 /* Project data shared by the Projects page and the Home page. */
 /* Real screenshots and figures taken from the repos and live demos. */
+/*
+ * Links:
+ *   ghLink      public repository (must not answer 404 to an anonymous visitor)
+ *   privateRepo the repository exists but is private: the card shows a badge
+ *               instead of a dead link. When the repo goes public, replace
+ *               `privateRepo: true` with its `ghLink`.
+ *   demoLink    live demo or video
+ *   collabLink  "open an issue" link, only for public repositories
+ */
 import spamRocImg from "../Assets/Projects/real/spam-roc.webp";
 import bookbotImg from "../Assets/Projects/real/bookbot-demo.webp";
 import lyonImg from "../Assets/Projects/real/lyonbynight-demo.webp";
@@ -56,7 +65,7 @@ export const projects = [
       en: "Multi-agent geopolitical debate with 12 AI agents from 7 providers. Real-time media corpus scraping (60+ sources), 3-layer RAG pipeline, and a live dashboard tracking convergence, polarisation, entropy, and influence graphs.\n\n**Tech stack:** Python, FastAPI, React, Next.js, PostgreSQL, Redis, Qdrant, Scrapy, Playwright, LiteLLM, D3.js",
       fr: "Débat géopolitique multi-agents avec 12 IA de 7 fournisseurs. Scraping de corpus médiatique en temps réel (60+ sources), pipeline RAG à 3 couches, et dashboard live mesurant convergence, polarisation, entropie et graphes d'influence.\n\n**Technologies utilisées :** Python, FastAPI, React, Next.js, PostgreSQL, Redis, Qdrant, Scrapy, Playwright, LiteLLM, D3.js",
     },
-    ghLink: "https://github.com/yanimohellebi26/12_angry_man_geopol",
+    privateRepo: true,
   },
   {
     id: "angry-repro",
@@ -70,7 +79,7 @@ export const projects = [
       en: "Computational reproduction of jury dynamics from the film '12 Angry Men' using LLM agents. Tests different models and configurations, measures fidelity via DTW/Spearman correlation, and detects persuasion tipping points.\n\n**Tech stack:** Python, FastAPI, PostgreSQL, LangGraph, NumPy, NetworkX, SciPy",
       fr: "Reproduction computationnelle de la dynamique du jury du film '12 Angry Men' avec des agents LLM. Teste différents modèles, mesure la fidélité via DTW/Spearman et détecte les points de basculement de persuasion.\n\n**Technologies utilisées :** Python, FastAPI, PostgreSQL, LangGraph, NumPy, NetworkX, SciPy",
     },
-    ghLink: "https://github.com/yanimohellebi26/12_angry_man_reproduction",
+    privateRepo: true,
   },
   {
     id: "rag",
@@ -100,7 +109,7 @@ export const projects = [
       en: "AI-powered platform generating alternate film endings. Multi-agent backend (LangGraph) analyses narrative structure and generates endings in creative modes: Butterfly Effect, Genre Swap, and more. Full-stack with FastAPI + Next.js.\n\n**Tech stack:** Python, FastAPI, LangGraph, PostgreSQL, Celery, Redis, Next.js 14, Tailwind, Tavily",
       fr: "Plateforme IA générant des fins de films alternatives. Backend multi-agents (LangGraph) analysant la structure narrative pour produire des fins en modes créatifs : Effet Papillon, Genre Swap, etc. Full-stack FastAPI + Next.js.\n\n**Technologies utilisées :** Python, FastAPI, LangGraph, PostgreSQL, Celery, Redis, Next.js 14, Tailwind, Tavily",
     },
-    ghLink: "https://github.com/yanimohellebi26/cineAgent",
+    privateRepo: true,
   },
   {
     id: "neutraview",
@@ -114,8 +123,7 @@ export const projects = [
       en: "Neutral review aggregation platform for films and cultural works. BERT/TextBlob sentiment analysis, T5/BART spoiler-free summaries, and a conversational \"Find your story\" recommendation feature. All via OpenAI GPT-4o.\n\n**Tech stack:** FastAPI, React, OpenAI GPT-4o, BERT, TextBlob, T5/BART, MongoDB, Docker",
       fr: "Plateforme d'agrégation d'avis neutres pour films et œuvres culturelles. Analyse de sentiment BERT/TextBlob, résumés sans spoiler via T5/BART, et fonctionnalité conversationnelle \"Trouve ton histoire\". Propulsé par OpenAI GPT-4o.\n\n**Technologies utilisées :** FastAPI, React, OpenAI GPT-4o, BERT, TextBlob, T5/BART, MongoDB, Docker",
     },
-    ghLink: "https://github.com/yanimohellebi26/NeutraView.git",
-    collabLink: "https://github.com/yanimohellebi26/NeutraView/issues/new?assignees=&labels=collaboration&template=collaboration_request.md",
+    privateRepo: true,
   },
   {
     id: "spam",
@@ -159,8 +167,7 @@ export const projects = [
       en: "Full web app for deep analysis of Instagram videos. Extracts audio, generates multilingual transcripts with Whisper, then evaluates speaker personalities and content with NLP models.\n\n**Tech stack:** FastAPI, React, Whisper, FFmpeg, yt-dlp, GPT-4, PyTorch, SentenceTransformer",
       fr: "Application web pour l'analyse approfondie de vidéos Instagram. Extraction audio, transcription multilingue Whisper, puis évaluation des personnalités et du contenu par NLP.\n\n**Technologies utilisées :** FastAPI, React, Whisper, FFmpeg, yt-dlp, GPT-4, PyTorch, SentenceTransformer",
     },
-    ghLink: "https://github.com/yanimohellebi26/instagram-video.git",
-    collabLink: "https://github.com/yanimohellebi26/instagram-video/issues/new?assignees=&labels=collaboration&template=collaboration_request.md",
+    privateRepo: true,
   },
   {
     id: "nutrimind",
@@ -174,8 +181,7 @@ export const projects = [
       en: "End-to-end app for budget-conscious strength athletes. Computes daily macros, generates a weekly meal plan, a budget-aware shopping list, and simple recipes.\n\n**Tech stack:** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
       fr: "Application complète pour pratiquants de musculation à petit budget. Calcul de macros, menu hebdomadaire, liste de courses budgétée et recettes simples.\n\n**Technologies utilisées :** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
     },
-    ghLink: "https://github.com/yanimohellebi26/muscule_ia.git",
-    collabLink: "https://github.com/yanimohellebi26/muscule_ia/issues/new?assignees=&labels=collaboration&template=collaboration_request.md",
+    privateRepo: true,
   },
   {
     id: "rawview",
@@ -189,8 +195,7 @@ export const projects = [
       en: "Blind cultural review platform: discover a work (film, book, music) without knowing what it is, submit anonymous reviews, and let AI analyse sincerity, subjectivity, and social bias. Includes review matching and \"guess the work\" challenges.\n\n**Tech stack:** React, FastAPI, PostgreSQL, HuggingFace Transformers, spaCy, Sentence Transformers, Docker Compose",
       fr: "Plateforme de critique culturelle en aveugle : découvrez une œuvre sans savoir ce que c'est, soumettez un avis anonyme, et laissez l'IA analyser sincérité, subjectivité et biais social. Inclut le matching d'avis et des défis 'devine l'œuvre'.\n\n**Technologies utilisées :** React, FastAPI, PostgreSQL, HuggingFace Transformers, spaCy, Sentence Transformers, Docker Compose",
     },
-    ghLink: "https://github.com/yanimohellebi26/review.git",
-    collabLink: "https://github.com/yanimohellebi26/review/issues/new?assignees=&labels=collaboration&template=collaboration_request.md",
+    privateRepo: true,
   },
   {
     id: "book-rec",
@@ -205,7 +210,7 @@ export const projects = [
       fr: "Application de recommandation littéraire déployée. Décrivez ce que vous avez aimé dans un livre — BookBot analyse vos émotions et votre profil de lecteur pour proposer 3 suggestions personnalisées via GPT.\n\n**Technologies utilisées :** Python, FastAPI, React, OpenAI API, Open Library API, Vercel",
     },
     demoLink: "https://recommendation-livre.vercel.app/",
-    ghLink: "https://github.com/yanimohellebi26/recommendation-livre.git",
+    privateRepo: true,
   },
   /* books-ai removed — same project as book-rec (Smart Book Recommendation) */
   {
@@ -220,7 +225,7 @@ export const projects = [
       en: "AI assistant for LinkedIn users to craft personalised connection requests, follow-ups, and engagement posts. LLM maintains professional tone with real-time streaming dialogue.\n\n**Tech stack:** Python, FastAPI, React, Vite, OpenAI API, LLM Prompt Engineering",
       fr: "Assistant IA pour LinkedIn : demandes de connexion, relances et publications personnalisées. LLM avec ton professionnel et dialogue en streaming temps réel.\n\n**Technologies utilisées :** Python, FastAPI, React, Vite, OpenAI API, Prompt Engineering",
     },
-    ghLink: "https://github.com/yanimohellebi26/linkedin-ai-chatbot",
+    privateRepo: true,
   },
   /* ── Deployed ──────────────────────────── */
   {
@@ -252,7 +257,7 @@ export const projects = [
       en: "Group PHP MVC e-commerce platform with three user roles (customer, vendor, admin), each with dedicated dashboards. Custom MVC in vanilla PHP/MySQL with role-based access, shopping cart, and order tracking.\n\n**Tech stack:** PHP, MySQL, PDO, JavaScript, jQuery, CSS, MVC",
       fr: "Plateforme e-commerce PHP MVC réalisée en groupe, avec trois rôles (client, vendeur, admin) et tableaux de bord dédiés. Architecture MVC en PHP/MySQL avec contrôle d'accès, panier et suivi des commandes.\n\n**Technologies utilisées :** PHP, MySQL, PDO, JavaScript, jQuery, CSS, MVC",
     },
-    ghLink: "https://github.com/yanimohellebi26/e-commerce",
+    privateRepo: true,
     demoLink: "https://youtu.be/t0eva3XYQFA",
   },
   /* flowers removed — covered by multi-role e-commerce */
@@ -268,7 +273,7 @@ export const projects = [
       en: "Movie card generation app with Supabase backend. Animated Next.js frontend with automatic metadata extraction, search, and shareable card layouts.\n\n**Tech stack:** Next.js 16, React 19, TypeScript, Supabase, Framer Motion, Lucide Icons",
       fr: "Application de génération de fiches film avec backend Supabase. Frontend Next.js animé avec extraction automatique de métadonnées et mise en page partageable.\n\n**Technologies utilisées :** Next.js 16, React 19, TypeScript, Supabase, Framer Motion, Lucide Icons",
     },
-    ghLink: "https://github.com/yanimohellebi26/MovieCard",
+    privateRepo: true,
     demoLink: "https://moviecard-seven.vercel.app/",
   },
   {
@@ -283,7 +288,7 @@ export const projects = [
       en: "Chrome extension + companion app for capturing movie quotes from video players. AI-powered speech-to-text with Whisper, multi-phase roadmap: extension → desktop (Rust) → mobile → hardware.\n\n**Tech stack:** TypeScript, Next.js, Vercel Serverless, PostgreSQL (Neon), Whisper, Gemini",
       fr: "Extension Chrome + app compagnon pour capturer des citations de films. Speech-to-text IA avec Whisper, roadmap multi-phases : extension → desktop (Rust) → mobile.\n\n**Technologies utilisées :** TypeScript, Next.js, Vercel Serverless, PostgreSQL (Neon), Whisper, Gemini",
     },
-    ghLink: "https://github.com/yanimohellebi26/MovieQuotes",
+    privateRepo: true,
   },
   {
     id: "aportfolio",
@@ -313,7 +318,7 @@ export const projects = [
       en: "AI narrative RPG set in mythologised North Africa (Numidia). Mistral AI acts as Game Master with MCP servers for world state, combat, inventory, and lore. Tifinagh-based magic system, Amazigh mythology pantheon, and QLoRA fine-tuning on Amazigh lore. Built for Mistral Hackathon 2026.\n\n**Tech stack:** Python, Mistral AI, Godot, MCP Servers, QLoRA (HuggingFace TRL), W&B, Tamazight",
       fr: "RPG narratif IA dans une Numidie mythologisée. Mistral AI est Maître du Jeu avec des serveurs MCP pour l'état du monde, le combat, l'inventaire et le lore. Système magique en Tifinagh, panthéon amazigh et fine-tuning QLoRA sur le folklore amazigh. Réalisé pour le Mistral Hackathon 2026.\n\n**Technologies utilisées :** Python, Mistral AI, Godot, Serveurs MCP, QLoRA (HuggingFace TRL), W&B, Tamazight",
     },
-    ghLink: "https://github.com/yanimohellebi26/hackathon_mistral",
+    privateRepo: true,
   },
   {
     id: "mind",
@@ -446,7 +451,7 @@ export const projects = [
       en: "Comparative study of graph colouring algorithms: Greedy vs DSatur. Empirical benchmarks across different graph types with performance visualisations.\n\n**Tech stack:** Java, Graph Theory, DSatur, Greedy, CSV Benchmarking",
       fr: "Étude comparative d'algorithmes de coloration : Greedy vs DSatur. Benchmarks empiriques sur différents types de graphes avec visualisations.\n\n**Technologies utilisées :** Java, Théorie des Graphes, DSatur, Greedy, Benchmarks CSV",
     },
-    ghLink: "https://github.com/yanimohellebi26/coloration-tons-graph",
+    privateRepo: true,
   },
   {
     id: "question2",
@@ -504,7 +509,7 @@ export const projects = [
       en: "In-depth study of the Oracle optimiser: index vs full table scan thresholds, B-Tree vs Bitmap, multi-criteria AND/OR predicates. 20+ SQL scripts with cold-read protocol.\n\n**Tech stack:** Oracle Database, PL/SQL, SQL*Plus, AUTOTRACE, DBMS_STATS, DBMS_XPLAN, Bash",
       fr: "Étude approfondie de l'optimiseur Oracle : seuils index vs full table scan, B-Tree vs Bitmap, prédicats AND/OR multi-critères. 20+ scripts SQL avec protocole cold-read.\n\n**Technologies utilisées :** Oracle Database, PL/SQL, SQL*Plus, AUTOTRACE, DBMS_STATS, DBMS_XPLAN, Bash",
     },
-    ghLink: "https://github.com/yanimohellebi26/BD",
+    privateRepo: true,
   },
   {
     id: "ais",
@@ -531,7 +536,7 @@ export const projects = [
       en: "Cinematic interactive web experience with AI voice narration (ElevenLabs), multi-act structure, confetti system, and PDF ticket generation via Canvas.\n\n**Tech stack:** HTML5, CSS3, JavaScript, Web Audio API, Canvas, html2canvas, jsPDF, ElevenLabs",
       fr: "Expérience web interactive cinématique avec narration vocale IA (ElevenLabs), structure multi-actes, système confetti et génération PDF tickets via Canvas.\n\n**Technologies utilisées :** HTML5, CSS3, JavaScript, Web Audio API, Canvas, html2canvas, jsPDF, ElevenLabs",
     },
-    ghLink: "https://github.com/yanimohellebi26/bowling",
+    privateRepo: true,
   },
   {
     id: "date-game",
@@ -544,6 +549,5 @@ export const projects = [
       en: "2D cross-platform mini-game built with LibGDX (desktop + HTML5). Character controller with candy collection, 6 thematic modals, emoji particles, and multi-platform builds.\n\n**Tech stack:** Java, LibGDX, Gradle, FreeType, SpriteBatch, GWT",
       fr: "Mini-jeu 2D cross-platform avec LibGDX (desktop + HTML5). Character controller avec collecte de bonbons, 6 modals thématiques, particules emoji et builds multi-plateformes.\n\n**Technologies utilisées :** Java, LibGDX, Gradle, FreeType, SpriteBatch, GWT",
     },
-    ghLink: "https://github.com/yanimohellebi26/date",
   },
 ];
