@@ -26,7 +26,7 @@ import bucketImg from "../Assets/Projects/real/bucket-sort-perf.webp";
 import graphImg from "../Assets/Projects/real/graph-dsatur.webp";
 import mindImg from "../Assets/Projects/mind.webp";
 import drollImg from "../Assets/Projects/droll.webp";
-import cheatImg from "../Assets/Projects/cheat-gemini.webp";
+import cheatImg from "../Assets/Projects/real/cheat-pipeline.webp";
 import neutraviewImg from "../Assets/Projects/real/neutraview-demo.webp";
 import subsenseImg from "../Assets/Projects/subsense.webp";
 import nutrimindImg from "../Assets/Projects/nutrimand.webp";
@@ -276,16 +276,17 @@ export const projects = [
   {
     id: "cheat",
     imgPath: cheatImg,
+    imgFit: "figure",
     category: "ml",
     title: {
-      en: "Video-Based Exam Cheating Detection",
-      fr: "Détection de Triche aux Examens (vidéo)",
+      en: "Exam Proctoring Assistant (video analysis)",
+      fr: "Aide à la surveillance d'examen (analyse vidéo)",
     },
     description: {
-      en: "Full-stack academic cheating and plagiarism detection app with an ML model training pipeline, backend REST API, frontend UI, and Docker Compose deployment. Video motion analysis flags suspicious exam behaviour.\n\n**Tech stack:** Python, OpenCV, PyTorch, FastAPI, React, Docker Compose",
-      fr: "Application full-stack de détection de triche et plagiat avec pipeline d'entraînement ML, API backend, frontend et déploiement Docker Compose. Analyse vidéo par détection de mouvement pour signaler les comportements suspects aux examens.\n\n**Technologies utilisées :** Python, OpenCV, PyTorch, FastAPI, React, Docker Compose",
+      en: "FastAPI + React app that analyses an exam video and lists timestamped passages a human proctor should review: candidate out of frame, several faces, face very close to the camera, head turned. Frames sampled at 5 fps go through OpenCV's YuNet face detector (ONNX, CPU); simple rules on faces and landmarks give per-frame signals merged into segments. It never concludes that someone cheated: the proctor jumps to each passage and decides. No face recognition, nothing kept. A synthetic exam video with known ground truth gives a reproducible end-to-end check (4/4 segments, no false alarm), a regression test rather than a real-world score. GDPR / AI Act limits documented; 19 pytest tests, CI.\n\n**Tech stack:** Python, FastAPI, OpenCV (YuNet, ONNX), NumPy, React, Vite, pytest, GitHub Actions",
+      fr: "Application FastAPI + React qui analyse la vidéo d'un examen et liste les passages horodatés à faire vérifier par un surveillant : candidat hors champ, plusieurs visages, visage très proche, tête tournée. Les images, échantillonnées à 5 par seconde, passent par le détecteur de visages YuNet d'OpenCV (ONNX, sur CPU) ; des règles simples sur les visages et leurs repères donnent des signaux regroupés en segments. L'outil ne conclut jamais à une triche : le surveillant saute à chaque passage et décide. Pas de reconnaissance faciale, rien n'est conservé. Une vidéo synthétique à vérité terrain connue sert de contrôle reproductible (4 segments sur 4, aucune fausse alerte), un test de non-régression et non une mesure réelle. Limites RGPD / AI Act documentées ; 19 tests pytest, CI.\n\n**Technologies utilisées :** Python, FastAPI, OpenCV (YuNet, ONNX), NumPy, React, Vite, pytest, GitHub Actions",
     },
-    ghLink: "https://github.com/yanimohellebi26/detection_triche.git",
+    ghLink: "https://github.com/yanimohellebi26/detection_triche",
     collabLink: "https://github.com/yanimohellebi26/detection_triche/issues/new?assignees=&labels=collaboration&template=collaboration_request.md",
   },
   /* ── ML & NLP ──────────────────────────────────── */

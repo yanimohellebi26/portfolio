@@ -55,7 +55,7 @@
 | **Hackathon Mistral** | Prototype de RPG 3D amazigh animé par quatre agents Mistral | Python, FastAPI, Mistral Agents API, Godot 4, TRL/PEFT | En cours |
 | **NeutraView** | Répartition des avis de films, points partagés, histoire sans spoiler ; LLM optionnel | Python, FastAPI, React, OpenAI (optionnel), Docker | En cours |
 | **RAWVIEW (review)** | Plateforme de reviews anti-biais avec NLP | SvelteKit, FastAPI, PostgreSQL, HuggingFace | En cours |
-| **Détection de triche** | Détection de triche par vision/audio pendant les examens | Python, FastAPI, OpenCV, React, Docker | En cours |
+| **Détection de triche** | Aide à la surveillance : passages vidéo d'examen à revoir par un humain (détection de visages YuNet + règles) | Python, FastAPI, OpenCV, React | Complet |
 | **Détecteur de spam** | Classifieur spam TF-IDF + bot Telegram temps réel | Python, scikit-learn, Telegram Bot API | Complet |
 | **Pontifex (crypto)** | Chiffre de Solitaire + assistant RAG crypto | Python, Streamlit, Gemini, ChromaDB | Complet |
 
@@ -296,9 +296,9 @@
 ---
 
 ### 14. Détection de Triche (detection_triche)
-- **Tagline**: Système de surveillance d'examen par analyse vidéo/audio avec OpenCV et ML
-- **Stack**: Python, FastAPI, OpenCV, NumPy, React, Vite, Docker Compose
-- **Points forts**: Analyse frame-by-frame vidéo · Détection anomalies audio · Backend modulaire · Frontend React pour upload/navigation · Docker Compose
+- **Tagline**: Aide à la surveillance d'examen : liste les passages vidéo horodatés à faire vérifier par un surveillant, sans jamais conclure à une triche
+- **Stack**: Python, FastAPI, OpenCV (YuNet, ONNX), NumPy, React, Vite, pytest
+- **Points forts**: Détecteur de visages pré-entraîné + règles explicites (pas d'entraînement, pas d'audio, pas de plagiat, pas de Docker) · Vidéo synthétique à vérité terrain pour un contrôle reproductible · Limites RGPD / AI Act documentées · 19 tests, CI
 - **Catégorie**: `AI/ML` · `Computer Vision` · `EdTech`
 - **Complexité**: ⭐⭐⭐⭐⭐
 - **Statut**: En cours
