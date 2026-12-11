@@ -22,8 +22,7 @@ import hemicycleImg from "../Assets/Projects/real/hemicycle-12.webp";
 import xaiGraphImg from "../Assets/Projects/real/xai-graph-explication.webp";
 import serieImg from "../Assets/Projects/real/serie-screens.webp";
 import aisImg from "../Assets/Projects/real/ais-map.webp";
-import recoImg from "../Assets/Projects/real/reco-maison-preds.webp";
-import cubeImg from "../Assets/Projects/real/seg-cube-3d.webp";
+import pointCloudImg from "../Assets/Projects/real/point-cloud-3d.webp";
 import bucketImg from "../Assets/Projects/real/bucket-sort-perf.webp";
 import graphImg from "../Assets/Projects/real/graph-dsatur.webp";
 import mindImg from "../Assets/Projects/mind.webp";
@@ -34,7 +33,6 @@ import subsenseImg from "../Assets/Projects/subsense.webp";
 import nutrimindImg from "../Assets/Projects/nutrimand.webp";
 import rawviewImg from "../Assets/Projects/rawview-gemini.webp";
 import ragImg from "../Assets/Projects/real/rag-master1-evaluation.webp";
-import segUrbanImg from "../Assets/Projects/reconnaissance-maison.webp";
 import ecommerceImg from "../Assets/Projects/ecommerce.webp";
 import cineAgentImg from "../Assets/Projects/cine-agent.webp";
 import legendesImg from "../Assets/Projects/legendes-amazighes.webp";
@@ -214,49 +212,25 @@ export const projects = [
   },
   /* ── 3D vision & computer vision ───────────────── */
   {
-    id: "seg-urban",
-    imgPath: segUrbanImg,
-    category: "ml",
-    featured: true,
-    title: {
-      en: "3D Semantic Segmentation — Urban Scenes",
-      fr: "Segmentation Sémantique 3D — Scènes Urbaines",
-    },
-    description: {
-      en: "Full pipeline for 3D semantic segmentation of urban scenes from .ply point clouds (Paris & Lille lidar scans). Block-based training with PointNet and PointNet++, followed by colour-coded reconstruction and visualisation.\n\n**Tech stack:** Python, PyTorch, PointNet, PointNet++, NumPy, .ply format",
-      fr: "Pipeline complet de segmentation sémantique 3D de scènes urbaines à partir de nuages de points .ply (scans lidar de Paris et Lille). Entraînement par blocs avec PointNet et PointNet++, puis reconstruction et visualisation colorée.\n\n**Technologies utilisées :** Python, PyTorch, PointNet, PointNet++, NumPy, format .ply",
-    },
-    ghLink: "https://github.com/yanimohellebi26/segmentation-semantique",
-  },
-  {
-    id: "reco-maison",
-    imgPath: recoImg,
+    // One card for three repositories (decision of 2026-12-11). Results, tests and CI are left out
+    // until each project's portfolio-upgrade branch is on GitHub (see their fiches-proposees).
+    id: "point-cloud-3d",
+    imgPath: pointCloudImg,
     imgFit: "figure",
     category: "ml",
     title: {
-      en: "House Style Recognition from Point Clouds",
-      fr: "Reconnaissance de Styles de Maisons en 3D",
+      en: "3D Vision on Point Clouds — Urban Scenes, Houses, Cubes",
+      fr: "Vision 3D sur nuages de points — scènes urbaines, maisons, cubes",
     },
     description: {
-      en: "Semantic segmentation of 3D house floor plans from point clouds, classifying architectural elements (walls, doors, windows) using PointNet/PointNet++. Dataset procedurally generated with Blender. Developed during an architecture shape-recognition internship.\n\n**Tech stack:** Python, PyTorch, PointNet, PointNet++, Blender (Python API), NumPy, Matplotlib",
-      fr: "Segmentation sémantique de plans de maisons 3D depuis des nuages de points, classifiant les éléments architecturaux (murs, portes, fenêtres) avec PointNet/PointNet++. Jeu de données généré procéduralement avec Blender. Développé lors d'un stage en reconnaissance de formes architecturales.\n\n**Technologies utilisées :** Python, PyTorch, PointNet, PointNet++, Blender (API Python), NumPy, Matplotlib",
+      en: "Three per-point semantic segmentation projects on 3D point clouds, started during a research internship (LE2I, Université de Bourgogne), each in its own repository.\n\n**Urban scenes:** lidar scans of Paris and Lille (Paris-Lille-3D) cut into blocks and labelled point by point with PointNet++ (above: ground truth, then prediction).\n**Houses:** PointNet and PointNet++ label each point of a 3D house as wall, door, window or roof, on datasets generated procedurally with Blender's Python API.\n**Cubes:** a synthetic testbed (6 faces, Gaussian noise, random rotations) for PointNet with a T-Net and a hand-written KPConv.\n\n**Tech stack:** Python, PyTorch, PointNet, PointNet++, KPConv, Blender (Python API), NumPy, Matplotlib",
+      fr: "Trois projets de segmentation sémantique point par point sur des nuages de points 3D, commencés pendant un stage de recherche (LE2I, Université de Bourgogne), chacun dans son dépôt.\n\n**Scènes urbaines :** relevés lidar de Paris et de Lille (Paris-Lille-3D) découpés en blocs et étiquetés point par point par PointNet++ (ci-dessus : vérité terrain, puis prédiction).\n**Maisons :** PointNet et PointNet++ étiquettent chaque point d'une maison 3D en mur, porte, fenêtre ou toit, sur des jeux générés procéduralement avec l'API Python de Blender.\n**Cubes :** un banc d'essai synthétique (6 faces, bruit gaussien, rotations aléatoires) pour PointNet avec T-Net et un KPConv écrit à la main.\n\n**Technologies utilisées :** Python, PyTorch, PointNet, PointNet++, KPConv, Blender (API Python), NumPy, Matplotlib",
     },
-    ghLink: "https://github.com/yanimohellebi26/reconnaissance_maison-nuage-de-points",
-  },
-  {
-    id: "seg-cube",
-    imgPath: cubeImg,
-    imgFit: "figure",
-    category: "ml",
-    title: {
-      en: "3D Cube Face Segmentation",
-      fr: "Segmentation de Faces de Cube 3D",
-    },
-    description: {
-      en: "Pipeline segmenting all 6 faces of synthetic 3D point-cloud cubes using PointNet (with T-Net spatial transformer) and KPConv. Dataset procedurally generated with Gaussian noise and random rotations for a known ground truth testbed.\n\n**Tech stack:** Python, PyTorch, PointNet (T-Net), KPConv, torch-points3d, NumPy",
-      fr: "Pipeline segmentant les 6 faces de cubes synthétiques en nuages de points 3D via PointNet (avec transformateur spatial T-Net) et KPConv. Jeu de données généré procéduralement avec bruit gaussien et rotations aléatoires.\n\n**Technologies utilisées :** Python, PyTorch, PointNet (T-Net), KPConv, torch-points3d, NumPy",
-    },
-    ghLink: "https://github.com/yanimohellebi26/segmentation-face-cube",
+    repos: [
+      { label: { en: "Urban scenes", fr: "Scènes urbaines" }, ghLink: "https://github.com/yanimohellebi26/segmentation-semantique" },
+      { label: { en: "Houses", fr: "Maisons" }, ghLink: "https://github.com/yanimohellebi26/reconnaissance_maison-nuage-de-points" },
+      { label: "Cubes", ghLink: "https://github.com/yanimohellebi26/segmentation-face-cube" },
+    ],
   },
   {
     id: "cheat",
