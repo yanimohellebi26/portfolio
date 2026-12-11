@@ -12,6 +12,11 @@ export default function useFadeIn(options = {}) {
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
+    // Without IntersectionObserver (old browsers, jsdom) show the content straight away.
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {

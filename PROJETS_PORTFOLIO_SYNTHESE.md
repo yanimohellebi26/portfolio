@@ -45,15 +45,17 @@
 
 | Projet | Tagline | Stack principal | Statut |
 |---|---|---|---|
-| **12 Angry Agents (Géopol)** | 12 LLM agents débattent de géopolitique avec RAG temps réel | Python, FastAPI, LangGraph, Qdrant, Next.js | En cours |
+| **12 Angry Agents (Géopol)** | 12 agents LLM (7 fournisseurs) débattent de géopolitique, RAG sur corpus figé, dashboard D3 | Python, LiteLLM, Pydantic, FastAPI, Qdrant, D3.js | En cours |
 | **12 Angry Men (Repro)** | Reproduction computationnelle des dynamiques du film | Python, LiteLLM, AsyncIO, SciPy | En cours |
 | **CineAgent** | Fins alternatives de films via multi-agent LangGraph | Python, FastAPI, LangGraph, Next.js, SSE | En cours |
-| **RAG-M1** | Multi-agent RAG sur 139 fichiers de cours M1 | Python, LlamaIndex, Qdrant, BGE-M3, FastAPI | En cours |
+| **Hémicycle 12** | 12 commissaires IA (7 fournisseurs de LLM) débattent et votent sur des projets de loi, tableau de bord D3 | Python, FastAPI, LiteLLM, RAG, PostgreSQL, NetworkX, D3.js | En cours (mémoire) |
+| **XAI sur graphe (xai-graph-neo4j)** | Expliquer une prédiction de lien sur un Property Graph Neo4j (MovieLens) | Neo4j, GDS, Cypher, Python, scikit-learn | Complet |
+| **RAG-M1** | RAG multi-agents (orchestrateur LLM, 6 agents) sur les cours de M1, 10 matières | Python, Qdrant, BGE-M3, bge-reranker-v2-m3, FastAPI | En cours |
 | **RAG Master 1** | Assistant IA avec recherche hybride + outils Copilot | Python, Flask, React, ChromaDB, LangChain, MCP | En cours |
-| **Hackathon Mistral** | RPG narratif amazigh avec Mistral AI comme Game Master | Python, Mistral AI, MCP, FAISS, QLoRA | En cours |
-| **NeutraView** | Reviews culturelles objectives via BERT + GPT | Python, FastAPI, React, BERT, OpenAI, Docker | En cours |
+| **Hackathon Mistral** | Prototype de RPG 3D amazigh animé par quatre agents Mistral | Python, FastAPI, Mistral Agents API, Godot 4, TRL/PEFT | En cours |
+| **NeutraView** | Répartition des avis de films, points partagés, histoire sans spoiler ; LLM optionnel | Python, FastAPI, React, OpenAI (optionnel), Docker | En cours |
 | **RAWVIEW (review)** | Plateforme de reviews anti-biais avec NLP | SvelteKit, FastAPI, PostgreSQL, HuggingFace | En cours |
-| **Détection de triche** | Détection de triche par vision/audio pendant les examens | Python, FastAPI, OpenCV, React, Docker | En cours |
+| **Détection de triche** | Aide à la surveillance : passages vidéo d'examen à revoir par un humain (détection de visages YuNet + règles) | Python, FastAPI, OpenCV, React | Complet |
 | **Détecteur de spam** | Classifieur spam TF-IDF + bot Telegram temps réel | Python, scikit-learn, Telegram Bot API | Complet |
 | **Pontifex (crypto)** | Chiffre de Solitaire + assistant RAG crypto | Python, Streamlit, Gemini, ChromaDB | Complet |
 
@@ -71,6 +73,7 @@
 | **MaxyPlace (e-commerce)** | E-commerce multi-rôle PHP sans framework | PHP, MySQL, PDO, jQuery, MVC custom | Complet |
 | **Paris Nightlife** | Découverte bars/clubs Paris avec carte et comparateur | React, TypeScript, Leaflet, shadcn/ui | Complet |
 | **Maria** | App nightlife Paris (Figma-to-code) | React, TypeScript, Leaflet, MUI, Radix | Complet |
+| **SÉRIE. (gym-static)** | Carnet de musculation mobile (PWA + Capacitor), reconnaissance de machine par Gemini, coach MediaPipe expérimental | JavaScript, Supabase (RLS), Capacitor, MediaPipe, Gemini, Playwright | Complet (démo en pause) |
 | **NUTRI-MIND (muscule_ia)** | Planificateur nutrition pour étudiants sportifs | React 19, CSS Modules, React Router | Complet |
 | **Portfolio (Yani)** | Portfolio avec chatbot IA et calendrier GitHub | React, Express, OpenAI, Vercel | Complet |
 
@@ -78,6 +81,7 @@
 
 | Projet | Tagline | Stack principal | Statut |
 |---|---|---|---|
+| **SHIELD** | Jeu de cartes et de bluff 2 à 8 joueurs, contre l'ordinateur ou en ligne (serveur qui fait autorité) | TypeScript, React Three Fiber, Colyseus, Vitest, Playwright | Déployé |
 | **DROL-GAME** | Jeu plateforme Java avec moteur physique et multijoueur TCP | Java, Swing, TCP Sockets, 120 FPS | En cours |
 | **The Mind** | Jeu de cartes coopératif avec robot XGBoost | C, TCP, pthreads, Python, XGBoost | Complet |
 | **Légendes Amazighes** | Jeu Unity 3D mythologie amazighe | Unity, C#, ScriptableObjects | En cours |
@@ -149,9 +153,9 @@
 ---
 
 ### 1. 12 Angry Agents — Geopolitical Debate Simulation
-- **Tagline**: 12 LLM agents débattent de géopolitique, grounded par 60+ sources media via RAG
-- **Stack**: Python, FastAPI, LangGraph, LiteLLM, Qdrant, PostgreSQL, Redis, Celery, Next.js, D3.js, Docker
-- **Points forts**: 12 agents hétérogènes (GPT, Claude, Gemini, Grok, DeepSeek, Llama, Qwen) · Scraping 60+ sources multilingues · RAG 3 couches · Métriques convergence (Shannon entropy, Granger causality, DTW) · 120 runs expérimentaux
+- **Tagline**: 12 agents LLM débattent de géopolitique par tours, sous contrat JSON validé par Pydantic, ancrés par RAG sur un corpus figé de 6 documents
+- **Stack**: Python, LiteLLM, Pydantic, FastAPI (REST + WebSocket), PostgreSQL (SQLAlchemy async), Qdrant, Cohere Rerank, NetworkX, D3.js, Docker, pytest
+- **Points forts**: 12 agents, 9 familles de modèles, 7 fournisseurs · RAG 3 couches (embedding, Qdrant, rerank Cohere) · Métriques (convergence, entropie, polarisation, taux de revirement, PageRank, Louvain) diffusées en direct · Première campagne à 12 agents (2 débats par configuration, indicative) · Scraping de corpus médiatique prévu mais pas commencé
 - **Catégorie**: `AI/ML` · `Research` · `Multi-Agent`
 - **Complexité**: ⭐⭐⭐⭐⭐
 - **Statut**: En cours
@@ -260,7 +264,7 @@
 
 ### 11. Pontifex — Solitaire Cipher (crypto)
 - **Tagline**: Chiffre de Solitaire complet avec UI Streamlit, assistant RAG, et outils de cryptanalyse
-- **Stack**: Python, Streamlit, Google Gemini, ChromaDB, Sentence-Transformers, Plotly, NumPy, SciPy, pytest, Pillow
+- **Stack**: Python, Streamlit, Google Gemini, ChromaDB, Plotly, NumPy, SciPy, pandas, pytest, Pillow
 - **Points forts**: Cipher complet (5 opérations deck) · UI multi-tab Streamlit · RAG assistant crypto (ChromaDB + Gemini) · Démo vulnérabilités · Visualisation cartes
 - **Catégorie**: `Security` · `Cryptography` · `AI`
 - **Complexité**: ⭐⭐⭐⭐⭐
@@ -292,9 +296,9 @@
 ---
 
 ### 14. Détection de Triche (detection_triche)
-- **Tagline**: Système de surveillance d'examen par analyse vidéo/audio avec OpenCV et ML
-- **Stack**: Python, FastAPI, OpenCV, NumPy, React, Vite, Docker Compose
-- **Points forts**: Analyse frame-by-frame vidéo · Détection anomalies audio · Backend modulaire · Frontend React pour upload/navigation · Docker Compose
+- **Tagline**: Aide à la surveillance d'examen : liste les passages vidéo horodatés à faire vérifier par un surveillant, sans jamais conclure à une triche
+- **Stack**: Python, FastAPI, OpenCV (YuNet, ONNX), NumPy, React, Vite, pytest
+- **Points forts**: Détecteur de visages pré-entraîné + règles explicites (pas d'entraînement, pas d'audio, pas de plagiat, pas de Docker) · Vidéo synthétique à vérité terrain pour un contrôle reproductible · Limites RGPD / AI Act documentées · 19 tests, CI
 - **Catégorie**: `AI/ML` · `Computer Vision` · `EdTech`
 - **Complexité**: ⭐⭐⭐⭐⭐
 - **Statut**: En cours
@@ -326,12 +330,12 @@
 
 ### 17. Amazigh Odyssey (hackathon_mistral)
 - **Tagline**: RPG narratif IA sur mythologie amazighe — Hackathon Mistral 2026
-- **Stack**: Python, Mistral AI, FastAPI, MCP Servers, FAISS, Sentence-Transformers, QLoRA (TRL + PEFT + bitsandbytes), W&B, HuggingFace, Rich, ElevenLabs
-- **Points forts**: Architecture MCP multi-agent · Système magie Tifinagh (10 glyphes) · Storytelling dynamique IA · Fine-tuning QLoRA · Planned Godot 4 3D + voix ElevenLabs
+- **Stack**: Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest
+- **Points forts**: Quatre agents Mistral (maître du jeu, narrateur, combat, dialogue) · Corpus culturel kabyle de 289 entrées (mots-clés + Mistral Document Library ; pas de FAISS ni de sentence-transformers) · Combat résolu par le code puis raconté par l'IA · Système de sorts en tifinagh · Jeu de données de 286 exemples et scripts LoRA, sans métrique reproductible · Pas de protocole MCP dans le jeu (MCP seulement pour l'outillage de développement)
 - **Catégorie**: `AI/ML` · `Game` · `Hackathon` · `Cultural Tech`
 - **Complexité**: ⭐⭐⭐⭐⭐
 - **Statut**: En cours
-- **GitHub**: https://github.com/yanimohellebi26/hackathon_mistral
+- **GitHub**: dépôt privé (https://github.com/yanimohellebi26/hackathon_mistral répond 404 aux visiteurs)
 
 ---
 
@@ -424,13 +428,13 @@
 ---
 
 ### 26. NeutraView — Objective Cultural Reviews
-- **Tagline**: Plateforme de reviews culturelles neutres via BERT + résumés GPT anti-spoiler
-- **Stack**: Python, FastAPI, React, Vite, MUI, BERT (HuggingFace), TextBlob, OpenAI API, Docker Compose, nginx
-- **Points forts**: Sentiment BERT/TextBlob sur reviews agrégées · Résumés neutres anti-spoiler GPT · Chatbot "Find Your Story" · Profiling reviewers (archétypes) · Déploiement Dockerisé
+- **Tagline**: Ce que disent les avis d'un film, sans le bruit : répartition des sentiments, points partagés, histoire sans spoiler
+- **Stack**: Python, FastAPI, Pydantic, OpenAI API (optionnelle, gpt-4o-mini), BeautifulSoup, React, Vite, MUI, Docker Compose, nginx, pytest
+- **Points forts**: Sentiment déduit des notes (pas de BERT ni de TextBlob) · Résumé neutre extractif, sans LLM · Présentation sans spoiler via OpenAI · Mode démo sans clé et démo statique · Scrapers IMDb et SensCritique testés sur HTML figé (bloqués par les sites) · CI avec test de fumée Docker Compose
 - **Catégorie**: `AI/ML` · `NLP` · `Full-Stack`
 - **Complexité**: ⭐⭐⭐⭐⭐
 - **Statut**: En cours
-- **GitHub**: https://github.com/yanimohellebi26/NeutraView
+- **GitHub**: dépôt privé (https://github.com/yanimohellebi26/NeutraView répond 404 aux visiteurs)
 
 ---
 
@@ -609,7 +613,7 @@
 4. **bars_lyon / LyonByNight** — Full-stack géospatial + IA + PWA
 5. **The Mind** — C systems + TCP + XGBoost robot player
 6. **Segmentation sémantique** — PointNet++ sur LiDAR réel (Paris/Lille/Dijon)
-7. **Hackathon Mistral** — MCP architecture + fine-tuning QLoRA + cultural tech
+7. **Hackathon Mistral** — Quatre agents Mistral + client Godot 4 + corpus culturel kabyle
 8. **DROL-GAME** — Game engine from scratch + multiplayer networking
 9. **Distributed Bucket Sort** — MPI + OpenMP HPC
 10. **Pontifex** — Cryptographie + RAG assistant + UI Streamlit

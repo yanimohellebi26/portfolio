@@ -172,6 +172,22 @@
   opacity: 0;
 }
 
+/* Entrance for the hero's main text: it moves into place but stays visible from the first
+   frame, so the name and tagline count for Largest Contentful Paint as soon as they render
+   (text that starts at opacity 0 is ignored by LCP until something repaints it). */
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
 .animate-slide-in-right {
   animation: slide-in-right 1s ease-out forwards;
   opacity: 0;
@@ -198,11 +214,11 @@
   position: relative;
   background: linear-gradient(
     135deg,
-    rgba(24, 19, 47, 0.75) 0%,
-    rgba(30, 25, 60, 0.65) 50%,
-    rgba(24, 19, 47, 0.75) 100%
+    rgba(24, 19, 47, 0.88) 0%,
+    rgba(30, 25, 60, 0.8) 50%,
+    rgba(24, 19, 47, 0.88) 100%
   );
-  backdrop-filter: blur(25px) saturate(180%);
+  /* no backdrop-filter here: it cost ~half of the scroll frames (see perf audit 2026-11-22) */
   border-radius: 32px;
   border: 1px solid rgba(199, 112, 240, 0.2);
   overflow: hidden;
@@ -404,10 +420,9 @@
   border: 1px solid rgba(199, 112, 240, 0.25);
   background: linear-gradient(
     135deg,
-    rgba(24, 19, 47, 0.6) 0%,
-    rgba(30, 25, 60, 0.5) 100%
+    rgba(24, 19, 47, 0.75) 0%,
+    rgba(30, 25, 60, 0.65) 100%
   );
-  backdrop-filter: blur(15px);
   color: #ffffff;
   font-size: 0.9375rem;
   transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
@@ -482,27 +497,28 @@
 /* Effet de lumière flottante amélioré */
 .floating-light {
   position: absolute;
-  width: 500px;
-  height: 500px;
+  /* Soft halo drawn with a wide radial gradient instead of filter: blur(140px) +
+     mix-blend-mode, which were recomputed every frame (−12 fps while scrolling). */
+  width: 780px;
+  height: 780px;
+  margin: -140px 0 0 -140px;
   border-radius: 50%;
-  filter: blur(140px);
   opacity: 0.2;
   animation: float 12s ease-in-out infinite;
   pointer-events: none;
-  mix-blend-mode: screen;
 }
 
 .floating-light-1 {
   top: 10%;
   left: 5%;
-  background: radial-gradient(circle, rgba(199, 112, 240, 0.8), transparent 70%);
+  background: radial-gradient(circle, rgba(199, 112, 240, 0.8) 0%, rgba(199, 112, 240, 0.35) 30%, transparent 65%);
   animation-delay: 0s;
 }
 
 .floating-light-2 {
   bottom: 15%;
   right: 10%;
-  background: radial-gradient(circle, rgba(40, 198, 255, 0.7), transparent 70%);
+  background: radial-gradient(circle, rgba(40, 198, 255, 0.7) 0%, rgba(40, 198, 255, 0.3) 30%, transparent 65%);
   animation-delay: 3s;
   animation-duration: 15s;
 }
@@ -510,7 +526,7 @@
 .floating-light-3 {
   top: 50%;
   left: 50%;
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.6), transparent 70%);
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.6) 0%, rgba(236, 72, 153, 0.25) 30%, transparent 65%);
   animation-delay: 6s;
   animation-duration: 18s;
 }
@@ -625,10 +641,9 @@
   border-radius: 50%;
   background: linear-gradient(
     135deg,
-    rgba(24, 19, 47, 0.7) 0%,
-    rgba(30, 25, 60, 0.6) 100%
+    rgba(24, 19, 47, 0.85) 0%,
+    rgba(30, 25, 60, 0.75) 100%
   );
-  backdrop-filter: blur(12px);
   border: 1.5px solid rgba(199, 112, 240, 0.25);
   color: #ffffff;
   font-size: 1.375rem;
@@ -870,9 +885,9 @@
   }
 
   .floating-light {
-    width: 300px;
-    height: 300px;
-    filter: blur(100px);
+    width: 460px;
+    height: 460px;
+    margin: -80px 0 0 -80px;
   }
 
   .social-card-futuristic {

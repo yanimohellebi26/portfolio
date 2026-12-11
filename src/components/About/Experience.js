@@ -535,7 +535,7 @@ function Experience() {
             />
 
             {/* Experience card */}
-            <div className="group rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm transition-all hover:-translate-y-1 hover:border-brand-accent/40 hover:bg-white/[0.08] hover:shadow-xl">
+            <div className="group rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition-all hover:-translate-y-1 hover:border-brand-accent/40 hover:bg-white/[0.08] hover:shadow-xl">
               {/* Current badge */}
               {exp.current && (
                 <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-accent/20 px-3 py-1 text-xs font-semibold text-brand-accent">
@@ -600,8 +600,8 @@ function Experience() {
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-shrink-0 text-brand-accent transition-colors hover:text-brand-accent/80"
-                          aria-label="GitHub repository"
+                          className="-m-2 flex-shrink-0 p-2 text-brand-accent transition-colors hover:text-brand-accent/80"
+                          aria-label={language === "fr" ? "Dépôt GitHub" : "GitHub repository"}
                           onClick={(e) => e.stopPropagation()}
                         >
                           <FaGithub className="text-xl" />

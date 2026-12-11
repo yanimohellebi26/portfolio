@@ -235,7 +235,6 @@ L\u2019avenir des outils IA n\u2019est pas les interfaces chat. C\u2019est une *
 Ce principe \u2014 rencontrer les utilisateurs l\u00e0 o\u00f9 ils sont, pas l\u00e0 o\u00f9 on voudrait qu\u2019ils soient \u2014 est ce que je veux porter dans chaque syst\u00e8me que je construirai ensuite.`,
       },
       date: "2026-05-01",
-      ghLink: "https://github.com/yanimohellebi26/RAG-M1",
     },
   ];
 
@@ -252,10 +251,11 @@ Ce principe \u2014 rencontrer les utilisateurs l\u00e0 o\u00f9 ils sont, pas l\u
             {heading.subtitle}
           </p>
         </div>
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto mt-14 grid max-w-3xl gap-6">
           {articles.map((article) => (
             <BlogCards
               key={article.id}
+              id={article.id}
               title={article.title[language] || article.title.en}
               description={article.description[language] || article.description.en}
               content={article.content[language] || article.content.en}

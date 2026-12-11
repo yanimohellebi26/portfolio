@@ -1,5 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
-@import url("https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap");
+/* Web fonts (Manrope, Clash Display) are loaded without blocking rendering from public/index.html. */
 
 @tailwind base;
 @tailwind components;
@@ -37,8 +36,6 @@
     overflow: hidden;
     border-radius: 1.5rem;
     border: 1px solid rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     /* Amélioration du contraste avec un fond légèrement plus opaque */
     background: linear-gradient(
       135deg,
@@ -53,7 +50,9 @@
   }
 
   .btn-gradient {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-accent via-brand-accentSoft to-indigo-400 px-5 py-3 text-sm font-semibold text-slate-950 shadow-glow transition hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(199,112,240,0.45)];
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-slate-950 shadow-glow transition hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(199,112,240,0.45)];
+    /* explicit gradient: the Tailwind "to-" stop was not applied and the button faded to black */
+    background-image: linear-gradient(90deg, #c770f0 0%, #a580ff 60%, #8b9cff 100%);
   }
 
   .section-shell {
@@ -98,27 +97,6 @@
   z-index: 0;
 }
 
-#preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background-color: #0c0513;
-  background-image: url(./Assets/pre.svg);
-  background-repeat: no-repeat;
-  background-position: center;
-  transition: opacity 0.4s ease;
-}
-
-#preloader-none {
-  opacity: 0;
-  pointer-events: none;
-}
-
-#no-scroll {
-  overflow: hidden;
-  height: 100vh;
-}
-
 ::-webkit-scrollbar {
   width: 0.5rem;
 }
@@ -134,4 +112,61 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(199, 112, 240, 0.85);
+}
+
+/* ───────── Smooth scrolling: decorative loops only run where they are seen ─────────
+   Measured on 2026-11-22 (4x CPU throttle): these loops repainted large areas every
+   frame. They now play on hover only; the grid stays visible but static. */
+.social-card-futuristic,
+.social-card-futuristic::before,
+.social-card-futuristic::after,
+.social-card-futuristic *,
+.card-border-glow,
+.card-border-glow::before,
+.card-border-glow::after,
+.project-card-inner,
+.project-card-inner::before,
+.project-card-inner::after,
+.featured-star {
+  animation-play-state: paused;
+}
+.social-card-futuristic:hover,
+.social-card-futuristic:hover::before,
+.social-card-futuristic:hover::after,
+.social-card-futuristic:hover *,
+.project-card-futuristic:hover .card-border-glow,
+.project-card-futuristic:hover .card-border-glow::before,
+.project-card-futuristic:hover .card-border-glow::after,
+.project-card-futuristic:hover .project-card-inner,
+.project-card-futuristic:hover .project-card-inner::before,
+.project-card-futuristic:hover .project-card-inner::after,
+.project-card-futuristic:hover .featured-star {
+  animation-play-state: running;
+}
+.cyber-grid-bg,
+.cyber-grid {
+  animation: none !important;
+}
+
+/* ───────── Page transitions ───────── */
+.page-enter {
+  animation: page-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ───────── Keyboard focus: always visible for links and buttons ───────── */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #c770f0;
+  outline-offset: 3px;
+}
+#main-content:focus {
+  outline: none;
 }
