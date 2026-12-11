@@ -132,6 +132,21 @@ export const projects = [
     privateRepo: true,
   },
   {
+    id: "cine-agent",
+    imgPath: cineAgentImg,
+    category: "agentic",
+    status: "wip", // built and tested, no live demo yet (task P1 of IA/cineAgent)
+    title: {
+      en: "CineAgent — AI Alternate Film Endings",
+      fr: "CineAgent — Fins alternatives de films par IA",
+    },
+    description: {
+      en: "Enter a film, pick a twist (change one moment, swap the genre, or hand the ending to a famous director) and watch five LangGraph agents work live: one looks the film up on Wikipedia, one plans the new ending, one writes it token by token, one scores it on four axes and sends it back for a rewrite below 6/10, one assembles the result. FastAPI streams each step as Server-Sent Events; any OpenAI-compatible LLM works, with the key kept server-side behind per-IP quotas. 49 offline tests (scripted fake LLM, mocked HTTP), CI, Docker images. Live demo in progress.\n\n**Tech stack:** Python, LangGraph, LangChain, FastAPI, SSE, SQLAlchemy, Wikipedia API, Next.js 16, React 19, Tailwind CSS, pytest, GitHub Actions, Docker",
+      fr: "On saisit un film, on choisit un twist (changer un moment, changer de genre, ou confier la fin à un grand réalisateur) et on regarde cinq agents LangGraph travailler en direct : l'un cherche le film sur Wikipédia, un autre planifie la nouvelle fin, un troisième l'écrit mot à mot, un critique la note sur quatre axes et la renvoie en réécriture sous 6/10, le dernier met en forme le résultat. FastAPI diffuse chaque étape en Server-Sent Events ; tout LLM compatible OpenAI convient, la clé restant côté serveur derrière des quotas par IP. 49 tests hors ligne (faux LLM scripté, HTTP simulé), CI, images Docker. Démo en ligne en cours.\n\n**Technologies utilisées :** Python, LangGraph, LangChain, FastAPI, SSE, SQLAlchemy, API Wikipédia, Next.js 16, React 19, Tailwind CSS, pytest, GitHub Actions, Docker",
+    },
+    privateRepo: true,
+  },
+  {
     id: "lyon",
     imgPath: lyonImg,
     category: "deployed",
@@ -578,21 +593,6 @@ export const projects = [
     privateRepo: true,
   },
   /* ── Concepts: code not written yet (status: "concept") ── */
-  {
-    id: "cine-agent",
-    imgPath: cineAgentImg,
-    category: "agentic",
-    status: "concept",
-    title: {
-      en: "CineAgent — AI Alternate Film Endings",
-      fr: "CineAgent — Fins Alternatives de Films par IA",
-    },
-    description: {
-      en: "Concept for a platform that generates alternate film endings: a multi-agent LangGraph back end would analyse the narrative structure and write endings in creative modes (Butterfly Effect, Genre Swap…). Implementation not started yet.\n\n**Planned stack:** Python, FastAPI, LangGraph, PostgreSQL, Celery, Redis, Next.js 14, Tailwind, Tavily",
-      fr: "Concept de plateforme qui génère des fins alternatives de films : un backend multi-agents LangGraph analyserait la structure narrative pour écrire des fins selon des modes créatifs (Effet Papillon, Genre Swap…). Implémentation pas encore commencée.\n\n**Technologies prévues :** Python, FastAPI, LangGraph, PostgreSQL, Celery, Redis, Next.js 14, Tailwind, Tavily",
-    },
-    privateRepo: true,
-  },
   {
     id: "angry-repro",
     imgPath: angryReproImg,

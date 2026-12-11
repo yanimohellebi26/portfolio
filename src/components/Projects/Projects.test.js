@@ -25,3 +25,10 @@ test("a project without code yet is labelled as a concept", () => {
   expect(screen.getAllByText("Concept")).toHaveLength(concepts.length);
   expect(within(cardOf(concepts[0].title.en)).getByText("Concept")).toBeInTheDocument();
 });
+
+test("a project built but not online yet is labelled as in progress", () => {
+  render(<Projects />);
+  const wip = projects.filter((x) => x.status === "wip");
+  expect(screen.getAllByText("In progress")).toHaveLength(wip.length);
+  expect(within(cardOf(wip[0].title.en)).getByText("In progress")).toBeInTheDocument();
+});

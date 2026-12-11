@@ -18,10 +18,10 @@ test.each(projects.map((p) => [p.id, p]))("%s uses a known category", (_, p) => 
   expect(categoryIds).toContain(p.category);
 });
 
-test("concept cards (no code yet) are never featured", () => {
-  const concepts = projects.filter((p) => p.status !== undefined);
-  expect(concepts.map((p) => p.status).filter((s) => s !== "concept")).toEqual([]);
-  expect(concepts.filter((p) => p.featured).map((p) => p.id)).toEqual([]);
+test("concept (no code yet) and in-progress (no live demo yet) cards are never featured", () => {
+  const flagged = projects.filter((p) => p.status !== undefined);
+  expect(flagged.map((p) => p.status).filter((s) => !["concept", "wip"].includes(s))).toEqual([]);
+  expect(flagged.filter((p) => p.featured).map((p) => p.id)).toEqual([]);
 });
 
 test.each(projects.map((p) => [p.id, p]))("%s has consistent links", (_, p) => {

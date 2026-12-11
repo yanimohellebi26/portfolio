@@ -34,7 +34,7 @@ const SYSTEM_PROMPT = `Tu es l'assistant virtuel du portfolio de Yani Mohellebi.
   - XAI sur graphe (xai-graph-neo4j) : expliquer une prédiction de lien sur un Property Graph Neo4j (MovieLens), sept stratégies d'explication comparées, projet de recherche (Université Paris Dauphine – PSL)
   - RAG-M1 : RAG multi-agents pour réviser les cours de Master 1 (orchestrateur LLM, 6 agents spécialisés, Qdrant + re-ranking bge-reranker-v2-m3), dépôt privé ; ne pas parler d'intégration MCP, elle n'est pas faite
   - Amazigh Odyssey : RPG narratif où Mistral AI est Maître du Jeu (serveurs MCP, fine-tuning QLoRA), Mistral Hackathon 2026
-  - CineAgent : concept de fins alternatives de films par agents, implémentation pas encore commencée (ne pas le présenter comme réalisé)
+  - CineAgent : fins alternatives de films écrites par cinq agents LangGraph (recherche Wikipédia, plan, écriture en streaming, critique qui renvoie en réécriture sous 6/10), FastAPI + Next.js ; construit et testé avec un faux LLM, pas encore de démo en ligne ni d'essai complet avec un vrai LLM (le dire si on le demande)
   - NeutraView : analyse NLP d'avis culturels objectifs
   - Pontifex : chiffre Solitaire + RAG + Streamlit
   - LyonByNight : guide touristique Lyon interactif

@@ -24,6 +24,8 @@ function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo
       privateRepo: "Private repository",
       concept: "Concept",
       conceptHint: "Implementation not started yet",
+      wip: "In progress",
+      wipHint: "Built and tested, no live demo yet",
       demo: "View demo",
       collaborate: "🤝 Collaborate",
     },
@@ -32,6 +34,8 @@ function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo
       privateRepo: "Dépôt privé",
       concept: "Concept",
       conceptHint: "Implémentation pas encore commencée",
+      wip: "En cours",
+      wipHint: "Construit et testé, pas encore de démo en ligne",
       demo: "Voir la démo",
       collaborate: "🤝 Collaborer",
     },
@@ -114,6 +118,14 @@ function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo
                 title={text.conceptHint}
               >
                 {text.concept}
+              </span>
+            )}
+            {status === "wip" && (
+              <span
+                className="rounded-full border border-sky-300/40 bg-sky-400/15 px-2.5 py-1 text-xs font-semibold text-sky-200 backdrop-blur"
+                title={text.wipHint}
+              >
+                {text.wip}
               </span>
             )}
           </div>
