@@ -19,6 +19,7 @@ import hemicycleImg from "../Assets/Projects/real/hemicycle-12.webp";
 import ragM1Img from "../Assets/Projects/real/rag-m1-architecture.webp";
 import xaiGraphImg from "../Assets/Projects/real/xai-graph-explication.webp";
 import serieImg from "../Assets/Projects/real/serie-screens.webp";
+import aisImg from "../Assets/Projects/real/ais-map.webp";
 import recoImg from "../Assets/Projects/real/reco-maison-preds.webp";
 import cubeImg from "../Assets/Projects/real/seg-cube-3d.webp";
 import bucketImg from "../Assets/Projects/real/bucket-sort-perf.webp";
@@ -392,15 +393,16 @@ export const projects = [
   },
   {
     id: "ais",
+    imgPath: aisImg,
     category: "academic",
     featured: true,
     title: {
-      en: "AIS — Full-Stack Data Platform",
-      fr: "AIS — Plateforme Data Full-Stack",
+      en: "Sea Sight — AIS Maritime Traffic Platform",
+      fr: "Sea Sight — plateforme de trafic maritime AIS",
     },
     description: {
-      en: "Full-stack data platform with a Vite+React frontend served by Nginx, a Spring Boot 3 (Java 17) backend, a Python ETL pipeline, and PostgreSQL 16. All services orchestrated with Docker Compose.\n\n**Tech stack:** Java 17, Spring Boot 3, React, Vite, Python, PostgreSQL 16, Docker Compose, Nginx",
-      fr: "Plateforme data full-stack avec frontend Vite+React servi par Nginx, backend Spring Boot 3 (Java 17), pipeline ETL Python et PostgreSQL 16. Tous les services orchestrés via Docker Compose.\n\n**Technologies utilisées :** Java 17, Spring Boot 3, React, Vite, Python, PostgreSQL 16, Docker Compose, Nginx",
+      en: "Team Master's project (9 contributors): a platform that ingests NOAA AIS ship data into PostgreSQL/PostGIS and serves a traffic map, analytics dashboards and an ETL control panel. Python ETL (FastAPI, Celery) driven by YAML, Spring Boot 3 API (JWT), React 19 + MapLibre front end, Docker Compose, CI. My part: front-end and Docker bootstrap, account and role pages, ship-ownership requests, and the AI work: an LSTM + Transformer that predicts the next 10 minutes of a ship's track (15.9M parameters, 22M positions); first run at 4.4 km test ADE, overfitting diagnosed, v2 planned.\n\n**Tech stack:** Java 17, Spring Boot 3, React 19, TypeScript, MapLibre, Python, FastAPI, Celery, PostgreSQL 16, PostGIS, PyTorch, Docker Compose, Prometheus, Grafana, GitHub Actions",
+      fr: "Projet d'équipe de Master (neuf contributeurs) : une plateforme qui charge les données AIS de la NOAA dans PostgreSQL/PostGIS et les restitue en carte du trafic, tableaux de bord et console de pilotage de l'ETL. ETL Python (FastAPI, Celery) piloté par YAML, API Spring Boot 3 (JWT), frontend React 19 + MapLibre, Docker Compose, CI. Ma part : initialisation du frontend et de Docker, pages de compte et par rôle, demandes de propriété de navire, et le volet IA : un LSTM + Transformer qui prédit les 10 minutes suivantes de la route d'un navire (15,9 M de paramètres, 22 M de positions) ; premier entraînement à 4,4 km d'ADE sur le test, surapprentissage diagnostiqué, v2 prévue.\n\n**Technologies utilisées :** Java 17, Spring Boot 3, React 19, TypeScript, MapLibre, Python, FastAPI, Celery, PostgreSQL 16, PostGIS, PyTorch, Docker Compose, Prometheus, Grafana, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/ais",
   },
