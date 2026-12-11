@@ -31,7 +31,6 @@ import cheatImg from "../Assets/Projects/real/cheat-pipeline.webp";
 import neutraviewImg from "../Assets/Projects/real/neutraview-demo.webp";
 import subsenseImg from "../Assets/Projects/subsense.webp";
 import nutrimindImg from "../Assets/Projects/nutrimand.webp";
-import rawviewImg from "../Assets/Projects/rawview-gemini.webp";
 import ragImg from "../Assets/Projects/real/rag-master1-evaluation.webp";
 import ecommerceImg from "../Assets/Projects/ecommerce.webp";
 import cineAgentImg from "../Assets/Projects/cine-agent.webp";
@@ -265,32 +264,24 @@ export const projects = [
     ghLink: "https://github.com/yanimohellebi26/detecteur-spam",
   },
   {
-    id: "neutraview",
+    // One card for two repositories: NeutraView and RAWVIEW (decision of 2026-12-11).
+    id: "unbiased-reviews",
     imgPath: neutraviewImg,
     category: "ml",
     title: {
-      en: "NeutraView — Neutral Film Review Analysis",
-      fr: "NeutraView — Analyse neutre des avis de films",
+      en: "Unbiased Film Reviews — NeutraView and RAWVIEW",
+      fr: "Avis de films sans biais — NeutraView et RAWVIEW",
     },
     description: {
-      en: "For a film, NeutraView shows how reviews split (positive, neutral, negative, derived from ratings), extracts the points several reviewers share and the recurring keywords, presents the story without spoilers and suggests works from a one-line wish. The LLM (OpenAI) is optional: without a key, the app runs in demo mode on three films with clearly labelled fictional reviews, and also builds as a fully static demo that replays real backend responses. IMDb and SensCritique scrapers are tested on frozen HTML, but both sites currently block them. pytest and JS/Python parity tests, GitHub Actions CI with a Docker Compose smoke test.\n\n**Tech stack:** Python, FastAPI, Pydantic, OpenAI API, BeautifulSoup, React, Vite, MUI, Docker Compose, nginx, pytest, GitHub Actions",
-      fr: "Pour un film, NeutraView montre la répartition des avis (positif, neutre, négatif, déduite des notes), extrait les points que plusieurs avis partagent et les mots-clés récurrents, présente l'histoire sans spoiler et propose des œuvres à partir d'une envie décrite en une phrase. Le LLM (OpenAI) est optionnel : sans clé, l'application tourne en mode démo sur trois films aux avis fictifs signalés comme tels, et se construit aussi en démo 100 % statique qui rejoue des réponses réelles du backend. Les scrapers IMDb et SensCritique sont testés sur du HTML figé, mais les deux sites les bloquent aujourd'hui. Tests pytest et de parité JS/Python, CI GitHub Actions avec test de fumée Docker Compose.\n\n**Technologies utilisées :** Python, FastAPI, Pydantic, OpenAI API, BeautifulSoup, React, Vite, MUI, Docker Compose, nginx, pytest, GitHub Actions",
+      en: "Two ways to read or write reviews without the pull of other people's opinion.\n\n**NeutraView:** for a film, shows how reviews split (positive, neutral, negative, derived from ratings), extracts the points several reviewers share and the recurring keywords, tells the story without spoilers and suggests works from a one-line wish. The LLM (OpenAI) is optional: without a key, a demo mode runs on three films with clearly labelled fictional reviews.\n**RAWVIEW:** rate a work without knowing what it is (an excerpt or a description, no title, no public score), then see it revealed with the others' average and an analysis of your text. The API enforces \"rate first\"; a plain-Python, explainable engine reads the tone and social-influence cues (appeal to reputation, anti-hype stance, rating at odds with the text).\nBoth: pytest tests, GitHub Actions CI, Docker Compose.\n\n**Tech stack:** Python, FastAPI, Pydantic, OpenAI API, BeautifulSoup, SQLAlchemy, PostgreSQL, React, Vite, SvelteKit, TypeScript, Docker Compose, nginx, pytest, GitHub Actions",
+      fr: "Deux façons de lire ou d'écrire des avis sans subir l'opinion des autres.\n\n**NeutraView :** pour un film, montre la répartition des avis (positif, neutre, négatif, déduite des notes), extrait les points que plusieurs avis partagent et les mots-clés récurrents, raconte l'histoire sans spoiler et propose des œuvres à partir d'une envie décrite en une phrase. Le LLM (OpenAI) est optionnel : sans clé, un mode démo tourne sur trois films aux avis fictifs signalés comme tels.\n**RAWVIEW :** on note une œuvre sans savoir laquelle (un extrait ou une description, sans titre ni note publique), puis elle est révélée avec la moyenne des autres et l'analyse de son texte. L'API impose de noter d'abord ; un moteur en Python standard, explicable, lit le ton et les signaux d'influence sociale (appel à la réputation, posture anti-hype, note contraire au texte).\nLes deux : tests pytest, CI GitHub Actions, Docker Compose.\n\n**Technologies utilisées :** Python, FastAPI, Pydantic, API OpenAI, BeautifulSoup, SQLAlchemy, PostgreSQL, React, Vite, SvelteKit, TypeScript, Docker Compose, nginx, pytest, GitHub Actions",
     },
-    privateRepo: true,
-  },
-  {
-    id: "rawview",
-    imgPath: rawviewImg,
-    category: "ml",
-    title: {
-      en: "RAWVIEW — Disconnected Review Interface",
-      fr: "RAWVIEW — Interface d'Avis Déconnectés",
-    },
-    description: {
-      en: "Blind cultural review platform: discover a work (film, book, music) without knowing what it is, submit anonymous reviews, and let AI analyse sincerity, subjectivity, and social bias. Includes review matching and \"guess the work\" challenges.\n\n**Tech stack:** React, FastAPI, PostgreSQL, HuggingFace Transformers, spaCy, Sentence Transformers, Docker Compose",
-      fr: "Plateforme de critique culturelle en aveugle : découvrez une œuvre sans savoir ce que c'est, soumettez un avis anonyme, et laissez l'IA analyser sincérité, subjectivité et biais social. Inclut le matching d'avis et des défis 'devine l'œuvre'.\n\n**Technologies utilisées :** React, FastAPI, PostgreSQL, HuggingFace Transformers, spaCy, Sentence Transformers, Docker Compose",
-    },
-    privateRepo: true,
+    // When a repository goes public, replace its `privateRepo: true` with its ghLink:
+    // https://github.com/yanimohellebi26/NeutraView, https://github.com/yanimohellebi26/review
+    repos: [
+      { label: "NeutraView", privateRepo: true },
+      { label: "RAWVIEW", privateRepo: true },
+    ],
   },
   {
     id: "subsense",
