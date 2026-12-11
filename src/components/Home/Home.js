@@ -12,7 +12,7 @@ import { projects, CATEGORIES } from "../../data/projects";
 import { useLanguage } from "../../context/LanguageContext";
 import "../GlobalFuturistic.css";
 
-const FEATURED = ["hemicycle-12", "rag", "hackathon"];
+const FEATURED = ["hemicycle-12", "course-assistant-m1", "hackathon"];
 
 function SectionTitle({ lead, highlight, subtitle }) {
   return (

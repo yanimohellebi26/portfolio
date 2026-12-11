@@ -19,7 +19,6 @@ import moviecardImg from "../Assets/Projects/real/moviecard-demo.webp";
 import pontifexImg from "../Assets/Projects/real/pontifex-demo.webp";
 import shieldImg from "../Assets/Projects/real/shield-table.webp";
 import hemicycleImg from "../Assets/Projects/real/hemicycle-12.webp";
-import ragM1Img from "../Assets/Projects/real/rag-m1-architecture.webp";
 import xaiGraphImg from "../Assets/Projects/real/xai-graph-explication.webp";
 import serieImg from "../Assets/Projects/real/serie-screens.webp";
 import aisImg from "../Assets/Projects/real/ais-map.webp";
@@ -83,34 +82,25 @@ export const projects = [
     ],
   },
   {
-    id: "rag",
+    // One card for two repositories: RAG-Master1 (version 1), RAG-M1 (version 2), decision of 2026-12-11.
+    id: "course-assistant-m1",
     imgPath: ragImg,
     category: "agentic",
     featured: true,
     title: {
-      en: "RAG-Master1 — AI Teaching Assistant",
-      fr: "RAG-Master1 — Assistant Pédagogique IA",
+      en: "M1 Course Assistant — From Evaluated RAG to Multi-Agent",
+      fr: "Assistant de cours M1 — du RAG évalué au multi-agents",
     },
     description: {
-      en: "RAG teaching assistant for the Master 1 Computer Science courses at Université de Bourgogne: query rewriting, hybrid BM25 + semantic search over ChromaDB, optional LLM re-ranking, streamed answers with cited sources and per-subject filters. Built-in evaluation module (faithfulness, relevance, completeness, semantic similarity, latency) with its own dashboard. Revision tools (quizzes, flashcards, mind maps) through the GitHub Copilot SDK, and a registry of MCP servers for content acquisition. Offline test suite, GitHub Actions CI, Docker image with a public demo mode (per-IP quota).\n\n**Tech stack:** Python, Flask, LangChain, ChromaDB, OpenAI (gpt-4o-mini, text-embedding-3-small), React/Vite, GitHub Copilot SDK, MCP, Docker, GitHub Actions",
-      fr: "Assistant pédagogique RAG sur les cours du Master 1 Informatique de l'Université de Bourgogne : reformulation de requête, recherche hybride BM25 + sémantique sur ChromaDB, re-ranking LLM optionnel, réponses en streaming avec sources citées et filtre par matière. Module d'évaluation automatique (fidélité, pertinence, complétude, similarité sémantique, latence) avec son tableau de bord. Outils de révision (quiz, flashcards, cartes mentales) via le SDK GitHub Copilot, et registre de serveurs MCP pour l'acquisition de contenu. Tests hors ligne, CI GitHub Actions, image Docker avec mode démo public (quota par IP).\n\n**Technologies utilisées :** Python, Flask, LangChain, ChromaDB, OpenAI (gpt-4o-mini, text-embedding-3-small), React/Vite, GitHub Copilot SDK, MCP, Docker, GitHub Actions",
+      en: "A study assistant for the Master 1 Computer Science courses at Université de Bourgogne, built in two versions.\n\n**Version 1, evaluated RAG (RAG-Master1):** query rewriting, hybrid BM25 + semantic search over ChromaDB, optional LLM re-ranking, streamed answers with cited sources and per-subject filters, and a built-in evaluation module (faithfulness, relevance, completeness, latency) with its own dashboard. Revision tools through the GitHub Copilot SDK, a registry of MCP servers for content acquisition, offline tests, CI and a Docker image with a public demo mode.\n\n**Version 2, multi-agent (RAG-M1):** an LLM orchestrator routes each question (JSON decision) to six specialised agents (course Q&A, notes, exercises, flashcards and quizzes, Angular/TypeScript, research), then merges their answers; bge-m3 embeddings in Qdrant, re-ranked by a cross-encoder down to 5 cited excerpts.\n\n**Tech stack:** Python, Flask, FastAPI, LangChain, ChromaDB, Qdrant, OpenAI, sentence-transformers (BGE-M3, BGE reranker), GitHub Copilot SDK, MCP, React/Vite, Typer, Docker, pytest, GitHub Actions",
+      fr: "Un assistant de révision pour les cours du Master 1 Informatique de l'Université de Bourgogne, construit en deux versions.\n\n**Version 1, RAG évalué (RAG-Master1) :** reformulation de requête, recherche hybride BM25 + sémantique sur ChromaDB, re-ranking LLM optionnel, réponses en streaming avec sources citées et filtre par matière, et module d'évaluation automatique (fidélité, pertinence, complétude, latence) avec son tableau de bord. Outils de révision via le SDK GitHub Copilot, registre de serveurs MCP pour l'acquisition de contenu, tests hors ligne, CI et image Docker avec mode démo public.\n\n**Version 2, multi-agents (RAG-M1) :** un orchestrateur LLM route chaque question (décision JSON) vers six agents spécialisés (questions de cours, fiches, exercices, flashcards et quiz, Angular/TypeScript, recherche documentaire), puis fusionne leurs réponses ; embeddings bge-m3 dans Qdrant, re-classés par un cross-encoder pour garder 5 extraits cités.\n\n**Technologies utilisées :** Python, Flask, FastAPI, LangChain, ChromaDB, Qdrant, OpenAI, sentence-transformers (BGE-M3, reranker BGE), SDK GitHub Copilot, MCP, React/Vite, Typer, Docker, pytest, GitHub Actions",
     },
-    ghLink: "https://github.com/yanimohellebi26/RAG-Master1",
-  },
-  {
-    id: "rag-m1",
-    imgPath: ragM1Img,
-    imgFit: "figure",
-    category: "agentic",
-    title: {
-      en: "RAG-M1 — Multi-Agent Course Assistant",
-      fr: "RAG-M1 — Assistant de cours multi-agents",
-    },
-    description: {
-      en: "Multi-agent RAG system for revising Master 1 Computer Science courses. An LLM orchestrator routes each question (JSON decision: primary agent, supporting agents, subject and document-type filters) to six specialised agents — course Q&A, revision notes, exercises, flashcards and quizzes, Angular/TypeScript, research — then merges their answers. Retrieval: BAAI/bge-m3 embeddings in Qdrant (20 candidates), re-ranked by the bge-reranker-v2-m3 cross-encoder down to 5 excerpts cited as sources. Typer/Rich CLI, FastAPI API, Qdrant under Docker Compose, pytest and GitHub Actions CI.\n\n**Tech stack:** Python, GitHub Copilot SDK, sentence-transformers (BGE-M3, BGE reranker), Qdrant, FastAPI, Typer, Rich, PyMuPDF, Docker Compose, pytest, GitHub Actions",
-      fr: "Système RAG multi-agents pour réviser les cours de Master 1 Informatique. Un orchestrateur LLM route chaque question (décision JSON : agent principal, agents de support, filtres matière et type de document) vers six agents spécialisés — questions de cours, fiches de révision, exercices, flashcards et quiz, Angular/TypeScript, recherche documentaire — puis fusionne leurs réponses. Retrieval : embeddings BAAI/bge-m3 dans Qdrant (20 candidats), re-classés par le cross-encoder bge-reranker-v2-m3 pour garder 5 extraits cités en sources. CLI Typer/Rich, API FastAPI, Qdrant sous Docker Compose, tests pytest et CI GitHub Actions.\n\n**Technologies utilisées :** Python, GitHub Copilot SDK, sentence-transformers (BGE-M3, reranker BGE), Qdrant, FastAPI, Typer, Rich, PyMuPDF, Docker Compose, pytest, GitHub Actions",
-    },
-    privateRepo: true,
+    // RAG-M1 is private: replace its `privateRepo: true` with
+    // ghLink "https://github.com/yanimohellebi26/RAG-M1" when it goes public.
+    repos: [
+      { label: "RAG-Master1 (v1)", ghLink: "https://github.com/yanimohellebi26/RAG-Master1" },
+      { label: "RAG-M1 (v2)", privateRepo: true },
+    ],
   },
   {
     id: "hackathon",
