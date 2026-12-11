@@ -260,7 +260,7 @@
 
 ### 11. Pontifex — Solitaire Cipher (crypto)
 - **Tagline**: Chiffre de Solitaire complet avec UI Streamlit, assistant RAG, et outils de cryptanalyse
-- **Stack**: Python, Streamlit, Google Gemini, ChromaDB, Sentence-Transformers, Plotly, NumPy, SciPy, pytest, Pillow
+- **Stack**: Python, Streamlit, Google Gemini, ChromaDB, Plotly, NumPy, SciPy, pandas, pytest, Pillow
 - **Points forts**: Cipher complet (5 opérations deck) · UI multi-tab Streamlit · RAG assistant crypto (ChromaDB + Gemini) · Démo vulnérabilités · Visualisation cartes
 - **Catégorie**: `Security` · `Cryptography` · `AI`
 - **Complexité**: ⭐⭐⭐⭐⭐

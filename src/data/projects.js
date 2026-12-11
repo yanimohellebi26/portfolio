@@ -13,7 +13,7 @@ import spamEvalImg from "../Assets/Projects/real/spam-eval.webp";
 import bookbotImg from "../Assets/Projects/real/bookbot-demo.webp";
 import lyonImg from "../Assets/Projects/real/lyonbynight-demo.webp";
 import moviecardImg from "../Assets/Projects/real/moviecard-demo.webp";
-import pontifexImg from "../Assets/Projects/real/pontifex-app.webp";
+import pontifexImg from "../Assets/Projects/real/pontifex-demo.webp";
 import recoImg from "../Assets/Projects/real/reco-maison-preds.webp";
 import cubeImg from "../Assets/Projects/real/seg-cube-3d.webp";
 import bucketImg from "../Assets/Projects/real/bucket-sort-perf.webp";
@@ -120,11 +120,12 @@ export const projects = [
       fr: "Pontifex — Chiffre de Solitaire + Assistant RAG",
     },
     description: {
-      en: "Complete Solitaire cipher implementation with a Streamlit UI, a RAG-powered crypto assistant (ChromaDB + Gemini), vulnerability demonstrations, and card visualisations.\n\n**Tech stack:** Python, Streamlit, Google Gemini, ChromaDB, Sentence-Transformers, Plotly, NumPy, SciPy",
-      fr: "Implémentation complète du chiffre de Solitaire avec UI Streamlit, assistant RAG crypto (ChromaDB + Gemini), démonstrations de vulnérabilités et visualisation de cartes.\n\n**Technologies utilisées :** Python, Streamlit, Google Gemini, ChromaDB, Sentence-Transformers, Plotly, NumPy, SciPy",
+      en: "Bruce Schneier's Solitaire stream cipher (the “Pontifex” of Cryptonomicon) in a Streamlit app: encryption and decryption, a step-by-step demo animating the five deck operations, and keystream analysis (Schneier's test vectors, χ², entropy, index of coincidence, NIST runs test, avalanche effect, Crowley's bias, key-reuse attack). A RAG assistant (ChromaDB + Gemini) answers from Schneier's paper and Crowley's analysis, with an offline mode when no API key is set. 173 pytest tests, GitHub Actions CI, 16-page report.\n\n**Tech stack:** Python, Streamlit, Google Gemini, ChromaDB, NumPy, SciPy, pandas, Plotly, Pillow, pytest, GitHub Actions",
+      fr: "Le chiffrement par flux Solitaire de Bruce Schneier (le « Pontifex » de Cryptonomicon) dans une application Streamlit : chiffrement et déchiffrement, démonstration pas à pas qui anime les cinq opérations sur le paquet, et analyse du flux de clés (vecteurs de test de Schneier, χ², entropie, indice de coïncidence, test des runs NIST, effet avalanche, biais de Crowley, attaque par réutilisation de clé). Un assistant RAG (ChromaDB + Gemini) répond à partir de l'article de Schneier et de l'analyse de Crowley, avec un mode hors ligne sans clé API. 173 tests pytest, CI GitHub Actions, rapport de 16 pages.\n\n**Technologies utilisées :** Python, Streamlit, Google Gemini, ChromaDB, NumPy, SciPy, pandas, Plotly, Pillow, pytest, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/crypto",
-    demoLink: "https://crypto-master1.streamlit.app/",
+    // demoLink "https://crypto-master1.streamlit.app/" left out until the app
+    // is checked by hand after waking up (task P1 of IA/crypto).
   },
   {
     id: "linkedin-chat",
