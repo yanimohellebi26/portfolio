@@ -407,17 +407,20 @@ export const projects = [
   {
     id: "movie-card",
     imgPath: moviecardImg,
-    category: "deployed",
+    // "deployed" again once the demo works: its Supabase project is paused,
+    // so the live site is empty (task P2 of Web/MovieCard).
+    category: "else",
     title: {
-      en: "MovieCard — Film Card Generator",
-      fr: "MovieCard — Générateur de Fiches Film",
+      en: "MovieCard — The Cinephile Builder",
+      fr: "MovieCard — Devenir cinéphile, carte après carte",
     },
     description: {
-      en: "Movie card generation app with Supabase backend. Animated Next.js frontend with automatic metadata extraction, search, and shareable card layouts.\n\n**Tech stack:** Next.js 16, React 19, TypeScript, Supabase, Framer Motion, Lucide Icons",
-      fr: "Application de génération de fiches film avec backend Supabase. Frontend Next.js animé avec extraction automatique de métadonnées et mise en page partageable.\n\n**Technologies utilisées :** Next.js 16, React 19, TypeScript, Supabase, Framer Motion, Lucide Icons",
+      en: "A gamified platform for learning world cinema: 341 curated films from 1920 to today, suggestions that steer you toward genres, countries and decades you have not explored, and a unique collectible card for every film watched, generated deterministically with a seeded PRNG (5 rarities, PNG export). Educational content (22 film movements, director profiles) generated once with Gemini 2.5 Flash; cinephile score, streaks and 50 badges. The CineBot assistant retrieves films from the catalogue and the user's history, then streams a reply from Claude Haiku 4.5. Vitest tests, CI.\n\n**Tech stack:** Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion, Recharts, Supabase (Auth, RLS), TMDB API, Gemini, Claude, Vitest, Vercel",
+      fr: "Plateforme ludique pour apprendre le cinéma mondial : 341 films de 1920 à aujourd'hui, des suggestions qui poussent vers les genres, pays et décennies encore inexplorés, et une carte à collectionner unique pour chaque film vu, générée de façon déterministe par un générateur à graine (5 raretés, export PNG). Contenu éducatif (22 mouvements, fiches réalisateurs) généré une fois avec Gemini 2.5 Flash ; score cinéphile, séries et 50 badges. Le chatbot CineBot retrouve des films dans le catalogue et l'historique de l'utilisateur, puis répond en streaming avec Claude Haiku 4.5. Tests Vitest, CI.\n\n**Technologies utilisées :** Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion, Recharts, Supabase (Auth, RLS), API TMDB, Gemini, Claude, Vitest, Vercel",
     },
     privateRepo: true,
-    demoLink: "https://moviecard-seven.vercel.app/",
+    // demoLink "https://moviecard-seven.vercel.app/" left out until its
+    // Supabase project is restored and the catalogue loads again.
   },
   {
     id: "portfolio",
