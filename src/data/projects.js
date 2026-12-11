@@ -30,7 +30,7 @@ import neutraviewImg from "../Assets/Projects/neutraview-gemini.webp";
 import subsenseImg from "../Assets/Projects/subsense.webp";
 import nutrimindImg from "../Assets/Projects/nutrimand.webp";
 import rawviewImg from "../Assets/Projects/rawview-gemini.webp";
-import ragImg from "../Assets/Projects/rag-master.webp";
+import ragImg from "../Assets/Projects/real/rag-master1-evaluation.webp";
 import segUrbanImg from "../Assets/Projects/reconnaissance-maison.webp";
 import ecommerceImg from "../Assets/Projects/ecommerce.webp";
 import angryGeoImg from "../Assets/Projects/real/angry-geopol-abc.webp";
@@ -96,8 +96,8 @@ export const projects = [
       fr: "RAG-Master1 — Assistant Pédagogique IA",
     },
     description: {
-      en: "Full-stack RAG chatbot for Master 1 CS students at Université de Bourgogne. Hybrid BM25 + semantic search, conversational interface with source tracing, quiz generation, flashcard tools, and MCP server integration via GitHub Copilot Extensions SDK.\n\n**Tech stack:** Python, Flask, React/Vite, ChromaDB, OpenAI gpt-4o-mini, GitHub Copilot SDK, MCP",
-      fr: "Chatbot RAG full-stack pour les étudiants de Master 1 Informatique à l'Université de Bourgogne. Recherche hybride BM25 + sémantique, interface conversationnelle avec traçabilité des sources, génération de quiz, flashcards et intégration MCP via GitHub Copilot Extensions SDK.\n\n**Technologies utilisées :** Python, Flask, React/Vite, ChromaDB, OpenAI gpt-4o-mini, GitHub Copilot SDK, MCP",
+      en: "RAG teaching assistant for the Master 1 Computer Science courses at Université de Bourgogne: query rewriting, hybrid BM25 + semantic search over ChromaDB, optional LLM re-ranking, streamed answers with cited sources and per-subject filters. Built-in evaluation module (faithfulness, relevance, completeness, semantic similarity, latency) with its own dashboard. Revision tools (quizzes, flashcards, mind maps) through the GitHub Copilot SDK, and a registry of MCP servers for content acquisition. Offline test suite, GitHub Actions CI, Docker image with a public demo mode (per-IP quota).\n\n**Tech stack:** Python, Flask, LangChain, ChromaDB, OpenAI (gpt-4o-mini, text-embedding-3-small), React/Vite, GitHub Copilot SDK, MCP, Docker, GitHub Actions",
+      fr: "Assistant pédagogique RAG sur les cours du Master 1 Informatique de l'Université de Bourgogne : reformulation de requête, recherche hybride BM25 + sémantique sur ChromaDB, re-ranking LLM optionnel, réponses en streaming avec sources citées et filtre par matière. Module d'évaluation automatique (fidélité, pertinence, complétude, similarité sémantique, latence) avec son tableau de bord. Outils de révision (quiz, flashcards, cartes mentales) via le SDK GitHub Copilot, et registre de serveurs MCP pour l'acquisition de contenu. Tests hors ligne, CI GitHub Actions, image Docker avec mode démo public (quota par IP).\n\n**Technologies utilisées :** Python, Flask, LangChain, ChromaDB, OpenAI (gpt-4o-mini, text-embedding-3-small), React/Vite, GitHub Copilot SDK, MCP, Docker, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/RAG-Master1",
   },
