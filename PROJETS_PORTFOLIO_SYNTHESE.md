@@ -52,7 +52,7 @@
 | **XAI sur graphe (xai-graph-neo4j)** | Expliquer une prédiction de lien sur un Property Graph Neo4j (MovieLens) | Neo4j, GDS, Cypher, Python, scikit-learn | Complet |
 | **RAG-M1** | RAG multi-agents (orchestrateur LLM, 6 agents) sur les cours de M1, 10 matières | Python, Qdrant, BGE-M3, bge-reranker-v2-m3, FastAPI | En cours |
 | **RAG Master 1** | Assistant IA avec recherche hybride + outils Copilot | Python, Flask, React, ChromaDB, LangChain, MCP | En cours |
-| **Hackathon Mistral** | RPG narratif amazigh avec Mistral AI comme Game Master | Python, Mistral AI, MCP, FAISS, QLoRA | En cours |
+| **Hackathon Mistral** | Prototype de RPG 3D amazigh animé par quatre agents Mistral | Python, FastAPI, Mistral Agents API, Godot 4, TRL/PEFT | En cours |
 | **NeutraView** | Répartition des avis de films, points partagés, histoire sans spoiler ; LLM optionnel | Python, FastAPI, React, OpenAI (optionnel), Docker | En cours |
 | **RAWVIEW (review)** | Plateforme de reviews anti-biais avec NLP | SvelteKit, FastAPI, PostgreSQL, HuggingFace | En cours |
 | **Détection de triche** | Détection de triche par vision/audio pendant les examens | Python, FastAPI, OpenCV, React, Docker | En cours |
@@ -330,12 +330,12 @@
 
 ### 17. Amazigh Odyssey (hackathon_mistral)
 - **Tagline**: RPG narratif IA sur mythologie amazighe — Hackathon Mistral 2026
-- **Stack**: Python, Mistral AI, FastAPI, MCP Servers, FAISS, Sentence-Transformers, QLoRA (TRL + PEFT + bitsandbytes), W&B, HuggingFace, Rich, ElevenLabs
-- **Points forts**: Architecture MCP multi-agent · Système magie Tifinagh (10 glyphes) · Storytelling dynamique IA · Fine-tuning QLoRA · Planned Godot 4 3D + voix ElevenLabs
+- **Stack**: Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest
+- **Points forts**: Quatre agents Mistral (maître du jeu, narrateur, combat, dialogue) · Corpus culturel kabyle de 289 entrées (mots-clés + Mistral Document Library ; pas de FAISS ni de sentence-transformers) · Combat résolu par le code puis raconté par l'IA · Système de sorts en tifinagh · Jeu de données de 286 exemples et scripts LoRA, sans métrique reproductible · Pas de protocole MCP dans le jeu (MCP seulement pour l'outillage de développement)
 - **Catégorie**: `AI/ML` · `Game` · `Hackathon` · `Cultural Tech`
 - **Complexité**: ⭐⭐⭐⭐⭐
 - **Statut**: En cours
-- **GitHub**: https://github.com/yanimohellebi26/hackathon_mistral
+- **GitHub**: dépôt privé (https://github.com/yanimohellebi26/hackathon_mistral répond 404 aux visiteurs)
 
 ---
 
@@ -613,7 +613,7 @@
 4. **bars_lyon / LyonByNight** — Full-stack géospatial + IA + PWA
 5. **The Mind** — C systems + TCP + XGBoost robot player
 6. **Segmentation sémantique** — PointNet++ sur LiDAR réel (Paris/Lille/Dijon)
-7. **Hackathon Mistral** — MCP architecture + fine-tuning QLoRA + cultural tech
+7. **Hackathon Mistral** — Quatre agents Mistral + client Godot 4 + corpus culturel kabyle
 8. **DROL-GAME** — Game engine from scratch + multiplayer networking
 9. **Distributed Bucket Sort** — MPI + OpenMP HPC
 10. **Pontifex** — Cryptographie + RAG assistant + UI Streamlit

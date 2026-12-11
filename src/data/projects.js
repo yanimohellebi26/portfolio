@@ -122,12 +122,12 @@ export const projects = [
     category: "agentic",
     featured: true,
     title: {
-      en: "Amazigh Odyssey — AI RPG with Mistral",
-      fr: "Amazigh Odyssey — RPG IA avec Mistral",
+      en: "Amazigh Odyssey — Multi-agent RPG with Mistral",
+      fr: "Amazigh Odyssey — RPG multi-agents avec Mistral",
     },
     description: {
-      en: "AI narrative RPG set in mythologised North Africa (Numidia). Mistral AI acts as Game Master with MCP servers for world state, combat, inventory, and lore. Tifinagh-based magic system, Amazigh mythology pantheon, and QLoRA fine-tuning on Amazigh lore. Built for Mistral Hackathon 2026.\n\n**Tech stack:** Python, Mistral AI, Godot, MCP Servers, QLoRA (HuggingFace TRL), W&B, Tamazight",
-      fr: "RPG narratif IA dans une Numidie mythologisée. Mistral AI est Maître du Jeu avec des serveurs MCP pour l'état du monde, le combat, l'inventaire et le lore. Système magique en Tifinagh, panthéon amazigh et fine-tuning QLoRA sur le folklore amazigh. Réalisé pour le Mistral Hackathon 2026.\n\n**Technologies utilisées :** Python, Mistral AI, Godot, Serveurs MCP, QLoRA (HuggingFace TRL), W&B, Tamazight",
+      en: "3D role-playing game prototype set in a mythologised ancient North Africa, built at the Mistral Hackathon 2026. A Godot 4 client sends player actions over WebSocket to a FastAPI backend, where an orchestrator routes them to four Mistral agents (game master, narrator, combat, dialogue) that draw on a 289-entry Kabyle cultural corpus. Combat is resolved in code, then narrated by the AI; spells are cast by combining Tifinagh letters. Also a 286-example fine-tuning dataset with LoRA scripts (TRL, PEFT), W&B Weave evaluations and 42 pytest tests in GitHub Actions.\n\n**Tech stack:** Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest, GitHub Actions",
+      fr: "Prototype de jeu de rôle 3D dans une Afrique du Nord antique mythifiée, réalisé au Mistral Hackathon 2026. Un client Godot 4 envoie les actions du joueur par WebSocket à un backend FastAPI, où un orchestrateur les confie à quatre agents Mistral (maître du jeu, narrateur, combat, dialogue) qui puisent dans un corpus culturel kabyle de 289 entrées. Le combat est résolu par le code, puis raconté par l'IA ; les sorts se lancent en combinant des lettres tifinagh. Comprend aussi un jeu de données de fine-tuning de 286 exemples avec des scripts LoRA (TRL, PEFT), des évaluations W&B Weave et 42 tests pytest dans GitHub Actions.\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest, GitHub Actions",
     },
     privateRepo: true,
   },

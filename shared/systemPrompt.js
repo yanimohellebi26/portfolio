@@ -33,7 +33,7 @@ const SYSTEM_PROMPT = `Tu es l'assistant virtuel du portfolio de Yani Mohellebi.
   - Hémicycle 12 : 12 commissaires IA servis par 7 fournisseurs de LLM débattent et votent sur les projets de loi de la présidentielle, avec RAG et tableau de bord D3 en direct (mémoire de master recherche en cours, dépôt privé)
   - XAI sur graphe (xai-graph-neo4j) : expliquer une prédiction de lien sur un Property Graph Neo4j (MovieLens), sept stratégies d'explication comparées, projet de recherche (Université Paris Dauphine – PSL)
   - RAG-M1 : RAG multi-agents pour réviser les cours de Master 1 (orchestrateur LLM, 6 agents spécialisés, Qdrant + re-ranking bge-reranker-v2-m3), dépôt privé ; ne pas parler d'intégration MCP, elle n'est pas faite
-  - Amazigh Odyssey : RPG narratif où Mistral AI est Maître du Jeu (serveurs MCP, fine-tuning QLoRA), Mistral Hackathon 2026
+  - Amazigh Odyssey : prototype de RPG 3D (client Godot 4, backend FastAPI) où quatre agents Mistral (maître du jeu, narrateur, combat, dialogue) puisent dans un corpus culturel kabyle, Mistral Hackathon 2026 ; jeu de données et scripts de fine-tuning LoRA fournis, sans métrique publiée ; pas de serveurs MCP dans le jeu ; prototype, pas un jeu jouable depuis le dépôt
   - CineAgent : fins alternatives de films écrites par cinq agents LangGraph (recherche Wikipédia, plan, écriture en streaming, critique qui renvoie en réécriture sous 6/10), FastAPI + Next.js ; construit et testé avec un faux LLM, pas encore de démo en ligne ni d'essai complet avec un vrai LLM (le dire si on le demande)
   - NeutraView : analyse NLP d'avis culturels objectifs
   - Pontifex : chiffre Solitaire + RAG + Streamlit
