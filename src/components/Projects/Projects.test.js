@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import Projects from "./Projects";
+import ProjectCard from "./ProjectCards";
 import { projects } from "../../data/projects";
 
 const cardOf = (title) =>
@@ -20,10 +21,15 @@ test("a private repository shows a badge instead of a GitHub link", () => {
 });
 
 test("a project without code yet is labelled as a concept", () => {
+  // No card has this status today: render one directly so the badge stays covered.
+  render(<ProjectCard title="Idea" description="Not written yet." status="concept" />);
+  expect(within(cardOf("Idea")).getByText("Concept")).toBeInTheDocument();
+});
+
+test("only concept cards get the concept badge", () => {
   render(<Projects />);
   const concepts = projects.filter((x) => x.status === "concept");
-  expect(screen.getAllByText("Concept")).toHaveLength(concepts.length);
-  expect(within(cardOf(concepts[0].title.en)).getByText("Concept")).toBeInTheDocument();
+  expect(screen.queryAllByText("Concept")).toHaveLength(concepts.length);
 });
 
 test("a project built but not online yet is labelled as in progress", () => {

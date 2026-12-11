@@ -35,11 +35,9 @@ import ragImg from "../Assets/Projects/real/rag-master1-evaluation.webp";
 import segUrbanImg from "../Assets/Projects/reconnaissance-maison.webp";
 import ecommerceImg from "../Assets/Projects/ecommerce.webp";
 import angryGeoImg from "../Assets/Projects/real/angry-geopol-abc.webp";
-import angryReproImg from "../Assets/Projects/angry-men-repro.webp";
 import cineAgentImg from "../Assets/Projects/cine-agent.webp";
 import legendesImg from "../Assets/Projects/legendes-amazighes.webp";
 import linkedinImg from "../Assets/Projects/linkedin-chatbot.webp";
-import movieQuotesImg from "../Assets/Projects/movie-quotes.webp";
 import hackathonImg from "../Assets/Projects/hackathon-mistral.webp";
 import poissonImg from "../Assets/Projects/poisson-opengl.webp";
 import question2Img from "../Assets/Projects/question2-ml.webp";
@@ -585,49 +583,6 @@ export const projects = [
     },
     ghLink: "https://github.com/yanimohellebi26/Legendes_Amazighes",
   },
-  {
-    id: "bowling",
-    category: "else",
-    title: {
-      en: "Strike du Destin — Cinematic Interactive Experience",
-      fr: "Strike du Destin — Expérience Interactive Cinématique",
-    },
-    description: {
-      en: "Cinematic interactive web experience with AI voice narration (ElevenLabs), multi-act structure, confetti system, and PDF ticket generation via Canvas.\n\n**Tech stack:** HTML5, CSS3, JavaScript, Web Audio API, Canvas, html2canvas, jsPDF, ElevenLabs",
-      fr: "Expérience web interactive cinématique avec narration vocale IA (ElevenLabs), structure multi-actes, système confetti et génération PDF tickets via Canvas.\n\n**Technologies utilisées :** HTML5, CSS3, JavaScript, Web Audio API, Canvas, html2canvas, jsPDF, ElevenLabs",
-    },
-    privateRepo: true,
-  },
-  /* ── Concepts: code not written yet (status: "concept") ── */
-  {
-    id: "angry-repro",
-    imgPath: angryReproImg,
-    category: "agentic",
-    status: "concept",
-    title: {
-      en: "12 Angry Men — Computational Jury Reproduction",
-      fr: "12 Angry Men — Reproduction Computationnelle du Jury",
-    },
-    description: {
-      en: "Concept for a research project: reproduce the jury dynamics of the film '12 Angry Men' with LLM agents, compare models and configurations, and measure fidelity to the film (DTW, Spearman correlation) and the tipping points of persuasion. Implementation not started yet.\n\n**Planned stack:** Python, FastAPI, PostgreSQL, LangGraph, NumPy, NetworkX, SciPy",
-      fr: "Concept de projet de recherche : reproduire la dynamique du jury du film « 12 Hommes en colère » avec des agents LLM, comparer modèles et configurations, et mesurer la fidélité au film (DTW, corrélation de Spearman) ainsi que les points de basculement de la persuasion. Implémentation pas encore commencée.\n\n**Technologies prévues :** Python, FastAPI, PostgreSQL, LangGraph, NumPy, NetworkX, SciPy",
-    },
-    privateRepo: true,
-  },
-  {
-    id: "movie-quotes",
-    imgPath: movieQuotesImg,
-    category: "else",
-    status: "concept",
-    title: {
-      en: "MovieQuotes — Quote Capture Extension",
-      fr: "MovieQuotes — Extension Capture de Citations",
-    },
-    description: {
-      en: "Concept for a Chrome extension and companion app that capture movie quotes from video players with Whisper speech-to-text, later extended to desktop (Rust) and mobile. Implementation not started yet.\n\n**Planned stack:** TypeScript, Next.js, Vercel Serverless, PostgreSQL (Neon), Whisper, Gemini",
-      fr: "Concept d'extension Chrome et d'application compagnon pour capturer des citations de films depuis les lecteurs vidéo grâce à la transcription Whisper, puis l'étendre au desktop (Rust) et au mobile. Implémentation pas encore commencée.\n\n**Technologies prévues :** TypeScript, Next.js, Vercel Serverless, PostgreSQL (Neon), Whisper, Gemini",
-    },
-    privateRepo: true,
-  },
-  /* date-game removed: empty repository */
+  /* Removed from the site (decision of 2026-12-11, the projects themselves are kept):
+     12 Angry Men — Reproduction, MovieQuotes, Strike du Destin. date-game: empty repository. */
 ];
