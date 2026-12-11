@@ -13,7 +13,12 @@ function imageLoadingProps(imagePriority) {
   return { loading: "lazy" };
 }
 
-function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo, demoLink, collabLink, category, featured, status, imagePriority }) {
+/**
+ * repos: for a card that groups several repositories, a list of
+ * { label, ghLink } (public) or { label, privateRepo: true }; label is a string or { en, fr }.
+ * Public ones get a GitHub button each, private ones are listed in a single badge.
+ */
+function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo, repos, demoLink, collabLink, category, featured, status, imagePriority }) {
   const isFigure = imgFit === "figure";
   const { language } = useLanguage();
   const loadingProps = imageLoadingProps(imagePriority);
@@ -22,6 +27,8 @@ function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo
     en: {
       github: "GitHub",
       privateRepo: "Private repository",
+      privateRepos: "Private repositories",
+      colon: ": ",
       concept: "Concept",
       conceptHint: "Implementation not started yet",
       wip: "In progress",
@@ -32,6 +39,8 @@ function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo
     fr: {
       github: "GitHub",
       privateRepo: "Dépôt privé",
+      privateRepos: "Dépôts privés",
+      colon: " : ",
       concept: "Concept",
       conceptHint: "Implémentation pas encore commencée",
       wip: "En cours",
@@ -42,6 +51,11 @@ function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo
   };
 
   const text = labels[language] || labels.en;
+
+  const repoLabel = (repo) =>
+    typeof repo.label === "string" ? repo.label : repo.label[language] || repo.label.en;
+  const publicRepos = (repos || []).filter((repo) => repo.ghLink);
+  const privateRepos = (repos || []).filter((repo) => repo.privateRepo);
 
   // Fonction pour formater le texte avec style particulier pour les phrases entre **
   const formatContent = (content) => {
@@ -164,6 +178,30 @@ function ProjectCards({ imgPath, imgFit, title, description, ghLink, privateRepo
             {!ghLink && privateRepo && (
               <span className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-gray-300">
                 <BsLockFill aria-hidden="true" /> {text.privateRepo}
+              </span>
+            )}
+            {publicRepos.map((repo) => (
+              <a
+                key={repo.ghLink}
+                href={repo.ghLink}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${text.github}${text.colon}${repoLabel(repo)}`}
+                className="btn-futuristic btn-primary-glow group/btn"
+              >
+                <span className="relative z-10 flex items-center gap-2">
+                  <BsGithub className="text-lg" aria-hidden="true" /> {repoLabel(repo)}
+                </span>
+              </a>
+            ))}
+            {privateRepos.length > 0 && (
+              <span className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-gray-300">
+                <BsLockFill aria-hidden="true" className="shrink-0" />
+                <span>
+                  {privateRepos.length > 1 ? text.privateRepos : text.privateRepo}
+                  {text.colon}
+                  {privateRepos.map(repoLabel).join(" · ")}
+                </span>
               </span>
             )}
             {demoLink && (

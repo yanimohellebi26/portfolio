@@ -99,6 +99,10 @@ FR/EN `title` and `description`, and optional `imgPath`, `featured`, and links:
 - `ghLink`: public repository;
 - `privateRepo: true`: the repository is private, the card shows a badge instead of a
   link (a private repo answers 404 to visitors);
+- `repos`: instead of the two fields above, for a card that groups several projects
+  (for instance a first and a second version): a list of `{ label, ghLink }` or
+  `{ label, privateRepo: true }`. Each public repository gets a GitHub button, the
+  private ones are listed in one badge;
 - `demoLink`: live demo or video.
 
 `status: "concept"` marks a project whose code is not written yet: the card gets a

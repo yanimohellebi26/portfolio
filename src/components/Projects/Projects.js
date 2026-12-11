@@ -101,6 +101,7 @@ function Projects() {
                 description={project.description[language] || project.description.en}
                 ghLink={project.ghLink}
                 privateRepo={project.privateRepo}
+                repos={project.repos}
                 demoLink={project.demoLink}
                 collabLink={project.collabLink}
                 category={

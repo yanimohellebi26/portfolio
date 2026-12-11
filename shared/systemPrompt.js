@@ -30,7 +30,7 @@ const SYSTEM_PROMPT = `Tu es l'assistant virtuel du portfolio de Yani Mohellebi.
   - 89% accuracy sur segmentation urbaine
 
 - **Autres projets notables** :
-  - Hémicycle 12 : 12 commissaires IA servis par 7 fournisseurs de LLM débattent et votent sur les projets de loi de la présidentielle, avec RAG et tableau de bord D3 en direct (mémoire de master recherche en cours, dépôt privé)
+  - Hémicycle 12 : 12 commissaires IA servis par 7 fournisseurs de LLM débattent et votent sur les projets de loi de la présidentielle, avec RAG et tableau de bord D3 en direct (mémoire de master recherche en cours, dépôt privé). Sa première version, 12 Angry Agents, faisait débattre douze personas géopolitiques (9 familles de modèles, contrat JSON Pydantic, RAG Qdrant + rerank Cohere) ; résultat d'une première campagne de 2 débats par configuration, indicatif seulement
   - XAI sur graphe (xai-graph-neo4j) : expliquer une prédiction de lien sur un Property Graph Neo4j (MovieLens), sept stratégies d'explication comparées, projet de recherche (Université Paris Dauphine – PSL)
   - RAG-M1 : RAG multi-agents pour réviser les cours de Master 1 (orchestrateur LLM, 6 agents spécialisés, Qdrant + re-ranking bge-reranker-v2-m3), dépôt privé ; ne pas parler d'intégration MCP, elle n'est pas faite
   - Amazigh Odyssey : prototype de RPG 3D (client Godot 4, backend FastAPI) où quatre agents Mistral (maître du jeu, narrateur, combat, dialogue) puisent dans un corpus culturel kabyle, Mistral Hackathon 2026 ; jeu de données et scripts de fine-tuning LoRA fournis, sans métrique publiée ; pas de serveurs MCP dans le jeu ; prototype, pas un jeu jouable depuis le dépôt

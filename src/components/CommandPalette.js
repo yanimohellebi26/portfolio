@@ -13,7 +13,7 @@ import {
 } from "react-icons/fi";
 import pdf from "../Assets/CV.pdf";
 import { useLanguage } from "../context/LanguageContext";
-import { projects } from "../data/projects";
+import { projects, publicRepoLinks } from "../data/projects";
 
 const profile = {
   email: "yanimohellebi@gmail.com",
@@ -117,7 +117,7 @@ export default function CommandPalette() {
       label: (p.title[language] || p.title.en).replace(/\s+[—–]\s+/, " · "),
       // Private repos have no public link: fall back to the projects page.
       run: () => {
-        const url = p.demoLink || p.ghLink;
+        const url = p.demoLink || publicRepoLinks(p)[0];
         if (url) window.open(url, "_blank", "noopener");
         else navigate("/project");
       },

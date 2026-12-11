@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { FiGithub, FiArrowUpRight } from "react-icons/fi";
 import { useLanguage } from "../../context/LanguageContext";
-import { projects } from "../../data/projects";
+import { projects, publicRepoLinks } from "../../data/projects";
 
 const USER = "yanimohellebi26";
 const PROFILE_URL = `https://github.com/${USER}`;
@@ -41,7 +41,9 @@ function relative(date, language) {
 
 /** Matches a GitHub repo to the project title used on this site, if any. */
 function projectTitle(repoName, language) {
-  const p = projects.find((x) => (x.ghLink || "").toLowerCase().includes(`/${repoName.toLowerCase()}`));
+  const p = projects.find((x) =>
+    publicRepoLinks(x).some((url) => url.toLowerCase().endsWith(`/${repoName.toLowerCase()}`)),
+  );
   return p ? (p.title[language] || p.title.en).split(/\s+[—–]\s+/)[0] : null;
 }
 

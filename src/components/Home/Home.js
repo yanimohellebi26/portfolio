@@ -12,7 +12,7 @@ import { projects, CATEGORIES } from "../../data/projects";
 import { useLanguage } from "../../context/LanguageContext";
 import "../GlobalFuturistic.css";
 
-const FEATURED = ["angry-geopol", "rag", "hackathon"];
+const FEATURED = ["hemicycle-12", "rag", "hackathon"];
 
 function SectionTitle({ lead, highlight, subtitle }) {
   return (
@@ -209,11 +209,12 @@ function Home() {
             <ProjectCard
               key={project.id}
               imgPath={project.imgPath}
-                imgFit={project.imgFit}
+              imgFit={project.imgFit}
               title={project.title[language] || project.title.en}
               description={project.description[language] || project.description.en}
               ghLink={project.ghLink}
               privateRepo={project.privateRepo}
+              repos={project.repos}
               demoLink={project.demoLink}
               collabLink={project.collabLink}
               category={categoryLabel(project.category)}

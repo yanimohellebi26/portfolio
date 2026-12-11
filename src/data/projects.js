@@ -6,6 +6,9 @@
  *   privateRepo the repository exists but is private: the card shows a badge
  *               instead of a dead link. When the repo goes public, replace
  *               `privateRepo: true` with its `ghLink`.
+ *   repos       instead of ghLink/privateRepo, for a card that groups several
+ *               projects: [{ label, ghLink }] or [{ label, privateRepo: true }],
+ *               label being a string or { en, fr }
  *   demoLink    live demo or video
  *   collabLink  "open an issue" link, only for public repositories
  */
@@ -34,7 +37,6 @@ import rawviewImg from "../Assets/Projects/rawview-gemini.webp";
 import ragImg from "../Assets/Projects/real/rag-master1-evaluation.webp";
 import segUrbanImg from "../Assets/Projects/reconnaissance-maison.webp";
 import ecommerceImg from "../Assets/Projects/ecommerce.webp";
-import angryGeoImg from "../Assets/Projects/real/angry-geopol-abc.webp";
 import cineAgentImg from "../Assets/Projects/cine-agent.webp";
 import legendesImg from "../Assets/Projects/legendes-amazighes.webp";
 import linkedinImg from "../Assets/Projects/linkedin-chatbot.webp";
@@ -53,24 +55,14 @@ export const CATEGORIES = [
   { id: "else",      icon: "🎮", en: "Games & Creative",  fr: "Jeux & Créatif" },
 ];
 
+/** Public repository URLs of a card, whether it has one repository or several. */
+export const publicRepoLinks = (project) =>
+  [project.ghLink, ...(project.repos || []).map((repo) => repo.ghLink)].filter(Boolean);
+
 export const projects = [
   /* ── Agentic AI, LLM & RAG ─────────────────────── */
   {
-    id: "angry-geopol",
-    imgPath: angryGeoImg,
-    category: "agentic",
-    featured: true,
-    title: {
-      en: "12 Angry Agents — Geopolitical Debate Simulator",
-      fr: "12 Angry Agents — Simulateur de Débat Géopolitique",
-    },
-    description: {
-      en: "Twelve LLM agents (9 model families, 7 providers via LiteLLM) with geopolitical personas debate in rounds and vote, under a strict Pydantic-validated JSON contract. A 3-layer RAG pipeline (embedding, Qdrant, Cohere rerank) over a frozen corpus grounds one configuration. Convergence, entropy, polarization, flip rate, PageRank influence and Louvain communities stream live over WebSocket to a D3 dashboard. First 12-agent sweep (2 debates per configuration, indicative only): same-model agents converge, mixed models and then RAG make the group more polarized.\n\n**Tech stack:** Python, LiteLLM, Pydantic, FastAPI (REST + WebSocket), PostgreSQL (async SQLAlchemy), Qdrant, Cohere Rerank, NetworkX, D3.js, Docker, pytest, GitHub Actions",
-      fr: "Douze agents LLM (9 familles de modèles, 7 fournisseurs via LiteLLM) aux personas géopolitiques débattent par tours et votent, sous un contrat JSON strict validé par Pydantic. Un RAG à 3 couches (embedding, Qdrant, rerank Cohere) sur un corpus figé ancre l'une des configurations. Convergence, entropie, polarisation, taux de revirement, influence (PageRank) et communautés (Louvain) sont diffusés en direct par WebSocket vers un dashboard D3. Première campagne à 12 agents (2 débats par configuration, résultat indicatif) : avec un seul modèle les agents convergent ; avec des modèles différents, puis le RAG, le groupe se polarise.\n\n**Technologies utilisées :** Python, LiteLLM, Pydantic, FastAPI (REST + WebSocket), PostgreSQL (SQLAlchemy async), Qdrant, Cohere Rerank, NetworkX, D3.js, Docker, pytest, GitHub Actions",
-    },
-    privateRepo: true,
-  },
-  {
+    // One card for two repositories: 12 Angry Agents is the first version (decision of 2026-12-11).
     id: "hemicycle-12",
     imgPath: hemicycleImg,
     category: "agentic",
@@ -80,10 +72,15 @@ export const projects = [
       fr: "Hémicycle 12 — Simulation multi-agents de délibération politique française",
     },
     description: {
-      en: "12 AI commissioners (parties, unions, employers, Constitutional Council, Court of Audit) served by 7 LLM providers debate and vote on the flagship bills of the French presidential race, each grounded by RAG on French institutional reports. A live D3 dashboard tracks convergence, Shannon entropy, bimodal polarisation and an influence graph (PageRank, Louvain). The same code base simulates citizens drawn from the INSEE census to test what LLMs really simulate of the French electorate (master's research thesis, in progress).\n\n**Tech stack:** Python, FastAPI, WebSocket, LiteLLM, RAG, PostgreSQL, NetworkX, D3.js, pytest, GitHub Actions",
-      fr: "12 commissaires IA (partis, syndicats, patronat, Conseil constitutionnel, Cour des comptes) servis par 7 fournisseurs de LLM débattent et votent sur les projets de loi phares de la présidentielle, chacun ancré par RAG dans des rapports institutionnels français. Un tableau de bord D3 en direct mesure convergence, entropie de Shannon, polarisation bimodale et graphe d'influence (PageRank, Louvain). La même base de code fait débattre des citoyens tirés du recensement INSEE pour mesurer ce que les LLM simulent vraiment de l'électorat français (mémoire de master recherche en cours).\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, LiteLLM, RAG, PostgreSQL, NetworkX, D3.js, pytest, GitHub Actions",
+      en: "12 AI commissioners (parties, unions, employers, Constitutional Council, Court of Audit) served by 7 LLM providers debate and vote on the flagship bills of the French presidential race, each grounded by RAG on French institutional reports. A live D3 dashboard tracks convergence, Shannon entropy, bimodal polarisation and an influence graph (PageRank, Louvain). The same code base simulates citizens drawn from the INSEE census to test what LLMs really simulate of the French electorate (master's research thesis, in progress).\n\n**First version, 12 Angry Agents:** twelve geopolitical personas on 9 model families debate under a Pydantic-validated JSON contract, with a 3-layer RAG (embedding, Qdrant, Cohere rerank). First sweep, indicative only (2 debates per setup): same-model agents converge; mixed models, then RAG, polarise the group.\n\n**Tech stack:** Python, FastAPI, WebSocket, LiteLLM, Pydantic, RAG, Qdrant, Cohere Rerank, PostgreSQL, NetworkX, D3.js, Docker, pytest, GitHub Actions",
+      fr: "12 commissaires IA (partis, syndicats, patronat, Conseil constitutionnel, Cour des comptes) servis par 7 fournisseurs de LLM débattent et votent sur les projets de loi phares de la présidentielle, chacun ancré par RAG dans des rapports institutionnels français. Un tableau de bord D3 en direct mesure convergence, entropie de Shannon, polarisation bimodale et graphe d'influence (PageRank, Louvain). La même base de code fait débattre des citoyens tirés du recensement INSEE pour mesurer ce que les LLM simulent vraiment de l'électorat français (mémoire de master recherche en cours).\n\n**Première version, 12 Angry Agents :** douze personas géopolitiques sur 9 familles de modèles débattent sous un contrat JSON validé par Pydantic, avec un RAG à 3 couches (embedding, Qdrant, rerank Cohere). Première campagne, résultat indicatif (2 débats par configuration) : avec un seul modèle les agents convergent ; avec des modèles différents, puis le RAG, le groupe se polarise.\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, LiteLLM, Pydantic, RAG, Qdrant, Cohere Rerank, PostgreSQL, NetworkX, D3.js, Docker, pytest, GitHub Actions",
     },
-    privateRepo: true,
+    // When a repository goes public, replace its `privateRepo: true` with its ghLink:
+    // https://github.com/yanimohellebi26/hemicycle-12, https://github.com/yanimohellebi26/12_angry_man_geopol
+    repos: [
+      { label: "Hémicycle 12", privateRepo: true },
+      { label: "12 Angry Agents (v1)", privateRepo: true },
+    ],
   },
   {
     id: "rag",

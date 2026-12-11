@@ -1,4 +1,4 @@
-import { projects, CATEGORIES } from "./projects";
+import { projects, CATEGORIES, publicRepoLinks } from "./projects";
 
 const categoryIds = CATEGORIES.map((c) => c.id);
 
@@ -28,13 +28,28 @@ test.each(projects.map((p) => [p.id, p]))("%s has consistent links", (_, p) => {
   // A private repository answers 404 to visitors: it must not also get a GitHub link.
   expect(Boolean(p.ghLink && p.privateRepo)).toBe(false);
   // Collaboration links open issues, which only exist on public repositories.
-  expect(Boolean(p.collabLink && !p.ghLink)).toBe(false);
-  const urls = [p.ghLink, p.demoLink, p.collabLink].filter(Boolean);
+  expect(Boolean(p.collabLink && publicRepoLinks(p).length === 0)).toBe(false);
+  const urls = [...publicRepoLinks(p), p.demoLink, p.collabLink].filter(Boolean);
   expect(urls.filter((url) => !url.startsWith("https://"))).toEqual([]);
 });
 
-test.each(projects.filter((p) => p.ghLink).map((p) => [p.id, p.ghLink]))(
-  "%s links to a repository of the profile",
+test.each(projects.filter((p) => p.repos).map((p) => [p.id, p]))(
+  "%s lists its repositories in one place, each labelled and either public or private",
+  (_, p) => {
+    // A card has either one repository (ghLink / privateRepo) or a list of them (repos).
+    expect(p.ghLink).toBeUndefined();
+    expect(p.privateRepo).toBeUndefined();
+    expect(p.repos.length).toBeGreaterThan(1);
+    for (const repo of p.repos) {
+      const labels = typeof repo.label === "string" ? [repo.label] : [repo.label.en, repo.label.fr];
+      for (const label of labels) expect(label).toEqual(expect.any(String));
+      expect(Boolean(repo.ghLink) !== Boolean(repo.privateRepo)).toBe(true);
+    }
+  },
+);
+
+test.each(projects.flatMap((p) => publicRepoLinks(p).map((url) => [p.id, url])))(
+  "%s links to a repository of the profile (%s)",
   (_, ghLink) => {
     expect(ghLink).toMatch(/^https:\/\/github\.com\/yanimohellebi26\/[\w.-]+$/);
   },
