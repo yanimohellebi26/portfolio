@@ -45,7 +45,7 @@
 
 | Projet | Tagline | Stack principal | Statut |
 |---|---|---|---|
-| **12 Angry Agents (Géopol)** | 12 LLM agents débattent de géopolitique avec RAG temps réel | Python, FastAPI, LangGraph, Qdrant, Next.js | En cours |
+| **12 Angry Agents (Géopol)** | 12 agents LLM (7 fournisseurs) débattent de géopolitique, RAG sur corpus figé, dashboard D3 | Python, LiteLLM, Pydantic, FastAPI, Qdrant, D3.js | En cours |
 | **12 Angry Men (Repro)** | Reproduction computationnelle des dynamiques du film | Python, LiteLLM, AsyncIO, SciPy | En cours |
 | **CineAgent** | Fins alternatives de films via multi-agent LangGraph | Python, FastAPI, LangGraph, Next.js, SSE | En cours |
 | **Hémicycle 12** | 12 commissaires IA (7 fournisseurs de LLM) débattent et votent sur des projets de loi, tableau de bord D3 | Python, FastAPI, LiteLLM, RAG, PostgreSQL, NetworkX, D3.js | En cours (mémoire) |
@@ -153,9 +153,9 @@
 ---
 
 ### 1. 12 Angry Agents — Geopolitical Debate Simulation
-- **Tagline**: 12 LLM agents débattent de géopolitique, grounded par 60+ sources media via RAG
-- **Stack**: Python, FastAPI, LangGraph, LiteLLM, Qdrant, PostgreSQL, Redis, Celery, Next.js, D3.js, Docker
-- **Points forts**: 12 agents hétérogènes (GPT, Claude, Gemini, Grok, DeepSeek, Llama, Qwen) · Scraping 60+ sources multilingues · RAG 3 couches · Métriques convergence (Shannon entropy, Granger causality, DTW) · 120 runs expérimentaux
+- **Tagline**: 12 agents LLM débattent de géopolitique par tours, sous contrat JSON validé par Pydantic, ancrés par RAG sur un corpus figé de 6 documents
+- **Stack**: Python, LiteLLM, Pydantic, FastAPI (REST + WebSocket), PostgreSQL (SQLAlchemy async), Qdrant, Cohere Rerank, NetworkX, D3.js, Docker, pytest
+- **Points forts**: 12 agents, 9 familles de modèles, 7 fournisseurs · RAG 3 couches (embedding, Qdrant, rerank Cohere) · Métriques (convergence, entropie, polarisation, taux de revirement, PageRank, Louvain) diffusées en direct · Première campagne à 12 agents (2 débats par configuration, indicative) · Scraping de corpus médiatique prévu mais pas commencé
 - **Catégorie**: `AI/ML` · `Research` · `Multi-Agent`
 - **Complexité**: ⭐⭐⭐⭐⭐
 - **Statut**: En cours

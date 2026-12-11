@@ -33,7 +33,7 @@ import rawviewImg from "../Assets/Projects/rawview-gemini.webp";
 import ragImg from "../Assets/Projects/rag-master.webp";
 import segUrbanImg from "../Assets/Projects/reconnaissance-maison.webp";
 import ecommerceImg from "../Assets/Projects/ecommerce.webp";
-import angryGeoImg from "../Assets/Projects/angry-men-geopol.webp";
+import angryGeoImg from "../Assets/Projects/real/angry-geopol-abc.webp";
 import angryReproImg from "../Assets/Projects/angry-men-repro.webp";
 import cineAgentImg from "../Assets/Projects/cine-agent.webp";
 import legendesImg from "../Assets/Projects/legendes-amazighes.webp";
@@ -66,8 +66,8 @@ export const projects = [
       fr: "12 Angry Agents — Simulateur de Débat Géopolitique",
     },
     description: {
-      en: "Multi-agent geopolitical debate with 12 AI agents from 7 providers. Real-time media corpus scraping (60+ sources), 3-layer RAG pipeline, and a live dashboard tracking convergence, polarisation, entropy, and influence graphs.\n\n**Tech stack:** Python, FastAPI, React, Next.js, PostgreSQL, Redis, Qdrant, Scrapy, Playwright, LiteLLM, D3.js",
-      fr: "Débat géopolitique multi-agents avec 12 IA de 7 fournisseurs. Scraping de corpus médiatique en temps réel (60+ sources), pipeline RAG à 3 couches, et dashboard live mesurant convergence, polarisation, entropie et graphes d'influence.\n\n**Technologies utilisées :** Python, FastAPI, React, Next.js, PostgreSQL, Redis, Qdrant, Scrapy, Playwright, LiteLLM, D3.js",
+      en: "Twelve LLM agents (9 model families, 7 providers via LiteLLM) with geopolitical personas debate in rounds and vote, under a strict Pydantic-validated JSON contract. A 3-layer RAG pipeline (embedding, Qdrant, Cohere rerank) over a frozen corpus grounds one configuration. Convergence, entropy, polarization, flip rate, PageRank influence and Louvain communities stream live over WebSocket to a D3 dashboard. First 12-agent sweep (2 debates per configuration, indicative only): same-model agents converge, mixed models and then RAG make the group more polarized.\n\n**Tech stack:** Python, LiteLLM, Pydantic, FastAPI (REST + WebSocket), PostgreSQL (async SQLAlchemy), Qdrant, Cohere Rerank, NetworkX, D3.js, Docker, pytest, GitHub Actions",
+      fr: "Douze agents LLM (9 familles de modèles, 7 fournisseurs via LiteLLM) aux personas géopolitiques débattent par tours et votent, sous un contrat JSON strict validé par Pydantic. Un RAG à 3 couches (embedding, Qdrant, rerank Cohere) sur un corpus figé ancre l'une des configurations. Convergence, entropie, polarisation, taux de revirement, influence (PageRank) et communautés (Louvain) sont diffusés en direct par WebSocket vers un dashboard D3. Première campagne à 12 agents (2 débats par configuration, résultat indicatif) : avec un seul modèle les agents convergent ; avec des modèles différents, puis le RAG, le groupe se polarise.\n\n**Technologies utilisées :** Python, LiteLLM, Pydantic, FastAPI (REST + WebSocket), PostgreSQL (SQLAlchemy async), Qdrant, Cohere Rerank, NetworkX, D3.js, Docker, pytest, GitHub Actions",
     },
     privateRepo: true,
   },
