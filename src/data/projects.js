@@ -15,6 +15,9 @@ import lyonImg from "../Assets/Projects/real/lyonbynight-demo.webp";
 import moviecardImg from "../Assets/Projects/real/moviecard-demo.webp";
 import pontifexImg from "../Assets/Projects/real/pontifex-demo.webp";
 import shieldImg from "../Assets/Projects/real/shield-table.webp";
+import hemicycleImg from "../Assets/Projects/real/hemicycle-12.webp";
+import ragM1Img from "../Assets/Projects/real/rag-m1-architecture.webp";
+import xaiGraphImg from "../Assets/Projects/real/xai-graph-explication.webp";
 import recoImg from "../Assets/Projects/real/reco-maison-preds.webp";
 import cubeImg from "../Assets/Projects/real/seg-cube-3d.webp";
 import bucketImg from "../Assets/Projects/real/bucket-sort-perf.webp";
@@ -68,6 +71,21 @@ export const projects = [
     privateRepo: true,
   },
   {
+    id: "hemicycle-12",
+    imgPath: hemicycleImg,
+    category: "agentic",
+    featured: true,
+    title: {
+      en: "Hémicycle 12 — Multi-Agent Simulation of French Political Deliberation",
+      fr: "Hémicycle 12 — Simulation multi-agents de délibération politique française",
+    },
+    description: {
+      en: "12 AI commissioners (parties, unions, employers, Constitutional Council, Court of Audit) served by 7 LLM providers debate and vote on the flagship bills of the French presidential race, each grounded by RAG on French institutional reports. A live D3 dashboard tracks convergence, Shannon entropy, bimodal polarisation and an influence graph (PageRank, Louvain). The same code base simulates citizens drawn from the INSEE census to test what LLMs really simulate of the French electorate (master's research thesis, in progress).\n\n**Tech stack:** Python, FastAPI, WebSocket, LiteLLM, RAG, PostgreSQL, NetworkX, D3.js, pytest, GitHub Actions",
+      fr: "12 commissaires IA (partis, syndicats, patronat, Conseil constitutionnel, Cour des comptes) servis par 7 fournisseurs de LLM débattent et votent sur les projets de loi phares de la présidentielle, chacun ancré par RAG dans des rapports institutionnels français. Un tableau de bord D3 en direct mesure convergence, entropie de Shannon, polarisation bimodale et graphe d'influence (PageRank, Louvain). La même base de code fait débattre des citoyens tirés du recensement INSEE pour mesurer ce que les LLM simulent vraiment de l'électorat français (mémoire de master recherche en cours).\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, LiteLLM, RAG, PostgreSQL, NetworkX, D3.js, pytest, GitHub Actions",
+    },
+    privateRepo: true,
+  },
+  {
     id: "rag",
     imgPath: ragImg,
     category: "agentic",
@@ -81,6 +99,21 @@ export const projects = [
       fr: "Chatbot RAG full-stack pour les étudiants de Master 1 Informatique à l'Université de Bourgogne. Recherche hybride BM25 + sémantique, interface conversationnelle avec traçabilité des sources, génération de quiz, flashcards et intégration MCP via GitHub Copilot Extensions SDK.\n\n**Technologies utilisées :** Python, Flask, React/Vite, ChromaDB, OpenAI gpt-4o-mini, GitHub Copilot SDK, MCP",
     },
     ghLink: "https://github.com/yanimohellebi26/RAG-Master1",
+  },
+  {
+    id: "rag-m1",
+    imgPath: ragM1Img,
+    imgFit: "figure",
+    category: "agentic",
+    title: {
+      en: "RAG-M1 — Multi-Agent Course Assistant",
+      fr: "RAG-M1 — Assistant de cours multi-agents",
+    },
+    description: {
+      en: "Multi-agent RAG system for revising Master 1 Computer Science courses. An LLM orchestrator routes each question (JSON decision: primary agent, supporting agents, subject and document-type filters) to six specialised agents — course Q&A, revision notes, exercises, flashcards and quizzes, Angular/TypeScript, research — then merges their answers. Retrieval: BAAI/bge-m3 embeddings in Qdrant (20 candidates), re-ranked by the bge-reranker-v2-m3 cross-encoder down to 5 excerpts cited as sources. Typer/Rich CLI, FastAPI API, Qdrant under Docker Compose, pytest and GitHub Actions CI.\n\n**Tech stack:** Python, GitHub Copilot SDK, sentence-transformers (BGE-M3, BGE reranker), Qdrant, FastAPI, Typer, Rich, PyMuPDF, Docker Compose, pytest, GitHub Actions",
+      fr: "Système RAG multi-agents pour réviser les cours de Master 1 Informatique. Un orchestrateur LLM route chaque question (décision JSON : agent principal, agents de support, filtres matière et type de document) vers six agents spécialisés — questions de cours, fiches de révision, exercices, flashcards et quiz, Angular/TypeScript, recherche documentaire — puis fusionne leurs réponses. Retrieval : embeddings BAAI/bge-m3 dans Qdrant (20 candidats), re-classés par le cross-encoder bge-reranker-v2-m3 pour garder 5 extraits cités en sources. CLI Typer/Rich, API FastAPI, Qdrant sous Docker Compose, tests pytest et CI GitHub Actions.\n\n**Technologies utilisées :** Python, GitHub Copilot SDK, sentence-transformers (BGE-M3, reranker BGE), Qdrant, FastAPI, Typer, Rich, PyMuPDF, Docker Compose, pytest, GitHub Actions",
+    },
+    privateRepo: true,
   },
   {
     id: "hackathon",
@@ -156,6 +189,26 @@ export const projects = [
     },
     demoLink: "https://recommendation-livre.vercel.app/",
     privateRepo: true,
+  },
+  /* ── Graphs & explainability ───────────────────── */
+  {
+    id: "xai-graph",
+    imgPath: xaiGraphImg,
+    imgFit: "figure",
+    category: "ml",
+    featured: true,
+    title: {
+      en: "XAI on Graphs — Explaining Link Predictions with Neo4j",
+      fr: "XAI sur graphe — expliquer une prédiction avec Neo4j",
+    },
+    description: {
+      en: "Can a prediction be explained from the graph itself? Research project (Université Paris Dauphine – PSL) on a Neo4j Property Graph (MovieLens + TMDB): a transparent path-scoring model in Cypher and a FastRP black box, seven explanation strategies (paths, neighbours, meta-paths, occlusion, counterfactual…) scored on necessity, sufficiency, stability, size and cost. Main finding: explanation quality is driven by path redundancy; a hybrid rule (the graph picks the level of detail, the model verifies it in Neo4j) gives a necessary, sufficient and readable explanation for every MovieLens test prediction (decision criterion). Report, Colab notebook, CI.\n\n**Tech stack:** Neo4j 5.26, Graph Data Science, Cypher, Python, NumPy, pandas, scikit-learn, pytest, Docker Compose, Google Colab, GitHub Actions",
+      fr: "Peut-on expliquer une prédiction à partir du graphe ? Projet de recherche (Université Paris Dauphine – PSL) sur un Property Graph Neo4j (MovieLens + TMDB) : un modèle transparent par score de chemins en Cypher et une boîte noire FastRP, sept stratégies d'explication (chemins, voisins, méta-chemins, occlusion, contrefactuel…) mesurées par nécessité, suffisance, stabilité, taille et coût. Résultat principal : la qualité d'une explication dépend d'abord de la redondance des chemins ; une règle hybride (la structure choisit le niveau de détail, le modèle vérifie dans Neo4j) donne une explication nécessaire, suffisante et lisible pour toutes les prédictions de test de MovieLens (critère décisionnel). Rapport, notebook Colab, CI.\n\n**Technologies utilisées :** Neo4j 5.26, Graph Data Science, Cypher, Python, NumPy, pandas, scikit-learn, pytest, Docker Compose, Google Colab, GitHub Actions",
+    },
+    ghLink: "https://github.com/yanimohellebi26/xai-graph-neo4j",
+    collabLink: "https://github.com/yanimohellebi26/xai-graph-neo4j/issues/new",
+    // demoLink "https://yanimohellebi26.github.io/xai-graph-neo4j/" once GitHub
+    // Pages is enabled and the URL answers (task P1 of IA/xai-graph-neo4j).
   },
   /* ── 3D vision & computer vision ───────────────── */
   {
@@ -473,8 +526,8 @@ export const projects = [
       fr: "SHIELD — Jeu de cartes et de bluff en ligne",
     },
     description: {
-      en: "Web adaptation of a house card game for 2 to 8 players, against the computer or online. A deterministic rules engine in pure TypeScript runs in the browser and on an authoritative Colyseus server that sends each player only what they may see, so hidden cards never leave the server. Online tables with 5-letter codes, bots for empty seats and absent players, 3D table in React Three Fiber with a phone layout, French and English. Every game with a human player is recorded and checked by replay, as a dataset for later reinforcement learning. Vitest tests, Playwright end-to-end tests.\n\n**Tech stack:** TypeScript, React, Vite, React Three Fiber (Three.js), Zustand, GSAP, Colyseus, Node.js, Express, Vitest, fast-check, Playwright, Vercel, Render",
-      fr: "Adaptation web d'un jeu de cartes maison, de 2 à 8 joueurs, contre l'ordinateur ou en ligne. Un moteur de règles déterministe en TypeScript pur tourne dans le navigateur et sur un serveur Colyseus qui fait autorité et n'envoie à chaque joueur que ce qu'il a le droit de voir : les cartes cachées ne quittent jamais le serveur. Tables en ligne avec code à 5 lettres, bots sur les places libres et à la place des absents, table 3D en React Three Fiber avec disposition pour téléphone, français et anglais. Chaque partie avec un humain est enregistrée et vérifiée par rejeu, comme jeu de données pour de l'apprentissage par renforcement. Tests Vitest, tests de bout en bout Playwright.\n\n**Technologies utilisées :** TypeScript, React, Vite, React Three Fiber (Three.js), Zustand, GSAP, Colyseus, Node.js, Express, Vitest, fast-check, Playwright, Vercel, Render",
+      en: "Web adaptation of a house card game for 2 to 8 players, against the computer or online. A deterministic TypeScript rules engine runs in the browser and on an authoritative Colyseus server: each player only receives what they may see. Online tables with 5-letter codes, bots for empty seats and absent players, 3D table in React Three Fiber, phone layout, FR/EN. Every game with a human player is recorded and checked by replay, as a dataset for later reinforcement learning. Vitest and Playwright tests.\n\n**Tech stack:** TypeScript, React, Vite, React Three Fiber (Three.js), Zustand, GSAP, Colyseus, Node.js, Express, Vitest, fast-check, Playwright, Vercel, Render",
+      fr: "Adaptation web d'un jeu de cartes maison, de 2 à 8 joueurs, contre l'ordinateur ou en ligne. Un moteur de règles déterministe en TypeScript tourne dans le navigateur et sur un serveur Colyseus qui fait autorité : chaque joueur ne reçoit que ce qu'il a le droit de voir. Tables en ligne avec code à 5 lettres, bots sur les places libres et à la place des absents, table 3D en React Three Fiber, version téléphone, FR/EN. Chaque partie avec un humain est enregistrée et vérifiée par rejeu, comme jeu de données pour de l'apprentissage par renforcement. Tests Vitest et Playwright.\n\n**Technologies utilisées :** TypeScript, React, Vite, React Three Fiber (Three.js), Zustand, GSAP, Colyseus, Node.js, Express, Vitest, fast-check, Playwright, Vercel, Render",
     },
     ghLink: "https://github.com/yanimohellebi26/shield",
     demoLink: "https://shield-game-five.vercel.app",

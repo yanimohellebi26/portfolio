@@ -48,7 +48,9 @@
 | **12 Angry Agents (Géopol)** | 12 LLM agents débattent de géopolitique avec RAG temps réel | Python, FastAPI, LangGraph, Qdrant, Next.js | En cours |
 | **12 Angry Men (Repro)** | Reproduction computationnelle des dynamiques du film | Python, LiteLLM, AsyncIO, SciPy | En cours |
 | **CineAgent** | Fins alternatives de films via multi-agent LangGraph | Python, FastAPI, LangGraph, Next.js, SSE | En cours |
-| **RAG-M1** | Multi-agent RAG sur 139 fichiers de cours M1 | Python, LlamaIndex, Qdrant, BGE-M3, FastAPI | En cours |
+| **Hémicycle 12** | 12 commissaires IA (7 fournisseurs de LLM) débattent et votent sur des projets de loi, tableau de bord D3 | Python, FastAPI, LiteLLM, RAG, PostgreSQL, NetworkX, D3.js | En cours (mémoire) |
+| **XAI sur graphe (xai-graph-neo4j)** | Expliquer une prédiction de lien sur un Property Graph Neo4j (MovieLens) | Neo4j, GDS, Cypher, Python, scikit-learn | Complet |
+| **RAG-M1** | RAG multi-agents (orchestrateur LLM, 6 agents) sur les cours de M1, 10 matières | Python, Qdrant, BGE-M3, bge-reranker-v2-m3, FastAPI | En cours |
 | **RAG Master 1** | Assistant IA avec recherche hybride + outils Copilot | Python, Flask, React, ChromaDB, LangChain, MCP | En cours |
 | **Hackathon Mistral** | RPG narratif amazigh avec Mistral AI comme Game Master | Python, Mistral AI, MCP, FAISS, QLoRA | En cours |
 | **NeutraView** | Reviews culturelles objectives via BERT + GPT | Python, FastAPI, React, BERT, OpenAI, Docker | En cours |
