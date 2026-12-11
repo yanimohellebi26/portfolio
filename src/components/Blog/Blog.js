@@ -178,11 +178,11 @@ The hardest problem was not the LLM integration. It was **calibrating signal-to-
 
 I also learned that **shipping a tool to production is a fundamentally different skill from building a prototype**. Prototypes work in demos. Production tools must handle edge cases, fail gracefully, scale to thousands of MRs, and earn the trust of engineers who are initially skeptical.
 
-**The broader picture \u2014 RAG-M1 and MCP:**
+**The broader picture \u2014 my course assistant and MCP:**
 
-This experience directly fed my personal project **RAG-M1**. The insight: if MCP can connect an AI to GitLab\u2019s API for code review, it can connect an AI to *anything* \u2014 YouTube for lecture explanations, ArXiv for papers, Google Drive for notes, Gmail for summaries.
+This experience directly fed my personal project, the **M1 course assistant**. The insight: if MCP can connect an AI to GitLab\u2019s API for code review, it can connect an AI to *anything* \u2014 YouTube for lecture explanations, ArXiv for papers, Google Drive for notes, Gmail for summaries.
 
-RAG-M1 started as a revision chatbot and evolved into a **centralised AI workspace** for my entire student life. The same architectural pattern (specialised agents + orchestrator + tool integration via MCP) that works at enterprise scale at Siemens also works for a single student managing ten courses, thirty deadlines, and hundreds of documents.
+It started as a revision chatbot: its first version (RAG-Master1) comes with a registry of MCP servers for those sources, and its second version (RAG-M1) splits the work between specialised agents under an orchestrator. The same architectural pattern (specialised agents + orchestrator + tool integration via MCP) that works at enterprise scale at Siemens also works for a single student managing ten courses, thirty deadlines, and hundreds of documents.
 
 **My conviction:**
 
@@ -222,11 +222,11 @@ Le probl\u00e8me le plus dur n\u2019\u00e9tait pas l\u2019int\u00e9gration LLM. 
 
 J\u2019ai aussi appris que **livrer un outil en production est une comp\u00e9tence fondamentalement diff\u00e9rente de construire un prototype**. Les prototypes fonctionnent en d\u00e9mo. Les outils de production doivent g\u00e9rer les cas limites, \u00e9chouer gracieusement, passer \u00e0 l\u2019\u00e9chelle sur des milliers de MR, et gagner la confiance d\u2019ing\u00e9nieurs initialement sceptiques.
 
-**La vision plus large \u2014 RAG-M1 et MCP :**
+**La vision plus large \u2014 mon assistant de cours et MCP :**
 
-Cette exp\u00e9rience a directement nourri mon projet personnel **RAG-M1**. L\u2019intuition : si MCP peut connecter une IA \u00e0 l\u2019API GitLab pour la revue de code, il peut connecter une IA \u00e0 *n\u2019importe quoi* \u2014 YouTube pour des explications de cours, ArXiv pour des papers, Google Drive pour des notes, Gmail pour des r\u00e9sum\u00e9s.
+Cette exp\u00e9rience a directement nourri mon projet personnel, l\u2019**assistant de cours M1**. L\u2019intuition : si MCP peut connecter une IA \u00e0 l\u2019API GitLab pour la revue de code, il peut connecter une IA \u00e0 *n\u2019importe quoi* \u2014 YouTube pour des explications de cours, ArXiv pour des papers, Google Drive pour des notes, Gmail pour des r\u00e9sum\u00e9s.
 
-RAG-M1 a commenc\u00e9 comme un chatbot de r\u00e9vision et a \u00e9volu\u00e9 en un **espace de travail IA centralis\u00e9** pour toute ma vie \u00e9tudiante. Le m\u00eame pattern architectural (agents sp\u00e9cialis\u00e9s + orchestrateur + int\u00e9gration d\u2019outils via MCP) qui fonctionne \u00e0 l\u2019\u00e9chelle enterprise chez Siemens fonctionne aussi pour un seul \u00e9tudiant g\u00e9rant dix mati\u00e8res, trente deadlines et des centaines de documents.
+Il a commenc\u00e9 comme un chatbot de r\u00e9vision : sa premi\u00e8re version (RAG-Master1) embarque un registre de serveurs MCP pour ces sources, et sa seconde version (RAG-M1) r\u00e9partit le travail entre des agents sp\u00e9cialis\u00e9s sous un orchestrateur. Le m\u00eame pattern architectural (agents sp\u00e9cialis\u00e9s + orchestrateur + int\u00e9gration d\u2019outils via MCP) qui fonctionne \u00e0 l\u2019\u00e9chelle enterprise chez Siemens fonctionne aussi pour un seul \u00e9tudiant g\u00e9rant dix mati\u00e8res, trente deadlines et des centaines de documents.
 
 **Ma conviction :**
 
