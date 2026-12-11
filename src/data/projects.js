@@ -26,7 +26,7 @@ import graphImg from "../Assets/Projects/real/graph-dsatur.webp";
 import mindImg from "../Assets/Projects/mind.webp";
 import drollImg from "../Assets/Projects/droll.webp";
 import cheatImg from "../Assets/Projects/cheat-gemini.webp";
-import neutraviewImg from "../Assets/Projects/neutraview-gemini.webp";
+import neutraviewImg from "../Assets/Projects/real/neutraview-demo.webp";
 import subsenseImg from "../Assets/Projects/subsense.webp";
 import nutrimindImg from "../Assets/Projects/nutrimand.webp";
 import rawviewImg from "../Assets/Projects/rawview-gemini.webp";
@@ -293,12 +293,12 @@ export const projects = [
     imgPath: neutraviewImg,
     category: "ml",
     title: {
-      en: "NeutraView — Neutral Cultural Reviews",
-      fr: "NeutraView — Analyse Neutre d'Avis Culturels",
+      en: "NeutraView — Neutral Film Review Analysis",
+      fr: "NeutraView — Analyse neutre des avis de films",
     },
     description: {
-      en: "Neutral review aggregation platform for films and cultural works. BERT/TextBlob sentiment analysis, T5/BART spoiler-free summaries, and a conversational \"Find your story\" recommendation feature. All via OpenAI GPT-4o.\n\n**Tech stack:** FastAPI, React, OpenAI GPT-4o, BERT, TextBlob, T5/BART, MongoDB, Docker",
-      fr: "Plateforme d'agrégation d'avis neutres pour films et œuvres culturelles. Analyse de sentiment BERT/TextBlob, résumés sans spoiler via T5/BART, et fonctionnalité conversationnelle \"Trouve ton histoire\". Propulsé par OpenAI GPT-4o.\n\n**Technologies utilisées :** FastAPI, React, OpenAI GPT-4o, BERT, TextBlob, T5/BART, MongoDB, Docker",
+      en: "For a film, NeutraView shows how reviews split (positive, neutral, negative, derived from ratings), extracts the points several reviewers share and the recurring keywords, presents the story without spoilers and suggests works from a one-line wish. The LLM (OpenAI) is optional: without a key, the app runs in demo mode on three films with clearly labelled fictional reviews, and also builds as a fully static demo that replays real backend responses. IMDb and SensCritique scrapers are tested on frozen HTML, but both sites currently block them. pytest and JS/Python parity tests, GitHub Actions CI with a Docker Compose smoke test.\n\n**Tech stack:** Python, FastAPI, Pydantic, OpenAI API, BeautifulSoup, React, Vite, MUI, Docker Compose, nginx, pytest, GitHub Actions",
+      fr: "Pour un film, NeutraView montre la répartition des avis (positif, neutre, négatif, déduite des notes), extrait les points que plusieurs avis partagent et les mots-clés récurrents, présente l'histoire sans spoiler et propose des œuvres à partir d'une envie décrite en une phrase. Le LLM (OpenAI) est optionnel : sans clé, l'application tourne en mode démo sur trois films aux avis fictifs signalés comme tels, et se construit aussi en démo 100 % statique qui rejoue des réponses réelles du backend. Les scrapers IMDb et SensCritique sont testés sur du HTML figé, mais les deux sites les bloquent aujourd'hui. Tests pytest et de parité JS/Python, CI GitHub Actions avec test de fumée Docker Compose.\n\n**Technologies utilisées :** Python, FastAPI, Pydantic, OpenAI API, BeautifulSoup, React, Vite, MUI, Docker Compose, nginx, pytest, GitHub Actions",
     },
     privateRepo: true,
   },

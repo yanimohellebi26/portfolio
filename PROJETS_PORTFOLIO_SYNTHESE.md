@@ -53,7 +53,7 @@
 | **RAG-M1** | RAG multi-agents (orchestrateur LLM, 6 agents) sur les cours de M1, 10 matières | Python, Qdrant, BGE-M3, bge-reranker-v2-m3, FastAPI | En cours |
 | **RAG Master 1** | Assistant IA avec recherche hybride + outils Copilot | Python, Flask, React, ChromaDB, LangChain, MCP | En cours |
 | **Hackathon Mistral** | RPG narratif amazigh avec Mistral AI comme Game Master | Python, Mistral AI, MCP, FAISS, QLoRA | En cours |
-| **NeutraView** | Reviews culturelles objectives via BERT + GPT | Python, FastAPI, React, BERT, OpenAI, Docker | En cours |
+| **NeutraView** | Répartition des avis de films, points partagés, histoire sans spoiler ; LLM optionnel | Python, FastAPI, React, OpenAI (optionnel), Docker | En cours |
 | **RAWVIEW (review)** | Plateforme de reviews anti-biais avec NLP | SvelteKit, FastAPI, PostgreSQL, HuggingFace | En cours |
 | **Détection de triche** | Détection de triche par vision/audio pendant les examens | Python, FastAPI, OpenCV, React, Docker | En cours |
 | **Détecteur de spam** | Classifieur spam TF-IDF + bot Telegram temps réel | Python, scikit-learn, Telegram Bot API | Complet |
@@ -428,13 +428,13 @@
 ---
 
 ### 26. NeutraView — Objective Cultural Reviews
-- **Tagline**: Plateforme de reviews culturelles neutres via BERT + résumés GPT anti-spoiler
-- **Stack**: Python, FastAPI, React, Vite, MUI, BERT (HuggingFace), TextBlob, OpenAI API, Docker Compose, nginx
-- **Points forts**: Sentiment BERT/TextBlob sur reviews agrégées · Résumés neutres anti-spoiler GPT · Chatbot "Find Your Story" · Profiling reviewers (archétypes) · Déploiement Dockerisé
+- **Tagline**: Ce que disent les avis d'un film, sans le bruit : répartition des sentiments, points partagés, histoire sans spoiler
+- **Stack**: Python, FastAPI, Pydantic, OpenAI API (optionnelle, gpt-4o-mini), BeautifulSoup, React, Vite, MUI, Docker Compose, nginx, pytest
+- **Points forts**: Sentiment déduit des notes (pas de BERT ni de TextBlob) · Résumé neutre extractif, sans LLM · Présentation sans spoiler via OpenAI · Mode démo sans clé et démo statique · Scrapers IMDb et SensCritique testés sur HTML figé (bloqués par les sites) · CI avec test de fumée Docker Compose
 - **Catégorie**: `AI/ML` · `NLP` · `Full-Stack`
 - **Complexité**: ⭐⭐⭐⭐⭐
 - **Statut**: En cours
-- **GitHub**: https://github.com/yanimohellebi26/NeutraView
+- **GitHub**: dépôt privé (https://github.com/yanimohellebi26/NeutraView répond 404 aux visiteurs)
 
 ---
 
