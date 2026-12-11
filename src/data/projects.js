@@ -14,6 +14,7 @@ import bookbotImg from "../Assets/Projects/real/bookbot-demo.webp";
 import lyonImg from "../Assets/Projects/real/lyonbynight-demo.webp";
 import moviecardImg from "../Assets/Projects/real/moviecard-demo.webp";
 import pontifexImg from "../Assets/Projects/real/pontifex-demo.webp";
+import shieldImg from "../Assets/Projects/real/shield-table.webp";
 import recoImg from "../Assets/Projects/real/reco-maison-preds.webp";
 import cubeImg from "../Assets/Projects/real/seg-cube-3d.webp";
 import bucketImg from "../Assets/Projects/real/bucket-sort-perf.webp";
@@ -463,6 +464,22 @@ export const projects = [
     ghLink: "https://github.com/yanimohellebi26/poisson-OPENGL",
   },
   /* ── Games & creative ──────────────────────────── */
+  {
+    id: "shield",
+    imgPath: shieldImg,
+    category: "else",
+    title: {
+      en: "SHIELD — Online Card and Bluff Game",
+      fr: "SHIELD — Jeu de cartes et de bluff en ligne",
+    },
+    description: {
+      en: "Web adaptation of a house card game for 2 to 8 players, against the computer or online. A deterministic rules engine in pure TypeScript runs in the browser and on an authoritative Colyseus server that sends each player only what they may see, so hidden cards never leave the server. Online tables with 5-letter codes, bots for empty seats and absent players, 3D table in React Three Fiber with a phone layout, French and English. Every game with a human player is recorded and checked by replay, as a dataset for later reinforcement learning. Vitest tests, Playwright end-to-end tests.\n\n**Tech stack:** TypeScript, React, Vite, React Three Fiber (Three.js), Zustand, GSAP, Colyseus, Node.js, Express, Vitest, fast-check, Playwright, Vercel, Render",
+      fr: "Adaptation web d'un jeu de cartes maison, de 2 à 8 joueurs, contre l'ordinateur ou en ligne. Un moteur de règles déterministe en TypeScript pur tourne dans le navigateur et sur un serveur Colyseus qui fait autorité et n'envoie à chaque joueur que ce qu'il a le droit de voir : les cartes cachées ne quittent jamais le serveur. Tables en ligne avec code à 5 lettres, bots sur les places libres et à la place des absents, table 3D en React Three Fiber avec disposition pour téléphone, français et anglais. Chaque partie avec un humain est enregistrée et vérifiée par rejeu, comme jeu de données pour de l'apprentissage par renforcement. Tests Vitest, tests de bout en bout Playwright.\n\n**Technologies utilisées :** TypeScript, React, Vite, React Three Fiber (Three.js), Zustand, GSAP, Colyseus, Node.js, Express, Vitest, fast-check, Playwright, Vercel, Render",
+    },
+    ghLink: "https://github.com/yanimohellebi26/shield",
+    demoLink: "https://shield-game-five.vercel.app",
+    collabLink: "https://github.com/yanimohellebi26/shield/issues/new",
+  },
   {
     id: "legendes",
     imgPath: legendesImg,

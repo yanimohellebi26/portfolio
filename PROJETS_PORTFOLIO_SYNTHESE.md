@@ -78,6 +78,7 @@
 
 | Projet | Tagline | Stack principal | Statut |
 |---|---|---|---|
+| **SHIELD** | Jeu de cartes et de bluff 2 à 8 joueurs, contre l'ordinateur ou en ligne (serveur qui fait autorité) | TypeScript, React Three Fiber, Colyseus, Vitest, Playwright | Déployé |
 | **DROL-GAME** | Jeu plateforme Java avec moteur physique et multijoueur TCP | Java, Swing, TCP Sockets, 120 FPS | En cours |
 | **The Mind** | Jeu de cartes coopératif avec robot XGBoost | C, TCP, pthreads, Python, XGBoost | Complet |
 | **Légendes Amazighes** | Jeu Unity 3D mythologie amazighe | Unity, C#, ScriptableObjects | En cours |
