@@ -73,6 +73,7 @@
 | **MaxyPlace (e-commerce)** | E-commerce multi-rôle PHP sans framework | PHP, MySQL, PDO, jQuery, MVC custom | Complet |
 | **Paris Nightlife** | Découverte bars/clubs Paris avec carte et comparateur | React, TypeScript, Leaflet, shadcn/ui | Complet |
 | **Maria** | App nightlife Paris (Figma-to-code) | React, TypeScript, Leaflet, MUI, Radix | Complet |
+| **SÉRIE. (gym-static)** | Carnet de musculation mobile (PWA + Capacitor), reconnaissance de machine par Gemini, coach MediaPipe expérimental | JavaScript, Supabase (RLS), Capacitor, MediaPipe, Gemini, Playwright | Complet (démo en pause) |
 | **NUTRI-MIND (muscule_ia)** | Planificateur nutrition pour étudiants sportifs | React 19, CSS Modules, React Router | Complet |
 | **Portfolio (Yani)** | Portfolio avec chatbot IA et calendrier GitHub | React, Express, OpenAI, Vercel | Complet |
 

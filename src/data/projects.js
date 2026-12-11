@@ -18,6 +18,7 @@ import shieldImg from "../Assets/Projects/real/shield-table.webp";
 import hemicycleImg from "../Assets/Projects/real/hemicycle-12.webp";
 import ragM1Img from "../Assets/Projects/real/rag-m1-architecture.webp";
 import xaiGraphImg from "../Assets/Projects/real/xai-graph-explication.webp";
+import serieImg from "../Assets/Projects/real/serie-screens.webp";
 import recoImg from "../Assets/Projects/real/reco-maison-preds.webp";
 import cubeImg from "../Assets/Projects/real/seg-cube-3d.webp";
 import bucketImg from "../Assets/Projects/real/bucket-sort-perf.webp";
@@ -358,6 +359,22 @@ export const projects = [
     privateRepo: true,
   },
   /* ── Data & full-stack ─────────────────────────── */
+  {
+    id: "serie",
+    imgPath: serieImg,
+    category: "deployed",
+    title: {
+      en: "SÉRIE. — Mobile Workout Log",
+      fr: "SÉRIE. — Carnet de musculation mobile",
+    },
+    description: {
+      en: "Phone-first workout log, as a PWA and an Android/iOS app (Capacitor): routines, set logging next to the previous session, rest timer, records and progress charts over 646 exercises. Each notebook is one Supabase JSONB row behind row-level security, written with a revision number so two devices never silently overwrite each other. A serverless function asks Gemini for schema-constrained JSON to identify a gym machine from a photo. Experimental on-device movement coach (MediaPipe Pose), unreliable on real clips, as the README says. 59 unit tests, 57 Playwright scenarios with axe-core audits, CI.\n\n**Tech stack:** JavaScript, esbuild, Supabase (Auth, PostgreSQL, RLS), Capacitor, MediaPipe, Gemini API, Vercel, Playwright, axe-core, GitHub Actions",
+      fr: "Carnet de musculation pour téléphone, en PWA et en application Android/iOS (Capacitor) : routines, saisie des séries à côté de la séance précédente, minuteur de repos, records et courbes de progression sur 646 exercices. Chaque carnet est une ligne JSONB Supabase protégée par RLS, écrite avec un numéro de révision pour que deux appareils ne s'écrasent jamais en silence. Une fonction serverless demande à Gemini un JSON contraint par schéma pour reconnaître une machine sur photo. Coach mouvement expérimental (MediaPipe Pose, sur l'appareil), peu fiable sur de vraies vidéos, ce que le README indique. 59 tests unitaires, 57 parcours Playwright avec audits axe-core, CI.\n\n**Technologies utilisées :** JavaScript, esbuild, Supabase (Auth, PostgreSQL, RLS), Capacitor, MediaPipe, API Gemini, Vercel, Playwright, axe-core, GitHub Actions",
+    },
+    privateRepo: true,
+    // demoLink "https://gym-static-kohl.vercel.app/" left out: its Supabase
+    // project is paused, so visitors cannot log in (task P2 of gym-static).
+  },
   {
     id: "ais",
     category: "academic",
