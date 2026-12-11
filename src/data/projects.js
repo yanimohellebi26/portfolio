@@ -151,12 +151,12 @@ export const projects = [
     imgPath: lyonImg,
     category: "deployed",
     title: {
-      en: "LyonByNight — Interactive Nightlife PWA",
-      fr: "LyonByNight — PWA de Découverte Nocturne",
+      en: "Lyon Night Guide — Nightlife PWA with an AI Assistant",
+      fr: "Lyon Night Guide — PWA nocturne avec assistant IA",
     },
     description: {
-      en: "Interactive nightlife guide for Lyon with 183 geocoded venues on a clustered Mapbox map. Features an AI chatbot (RAG + GPT-4o), event calendar, 4-way venue comparator, and bilingual FR/EN support.\n\n**Tech stack:** Next.js 16, TypeScript, Tailwind CSS v4, shadcn/ui, Supabase, Mapbox GL JS, OpenAI GPT-4o, next-intl, Vitest",
-      fr: "Guide de la vie nocturne lyonnaise avec 183 lieux géocodés sur une carte Mapbox avec clustering. Chatbot IA (RAG + GPT-4o), calendrier d'événements, comparateur de 4 lieux simultanés et support bilingue FR/EN.\n\n**Technologies utilisées :** Next.js 16, TypeScript, Tailwind CSS v4, shadcn/ui, Supabase, Mapbox GL JS, OpenAI GPT-4o, next-intl, Vitest",
+      en: "Nightlife guide for Lyon: 791 geocoded bars and clubs on a clustered Mapbox map, filters (music, price, district, rating, open tonight), a venue comparator and an events calendar scraped every week by a GitHub Action. The AI assistant retrieves matching venues from the local data and streams an answer limited to them (Gemini 2.0 Flash, GPT-4o-mini fallback), with each venue rendered as a clickable card. Bilingual FR/EN, light/dark theme, PWA. 104 Vitest tests and Playwright end-to-end tests.\n\n**Tech stack:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Mapbox GL JS, Vercel AI SDK, Gemini, OpenAI, Supabase, next-intl, Vitest, Playwright",
+      fr: "Guide de la vie nocturne lyonnaise : 791 bars et clubs géocodés sur une carte Mapbox avec regroupement, filtres (musique, prix, arrondissement, note, ouvert ce soir), comparateur de lieux et agenda d'événements collecté chaque semaine par une GitHub Action. L'assistant IA retrouve les lieux correspondants dans les données locales et diffuse une réponse limitée à ces lieux (Gemini 2.0 Flash, repli GPT-4o-mini), chaque lieu s'affichant en fiche cliquable. Bilingue FR/EN, thème clair/sombre, PWA. 104 tests Vitest et tests Playwright de bout en bout.\n\n**Technologies utilisées :** Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Mapbox GL JS, Vercel AI SDK, Gemini, OpenAI, Supabase, next-intl, Vitest, Playwright",
     },
     ghLink: "https://github.com/yanimohellebi26/LyonByNight",
     demoLink: "https://lyon-inky.vercel.app/fr",
