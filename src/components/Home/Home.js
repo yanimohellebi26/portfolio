@@ -8,11 +8,9 @@ import Type from "./Type";
 import PointCloud from "./PointCloud";
 import GitHubActivity from "./GitHubActivity";
 import ProjectCard from "../Projects/ProjectCards";
-import { projects, CATEGORIES } from "../../data/projects";
+import { projects, CATEGORIES, FEATURED_IDS } from "../../data/projects";
 import { useLanguage } from "../../context/LanguageContext";
 import "../GlobalFuturistic.css";
-
-const FEATURED = ["hemicycle-12", "course-assistant-m1", "hackathon"];
 
 function SectionTitle({ lead, highlight, subtitle }) {
   return (
@@ -28,7 +26,7 @@ function SectionTitle({ lead, highlight, subtitle }) {
 function Home() {
   const { language } = useLanguage();
   const isFrench = language === "fr";
-  const featured = FEATURED.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
+  const featured = FEATURED_IDS.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
   const categoryLabel = (id) => {
     const c = CATEGORIES.find((cat) => cat.id === id);
     return c ? c[language] || c.en : undefined;
@@ -192,8 +190,8 @@ function Home() {
             highlight={isFrench ? "phares" : "projects"}
             subtitle={
               isFrench
-                ? "Systèmes multi-agents, RAG et créativité : trois projets dont je suis fier."
-                : "Multi-agent systems, RAG and creativity: three projects I’m proud of."
+                ? "Systèmes multi-agents, RAG, explicabilité sur graphe, données maritimes et carte de la nuit lyonnaise : la sélection du moment."
+                : "Multi-agent systems, RAG, graph explainability, maritime data and a map of Lyon by night: the current selection."
             }
           />
           <Link

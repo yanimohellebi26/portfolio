@@ -106,11 +106,15 @@ FR/EN `title` and `description`, and optional `imgPath`, `featured`, and links:
 - `demoLink`: live demo or video.
 
 `status: "concept"` marks a project whose code is not written yet: the card gets a
-"Concept" badge and cannot be featured. Cards are displayed in file order, grouped
-by theme (AI work first).
+"Concept" badge and cannot be featured (`status: "wip"`, "In progress", likewise).
+Cards are displayed in file order, grouped by theme (AI work first).
 
-`npm test` checks that ids are unique, texts exist in both languages and links are
-consistent.
+The featured selection is `FEATURED_IDS` in the same file: the home page shows those
+cards in that order, and each of them carries `featured: true` (star and "Favorites"
+filter on the projects page).
+
+`npm test` checks that ids are unique, texts exist in both languages, links are
+consistent and the featured selection matches the starred cards.
 
 ## Tests and CI
 

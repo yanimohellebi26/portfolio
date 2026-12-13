@@ -1,4 +1,4 @@
-import { projects, CATEGORIES, publicRepoLinks } from "./projects";
+import { projects, CATEGORIES, FEATURED_IDS, publicRepoLinks } from "./projects";
 
 const categoryIds = CATEGORIES.map((c) => c.id);
 
@@ -16,6 +16,12 @@ test.each(projects.map((p) => [p.id, p]))("%s has a bilingual title and descript
 
 test.each(projects.map((p) => [p.id, p]))("%s uses a known category", (_, p) => {
   expect(categoryIds).toContain(p.category);
+});
+
+test("the featured selection names existing cards, each starred, and no other card is starred", () => {
+  const starred = projects.filter((p) => p.featured).map((p) => p.id);
+  expect([...starred].sort()).toEqual([...FEATURED_IDS].sort());
+  expect(new Set(FEATURED_IDS).size).toBe(FEATURED_IDS.length);
 });
 
 test("concept (no code yet) and in-progress (no live demo yet) cards are never featured", () => {
