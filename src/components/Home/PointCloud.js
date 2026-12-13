@@ -1,15 +1,23 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useLanguage } from "../../context/LanguageContext";
+import { useT } from "../../i18n";
 import { isScrolling } from "../../utils/scrollIdle";
 
-/* Classes used in my LE2I internship data (synthetic Blender houses). */
+/*
+ * Classes used in my LE2I internship data (synthetic Blender houses). These five colours exist
+ * only inside this figure, on its dark plate: the rest of the site is printed in one ink.
+ */
 const CLASSES = [
-  { id: 0, fr: "Sol", en: "Ground", rgb: [92, 80, 140] },
-  { id: 1, fr: "Murs", en: "Walls", rgb: [165, 128, 255] },
-  { id: 2, fr: "Toit", en: "Roof", rgb: [199, 112, 240] },
-  { id: 3, fr: "Porte", en: "Door", rgb: [244, 114, 182] },
-  { id: 4, fr: "Fenêtres", en: "Windows", rgb: [103, 232, 249] },
+  { id: 0, fr: "Sol", en: "Ground", rgb: [118, 152, 186] },
+  { id: 1, fr: "Murs", en: "Walls", rgb: [255, 216, 77] },
+  { id: 2, fr: "Toit", en: "Roof", rgb: [255, 132, 96] },
+  { id: 3, fr: "Porte", en: "Door", rgb: [244, 120, 190] },
+  { id: 4, fr: "Fenêtres", en: "Windows", rgb: [94, 234, 212] },
 ];
+/* Unlabelled points: near white on Prussian blue, like a cyanotype print. */
+const RAW = [226, 238, 248];
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 
 /* Small deterministic PRNG so the cloud is identical on every visit. */
 function prng(seed) {
@@ -73,13 +81,13 @@ function buildHouse() {
 const POINTS = buildHouse();
 
 export default function PointCloud() {
-  const { language } = useLanguage();
-  const fr = language === "fr";
+  const t = useT();
   const canvasRef = useRef(null);
-  const [segmented, setSegmented] = useState(false);
+  // Without motion there is no sweep to watch: the labelled cloud is shown straight away.
+  const [segmented, setSegmented] = useState(prefersReducedMotion);
   const [focus, setFocus] = useState(null);
   const [touched, setTouched] = useState(false);
-  const state = useRef({ rotY: 0.7, rotX: 0.32, progress: 0, segmented: false, focus: null, drag: null });
+  const state = useRef({ rotY: 0.7, rotX: 0.32, progress: segmented ? 1 : 0, segmented, focus: null, drag: null, acted: false });
 
   state.current.segmented = segmented;
   state.current.focus = focus;
@@ -103,6 +111,7 @@ export default function PointCloud() {
     let frame = 0;
     let visible = true;
     let last = performance.now();
+    let sweep = 0;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -140,12 +149,12 @@ export default function PointCloud() {
       s.progress += Math.sign(target - s.progress) * Math.min(Math.abs(target - s.progress), dt * 1.4);
       if (reduce) s.progress = target;
 
-      const raw = [232, 226, 255];
+      const raw = RAW;
       const cy = Math.cos(s.rotY);
       const sy = Math.sin(s.rotY);
       const cx = Math.cos(s.rotX);
       const sx = Math.sin(s.rotX);
-      const f = Math.min(width, heightPx) * 1.3;
+      const f = Math.min(width, heightPx) * 1.42;
       const camera = 3.6;
 
       for (let i = 0; i < n; i += 1) {
@@ -156,7 +165,7 @@ export default function PointCloud() {
         const z2 = y * sx + z1 * cx;
         const depth = camera + z2;
         px[i] = width / 2 + (x1 * f) / depth;
-        py[i] = heightPx / 2 - (y2 * f) / depth + heightPx * 0.02;
+        py[i] = heightPx / 2 - (y2 * f) / depth + heightPx * 0.05;
         pz[i] = z2;
       }
 
@@ -224,7 +233,15 @@ export default function PointCloud() {
       typeof IntersectionObserver !== "undefined"
         ? new IntersectionObserver(([e]) => {
             visible = e.isIntersecting;
-            if (visible) start();
+            if (!visible) return;
+            start();
+            // The page's one unprompted change: the cloud is labelled once, shortly after it is
+            // first seen, unless the visitor has already taken the controls.
+            if (!sweep && !reduce) {
+              sweep = setTimeout(() => {
+                if (!s.acted) setSegmented(true);
+              }, 1600);
+            }
           })
         : null;
     io?.observe(canvas);
@@ -234,6 +251,7 @@ export default function PointCloud() {
 
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(sweep);
       ro?.disconnect();
       io?.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
@@ -244,6 +262,11 @@ export default function PointCloud() {
     state.current.drag = { x: e.clientX, y: e.clientY };
     e.currentTarget.setPointerCapture?.(e.pointerId);
     setTouched(true);
+  };
+  const choose = (value) => {
+    state.current.acted = true;
+    setSegmented(value);
+    if (!value) setFocus(null);
   };
   const onPointerMove = (e) => {
     const s = state.current;
@@ -267,22 +290,17 @@ export default function PointCloud() {
   };
 
   return (
-    <figure className="relative m-0 w-full overflow-hidden rounded-[34px] border border-white/10 bg-white/[0.04] shadow-[0_40px_100px_rgba(199,112,240,0.25)]">
-      <div className="flex items-center justify-between border-b border-white/10 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-brand-muted">
-        <span>{fr ? "Nuage de points · démo" : "Point cloud · demo"}</span>
-        <span>{POINTS.length.toLocaleString(fr ? "fr-FR" : "en-GB")} pts</span>
-      </div>
-      <div className="relative aspect-[1/0.86]">
+    <figure className="on-plate m-0 w-full overflow-hidden rounded-xl bg-plate text-onplate">
+      <div className="relative aspect-[1/0.8]">
         <canvas
           ref={canvasRef}
           tabIndex={0}
           role="img"
-          aria-label={
-            fr
-              ? "Nuage de points 3D d’une maison, que l’on peut faire pivoter avec la souris ou les flèches du clavier"
-              : "3D point cloud of a house that can be rotated with the mouse or arrow keys"
-          }
-          className="block h-full w-full cursor-grab touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-brand-accent/60 active:cursor-grabbing"
+          aria-label={t({
+            fr: "Nuage de points 3D d'une maison, que l'on peut faire pivoter avec la souris ou les flèches du clavier",
+            en: "3D point cloud of a house that can be rotated with the mouse or the arrow keys",
+          })}
+          className="block h-full w-full cursor-grab touch-pan-y rounded-t-xl active:cursor-grabbing focus-visible:-outline-offset-4"
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -290,58 +308,56 @@ export default function PointCloud() {
           onKeyDown={onKeyDown}
         />
         {!touched && (
-          <span
-            className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/15 bg-brand-bg/80 px-3 py-1 text-xs text-brand-text/80"
-            aria-hidden="true"
-          >
-            {fr ? "↔ glissez pour tourner" : "↔ drag to rotate"}
+          <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-[0.85rem] text-onplateSoft" aria-hidden="true">
+            {t({ fr: "Glissez pour faire tourner", en: "Drag to rotate" })}
           </span>
         )}
       </div>
-      <div className="flex flex-wrap items-center gap-3 border-t border-white/10 px-4 py-3">
-        <div className="inline-flex rounded-full border border-white/10 bg-white/[0.04] p-1" role="group" aria-label={fr ? "Mode d’affichage" : "Display mode"}>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-plateLine px-4 py-3">
+        <div className="inline-flex rounded-md border border-plateLine p-0.5" role="group" aria-label={t({ fr: "Affichage du nuage", en: "Cloud display" })}>
           {[
-            [false, fr ? "Brut" : "Raw"],
-            [true, fr ? "Segmenté" : "Segmented"],
+            [false, t({ fr: "Brut", en: "Raw" })],
+            [true, t({ fr: "Segmenté", en: "Segmented" })],
           ].map(([value, label]) => (
             <button
               key={label}
               type="button"
               aria-pressed={segmented === value}
-              onClick={() => {
-                setSegmented(value);
-                if (!value) setFocus(null);
-              }}
-              className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-                segmented === value ? "bg-gradient-to-r from-brand-accent to-brand-accentSoft text-brand-bg" : "text-brand-muted hover:text-white"
+              onClick={() => choose(value)}
+              className={`h-8 rounded px-3 text-[0.875rem] font-medium transition-colors duration-150 ${
+                segmented === value ? "bg-signal text-onsignal" : "text-onplateSoft hover:text-onplate"
               }`}
             >
               {label}
             </button>
           ))}
         </div>
-        <div className="flex flex-wrap gap-1" aria-label={fr ? "Classes" : "Classes"}>
+        <div className="flex flex-wrap gap-x-1 gap-y-1" role="group" aria-label={t({ fr: "Isoler une classe", en: "Isolate a class" })}>
           {CLASSES.map((c) => (
             <button
               key={c.id}
               type="button"
               aria-pressed={focus === c.id}
               disabled={!segmented}
-              onClick={() => setFocus(focus === c.id ? null : c.id)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition disabled:cursor-default disabled:opacity-40 ${
-                focus === c.id ? "border-white/30 text-white" : "border-transparent text-brand-muted enabled:hover:border-white/15 enabled:hover:text-white"
+              onClick={() => {
+                state.current.acted = true;
+                setFocus(focus === c.id ? null : c.id);
+              }}
+              className={`inline-flex h-8 items-center gap-1.5 rounded border px-2 text-[0.875rem] transition-colors duration-150 disabled:cursor-default disabled:opacity-40 ${
+                focus === c.id ? "border-onplate text-onplate" : "border-transparent text-onplateSoft enabled:hover:text-onplate"
               }`}
             >
-              <i className="h-2 w-2 rounded-full" style={{ background: `rgb(${c.rgb.join(",")})` }} aria-hidden="true" />
-              {c[language] || c.en}
+              <i className="h-2.5 w-2.5 rounded-sm" style={{ background: `rgb(${c.rgb.join(",")})` }} aria-hidden="true" />
+              {t(c)}
             </button>
           ))}
         </div>
       </div>
-      <figcaption className="border-t border-white/10 px-5 py-3 text-xs leading-relaxed text-brand-muted">
-        {fr
-          ? "Une maison synthétique, comme celles que j’ai générées avec Blender pendant mon stage au LE2I pour entraîner PointNet++. Passez en « Segmenté », puis cliquez sur une classe."
-          : "A synthetic house, like the ones I generated with Blender during my LE2I internship to train PointNet++. Switch to “Segmented”, then click a class."}
+      <figcaption className="border-t border-plateLine px-4 py-3 text-[0.875rem] leading-[1.5] text-onplateSoft">
+        {t({
+          fr: "Une maison synthétique, comme celles que j'ai générées avec Blender pendant mon stage de recherche au LE2I pour entraîner PointNet++. Segmenter un nuage, c'est donner une classe à chaque point.",
+          en: "A synthetic house, like the ones I generated with Blender during my research internship at LE2I to train PointNet++. Segmenting a cloud means giving each point a class.",
+        })}
       </figcaption>
     </figure>
   );

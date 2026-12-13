@@ -1,313 +1,241 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { FaComments, FaPaperPlane, FaTimes } from "react-icons/fa";
-import { useLanguage } from "../../context/LanguageContext";
-import { normalizeMessage, KNOWLEDGE_BASE } from "./chatbotKnowledge";
-import "./Chatbot.css";
+import { FiMessageSquare, FiX } from "react-icons/fi";
+import { typo, useT } from "../../i18n";
+import { SUGGESTIONS, localAnswer } from "../../data/assistant";
 
-/* ── i18n copy ── */
-const UI_COPY = {
-  fr: {
-    welcome:
-      "👋 Bonjour ! Je suis l'assistant virtuel du portfolio de Yani.\n\n💬 Pose-moi des questions sur :\n• 🎓 Sa formation\n• 💼 Ses projets\n• 💻 Ses compétences\n• 📧 Comment le contacter",
-    header: "Assistant Portfolio",
-    subheader: "En ligne",
-    placeholder: "Pose ta question ici...",
-    inputAriaLabel: "Zone de saisie de la question",
-    sendAriaLabel: "Envoyer le message",
-    closeAriaLabel: "Fermer la discussion",
-    openAriaLabel: "Ouvrir la discussion",
-    fallback:
-      "Merci pour ta question ! Je n'ai pas encore la réponse, mais tu peux consulter les sections de mon portfolio ou m'envoyer un message via le formulaire de contact.",
-    suggestions: ["Quels sont tes projets ?", "Stack technique ?", "Expérience pro ?", "Contact"],
+const STORAGE_KEY = "assistant-messages-v2";
+const MAX_LENGTH = 500;
+
+const COPY = {
+  open: { fr: "Poser une question", en: "Ask a question" },
+  title: { fr: "Assistant du site", en: "Site assistant" },
+  notice: {
+    fr: "Un modèle de langage répond à partir de mon CV et de mes projets. Il peut se tromper : en cas de doute, le CV fait foi.",
+    en: "A language model answers from my résumé and projects. It can be wrong: when in doubt, the résumé is the reference.",
   },
-  en: {
-    welcome:
-      "👋 Hi! I'm Yani's portfolio virtual assistant.\n\n💬 Ask me about:\n• 🎓 His education\n• 💼 His projects\n• 💻 His skills\n• 📧 How to contact him",
-    header: "Portfolio Assistant",
-    subheader: "Online",
-    placeholder: "Ask your question here...",
-    inputAriaLabel: "Question input area",
-    sendAriaLabel: "Send message",
-    closeAriaLabel: "Close chat",
-    openAriaLabel: "Open chat",
-    fallback:
-      "Thanks for your question! I don't have the answer yet, but you can browse the portfolio sections or send a message via the contact form.",
-    suggestions: ["What are your projects?", "Tech stack?", "Experience?", "Contact"],
+  welcome: {
+    fr: "Bonjour. Je réponds aux questions sur le parcours de Yani : son poste, sa formation, sa recherche, ses projets.",
+    en: "Hello. I answer questions about Yani's background: his role, education, research and projects.",
   },
+  placeholder: { fr: "Votre question", en: "Your question" },
+  send: { fr: "Envoyer", en: "Send" },
+  close: { fr: "Fermer l'assistant", en: "Close the assistant" },
+  writing: { fr: "L'assistant écrit", en: "The assistant is writing" },
+  suggestions: { fr: "Exemples de questions", en: "Example questions" },
 };
 
-/* ── Format bot messages (bold **text** and links) ── */
-const formatMessage = (msg) => {
-  const lines = msg.split("\n");
-  return lines.map((line, i) => {
-    // Parse **bold** segments and links
-    const parts = line.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s]+)/g);
-    const rendered = parts.map((part, j) => {
-      if (part.startsWith("**") && part.endsWith("**")) {
-        return <strong key={j}>{part.slice(2, -2)}</strong>;
-      }
-      if (/^https?:\/\//.test(part)) {
-        return (
-          <a key={j} href={part} target="_blank" rel="noopener noreferrer" className="chatbot__link">
-            {part.replace(/^https?:\/\//, "")}
-          </a>
-        );
-      }
-      return part;
-    });
-    return (
-      <span key={i}>
-        {rendered}
-        {i < lines.length - 1 && <br />}
-      </span>
-    );
-  });
-};
+/** Assistant answers may hold **strong** passages and web addresses; the rest gets the site's typography. */
+function Formatted({ text, language }) {
+  return text.split("\n").map((line, i) => (
+    // eslint-disable-next-line react/no-array-index-key
+    <span key={i} className="block">
+      {line.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)]+[^\s).,;:])/g).map((part, j) => {
+        if (part.startsWith("**") && part.endsWith("**")) {
+          // eslint-disable-next-line react/no-array-index-key
+          return <strong key={j}>{typo(part.slice(2, -2), language)}</strong>;
+        }
+        if (/^https?:\/\//.test(part)) {
+          return (
+            // eslint-disable-next-line react/no-array-index-key
+            <a key={j} href={part} target="_blank" rel="noopener noreferrer" className="link break-all">
+              {part.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+            </a>
+          );
+        }
+        return typo(part, language);
+      })}
+    </span>
+  ));
+}
 
-/* ── Typing indicator ── */
-const TypingIndicator = () => (
-  <div className="chatbot__message chatbot__message--bot chatbot__typing">
-    <span className="chatbot__dot" />
-    <span className="chatbot__dot" />
-    <span className="chatbot__dot" />
-  </div>
-);
+function restore() {
+  try {
+    const saved = JSON.parse(window.sessionStorage.getItem(STORAGE_KEY));
+    if (Array.isArray(saved) && saved.every((m) => typeof m?.text === "string" && (m.sender === "bot" || m.sender === "user"))) return saved;
+  } catch {
+    /* nothing saved, or storage unavailable */
+  }
+  return [];
+}
 
-/* ── Main Component ── */
-const Chatbot = () => {
-  const { language } = useLanguage();
-  const text = UI_COPY[language] || UI_COPY.en;
-
-  const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState(() => {
-    // Restore from sessionStorage if available
-    try {
-      const saved = sessionStorage.getItem("chatbot-messages");
-      if (saved) return JSON.parse(saved);
-    } catch { /* ignore */ }
-    return [{ sender: "bot", text: (UI_COPY[language] || UI_COPY.en).welcome, ts: Date.now() }];
-  });
-  const [inputValue, setInputValue] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [showSuggestions, setShowSuggestions] = useState(true);
-
-  const messagesEndRef = useRef(null);
+/**
+ * Site assistant: a button in the corner, then a small panel. Questions go to /api/chat (a
+ * language model given the facts of data/assistant.js); when it cannot be reached, the answer
+ * comes from the same facts, by topic.
+ */
+export default function Chatbot() {
+  const t = useT();
+  const language = t.language;
+  const [open, setOpen] = useState(false);
+  const [messages, setMessages] = useState(restore);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const logRef = useRef(null);
   const inputRef = useRef(null);
-  const prevLangRef = useRef(language);
+  const launcherRef = useRef(null);
 
-  // Persist messages to sessionStorage
+  // On a wide screen the button names itself at the top of a page, then shrinks to its icon so
+  // that it does not cover the text being read. On a phone it is always the icon.
+  const [compact, setCompact] = useState(false);
   useEffect(() => {
-    try { sessionStorage.setItem("chatbot-messages", JSON.stringify(messages)); } catch { /* ignore */ }
+    const onScroll = () => setCompact(window.scrollY > 160);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+    } catch {
+      /* storage unavailable */
+    }
   }, [messages]);
 
-  // Reset welcome message when language changes
+  // The command palette can open the assistant ("portfolio:ask").
   useEffect(() => {
-    if (prevLangRef.current !== language) {
-      prevLangRef.current = language;
-      const currentText = UI_COPY[language] || UI_COPY.en;
-      setMessages([{ sender: "bot", text: currentText.welcome, ts: Date.now() }]);
-      setShowSuggestions(true);
-    }
-  }, [language]);
+    const onAsk = () => setOpen(true);
+    window.addEventListener("portfolio:ask", onAsk);
+    return () => window.removeEventListener("portfolio:ask", onAsk);
+  }, []);
 
-  // Scroll to bottom on new messages
+  const close = useCallback(() => {
+    setOpen(false);
+    launcherRef.current?.focus();
+  }, []);
+
   useEffect(() => {
-    if (messagesEndRef.current?.scrollIntoView) {
-      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
-    }
-  }, [messages, isLoading]);
+    if (!open) return undefined;
+    inputRef.current?.focus();
+    const onKey = (e) => e.key === "Escape" && close();
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, close]);
 
-  // Focus textarea when chat opens
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 300);
-    }
-  }, [isOpen]);
+    const log = logRef.current;
+    if (log) log.scrollTop = log.scrollHeight;
+  }, [messages, loading, open]);
 
-  // Close on Escape
-  useEffect(() => {
-    const handleEsc = (e) => {
-      if (e.key === "Escape" && isOpen) setIsOpen(false);
-    };
-    document.addEventListener("keydown", handleEsc);
-    return () => document.removeEventListener("keydown", handleEsc);
-  }, [isOpen]);
-
-  const toggleChat = () => setIsOpen((prev) => !prev);
-
-  const getBotResponse = useCallback((message) => {
-    const normalizedMessage = normalizeMessage(message);
-    // Score-based matching: prioritize entries with more keyword hits
-    let bestEntry = null;
-    let bestScore = 0;
-    for (const item of KNOWLEDGE_BASE) {
-      const score = item.keywords.reduce(
-        (acc, kw) => acc + (normalizedMessage.includes(kw) ? 1 : 0),
-        0
-      );
-      if (score > bestScore) {
-        bestScore = score;
-        bestEntry = item;
+  const send = useCallback(
+    async (raw) => {
+      const question = raw.trim().slice(0, MAX_LENGTH);
+      if (!question || loading) return;
+      const history = messages.slice(-10);
+      setMessages((prev) => [...prev, { sender: "user", text: question }]);
+      setInput("");
+      setLoading(true);
+      let reply;
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: question, history }),
+        });
+        if (!res.ok) throw new Error(`status ${res.status}`);
+        reply = (await res.json()).reply;
+        if (!reply) throw new Error("empty reply");
+      } catch {
+        reply = localAnswer(question, language);
       }
-    }
+      setMessages((prev) => [...prev, { sender: "bot", text: reply }]);
+      setLoading(false);
+    },
+    [language, loading, messages],
+  );
 
-    if (bestEntry) {
-      if (typeof bestEntry.answer === "object") {
-        return bestEntry.answer[language] || bestEntry.answer.en;
-      }
-      return bestEntry.answer;
-    }
-
-    return text.fallback;
-  }, [language, text.fallback]);
-
-  const sendMessage = useCallback(async (messageText) => {
-    const trimmedMessage = messageText.trim();
-    if (!trimmedMessage || isLoading) return;
-
-    setMessages((prev) => [...prev, { sender: "user", text: trimmedMessage, ts: Date.now() }]);
-    setInputValue("");
-    setIsLoading(true);
-    setShowSuggestions(false);
-
-    try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: trimmedMessage,
-          history: messages.slice(-10),
-        }),
-      });
-
-      if (!res.ok) throw new Error(`Server responded with ${res.status}`);
-      const data = await res.json();
-      if (!data.reply) throw new Error("Empty reply from server");
-
-      setMessages((prev) => [...prev, { sender: "bot", text: data.reply, ts: Date.now() }]);
-    } catch (error) {
-      console.error("[chatbot] Error:", error);
-      const fallbackResponse = getBotResponse(trimmedMessage);
-      setMessages((prev) => [...prev, { sender: "bot", text: fallbackResponse, ts: Date.now() }]);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [isLoading, messages, getBotResponse]);
-
-  const handleSendMessage = () => sendMessage(inputValue);
-
-  const handleKeyDown = (event) => {
-    if (event.key === "Enter" && !event.shiftKey) {
-      event.preventDefault();
-      handleSendMessage();
+  const onSubmit = (e) => {
+    e.preventDefault();
+    send(input);
+  };
+  const onKeyDown = (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      send(input);
     }
   };
 
-  const handleSuggestion = (suggestion) => {
-    sendMessage(suggestion);
-  };
+  if (!open) {
+    return (
+      <button
+        ref={launcherRef}
+        type="button"
+        onClick={() => setOpen(true)}
+        className={`no-print fixed bottom-4 right-4 z-30 inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-ink text-[0.95rem] font-medium text-paper shadow-lift transition-colors duration-150 hover:bg-soft sm:bottom-6 sm:right-6 ${compact ? "" : "sm:w-auto sm:px-4"}`}
+        aria-haspopup="dialog"
+        title={t(COPY.open)}
+      >
+        <FiMessageSquare aria-hidden="true" className="text-[1.1rem]" />
+        {/* Always the button's name; visible where there is room for it. */}
+        <span className={compact ? "sr-only" : "sr-only sm:not-sr-only"}>{t(COPY.open)}</span>
+      </button>
+    );
+  }
 
   return (
-    <div className={`chatbot ${isOpen ? "chatbot--open" : ""}`}>
-      {/* Chat window */}
-      <div className={`chatbot__window ${isOpen ? "chatbot__window--visible" : ""}`} aria-hidden={!isOpen}>
-        <header className="chatbot__header">
-          <div className="chatbot__header-info">
-            <div className="chatbot__avatar">🤖</div>
-            <div>
-              <strong>{text.header}</strong>
-              <span className="chatbot__status">
-                <span className="chatbot__status-dot" />
-                {text.subheader}
-              </span>
+    <section
+      role="dialog"
+      aria-label={t(COPY.title)}
+      className="no-print fixed inset-x-3 bottom-3 z-50 flex max-h-[min(36rem,calc(100vh-5.5rem))] flex-col overflow-hidden rounded-xl border border-edge bg-paper shadow-lift sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[25rem]"
+    >
+      <header className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
+        <div>
+          <h2 className="font-display text-[1.3rem] leading-tight">{t(COPY.title)}</h2>
+          <p className="mt-1 text-[0.8125rem] leading-[1.45] text-soft">{t(COPY.notice)}</p>
+        </div>
+        <button type="button" onClick={close} className="-mr-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md hover:bg-wash" aria-label={t(COPY.close)}>
+          <FiX aria-hidden="true" />
+        </button>
+      </header>
+
+      <div ref={logRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4 text-[0.95rem] leading-[1.5]" role="log" aria-live="polite">
+        <p className="max-w-[92%] rounded-lg rounded-tl-sm bg-wash px-3 py-2">{t(COPY.welcome)}</p>
+        {messages.map((message, index) =>
+          message.sender === "user" ? (
+            // eslint-disable-next-line react/no-array-index-key
+            <p key={index} className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-lg rounded-tr-sm bg-ink px-3 py-2 text-paper">
+              {message.text}
+            </p>
+          ) : (
+            // eslint-disable-next-line react/no-array-index-key
+            <div key={index} className="max-w-[92%] space-y-1 break-words rounded-lg rounded-tl-sm bg-wash px-3 py-2">
+              <Formatted text={message.text} language={language} />
             </div>
-          </div>
-          <button
-            type="button"
-            className="chatbot__close"
-            onClick={toggleChat}
-            aria-label={text.closeAriaLabel}
-          >
-            <FaTimes />
-          </button>
-        </header>
-
-        <div
-          className="chatbot__messages"
-          role="log"
-          aria-live="polite"
-          aria-relevant="additions"
-        >
-          {messages.map((message, index) => (
-            <div
-              key={index}
-              className={`chatbot__message chatbot__message--${message.sender}`}
-            >
-              {message.sender === "bot" && <div className="chatbot__msg-avatar">🤖</div>}
-              <div className="chatbot__msg-content">
-                {message.sender === "bot" ? formatMessage(message.text) : <span>{message.text}</span>}
-              </div>
-            </div>
-          ))}
-
-          {isLoading && <TypingIndicator />}
-
-          {/* Quick reply suggestions */}
-          {showSuggestions && messages.length <= 1 && !isLoading && (
-            <div className="chatbot__suggestions">
-              {text.suggestions.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  className="chatbot__suggestion-btn"
-                  onClick={() => handleSuggestion(s)}
-                >
-                  {s}
+          ),
+        )}
+        {loading && <p className="text-soft">{t(COPY.writing)}…</p>}
+        {messages.length === 0 && !loading && (
+          <ul className="flex flex-wrap gap-2 pt-1" aria-label={t(COPY.suggestions)}>
+            {(SUGGESTIONS[language] || SUGGESTIONS.en).map((question) => (
+              <li key={question}>
+                <button type="button" className="chip h-auto min-h-[2rem] whitespace-normal py-1 text-left text-[0.875rem]" onClick={() => send(question)}>
+                  {t(question)}
                 </button>
-              ))}
-            </div>
-          )}
-
-          <div ref={messagesEndRef} />
-        </div>
-
-        <div className="chatbot__input">
-          <textarea
-            ref={inputRef}
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder={text.placeholder}
-            aria-label={text.inputAriaLabel}
-            rows={1}
-            maxLength={500}
-          />
-          <button
-            type="button"
-            onClick={handleSendMessage}
-            aria-label={text.sendAriaLabel}
-            disabled={isLoading || !inputValue.trim()}
-            className={inputValue.trim() ? "chatbot__send--active" : ""}
-          >
-            <FaPaperPlane />
-          </button>
-        </div>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
-      {/* Toggle button */}
-      <button
-        type="button"
-        className="chatbot__toggle"
-        onClick={toggleChat}
-        aria-label={isOpen ? text.closeAriaLabel : text.openAriaLabel}
-      >
-        <span className={`chatbot__toggle-icon ${isOpen ? "chatbot__toggle-icon--close" : ""}`}>
-          {isOpen ? <FaTimes /> : <FaComments />}
-        </span>
-        {!isOpen && <span className="chatbot__badge" />}
-      </button>
-    </div>
+      <form onSubmit={onSubmit} className="flex items-end gap-2 border-t border-line p-3">
+        <label htmlFor="assistant-input" className="sr-only">
+          {t(COPY.placeholder)}
+        </label>
+        <textarea
+          id="assistant-input"
+          ref={inputRef}
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={onKeyDown}
+          placeholder={t(COPY.placeholder)}
+          rows={1}
+          maxLength={MAX_LENGTH}
+          className="field max-h-28 min-h-[2.75rem] flex-1 resize-none py-2.5 text-[0.95rem]"
+        />
+        <button type="submit" disabled={loading || !input.trim()} className="btn btn-primary disabled:opacity-50">
+          {t(COPY.send)}
+        </button>
+      </form>
+    </section>
   );
-};
-
-export default Chatbot;
+}

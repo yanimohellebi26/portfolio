@@ -1,34 +1,26 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  FiSearch,
-  FiArrowRight,
-  FiDownload,
-  FiCopy,
-  FiLinkedin,
-  FiGithub,
-  FiGlobe,
-  FiMessageCircle,
-  FiFolder,
-} from "react-icons/fi";
-import pdf from "../Assets/CV.pdf";
+import { FiArrowRight, FiCopy, FiDownload, FiFolder, FiGithub, FiGlobe, FiLinkedin, FiMessageSquare, FiMoon, FiSearch } from "react-icons/fi";
+import pdfEn from "../Assets/CV.pdf";
+import pdfFr from "../Assets/CV-fr.pdf";
 import { useLanguage } from "../context/LanguageContext";
-import { projects, publicRepoLinks } from "../data/projects";
+import { useTheme } from "../context/ThemeContext";
+import { useT } from "../i18n";
+import { links } from "../data/profile";
+import { projects } from "../data/projects";
+import { projectText } from "../data/projectText";
 
-const profile = {
-  email: "yanimohellebi@gmail.com",
-  linkedin: "https://www.linkedin.com/in/yani-m/",
-  github: "https://github.com/yanimohellebi26",
-};
-
-const normalize = (v) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const normalize = (v) => v.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 export const openPalette = () => window.dispatchEvent(new Event("portfolio:palette"));
 
+/** Ctrl K (or the search button): go to a page or a project, or run an action, from the keyboard. */
 export default function CommandPalette() {
-  const { language, toggleLanguage } = useLanguage();
+  const { toggleLanguage } = useLanguage();
+  const { toggleTheme } = useTheme();
   const navigate = useNavigate();
-  const fr = language === "fr";
+  const t = useT();
+  const fr = t.fr;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -67,69 +59,72 @@ export default function CommandPalette() {
     if (open) setTimeout(() => inputRef.current?.focus(), 0);
   }, [open]);
 
+  const groups = useMemo(() => ({ pages: "Pages", actions: "Actions", projects: fr ? "Projets" : "Projects" }), [fr]);
+
   const items = useMemo(() => {
     const go = (to) => () => navigate(to);
     const pages = [
       ["/", fr ? "Accueil" : "Home"],
-      ["/about", fr ? "À propos" : "About"],
       ["/project", fr ? "Projets" : "Projects"],
-      ["/resume", fr ? "CV" : "Resume"],
-      ["/blog", "Blog"],
+      ["/research", fr ? "Recherche" : "Research"],
+      ["/about", fr ? "Parcours" : "Background"],
+      ["/resume", fr ? "CV" : "Résumé"],
       ["/contact", "Contact"],
-    ].map(([to, label]) => ({ group: fr ? "Pages" : "Pages", icon: FiArrowRight, label, run: go(to) }));
+    ].map(([to, label]) => ({ group: groups.pages, icon: FiArrowRight, label, run: go(to) }));
     const actions = [
       {
         icon: FiDownload,
-        label: fr ? "Télécharger mon CV (PDF)" : "Download my résumé (PDF)",
+        label: fr ? "Télécharger le CV (PDF)" : "Download the résumé (PDF)",
         run: () => {
           const a = document.createElement("a");
-          a.href = pdf;
-          a.download = "CV-Yani-Mohellebi.pdf";
+          a.href = fr ? pdfFr : pdfEn;
+          a.download = fr ? "Yani_Mohellebi_CV_FR.pdf" : "Yani_Mohellebi_CV_EN.pdf";
           a.click();
         },
       },
       {
         icon: FiCopy,
-        label: fr ? `Copier l’email (${profile.email})` : `Copy email (${profile.email})`,
+        label: fr ? `Copier l'adresse e-mail (${links.email})` : `Copy the email address (${links.email})`,
         run: async () => {
           try {
-            await navigator.clipboard.writeText(profile.email);
-            setToast(fr ? "Email copié" : "Email copied");
+            await navigator.clipboard.writeText(links.email);
+            setToast(fr ? "Adresse copiée" : "Address copied");
             setTimeout(() => setToast(""), 1800);
           } catch {
-            window.location.href = `mailto:${profile.email}`;
+            window.location.href = `mailto:${links.email}`;
           }
         },
         keepOpen: true,
       },
       {
-        icon: FiMessageCircle,
-        label: fr ? "Poser une question à mon assistant IA" : "Ask my AI assistant a question",
+        icon: FiMessageSquare,
+        label: fr ? "Poser une question à l'assistant du site" : "Ask the site assistant a question",
         run: () => window.dispatchEvent(new CustomEvent("portfolio:ask")),
       },
-      { icon: FiLinkedin, label: "LinkedIn", run: () => window.open(profile.linkedin, "_blank", "noopener") },
-      { icon: FiGithub, label: "GitHub", run: () => window.open(profile.github, "_blank", "noopener") },
+      { icon: FiLinkedin, label: "LinkedIn", run: () => window.open(links.linkedin, "_blank", "noopener") },
+      { icon: FiGithub, label: "GitHub", run: () => window.open(links.github, "_blank", "noopener") },
       { icon: FiGlobe, label: fr ? "Switch to English" : "Passer en français", run: toggleLanguage },
-    ].map((a) => ({ ...a, group: "Actions" }));
-    const proj = projects.map((p) => ({
-      group: fr ? "Projets" : "Projects",
-      icon: FiFolder,
-      label: (p.title[language] || p.title.en).replace(/\s+[—–]\s+/, " · "),
-      // Private repos have no public link: fall back to the projects page.
-      run: () => {
-        const url = p.demoLink || publicRepoLinks(p)[0];
-        if (url) window.open(url, "_blank", "noopener");
-        else navigate("/project");
-      },
-    }));
+      { icon: FiMoon, label: fr ? "Changer de thème, clair ou sombre" : "Switch theme, light or dark", run: toggleTheme },
+    ].map((a) => ({ ...a, group: groups.actions }));
+    const proj = projects.map((p) => {
+      const text = projectText(p, fr ? "fr" : "en");
+      return {
+        group: groups.projects,
+        icon: FiFolder,
+        label: text.name,
+        hint: text.tagline,
+        run: go(`/project#p-${p.id}`),
+      };
+    });
     return [...pages, ...actions, ...proj];
-  }, [fr, language, navigate, toggleLanguage]);
+  }, [fr, groups, navigate, toggleLanguage, toggleTheme]);
 
   const filtered = useMemo(() => {
     const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
-    const list = items.filter((it) => terms.every((t) => normalize(`${it.group} ${it.label}`).includes(t)));
-    return query ? list : list.filter((it) => it.group !== (fr ? "Projets" : "Projects")).concat(list.filter((it) => it.group === (fr ? "Projets" : "Projects")).slice(0, 5));
-  }, [items, query, fr]);
+    const list = items.filter((it) => terms.every((term) => normalize(`${it.group} ${it.label} ${it.hint || ""}`).includes(term)));
+    // Without a query, only the first projects are listed: typing finds the others.
+    return query ? list : list.filter((it) => it.group !== groups.projects).concat(list.filter((it) => it.group === groups.projects).slice(0, 5));
+  }, [items, query, groups]);
 
   useEffect(() => setActive(0), [query]);
 
@@ -151,6 +146,9 @@ export default function CommandPalette() {
     } else if (e.key === "Enter" && filtered[active]) {
       e.preventDefault();
       run(filtered[active]);
+    } else if (e.key === "Tab") {
+      // The field is the dialog's only stop: focus stays in it while the palette is open.
+      e.preventDefault();
     }
   };
 
@@ -161,61 +159,78 @@ export default function CommandPalette() {
   if (!open) return null;
 
   let lastGroup = null;
+  const key = "rounded border border-line px-1.5 py-px text-[0.75rem] text-soft";
   return (
-    <div className="fixed inset-0 z-[80] flex items-start justify-center bg-[#0b0818]/70 px-4 pt-[12vh] backdrop-blur-sm" onMouseDown={close}>
+    <div className="no-print fixed inset-0 z-[80] flex items-start justify-center bg-plate/50 px-4 pt-[12vh]" onMouseDown={close}>
       <div
-        className="flex max-h-[70vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-brand-accent/25 bg-brand-surface/95 shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_40px_rgba(199,112,240,0.15)]"
+        className="flex max-h-[70vh] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-edge bg-paper shadow-lift"
         role="dialog"
         aria-modal="true"
-        aria-label={fr ? "Palette de commandes" : "Command palette"}
+        aria-label={t({ fr: "Recherche et commandes", en: "Search and commands" })}
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={onKeyDown}
       >
-        <div className="flex items-center gap-3 border-b border-white/10 px-4 text-brand-muted">
+        <div className="flex items-center gap-3 border-b border-line px-4 text-soft">
           <FiSearch aria-hidden="true" />
           <input
             ref={inputRef}
-            className="h-14 flex-1 bg-transparent text-base text-white placeholder:text-brand-muted focus:outline-none"
+            className="h-14 min-w-0 flex-1 bg-transparent text-[1.0625rem] text-ink placeholder:text-soft focus:outline-none"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={fr ? "Aller à une page, un projet, une action…" : "Go to a page, project or action…"}
+            placeholder={t({ fr: "Une page, un projet, une action", en: "A page, a project, an action" })}
             role="combobox"
             aria-expanded="true"
             aria-controls="cmd-list"
             aria-activedescendant={filtered[active] ? `cmd-item-${active}` : undefined}
+            aria-label={t({ fr: "Rechercher une page, un projet ou une action", en: "Search a page, a project or an action" })}
           />
-          <kbd className="rounded border border-white/15 px-1.5 py-0.5 font-mono text-[11px]">esc</kbd>
+          <kbd className={key}>esc</kbd>
         </div>
         <ul className="flex-1 overflow-y-auto p-2" id="cmd-list" role="listbox">
-          {filtered.length === 0 && <li className="p-6 text-center text-sm text-brand-muted">{fr ? "Aucun résultat" : "No results"}</li>}
+          {filtered.length === 0 && (
+            <li className="p-6 text-center text-soft" role="presentation">
+              {t({ fr: "Rien ne correspond à cette recherche.", en: "Nothing matches this search." })}
+            </li>
+          )}
           {filtered.map((item, i) => {
             const header = item.group !== lastGroup ? item.group : null;
             lastGroup = item.group;
             const Icon = item.icon;
             return (
               <React.Fragment key={`${item.group}-${item.label}`}>
-                {header && <li className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-muted" role="presentation">{header}</li>}
+                {header && (
+                  <li className="px-3 pb-1 pt-3 text-[0.8125rem] text-soft" role="presentation">
+                    {header}
+                  </li>
+                )}
                 <li
                   id={`cmd-item-${i}`}
                   role="option"
                   aria-selected={i === active}
-                  className={`flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition ${
-                    i === active ? "bg-brand-accent/15 text-white" : "text-brand-text/80"
-                  }`}
+                  className={`flex cursor-pointer items-baseline gap-3 rounded-md px-3 py-2.5 text-[0.975rem] ${i === active ? "bg-wash" : ""}`}
                   onMouseMove={() => setActive(i)}
                   onClick={() => run(item)}
                 >
-                  <Icon className={i === active ? "text-brand-accent" : "text-brand-muted"} aria-hidden="true" />
-                  <span>{item.label}</span>
+                  <Icon className="shrink-0 translate-y-0.5 text-soft" aria-hidden="true" />
+                  <span>{t(item.label)}</span>
+                  {item.hint && <span className="hidden truncate text-[0.875rem] text-soft sm:inline">{t(item.hint)}</span>}
                 </li>
               </React.Fragment>
             );
           })}
         </ul>
-        <div className="flex items-center gap-4 border-t border-white/10 px-4 py-2 text-xs text-brand-muted">
-          <span><kbd className="font-mono">↑↓</kbd> {fr ? "naviguer" : "navigate"}</span>
-          <span><kbd className="font-mono">↵</kbd> {fr ? "ouvrir" : "open"}</span>
-          {toast && <span className="ml-auto text-emerald-400" role="status">{toast}</span>}
+        <div className="flex items-center gap-4 border-t border-line px-4 py-2 text-[0.8125rem] text-soft">
+          <span>
+            <kbd className={key}>↑↓</kbd> {t({ fr: "choisir", en: "choose" })}
+          </span>
+          <span>
+            <kbd className={key}>↵</kbd> {t({ fr: "ouvrir", en: "open" })}
+          </span>
+          {toast && (
+            <span className="ml-auto text-ok" role="status">
+              {toast}
+            </span>
+          )}
         </div>
       </div>
     </div>

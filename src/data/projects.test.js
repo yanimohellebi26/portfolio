@@ -1,4 +1,5 @@
 import { projects, CATEGORIES, FEATURED_IDS, publicRepoLinks } from "./projects";
+import { cardText, projectName, projectText, splitTitle } from "./projectText";
 
 const categoryIds = CATEGORIES.map((c) => c.id);
 
@@ -60,3 +61,57 @@ test.each(projects.flatMap((p) => publicRepoLinks(p).map((url) => [p.id, url])))
     expect(ghLink).toMatch(/^https:\/\/github\.com\/yanimohellebi26\/[\w.-]+$/);
   },
 );
+
+/* ── Texts as the lists show them (see projectText.js) ── */
+
+test("a title splits into a name and what the project is", () => {
+  expect(splitTitle("Hémicycle 12 — Multi-agent simulation")).toEqual({ name: "Hémicycle 12", tagline: "Multi-agent simulation" });
+  expect(splitTitle("Alone")).toEqual({ name: "Alone", tagline: "" });
+});
+
+test("a description splits into a first sentence, the rest, and the technologies", () => {
+  const text = cardText({ title: "A — B", description: "It does X (v1.2). Then more.\nAnd a second paragraph.\n\n**Tech stack:** Python, D3.js" });
+  expect(text.summary).toBe("It does X (v1.2).");
+  expect(text.details).toEqual(["Then more.", "And a second paragraph."]);
+  expect(text.stack).toEqual(["Python", "D3.js"]);
+  // A card's own summary replaces the first sentence; the whole description then stays in the details.
+  expect(cardText({ title: "A", description: "One. Two.", summary: "Short." })).toMatchObject({ summary: "Short.", details: ["One. Two."] });
+});
+
+test.each(projects.flatMap((p) => ["en", "fr"].map((language) => [p.id, language, p])))(
+  "%s (%s) has a name, a subtitle, a short summary and its technologies",
+  (_, language, p) => {
+    const text = projectText(p, language);
+    expect(text.name.length).toBeGreaterThan(1);
+    expect(text.tagline.length).toBeGreaterThan(1);
+    expect(text.summary.length).toBeGreaterThan(20);
+    // One line of a list, not a paragraph: longer first sentences get a `summary` in the data.
+    expect(text.summary.length).toBeLessThanOrEqual(270);
+    expect(text.stack.length).toBeGreaterThan(1);
+  },
+);
+
+test("project names are unique in each language (they are headings and search results)", () => {
+  for (const language of ["en", "fr"]) {
+    const names = projects.map((p) => projectName(p, language));
+    expect(new Set(names).size).toBe(names.length);
+  }
+});
+
+test.each(projects.filter((p) => p.demoLabel).map((p) => [p.id, p]))("%s names its demo link in both languages", (_, p) => {
+  expect(p.demoLink).toEqual(expect.any(String));
+  expect(p.demoLabel).toEqual({ en: expect.any(String), fr: expect.any(String) });
+});
+
+test.each(projects.flatMap((p) => (p.moreLinks || []).map((link) => [p.id, link])))("%s has a labelled, secure extra link", (_, link) => {
+  expect(link.href).toMatch(/^https:\/\//);
+  expect(link.label).toEqual({ en: expect.any(String), fr: expect.any(String) });
+});
+
+test("project pictures are captures or figures kept in Assets/Projects/real", () => {
+  // eslint-disable-next-line global-require
+  const source = require("fs").readFileSync(require("path").join(__dirname, "projects.js"), "utf8");
+  const imports = source.match(/^import \w+ from "[^"]+\.(webp|png|jpe?g|avif)";$/gm) || [];
+  expect(imports.length).toBeGreaterThan(0);
+  imports.forEach((line) => expect(line).toMatch(/from "\.\.\/Assets\/Projects\/real\//));
+});

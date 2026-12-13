@@ -1,4 +1,8 @@
-/* Web fonts (Manrope, Clash Display) are loaded without blocking rendering from public/index.html. */
+/*
+ * One ink on paper: Prussian blue text on white, and a single dark surface (the "plate" that holds
+ * the point cloud). The dark theme is the negative of the same print. The fonts are served by the site
+ * (public/fonts); their @font-face rules are in public/index.html, next to their preload links.
+ */
 
 @tailwind base;
 @tailwind components;
@@ -6,21 +10,61 @@
 
 @layer base {
   :root {
+    color-scheme: light;
+    --paper: 255 255 255;
+    --wash: 238 243 248;
+    --ink: 0 49 83;
+    --soft: 63 92 118;
+    --line: 199 212 224;
+    --edge: 120 146 172;
+    --plate: 0 42 72;
+    --plate-up: 11 61 99;
+    --plate-line: 34 88 130;
+    --on-plate: 240 246 251;
+    --on-plate-soft: 168 194 216;
+    --signal: 255 216 77;
+    --signal-deep: 245 196 0;
+    --on-signal: 0 49 83;
+    --ok: 15 110 68;
+    --bad: 173 38 30;
+    --shadow: 0 49 83;
+  }
+
+  :root[data-theme="dark"] {
     color-scheme: dark;
+    --paper: 0 36 62;
+    --wash: 6 50 82;
+    --ink: 236 243 249;
+    --soft: 166 192 214;
+    --line: 30 74 107;
+    --edge: 84 124 156;
+    --plate: 0 24 43;
+    --plate-up: 8 52 86;
+    --plate-line: 30 80 120;
+    --ok: 122 214 170;
+    --bad: 255 170 160;
+    --shadow: 0 10 20;
   }
 
   html {
-    background: #0f0b22; /* Fallback de base si l'AIBackground ne charge pas */
+    background: rgb(var(--paper));
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: rgb(var(--paper));
+    color: rgb(var(--ink));
+    font-family: "Fira Sans", "Fira Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-feature-settings: "kern", "liga";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: transparent; /* Transparent pour laisser passer l'AIBackground */
-    color: #f4f4ff;
+    text-rendering: optimizeLegibility;
   }
 
   #root {
@@ -28,145 +72,152 @@
     display: flex;
     flex-direction: column;
   }
+
+  ::selection {
+    background: rgb(var(--signal));
+    color: rgb(var(--on-signal));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    font-weight: inherit;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  mark {
+    background: rgb(var(--signal));
+    color: rgb(var(--on-signal));
+    padding: 0.05em 0.3em;
+    border-radius: 2px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Keyboard focus is always visible; on the plate it switches to the signal colour. */
+  :focus-visible {
+    outline: 2px solid rgb(var(--ink));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-plate :focus-visible {
+    outline-color: rgb(var(--signal));
+  }
+  #main-content:focus {
+    outline: none;
+  }
 }
 
 @layer components {
-  .glass-card {
-    position: relative;
-    overflow: hidden;
-    border-radius: 1.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    /* Amélioration du contraste avec un fond légèrement plus opaque */
-    background: linear-gradient(
-      135deg,
-      rgba(24, 19, 47, 0.85) 0%,
-      rgba(30, 25, 60, 0.75) 50%,
-      rgba(24, 19, 47, 0.85) 100%
-    );
-    box-shadow: 
-      0 8px 32px rgba(0, 0, 0, 0.5),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1),
-      0 0 60px rgba(199, 112, 240, 0.05);
+  .page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
   }
 
-  .btn-gradient {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-slate-950 shadow-glow transition hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(199,112,240,0.45)];
-    /* explicit gradient: the Tailwind "to-" stop was not applied and the button faded to black */
-    background-image: linear-gradient(90deg, #c770f0 0%, #a580ff 60%, #8b9cff 100%);
+  /* A page section: a rule across the column, then air. */
+  .band {
+    @apply border-t border-line py-12 sm:py-16;
   }
 
-  .section-shell {
-    @apply relative z-[1] overflow-hidden py-24 sm:py-28;
+  .display {
+    @apply font-display text-[2.75rem] leading-[1.02] tracking-[-0.015em] sm:text-6xl lg:text-[4.5rem];
+  }
+  .title {
+    @apply font-display text-[2rem] leading-[1.1] tracking-[-0.01em] sm:text-[2.25rem];
+  }
+  .subtitle {
+    @apply font-display text-[1.55rem] leading-[1.2] sm:text-[1.75rem];
+  }
+  .lead {
+    @apply text-[1.15rem] leading-[1.55] sm:text-[1.25rem];
+  }
+  .note {
+    @apply text-[0.9375rem] leading-[1.5] text-soft;
+  }
+
+  /* Text links: underlined, and filled with the signal colour under the pointer. */
+  .link {
+    @apply rounded-sm underline decoration-edge decoration-1 underline-offset-[0.2em] transition-colors duration-150 hover:bg-signal hover:text-onsignal hover:decoration-transparent;
+  }
+  .on-plate .link {
+    @apply decoration-onplateSoft;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-md px-4 text-[0.975rem] font-medium leading-none transition-colors duration-150;
+  }
+  .btn-primary {
+    @apply bg-signal text-onsignal hover:bg-signalDeep;
+  }
+  .btn-quiet {
+    @apply border border-edge text-ink hover:bg-wash;
+  }
+  .on-plate .btn-quiet {
+    @apply border-plateLine text-onplate hover:bg-plateUp;
+  }
+
+  /* Filter and mode switches. */
+  .chip {
+    @apply inline-flex min-h-[2.25rem] items-center gap-1.5 whitespace-nowrap rounded-full border border-edge px-3.5 text-[0.9rem] text-ink transition-colors duration-150 hover:bg-wash;
+  }
+  .chip[aria-pressed="true"] {
+    @apply border-ink bg-ink text-paper hover:bg-ink;
+  }
+
+  /* The same switches as a list down the side column of a wide screen: a rule marks the chosen one. */
+  .filter {
+    @apply chip lg:flex lg:w-full lg:justify-between lg:rounded-none lg:border-0 lg:border-l-2 lg:border-line lg:py-1.5 lg:pl-3 lg:pr-0 lg:text-left lg:text-[0.975rem] lg:text-soft lg:hover:bg-transparent lg:hover:text-ink;
+  }
+  .filter[aria-pressed="true"] {
+    @apply border-ink bg-ink text-paper hover:bg-ink lg:border-ink lg:bg-transparent lg:font-medium lg:text-ink lg:hover:bg-transparent;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-edge bg-paper px-3.5 py-2.5 text-ink placeholder:text-soft/80 focus:border-ink;
+  }
+
+  /* Résumé-like head: what on the left, when on the right, where below; one column on phones. */
+  .entry-head {
+    @apply grid gap-x-6 gap-y-1 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline;
+  }
+  .entry-when {
+    @apply shrink-0 text-[0.9375rem] tabular-nums text-soft;
+  }
+
+  .bullets {
+    @apply list-disc space-y-2 pl-5 marker:text-edge;
   }
 }
 
-@layer utilities {
-  .wave {
-    display: inline-block;
-    transform-origin: 70% 70%;
-    animation: wave 2.1s infinite;
-  }
-
-  .fade-section {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-  }
-
-  .fade-section.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Accessibility: respect user motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-#tsparticles {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-::-webkit-scrollbar {
-  width: 0.5rem;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(34, 28, 58, 0.8);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(199, 112, 240, 0.65);
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(199, 112, 240, 0.85);
-}
-
-/* ───────── Smooth scrolling: decorative loops only run where they are seen ─────────
-   Measured on 2026-11-22 (4x CPU throttle): these loops repainted large areas every
-   frame. They now play on hover only; the grid stays visible but static. */
-.social-card-futuristic,
-.social-card-futuristic::before,
-.social-card-futuristic::after,
-.social-card-futuristic *,
-.card-border-glow,
-.card-border-glow::before,
-.card-border-glow::after,
-.project-card-inner,
-.project-card-inner::before,
-.project-card-inner::after,
-.featured-star {
-  animation-play-state: paused;
-}
-.social-card-futuristic:hover,
-.social-card-futuristic:hover::before,
-.social-card-futuristic:hover::after,
-.social-card-futuristic:hover *,
-.project-card-futuristic:hover .card-border-glow,
-.project-card-futuristic:hover .card-border-glow::before,
-.project-card-futuristic:hover .card-border-glow::after,
-.project-card-futuristic:hover .project-card-inner,
-.project-card-futuristic:hover .project-card-inner::before,
-.project-card-futuristic:hover .project-card-inner::after,
-.project-card-futuristic:hover .featured-star {
-  animation-play-state: running;
-}
-.cyber-grid-bg,
-.cyber-grid {
-  animation: none !important;
-}
-
-/* ───────── Page transitions ───────── */
+/* Page change: a short fade, only after a click (never on the landing page). */
 .page-enter {
-  animation: page-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: page-enter 0.22s ease-out backwards;
 }
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(8px);
   }
 }
 
-/* ───────── Keyboard focus: always visible for links and buttons ───────── */
-a:focus-visible,
-button:focus-visible,
-[tabindex]:focus-visible,
-summary:focus-visible {
-  outline: 2px solid #c770f0;
-  outline-offset: 3px;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
-#main-content:focus {
-  outline: none;
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
 }
