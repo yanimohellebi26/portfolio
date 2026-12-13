@@ -30,20 +30,23 @@
     --shadow: 0 49 83;
   }
 
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --paper: 0 36 62;
-    --wash: 6 50 82;
-    --ink: 236 243 249;
-    --soft: 166 192 214;
-    --line: 30 74 107;
-    --edge: 84 124 156;
-    --plate: 0 24 43;
-    --plate-up: 8 52 86;
-    --plate-line: 30 80 120;
-    --ok: 122 214 170;
-    --bad: 255 170 160;
-    --shadow: 0 10 20;
+  /* Screens only: a page printed from the dark theme uses the light values, ink on white paper. */
+  @media screen {
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: 0 36 62;
+      --wash: 6 50 82;
+      --ink: 236 243 249;
+      --soft: 166 192 214;
+      --line: 30 74 107;
+      --edge: 84 124 156;
+      --plate: 0 24 43;
+      --plate-up: 8 52 86;
+      --plate-line: 30 80 120;
+      --ok: 122 214 170;
+      --bad: 255 170 160;
+      --shadow: 0 10 20;
+    }
   }
 
   html {
@@ -219,5 +222,12 @@
 @media print {
   .no-print {
     display: none !important;
+  }
+
+  /* Printers drop backgrounds: without its yellow, the highlighted date keeps no padding either. */
+  mark {
+    margin: 0;
+    padding: 0;
+    font-weight: 500;
   }
 }

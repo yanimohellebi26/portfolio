@@ -290,7 +290,7 @@ export default function PointCloud() {
   };
 
   return (
-    <figure className="on-plate m-0 w-full overflow-hidden rounded-xl bg-plate text-onplate">
+    <figure className="on-plate no-print m-0 w-full overflow-hidden rounded-xl bg-plate text-onplate">
       <div className="relative aspect-[1/0.8]">
         <canvas
           ref={canvasRef}
