@@ -80,27 +80,31 @@ export const person = {
 };
 
 /*
- * This repository is public: the Siemens entry names only the tool that is already public, the
- * merge-request reviewer. Anything else about internal tools needs the employer's agreement
- * before it is written here, even in a comment or a test.
- * The same sentences are in the public PDF (cv/cv.tex, \cvpublic): change both together.
+ * My manager at Siemens agreed in December 2026 to these points being published. The repository
+ * is public: no internal URL, ticket number, colleague's name, registration ID or team code goes
+ * here, not even in a comment or a test. Every claim comes from ~/Projets/siemens-projects-2026.md.
+ * The same sentences are in the résumé (cv/cv.tex): change both together.
  */
 const siemensPoints = [
   {
-    fr: "Développeur principal de la chaîne de revue d'**AI GitLab Reviewer**, l'outil qui relit les merge requests de **14 équipes de développement**.",
-    en: "Lead developer of the review pipeline of **AI GitLab Reviewer**, the tool that reviews merge requests for **14 development teams**.",
+    fr: "Développeur principal de la chaîne de revue d'**AI GitLab Reviewer**, qui relit les merge requests de **14 équipes de développement**. Refonte sous LangGraph autour d'agents spécialisés : plusieurs relectures indépendantes de chaque modification, un vote par consensus qui garde les constats solides, et un modèle plus puissant qui vérifie les cas douteux.",
+    en: "Lead developer of the review pipeline in **AI GitLab Reviewer**, the merge-request reviewer used by **14 development teams**. Rebuilt it in LangGraph around specialist agents: each change gets independent review passes, a consensus vote keeps the findings that hold, and a stronger model verifies the uncertain ones.",
   },
   {
-    fr: "Refonte sous LangGraph autour d'agents spécialisés : chacun relit la modification sous un angle, et un modèle plus puissant revérifie les constats incertains avant publication.",
-    en: "Rebuilt it in LangGraph around specialist agents: each reviews the change from one angle, and a stronger model re-checks the uncertain findings before anything is posted.",
+    fr: "Écriture de l'essentiel du serveur MCP GitLab de l'équipe, qui donne aux agents le vrai code autour d'une modification, et du banc d'évaluation hors ligne du relecteur (précision, rappel, taux d'hallucination).",
+    en: "Wrote most of the team's GitLab MCP server, whose code-search and file-reading tools give the agents the real code around a change, and the offline benchmark that measures the reviewer's precision, recall and hallucination rate.",
   },
   {
-    fr: "Écriture de l'essentiel du serveur MCP GitLab de l'équipe, par lequel le relecteur lit le code autour d'une modification et publie ses commentaires.",
-    en: "Wrote most of the team's GitLab MCP server, through which the reviewer reads the code around a change and posts its comments.",
+    fr: "Seul développeur de **Team Agent**, qui répond aux questions sur les réunions, tickets, documents et code de l'équipe, sources à l'appui. Après comparaison de méthodes de recherche sur un jeu de test (couverture portée de 78 à 89 %), passage au **RAG agentique** : l'agent mène seul ses recherches dans une archive expurgée (chat web, serveur MCP).",
+    en: "Sole developer of **Team Agent**, an assistant that answers questions on the team's meetings, tickets, documents and code, citing its sources. After comparing retrieval designs on test questions (coverage up from 78% to 89%), moved it to **agentic RAG**, where the agent runs its own searches in a redacted team archive; served as a web chat and MCP server.",
   },
   {
-    fr: "Le reste de mon travail porte sur des outils internes, que je présente en entretien.",
-    en: "The rest of my work is on internal tools, which I present in interviews.",
+    fr: "Développement du **bot de support** du produit d'agents IA de l'équipe. Dans deux canaux Teams, il répond aux utilisateurs à partir d'une base de connaissances (cas passés, tickets, documentation), juge quand une réponse est attendue et tient la liste des fils qui attendent encore un humain.",
+    en: "Built the **support bot** of the team's AI agent product. In two Teams channels it answers users from a knowledge base of past cases, tickets and documentation, judges when a reply is expected and tracks the threads still waiting for a human.",
+  },
+  {
+    fr: "**Serveur MCP Microsoft 365** (mail, agenda, Teams et OneDrive via Microsoft Graph, en accès délégué) et première demande d'accès de l'équipe à ces données : applications Entra ID en OAuth avec PKCE, revues AI Act, données personnelles, cybersécurité et contrôle export, puis guide interne pour les équipes suivantes.",
+    en: "Built a **Microsoft 365 MCP server** (mail, calendar, Teams and OneDrive through Microsoft Graph, delegated access only) and prepared the team's first request to read that data: Entra ID apps with OAuth and PKCE, EU AI Act, privacy, cybersecurity and export-control reviews, and an internal guide for the teams that follow.",
   },
 ];
 
@@ -113,7 +117,7 @@ export const experience = [
     place: { fr: "Lyon", en: "Lyon, France" },
     when: { fr: "oct. 2025 – sept. 2027", en: "Oct 2025 – Sep 2027" },
     points: siemensPoints,
-    stack: ["TypeScript", "Python", "LangGraph", "MCP", "Azure OpenAI", "Docker", "GitLab CI"],
+    stack: ["TypeScript", "Python", "LangGraph", "MCP", "Azure OpenAI", "Codex CLI", "FastAPI", "Docker", "GitLab CI"],
   },
   {
     id: "le2i",
@@ -205,8 +209,8 @@ export const skills = [
     id: "eng",
     title: { fr: "Langages et outils", en: "Languages and tooling" },
     items: {
-      fr: "Python, TypeScript, SQL, Java, C/C++ ; Git, Docker, GitLab CI/CD, GitHub Actions, pytest, Vitest, Linux",
-      en: "Python, TypeScript, SQL, Java, C/C++; Git, Docker, GitLab CI/CD, GitHub Actions, pytest, Vitest, Linux",
+      fr: "Python, TypeScript, SQL, Java, C/C++ ; Git, Docker, GitLab CI/CD, GitHub Actions, pytest, Vitest, Linux, Microsoft Graph, Entra ID (OAuth 2.0)",
+      en: "Python, TypeScript, SQL, Java, C/C++; Git, Docker, GitLab CI/CD, GitHub Actions, pytest, Vitest, Linux, Microsoft Graph, Entra ID (OAuth 2.0)",
     },
     proof: ["shield", "ais", "portfolio"],
   },

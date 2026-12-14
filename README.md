@@ -159,8 +159,9 @@ Browser (Chatbot.js) ──POST /api/chat { message, history }──▶ server/i
 ## Edit the content
 
 `src/data/profile.js` holds the person. It follows my LaTeX résumé, kept in a separate
-repository: when one changes, the other does too. The Siemens entry names only the tool that
-is already public; anything else about internal tools needs my employer's agreement first.
+repository: when one changes, the other does too. My manager at Siemens agreed to the points
+of the Siemens entry being published; a new point or a new tool name there needs that agreement
+again, and no internal address, ticket number or colleague's name goes in this repository.
 
 `src/data/projects.js` holds the projects. Each one has an `id`, a `category` (one of
 `CATEGORIES`), a `title` written as "Name — what it is" and a `description`, both in French

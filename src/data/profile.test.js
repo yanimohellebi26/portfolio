@@ -58,15 +58,29 @@ test("the profile says the same thing as the résumé on the points recruiters c
   expect(current[0].when.en).toBe("Oct 2025 – Sep 2027");
 });
 
-// The repository is public: a new point or a new tool name in this entry is a decision to take
-// with the employer, so the test fails until it is updated on purpose.
-test("the Siemens entry stays at what is already public", () => {
+// My manager agreed to these points being published. The repository is public: a new point or a
+// new tool name in this entry is a decision to take with the employer, so the test fails until it
+// is updated on purpose.
+test("the Siemens entry holds what the employer agreed to publish, and nothing internal", () => {
   const siemens = experience.find((job) => job.id === "siemens");
-  expect(siemens.points).toHaveLength(4);
+  expect(siemens.points).toHaveLength(5);
   const named = siemens.points.flatMap((point) => [...`${point.fr} ${point.en}`.matchAll(/\*\*([^*]+)\*\*/g)].map((m) => m[1]));
-  expect([...new Set(named)].sort()).toEqual(["14 development teams", "14 équipes de développement", "AI GitLab Reviewer"]);
-  expect(siemens.points[3].en).toBe("The rest of my work is on internal tools, which I present in interviews.");
-  expect(siemens.stack).toEqual(["TypeScript", "Python", "LangGraph", "MCP", "Azure OpenAI", "Docker", "GitLab CI"]);
+  expect([...new Set(named)].sort()).toEqual([
+    "14 development teams",
+    "14 équipes de développement",
+    "AI GitLab Reviewer",
+    "Microsoft 365 MCP server",
+    "RAG agentique",
+    "Serveur MCP Microsoft 365",
+    "Team Agent",
+    "agentic RAG",
+    "bot de support",
+    "support bot",
+  ]);
+  expect(siemens.stack).toEqual(["TypeScript", "Python", "LangGraph", "MCP", "Azure OpenAI", "Codex CLI", "FastAPI", "Docker", "GitLab CI"]);
+  const text = siemens.points.map((point) => `${point.fr} ${point.en}`).join(" ");
+  // No address, ticket number, registration ID or team code.
+  expect(text).not.toMatch(/https?:|www\.|\b[A-Z][A-Z0-9]+-\d+\b|[0-9a-f]{8}-[0-9a-f]{4}-|\bDI SW\b/);
 });
 
 test("research works and subjects are complete enough to be listed", () => {

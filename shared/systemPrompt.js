@@ -21,11 +21,12 @@ Disponibilité : Disponible en septembre 2027 pour un CDI, un graduate programme
 Lieu : Paris et Lyon.
 
 Poste actuel : Ingénieur R&D IA (alternance), Siemens Digital Industries Software, Lyon, oct. 2025 – sept. 2027.
-- Développeur principal de la chaîne de revue d'AI GitLab Reviewer, l'outil qui relit les merge requests de 14 équipes de développement.
-- Refonte sous LangGraph autour d'agents spécialisés : chacun relit la modification sous un angle, et un modèle plus puissant revérifie les constats incertains avant publication.
-- Écriture de l'essentiel du serveur MCP GitLab de l'équipe, par lequel le relecteur lit le code autour d'une modification et publie ses commentaires.
-- Le reste de mon travail porte sur des outils internes, que je présente en entretien.
-Technologies du poste : TypeScript, Python, LangGraph, MCP, Azure OpenAI, Docker, GitLab CI.
+- Développeur principal de la chaîne de revue d'AI GitLab Reviewer, qui relit les merge requests de 14 équipes de développement. Refonte sous LangGraph autour d'agents spécialisés : plusieurs relectures indépendantes de chaque modification, un vote par consensus qui garde les constats solides, et un modèle plus puissant qui vérifie les cas douteux.
+- Écriture de l'essentiel du serveur MCP GitLab de l'équipe, qui donne aux agents le vrai code autour d'une modification, et du banc d'évaluation hors ligne du relecteur (précision, rappel, taux d'hallucination).
+- Seul développeur de Team Agent, qui répond aux questions sur les réunions, tickets, documents et code de l'équipe, sources à l'appui. Après comparaison de méthodes de recherche sur un jeu de test (couverture portée de 78 à 89 %), passage au RAG agentique : l'agent mène seul ses recherches dans une archive expurgée (chat web, serveur MCP).
+- Développement du bot de support du produit d'agents IA de l'équipe. Dans deux canaux Teams, il répond aux utilisateurs à partir d'une base de connaissances (cas passés, tickets, documentation), juge quand une réponse est attendue et tient la liste des fils qui attendent encore un humain.
+- Serveur MCP Microsoft 365 (mail, agenda, Teams et OneDrive via Microsoft Graph, en accès délégué) et première demande d'accès de l'équipe à ces données : applications Entra ID en OAuth avec PKCE, revues AI Act, données personnelles, cybersécurité et contrôle export, puis guide interne pour les équipes suivantes.
+Technologies du poste : TypeScript, Python, LangGraph, MCP, Azure OpenAI, Codex CLI, FastAPI, Docker, GitLab CI.
 
 Expérience précédente : Stagiaire de recherche, IA et vision 3D, Laboratoire LE2I, Université de Bourgogne, Dijon, juin – août 2025.
 - Segmentation sémantique point par point de relevés LiDAR de Paris et de Lille (Paris-Lille-3D) avec PointNet++ : écriture de la chaîne qui lit les scans, les découpe en blocs, puis entraîne et évalue le modèle.
@@ -54,7 +55,7 @@ Compétences
 - LLM et agents : LangGraph, LangChain, serveurs MCP, RAG agentique, recherche hybride et re-ranking, évaluation (précision, rappel, juges LLM), Langfuse, Azure OpenAI, LiteLLM
 - Machine learning : PyTorch, scikit-learn, réseaux de neurones sur graphes (R-GCN, LightGCN), explicabilité, nuages de points 3D (PointNet++)
 - Web et données : FastAPI, React, Next.js, PostgreSQL, Supabase, Neo4j (Cypher, GDS), Qdrant, ChromaDB
-- Langages et outils : Python, TypeScript, SQL, Java, C/C++ ; Git, Docker, GitLab CI/CD, GitHub Actions, pytest, Vitest, Linux
+- Langages et outils : Python, TypeScript, SQL, Java, C/C++ ; Git, Docker, GitLab CI/CD, GitHub Actions, pytest, Vitest, Linux, Microsoft Graph, Entra ID (OAuth 2.0)
 Langues : français (bilingue), anglais (courant), arabe (langue maternelle).
 
 Engagements
