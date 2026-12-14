@@ -281,9 +281,10 @@
     @apply list-disc space-y-2 pl-5 marker:text-edge;
   }
 
-  /* The entry of the projects list that a link asked for: a rule in the signal colour down its side. */
+  /* The entry of the projects list that a link asked for: a rule in the signal colour down its side.
+     Its colour is forced: the list also colours the borders of its entries, for the rules between them. */
   .entry-current {
-    @apply -ml-[1.125rem] border-l-2 border-signal pl-4;
+    @apply -ml-[1.125rem] border-l-2 !border-l-signal pl-4;
   }
 }
 
