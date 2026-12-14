@@ -4,8 +4,9 @@ import pdfFr from "../../Assets/CV-fr.pdf";
 import previewEn from "../../Assets/cv-en.webp";
 import previewFr from "../../Assets/cv-fr.webp";
 import { useT } from "../../i18n";
-import { PageHeader, PageLink } from "../ui";
-import { cvUpdated } from "../../data/profile";
+import { Onward, PageHeader, PageLink } from "../ui";
+import { cvUpdated, links } from "../../data/profile";
+import { projects, studied } from "../../data/projects";
 
 /* Both files come from ../cv (make site): a one-page PDF per language and its picture. */
 export const CV = {
@@ -37,7 +38,7 @@ export default function ResumeNew() {
             <a href={other.pdf} download={other.file} className="btn btn-quiet" hrefLang={t.fr ? "en" : "fr"}>
               {t({ fr: "English version (PDF)", en: "Version française (PDF)" })}
             </a>
-            <p className="text-[0.975rem] lg:mt-2">
+            <p className="links text-[0.975rem] lg:mt-2">
               <PageLink to="/about">{t({ fr: "Le même contenu en texte", en: "The same content as text" })}</PageLink>
             </p>
           </div>
@@ -63,6 +64,22 @@ export default function ResumeNew() {
           </a>
         </div>
       </section>
+
+      <Onward
+        label={{ fr: "Après le CV", en: "After the résumé" }}
+        to="/project"
+        title={{ fr: "Les projets", en: "The projects" }}
+        more={[
+          { to: "/research", label: { fr: "Recherche", en: "Research" } },
+          { href: `mailto:${links.email}`, label: { fr: "M'écrire", en: "Email me" } },
+          { to: "/contact", label: { fr: "Formulaire de contact", en: "Contact form" } },
+        ]}
+      >
+        {t({
+          fr: `${projects.length} projets avec leur code et leurs démos, dont ${studied().length} avec une page détaillée.`,
+          en: `${projects.length} projects with their code and demos, ${studied().length} of them with a detailed page.`,
+        })}
+      </Onward>
     </>
   );
 }

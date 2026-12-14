@@ -2,9 +2,10 @@ import React from "react";
 import { FiLock } from "react-icons/fi";
 import { useT } from "../../i18n";
 import { cardText } from "../../data/projectText";
-import { Ext, Rich, Stack } from "../ui";
+import { Ext, PageLink, Rich, Stack, Zoomable } from "../ui";
 
 const COPY = {
+  page: { fr: "Le projet en détail", en: "The project in detail" },
   demo: { fr: "Démo en ligne", en: "Live demo" },
   code: { fr: "Code", en: "Code" },
   privateRepo: { fr: "Dépôt privé", en: "Private repository" },
@@ -14,8 +15,104 @@ const COPY = {
   wip: { fr: "En cours", en: "In progress" },
   wipHint: { fr: "Construit et testé, pas encore de démo en ligne", en: "Built and tested, no live demo yet" },
   details: { fr: "Détails", en: "Details" },
+  allStack: { fr: "Toutes les technologies : ", en: "All technologies: " },
   screenshot: { fr: "aperçu", en: "preview" },
 };
+
+/* A list names the first technologies of a long stack; the others are in the details or on the project's page. */
+const STACK_SHOWN = 6;
+
+/* Entries whose details the visitor unfolded: they stay open when the list is shown again (Back). */
+const unfolded = new Set();
+
+/** Where a project can be checked: its page on this site, its demo, its code, its report. */
+export function ProjectLinks({ name, to, ghLink, privateRepo, repos, demoLink, demoLabel, moreLinks, className = "" }) {
+  const t = useT();
+  const publicRepos = (repos || []).filter((repo) => repo.ghLink);
+  const privateRepos = (repos || []).filter((repo) => repo.privateRepo);
+  const privateNote =
+    privateRepos.length > 0
+      ? `${t(privateRepos.length > 1 ? COPY.privateRepos : COPY.privateRepo)}${t({ fr: " : ", en: ": " })}${privateRepos.map((repo) => t(repo.label)).join(", ")}`
+      : !ghLink && privateRepo
+        ? t(COPY.privateRepo)
+        : null;
+
+  return (
+    <ul className={`links flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[0.975rem] ${className}`}>
+      {to && (
+        <li>
+          <PageLink to={to} className="link font-medium">
+            {t(COPY.page)}
+            <span className="sr-only">, {name}</span>
+          </PageLink>
+        </li>
+      )}
+      {demoLink && (
+        <li>
+          <Ext href={demoLink} className={to ? "link" : "link font-medium"}>
+            {t(demoLabel || COPY.demo)}
+          </Ext>
+        </li>
+      )}
+      {ghLink && (
+        <li>
+          <Ext href={ghLink}>{t(COPY.code)}</Ext>
+        </li>
+      )}
+      {publicRepos.map((repo) => (
+        <li key={repo.ghLink}>
+          <Ext href={repo.ghLink}>{t({ fr: `Code : ${t(repo.label)}`, en: `Code: ${t(repo.label)}` })}</Ext>
+        </li>
+      ))}
+      {(moreLinks || []).map((link) => (
+        <li key={link.href}>
+          <Ext href={link.href}>{t(link.label)}</Ext>
+        </li>
+      ))}
+      {privateNote && (
+        <li className="inline-flex items-center gap-1.5 text-soft">
+          <FiLock aria-hidden="true" className="shrink-0 text-[0.85em]" />
+          <span>{privateNote}</span>
+        </li>
+      )}
+    </ul>
+  );
+}
+
+/**
+ * The picture of a project. A capture keeps its own proportions and is never cropped; a chart
+ * (`imgFit` "figure") sits whole on a white sheet of fixed proportions. `cover` replaces it with a
+ * larger picture ({ src, width, height, fit }), shown at its own proportions too.
+ * With `to`, the picture leads to the project's page; without, it opens larger.
+ * `image` "high" marks the page's first picture (fetched first), "eager" the next ones above the fold.
+ */
+export function ProjectPicture({ name, to, imgPath, imgSize, imgFit, cover, image = "lazy" }) {
+  const t = useT();
+  const [width, height] = imgSize || [800, 500];
+  const picture = cover || (imgPath ? { src: imgPath, width, height, fit: imgFit } : null);
+  if (!picture) return null;
+  const sheet = picture.fit === "figure";
+  const framed = sheet && !cover;
+  const frame = framed ? "aspect-[16/10]" : "";
+  const fill = framed ? "h-full w-full object-contain" : "h-auto w-full";
+  const alt = `${name}, ${t(COPY.screenshot)}`;
+  const imageProps =
+    image === "high" ? { loading: "eager", fetchpriority: "high" } : image === "eager" ? { loading: "eager" } : { loading: "lazy" };
+
+  if (!to) {
+    return (
+      <Zoomable src={picture.src} width={picture.width} height={picture.height} alt={alt} fit={picture.fit} frame={frame} imgClassName={fill} {...imageProps}>
+        {name}
+      </Zoomable>
+    );
+  }
+  return (
+    // The name of the project already leads to its page: this second link is for the pointer only.
+    <PageLink to={to} tabIndex={-1} className={`shot block overflow-hidden rounded-md border border-line ${sheet ? "bg-white p-2" : "bg-wash"} ${frame}`}>
+      <img src={picture.src} alt={alt} width={picture.width} height={picture.height} decoding="async" className={`block ${fill}`} {...imageProps} />
+    </PageLink>
+  );
+}
 
 /**
  * One project, as a résumé-like entry: name, one line, technologies, where to check it, and
@@ -26,16 +123,23 @@ const COPY = {
  * that groups several ([{ label, ghLink }] or [{ label, privateRepo: true }], label a string or
  * { en, fr }); private ones are named, never linked.
  *
- * size "feature" is the larger version used on the home page; `image` "high" marks the page's
- * first picture (fetched first), "eager" the next ones above the fold.
+ * `to` is the project's own page, when it has one: its name and its picture lead there and the
+ * entry shows no details of its own. Without a page, the rest of the description unfolds in place
+ * and the picture opens larger.
+ *
+ * size "lead" is the first entry of the home page, its picture across the column (`cover`, a
+ * larger file, when the project has one). `image` is passed to the picture (see ProjectPicture).
  */
 export default function ProjectCard({
   id,
+  to,
   title,
   description,
   summary,
   imgPath,
+  imgSize,
   imgFit,
+  cover,
   ghLink,
   privateRepo,
   repos,
@@ -43,7 +147,6 @@ export default function ProjectCard({
   demoLabel,
   moreLinks,
   status,
-  featured,
   size = "row",
   image = "lazy",
   open,
@@ -51,30 +154,35 @@ export default function ProjectCard({
 }) {
   const t = useT();
   const text = cardText({ title, description, summary });
-  const feature = size === "feature";
+  const name = t(text.name);
+  const lead = size === "lead";
   const Heading = `h${headingLevel}`;
 
-  const publicRepos = (repos || []).filter((repo) => repo.ghLink);
-  const privateRepos = (repos || []).filter((repo) => repo.privateRepo);
-  const privateNote =
-    privateRepos.length > 0
-      ? `${t(privateRepos.length > 1 ? COPY.privateRepos : COPY.privateRepo)}${t({ fr: " : ", en: ": " })}${privateRepos.map((repo) => t(repo.label)).join(", ")}`
-      : !ghLink && privateRepo
-        ? t(COPY.privateRepo)
-        : null;
+  const cut = text.stack.length > STACK_SHOWN + 2;
+  const stack = cut ? text.stack.slice(0, STACK_SHOWN) : text.stack;
+  const hasDetails = !to && (text.details.length > 0 || cut);
 
-  const imageProps =
-    image === "high" ? { loading: "eager", fetchpriority: "high" } : image === "eager" ? { loading: "eager" } : { loading: "lazy" };
+  const picture = Boolean(imgPath || (lead && cover));
 
   return (
     <article
       id={id ? `p-${id}` : undefined}
       tabIndex={id ? -1 : undefined}
-      className={`grid gap-x-10 gap-y-4 focus:outline-none ${imgPath ? "md:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_17rem]" : ""}`}
+      className={`grid gap-x-10 focus:outline-none ${lead ? "gap-y-6" : "gap-y-4"} ${
+        picture && !lead ? "md:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_17rem]" : ""
+      }`}
     >
       <div className="min-w-0">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <Heading className={feature ? "subtitle" : "font-display text-[1.45rem] leading-[1.2]"}>{t(text.name)}</Heading>
+          <Heading className="subtitle">
+            {to ? (
+              <PageLink to={to} className="title-link">
+                {name}
+              </PageLink>
+            ) : (
+              name
+            )}
+          </Heading>
           {status === "wip" && (
             <span className="rounded border border-edge px-1.5 py-px text-[0.8125rem] text-soft" title={t(COPY.wipHint)}>
               {t(COPY.wip)}
@@ -91,70 +199,55 @@ export default function ProjectCard({
         <p className="mt-3 max-w-measure">
           <Rich>{text.summary}</Rich>
         </p>
-        <Stack items={text.stack} className="mt-2 max-w-measure" />
+        <Stack items={stack} more={text.stack.length - stack.length} className="mt-2 max-w-measure" />
 
-        <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[0.975rem]">
-          {demoLink && (
-            <li>
-              <Ext href={demoLink} className="link font-medium">
-                {t(demoLabel || COPY.demo)}
-              </Ext>
-            </li>
-          )}
-          {ghLink && (
-            <li>
-              <Ext href={ghLink}>{t(COPY.code)}</Ext>
-            </li>
-          )}
-          {publicRepos.map((repo) => (
-            <li key={repo.ghLink}>
-              <Ext href={repo.ghLink}>{t({ fr: `Code : ${t(repo.label)}`, en: `Code: ${t(repo.label)}` })}</Ext>
-            </li>
-          ))}
-          {(moreLinks || []).map((link) => (
-            <li key={link.href}>
-              <Ext href={link.href}>{t(link.label)}</Ext>
-            </li>
-          ))}
-          {privateNote && (
-            <li className="inline-flex items-center gap-1.5 text-soft">
-              <FiLock aria-hidden="true" className="shrink-0 text-[0.85em]" />
-              <span>{privateNote}</span>
-            </li>
-          )}
-        </ul>
+        <ProjectLinks
+          className="mt-3"
+          name={name}
+          to={to}
+          ghLink={ghLink}
+          privateRepo={privateRepo}
+          repos={repos}
+          demoLink={demoLink}
+          demoLabel={demoLabel}
+          moreLinks={moreLinks}
+        />
 
-        {text.details.length > 0 && (
-          <details className="group mt-3 max-w-measure" open={open || undefined}>
-            <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-sm text-[0.975rem] text-soft hover:text-ink [&::-webkit-details-marker]:hidden">
+        {hasDetails && (
+          <details
+            className="group mt-2 max-w-measure"
+            open={open || (id && unfolded.has(id)) || undefined}
+            onToggle={(event) => id && (event.currentTarget.open ? unfolded.add(id) : unfolded.delete(id))}
+          >
+            <summary className="inline-flex min-h-[2.75rem] cursor-pointer list-none items-center gap-1.5 rounded-sm text-[0.975rem] text-soft hover:text-ink sm:min-h-[2.25rem] [&::-webkit-details-marker]:hidden">
               <span className="inline-block w-3 text-center transition-transform duration-150 group-open:rotate-90" aria-hidden="true">
                 ›
               </span>
               {t(COPY.details)}
-              <span className="sr-only">, {t(text.name)}</span>
+              <span className="sr-only">, {name}</span>
             </summary>
-            <div className="mt-2 space-y-2 border-l border-line pl-4 text-[0.975rem] leading-[1.6]">
+            <div className="space-y-2 border-l border-line pb-1 pl-4 text-[0.975rem] leading-[1.6]">
               {text.details.map((paragraph) => (
                 <p key={paragraph}>
                   <Rich>{paragraph}</Rich>
                 </p>
               ))}
+              {cut && (
+                <p className="text-soft">
+                  {t(COPY.allStack)}
+                  {text.stack.join(", ")}
+                </p>
+              )}
             </div>
           </details>
         )}
       </div>
 
-      {/* After the text in the page's order, beside it on wide screens, above it on a phone. */}
-      {imgPath && (
-        <img
-          src={imgPath}
-          alt={`${text.name}, ${t(COPY.screenshot)}`}
-          width="800"
-          height="500"
-          decoding="async"
-          {...imageProps}
-          className={`order-first aspect-[16/10] w-full self-start rounded-md border border-line md:order-none md:mt-1.5 ${feature || featured ? "" : "hidden md:block"} ${imgFit === "figure" ? "bg-white object-contain p-2" : "bg-wash object-cover object-top"}`}
-        />
+      {/* After the text in the page's order; shown beside it on wide screens, above it otherwise. */}
+      {picture && (
+        <div className={`order-first self-start ${lead ? "" : "md:order-none md:mt-1.5"}`}>
+          <ProjectPicture name={text.name} to={to} imgPath={imgPath} imgSize={imgSize} imgFit={imgFit} cover={lead ? cover : undefined} image={image} />
+        </div>
       )}
     </article>
   );

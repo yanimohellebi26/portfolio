@@ -2,8 +2,8 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Projects from "./Projects";
 import ProjectCard from "./ProjectCards";
-import { projects } from "../../data/projects";
-import { projectName } from "../../data/projectText";
+import { pageOf, projects } from "../../data/projects";
+import { projectName, projectText } from "../../data/projectText";
 
 const renderPage = (address = "/project") =>
   render(
@@ -13,13 +13,40 @@ const renderPage = (address = "/project") =>
   );
 
 const cardOf = (name) => screen.getAllByRole("article").find((card) => within(card).queryByRole("heading", { name }));
-const names = () => screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+// On the page, the groups are level 3 headings and the project names level 4.
+const names = () => screen.getAllByRole("heading", { level: 4 }).map((h) => h.textContent);
 const nameOf = (project) => projectName(project, "en");
+// The page's order: the projects that have their own page, then the others, each in the data's order.
+const inPageOrder = (list) => [...list.filter((p) => pageOf(p)), ...list.filter((p) => !pageOf(p))];
+const withDetails = projects.find((p) => !pageOf(p) && projectText(p, "en").details.length > 0);
 
-test("lists every project by name, AI work first", () => {
+test("lists every project by name, the ones with a page first, AI work first in each group", () => {
   renderPage();
-  expect(names()).toEqual(projects.map(nameOf));
+  expect(names()).toEqual(inPageOrder(projects).map(nameOf));
   expect(screen.getByRole("status")).toHaveTextContent(`${projects.length} projects`);
+  expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["With a detailed page", "The other projects"]);
+});
+
+test("a project that has its own page leads to it by its name, its picture and a link, and unfolds nothing in the list", () => {
+  renderPage();
+  const studied = projects.filter((p) => pageOf(p));
+  expect(studied.length).toBeGreaterThan(0);
+  for (const p of studied) {
+    const card = cardOf(nameOf(p));
+    const toPage = within(card)
+      .getAllByRole("link")
+      .filter((a) => a.getAttribute("href") === `/project/${p.id}`);
+    expect(toPage.map((a) => a.textContent)).toEqual(expect.arrayContaining([nameOf(p), `The project in detail, ${nameOf(p)}`]));
+    expect(within(card).queryByRole("group")).toBeNull();
+  }
+});
+
+test("a long list of technologies is cut in the list and complete in the details", () => {
+  const stack = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
+  render(<ProjectCard title="Wide" description={`One sentence.\n\n**Tech stack:** ${stack.join(", ")}`} />);
+  const card = cardOf("Wide");
+  expect(within(card).getByText("A, B, C, D, E, F, and 3 more")).toBeInTheDocument();
+  expect(within(card).getByRole("group")).toHaveTextContent(`All technologies: ${stack.join(", ")}`);
 });
 
 test("a private repository is named as such instead of getting a code link", () => {
@@ -105,21 +132,31 @@ test("a project built but not online yet is labelled as in progress", () => {
 
 test("the address can ask for one field, or for the projects with a demo", () => {
   const { unmount } = renderPage("/project?cat=ml");
-  expect(names()).toEqual(projects.filter((p) => p.category === "ml").map(nameOf));
+  expect(names()).toEqual(inPageOrder(projects.filter((p) => p.category === "ml")).map(nameOf));
   expect(screen.getByRole("button", { name: /^ML and data/ })).toHaveAttribute("aria-pressed", "true");
   unmount();
   renderPage("/project?demo=1");
-  expect(names()).toEqual(projects.filter((p) => p.demoLink).map(nameOf));
+  expect(names()).toEqual(inPageOrder(projects.filter((p) => p.demoLink)).map(nameOf));
 });
 
 test("choosing a field filters the list, and the two filters combine", () => {
   renderPage();
   fireEvent.click(screen.getByRole("button", { name: /^Agents and LLM/ }));
-  expect(names()).toEqual(projects.filter((p) => p.category === "agentic").map(nameOf));
+  expect(names()).toEqual(inPageOrder(projects.filter((p) => p.category === "agentic")).map(nameOf));
+  expect(screen.getByRole("status")).toHaveTextContent(/^\d+ projects, Agents and LLM$/);
   fireEvent.click(screen.getByRole("button", { name: /^With a demo/ }));
-  expect(names()).toEqual(projects.filter((p) => p.category === "agentic" && p.demoLink).map(nameOf));
+  expect(names()).toEqual(inPageOrder(projects.filter((p) => p.category === "agentic" && p.demoLink)).map(nameOf));
+  expect(screen.getByRole("status")).toHaveTextContent(/^\d+ projects?, Agents and LLM, with a demo$/);
   fireEvent.click(screen.getByRole("button", { name: /^All/ }));
-  expect(names()).toEqual(projects.filter((p) => p.demoLink).map(nameOf));
+  expect(names()).toEqual(inPageOrder(projects.filter((p) => p.demoLink)).map(nameOf));
+});
+
+test("with a single group on screen, its name is not shown", () => {
+  const only = projects.find((p) => projects.filter((x) => x.category === p.category).every((x) => !pageOf(x)));
+  renderPage(`/project?cat=${only.category}`);
+  const groups = screen.getAllByRole("heading", { level: 3 });
+  expect(groups).toHaveLength(1);
+  expect(groups[0]).toHaveClass("sr-only");
 });
 
 test("an unknown field in the address shows everything", () => {
@@ -127,12 +164,37 @@ test("an unknown field in the address shows everything", () => {
   expect(names()).toHaveLength(projects.length);
 });
 
-test("a link to one entry shows the whole list with that entry unfolded", () => {
-  renderPage("/project?cat=web#p-xai-graph");
+test("a link to one entry shows the whole list with that entry marked and unfolded", () => {
+  renderPage(`/project?cat=web#p-${withDetails.id}`);
   expect(names()).toHaveLength(projects.length);
-  const target = projects.find((p) => p.id === "xai-graph");
-  expect(within(cardOf(nameOf(target))).getByRole("group")).toHaveAttribute("open");
-  expect(within(cardOf(nameOf(projects[0]))).getByRole("group")).not.toHaveAttribute("open");
+  expect(within(cardOf(nameOf(withDetails))).getByRole("group")).toHaveAttribute("open");
+  // One entry of the list carries the mark, and it is the one the link names.
+  const marked = screen.getAllByRole("listitem").filter((item) => item.classList.contains("entry-current"));
+  expect(marked).toHaveLength(1);
+  expect(within(marked[0]).getByRole("heading", { name: nameOf(withDetails) })).toBeInTheDocument();
+  const other = projects.find((p) => p !== withDetails && !pageOf(p) && projectText(p, "en").details.length > 0);
+  expect(within(cardOf(nameOf(other))).getByRole("group")).not.toHaveAttribute("open");
+});
+
+test("details unfolded by the visitor are still open when the list is shown again", () => {
+  const { unmount } = renderPage();
+  const disclosure = within(cardOf(nameOf(withDetails))).getByRole("group");
+  disclosure.open = true;
+  fireEvent(disclosure, new Event("toggle"));
+  unmount();
+  renderPage();
+  expect(within(cardOf(nameOf(withDetails))).getByRole("group")).toHaveAttribute("open");
+});
+
+test("a picture without a page of its own opens larger, and closes again", () => {
+  renderPage();
+  const p = projects.find((x) => x.imgPath && !pageOf(x));
+  const card = cardOf(nameOf(p));
+  fireEvent.click(within(card).getByRole("button", { name: `Enlarge the picture: ${nameOf(p)}, preview` }));
+  const dialog = screen.getByRole("dialog", { name: `${nameOf(p)}, preview` });
+  expect(within(dialog).getByRole("img")).toHaveAttribute("src", p.imgPath);
+  fireEvent.click(within(dialog).getByRole("button", { name: "Close the picture" }));
+  expect(screen.queryByRole("dialog")).toBeNull();
 });
 
 test("a picture is shown only for the projects that have a capture or a figure", () => {

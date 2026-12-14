@@ -67,7 +67,7 @@ export default function Contact() {
             <dl className="mt-5 border-t border-line">
               <div className="grid gap-x-6 gap-y-1 border-b border-line py-3.5 sm:grid-cols-[6.5rem_1fr]">
                 <dt className="text-soft">{t({ fr: "E-mail", en: "Email" })}</dt>
-                <dd className="m-0 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <dd className="links m-0 flex flex-wrap items-center gap-x-4 gap-y-2">
                   <a href={`mailto:${links.email}`} className="link break-all">
                     {links.email}
                   </a>
@@ -76,19 +76,19 @@ export default function Contact() {
               </div>
               <div className="grid gap-x-6 gap-y-1 border-b border-line py-3.5 sm:grid-cols-[6.5rem_1fr]">
                 <dt className="text-soft">LinkedIn</dt>
-                <dd className="m-0">
+                <dd className="links m-0">
                   <Ext href={links.linkedin}>{links.linkedinHandle}</Ext>
                 </dd>
               </div>
               <div className="grid gap-x-6 gap-y-1 border-b border-line py-3.5 sm:grid-cols-[6.5rem_1fr]">
                 <dt className="text-soft">GitHub</dt>
-                <dd className="m-0">
+                <dd className="links m-0">
                   <Ext href={links.github}>{links.githubHandle}</Ext>
                 </dd>
               </div>
               <div className="grid gap-x-6 gap-y-1 border-b border-line py-3.5 sm:grid-cols-[6.5rem_1fr]">
                 <dt className="text-soft">{t({ fr: "CV", en: "Résumé" })}</dt>
-                <dd className="m-0">
+                <dd className="links m-0">
                   <PageLink to="/resume">{t({ fr: "Une page, en PDF", en: "One page, as a PDF" })}</PageLink>
                 </dd>
               </div>

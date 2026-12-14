@@ -7,7 +7,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { useTheme } from "../context/ThemeContext";
 import { useT } from "../i18n";
 import { links } from "../data/profile";
-import { projects } from "../data/projects";
+import { CATEGORIES, projectHref, projects } from "../data/projects";
 import { projectText } from "../data/projectText";
 
 const normalize = (v) => v.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -108,12 +108,15 @@ export default function CommandPalette() {
     ].map((a) => ({ ...a, group: groups.actions }));
     const proj = projects.map((p) => {
       const text = projectText(p, fr ? "fr" : "en");
+      const field = CATEGORIES.find((c) => c.id === p.category);
       return {
         group: groups.projects,
         icon: FiFolder,
         label: text.name,
         hint: text.tagline,
-        run: go(`/project#p-${p.id}`),
+        // Searched but not shown: "pytorch" or "agents" finds the projects that use or belong to it.
+        keywords: `${text.stack.join(" ")} ${field ? field[fr ? "fr" : "en"] : ""}`,
+        run: go(projectHref(p)),
       };
     });
     return [...pages, ...actions, ...proj];
@@ -121,7 +124,7 @@ export default function CommandPalette() {
 
   const filtered = useMemo(() => {
     const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
-    const list = items.filter((it) => terms.every((term) => normalize(`${it.group} ${it.label} ${it.hint || ""}`).includes(term)));
+    const list = items.filter((it) => terms.every((term) => normalize(`${it.group} ${it.label} ${it.hint || ""} ${it.keywords || ""}`).includes(term)));
     // Without a query, only the first projects are listed: typing finds the others.
     return query ? list : list.filter((it) => it.group !== groups.projects).concat(list.filter((it) => it.group === groups.projects).slice(0, 5));
   }, [items, query, groups]);
@@ -177,12 +180,12 @@ export default function CommandPalette() {
             className="h-14 min-w-0 flex-1 bg-transparent text-[1.0625rem] text-ink placeholder:text-soft focus:outline-none"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={t({ fr: "Une page, un projet, une action", en: "A page, a project, an action" })}
+            placeholder={t({ fr: "Une page, un projet, une technologie", en: "A page, a project, a technology" })}
             role="combobox"
             aria-expanded="true"
             aria-controls="cmd-list"
             aria-activedescendant={filtered[active] ? `cmd-item-${active}` : undefined}
-            aria-label={t({ fr: "Rechercher une page, un projet ou une action", en: "Search a page, a project or an action" })}
+            aria-label={t({ fr: "Rechercher une page, un projet, une technologie ou une action", en: "Search a page, a project, a technology or an action" })}
           />
           <kbd className={key}>esc</kbd>
         </div>

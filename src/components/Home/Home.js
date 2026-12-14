@@ -3,15 +3,62 @@ import { useT } from "../../i18n";
 import { Band, Entry, Ext, PageLink, Rich, Stack } from "../ui";
 import ProjectCard from "../Projects/ProjectCards";
 import PointCloud from "./PointCloud";
-import { education, experience, links, person, research, researchThemes } from "../../data/profile";
-import { FEATURED_IDS, projects } from "../../data/projects";
+import { experience, links, person, research, researchThemes } from "../../data/profile";
+import { FEATURED_IDS, pageOf, projectHref, projects } from "../../data/projects";
+import { projectName } from "../../data/projectText";
+import { studyOf } from "../../data/studies";
 
 const ROW = "grid gap-x-6 gap-y-0.5 border-b border-line py-3 sm:grid-cols-[7.5rem_1fr]";
 
 const featured = FEATURED_IDS.map((id) => projects.find((project) => project.id === id)).filter(Boolean);
 
+/* "Article en préparation" inside a sentence; the proper nouns that follow keep their capitals. */
+const lowerFirst = (text) => text.charAt(0).toLowerCase() + text.slice(1);
+
+/** "Hémicycle 12, Assistant de cours M1 et XAI sur graphe", each name a link to the project. */
+function NamedProjects({ items }) {
+  const t = useT();
+  return items.map((project, index) => (
+    <React.Fragment key={project.id}>
+      {index > 0 && (index === items.length - 1 ? t({ fr: " et ", en: " and " }) : ", ")}
+      <PageLink to={projectHref(project)}>{t(projectName(project, t.language))}</PageLink>
+    </React.Fragment>
+  ));
+}
+
+/**
+ * The first screen reads like the head of a résumé: who, what, how to reach him, then five lines.
+ * Each line's label leads to the page that says more.
+ */
 function Hero() {
   const t = useT();
+  const [role, studies, researchRow] = person.summary;
+  const rows = [
+    {
+      to: "/contact",
+      label: person.availabilityRow.label,
+      text: (
+        <>
+          <mark>{t(person.availabilityRow.when)}</mark>
+          {t(person.availabilityRow.rest)}
+        </>
+      ),
+    },
+    { to: "/about", label: role.label, text: t(role.text) },
+    { to: "/about#education", label: studies.label, text: t(studies.text) },
+    { to: "/research", label: researchRow.label, text: t(researchRow.text) },
+    {
+      to: "/project",
+      label: { fr: "Projets", en: "Projects" },
+      text: (
+        <>
+          <NamedProjects items={featured.slice(0, 3)} />
+          {t({ fr: `, parmi ${projects.length}.`, en: `, out of ${projects.length}.` })}
+        </>
+      ),
+    },
+  ];
+
   return (
     <section className="page grid items-start gap-x-14 gap-y-10 pb-14 pt-10 sm:pb-20 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)]" aria-labelledby="hero-title">
       <div>
@@ -20,34 +67,33 @@ function Hero() {
         </h1>
         <p className="mt-5 max-w-[36ch] font-display text-[1.6rem] leading-[1.25] sm:text-[1.95rem]">{t(person.tagline)}</p>
 
-        <dl className="mt-8 max-w-measure border-t border-line">
-          {person.summary.map((row) => (
-            <div key={row.label.en} className={ROW}>
-              <dt className="text-soft">{t(row.label)}</dt>
-              <dd className="m-0">{t(row.text)}</dd>
-            </div>
-          ))}
-          <div className={ROW}>
-            <dt className="text-soft">{t(person.availabilityRow.label)}</dt>
-            <dd className="m-0">
-              <mark>{t(person.availabilityRow.when)}</mark>
-              {t(person.availabilityRow.rest)}
-            </dd>
-          </div>
-        </dl>
-
-        <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-3">
-          <PageLink to="/resume" className="btn btn-primary">
-            {t({ fr: "Voir le CV", en: "View the résumé" })}
-          </PageLink>
-          <a href={`mailto:${links.email}`} className="btn btn-quiet">
-            {t({ fr: "M'écrire", en: "Email me" })}
-          </a>
-          <span className="ml-1 flex items-center gap-x-5">
+        <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <span className="flex items-center gap-x-3">
+            <PageLink to="/resume" className="btn btn-primary">
+              {t({ fr: "Voir le CV", en: "View the résumé" })}
+            </PageLink>
+            <a href={`mailto:${links.email}`} className="btn btn-quiet">
+              {t({ fr: "M'écrire", en: "Email me" })}
+            </a>
+          </span>
+          <span className="links flex items-center gap-x-5">
             <Ext href={links.linkedin}>LinkedIn</Ext>
             <Ext href={links.github}>GitHub</Ext>
           </span>
         </div>
+
+        <dl className="mt-8 max-w-measure border-t border-line">
+          {rows.map((row) => (
+            <div key={row.to} className={ROW}>
+              <dt className="links">
+                <PageLink to={row.to} className="link text-soft">
+                  {t(row.label)}
+                </PageLink>
+              </dt>
+              <dd className="m-0">{row.text}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       <PointCloud />
@@ -58,6 +104,7 @@ function Hero() {
 export default function Home() {
   const t = useT();
   const job = experience.find((entry) => entry.current);
+  const works = (theme) => (theme.works || []).map((id) => research.find((work) => work.id === id)).filter(Boolean);
 
   return (
     <>
@@ -85,17 +132,18 @@ export default function Home() {
         title={t({ fr: "Projets choisis", en: "Selected projects" })}
         aside={<PageLink to="/project">{t({ fr: `Les ${projects.length} projets`, en: `All ${projects.length} projects` })}</PageLink>}
       >
-        <ul className="space-y-12">
+        <ul className="divide-y divide-line">
           {featured.map((project, index) => (
-            <li key={project.id}>
+            <li key={project.id} className="py-10 first:pt-0 last:pb-0">
               <ProjectCard
                 {...project}
                 id={undefined}
+                to={pageOf(project)}
                 title={t(project.title)}
                 description={t(project.description)}
                 summary={project.summary ? t(project.summary) : undefined}
-                size="feature"
-                image={index === 0 ? "eager" : "lazy"}
+                size={index === 0 ? "lead" : "feature"}
+                cover={index === 0 ? studyOf(project.id)?.cover : undefined}
               />
             </li>
           ))}
@@ -112,20 +160,14 @@ export default function Home() {
             <li key={theme.id}>
               <h3 className="subtitle">{t(theme.title)}</h3>
               <p className="mt-2 max-w-measure">{t(theme.text)}</p>
-            </li>
-          ))}
-        </ul>
-      </Band>
-
-      <Band id="education" title={t({ fr: "Formation", en: "Education" })}>
-        <ul className="space-y-8">
-          {education.map((item) => (
-            <li key={item.id}>
-              <Entry title={item.title} org={item.org} when={item.when}>
-                <p>
-                  <Rich>{item.text}</Rich>
-                </p>
-              </Entry>
+              <ul className="mt-3 max-w-measure space-y-2 text-[0.975rem]">
+                {works(theme).map((work) => (
+                  <li key={work.id}>
+                    <PageLink to={`/research#w-${work.id}`}>{t(work.title)}</PageLink>
+                    <span className="text-soft"> ({lowerFirst(t(work.kind))})</span>
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ul>
@@ -138,10 +180,19 @@ export default function Home() {
             {links.email}
           </a>
         </p>
-        <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+        <p className="links mt-5 flex flex-wrap gap-x-5 gap-y-2">
           <Ext href={links.linkedin}>LinkedIn</Ext>
           <Ext href={links.github}>GitHub</Ext>
           <PageLink to="/contact">{t({ fr: "Formulaire de contact", en: "Contact form" })}</PageLink>
+        </p>
+        <p className="note mt-6 max-w-measure">
+          <button type="button" className="link" onClick={() => window.dispatchEvent(new CustomEvent("portfolio:ask"))}>
+            {t({ fr: "L'assistant du site", en: "The site assistant" })}
+          </button>
+          {t({
+            fr: " répond aussi aux questions sur mon parcours, à partir de mon CV et de mes projets.",
+            en: " also answers questions about my background, from my résumé and projects.",
+          })}
         </p>
       </Band>
     </>

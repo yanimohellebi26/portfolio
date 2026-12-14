@@ -115,3 +115,31 @@ test("project pictures are captures or figures kept in Assets/Projects/real", ()
   expect(imports.length).toBeGreaterThan(0);
   imports.forEach((line) => expect(line).toMatch(/from "\.\.\/Assets\/Projects\/real\//));
 });
+
+/** Width and height of a WebP file, read from its header (lossy, lossless and extended formats). */
+function webpSize(file) {
+  // eslint-disable-next-line global-require
+  const bytes = require("fs").readFileSync(file);
+  const format = bytes.toString("ascii", 12, 16);
+  if (format === "VP8X") return [1 + bytes.readUIntLE(24, 3), 1 + bytes.readUIntLE(27, 3)];
+  if (format === "VP8 ") return [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff];
+  if (format === "VP8L") {
+    const bits = bytes.readUInt32LE(21);
+    return [1 + (bits & 0x3fff), 1 + ((bits >> 14) & 0x3fff)];
+  }
+  throw new Error(`Unknown WebP format in ${file}`);
+}
+
+test("each picture is declared with the size of its file, so the page keeps its place before it loads", () => {
+  // eslint-disable-next-line global-require
+  const path = require("path");
+  // eslint-disable-next-line global-require
+  const source = require("fs").readFileSync(path.join(__dirname, "projects.js"), "utf8");
+  const files = Object.fromEntries([...source.matchAll(/^import (\w+) from "\.\.\/([^"]+\.webp)";$/gm)].map((m) => [m[1], m[2]]));
+  const declared = [...source.matchAll(/^ +imgPath: (\w+),\n +imgSize: \[(\d+), (\d+)\],$/gm)].map((m) => [m[1], [Number(m[2]), Number(m[3])]]);
+  // Every picture has a size next to it...
+  expect(declared).toHaveLength(projects.filter((p) => p.imgPath).length);
+  expect(projects.filter((p) => Boolean(p.imgPath) !== Boolean(p.imgSize)).map((p) => p.id)).toEqual([]);
+  // ...and it is the file's.
+  expect(declared.map(([name, size]) => [name, size])).toEqual(declared.map(([name]) => [name, webpSize(path.join(__dirname, "..", files[name]))]));
+});

@@ -4,7 +4,10 @@
  *   imgPath     a capture of the running project or a figure from its results (Assets/Projects/real).
  *               A project without one is listed without a picture: generated cover art says
  *               nothing a reader can check, so the old covers are no longer shown.
- *   imgFit      "figure" for a chart or diagram, shown whole on white instead of cropped
+ *   imgSize     [width, height] of that file in pixels: the page keeps its place before it loads
+ *               (a test compares these numbers with the file)
+ *   imgFit      "figure" for a chart or diagram, shown whole on a white sheet of fixed proportions;
+ *               a capture keeps its own proportions and is never cropped
  *
  * Links:
  *   ghLink      public repository (must not answer 404 to an anonymous visitor)
@@ -24,11 +27,16 @@
  *   title       "Name — what it is": the list shows the name, then the rest as a subtitle
  *   description free text, then "**Tech stack:** a, b, c" ("**Technologies utilisées :**" in French).
  *               Its first sentence is the line shown in lists (see projectText.js).
- *   summary     optional { en, fr } replacing that first sentence when it reads badly alone
+ *   summary     optional { en, fr } replacing that first sentence when it reads badly alone.
+ *               For a featured project it also says what came out of it, not only what it is.
+ *
+ * A project with a longer write-up (data/studies.js) has its own page, /project/<id>; the others
+ * are reached at /project#p-<id>. Use projectHref() rather than building either address by hand.
  */
+import { studies } from "./studies";
 import spamEvalImg from "../Assets/Projects/real/spam-eval.webp";
 import bookbotImg from "../Assets/Projects/real/bookbot-demo.webp";
-import lyonImg from "../Assets/Projects/real/lyonbynight-demo.webp";
+import lyonImg from "../Assets/Projects/real/lyonbynight-carte.webp";
 import moviecardImg from "../Assets/Projects/real/moviecard-demo.webp";
 import pontifexImg from "../Assets/Projects/real/pontifex-demo.webp";
 import shieldImg from "../Assets/Projects/real/shield-table.webp";
@@ -61,6 +69,18 @@ export const CATEGORIES = [
  */
 export const FEATURED_IDS = ["hemicycle-12", "course-assistant-m1", "xai-graph", "ais", "lyon"];
 
+/** Address of a project's own page, for the projects that have a write-up (undefined for the others). */
+export const pageOf = (project) => (studies[project.id] ? `/project/${project.id}` : undefined);
+
+/** Where a project is read on the site: its own page when it has one, else its entry in the list. */
+export const projectHref = (project) => pageOf(project) || `/project#p-${project.id}`;
+
+/** The projects that have a page, in reading order: the featured ones first. */
+export const studied = () => {
+  const ids = [...FEATURED_IDS, ...Object.keys(studies)].filter((id, index, all) => studies[id] && all.indexOf(id) === index);
+  return ids.map((id) => projects.find((project) => project.id === id)).filter(Boolean);
+};
+
 /** Public repository URLs of a card, whether it has one repository or several. */
 export const publicRepoLinks = (project) =>
   [project.ghLink, ...(project.repos || []).map((repo) => repo.ghLink)].filter(Boolean);
@@ -71,6 +91,7 @@ export const projects = [
     // One card for two repositories: 12 Angry Agents is the first version (decision of 2026-12-11).
     id: "hemicycle-12",
     imgPath: hemicycleImg,
+    imgSize: [800, 409],
     category: "agentic",
     featured: true,
     title: {
@@ -80,6 +101,10 @@ export const projects = [
     description: {
       en: "12 AI commissioners (parties, unions, employers, Constitutional Council, Court of Audit), served by 7 LLM providers and grounded by RAG in institutional reports, debate and vote on the flagship bills of the French presidential race. Live D3 dashboard: convergence, entropy, polarisation, influence (PageRank, Louvain). Master's research thesis in progress: what LLMs really simulate of the electorate (citizens drawn from the INSEE census).\n**First version, 12 Angry Agents:** twelve geopolitical personas on 9 model families, RAG with Qdrant and Cohere rerank; indicative first sweep: one model converges, mixed models then RAG polarise the group.\n\n**Tech stack:** Python, FastAPI, WebSocket, LiteLLM, Pydantic, Qdrant, PostgreSQL, NetworkX, D3.js, Docker, pytest, GitHub Actions",
       fr: "12 commissaires IA (partis, syndicats, patronat, Conseil constitutionnel, Cour des comptes), servis par 7 fournisseurs de LLM et ancrés par RAG dans des rapports institutionnels, débattent et votent sur les projets de loi phares de la présidentielle. Tableau de bord D3 en direct : convergence, entropie, polarisation, influence (PageRank, Louvain). Mémoire de master recherche en cours : ce que les LLM simulent vraiment de l'électorat (citoyens tirés du recensement INSEE).\n**Première version, 12 Angry Agents :** douze personas géopolitiques sur 9 familles de modèles, RAG Qdrant et rerank Cohere ; première campagne, indicative : un seul modèle converge, des modèles différents puis le RAG polarisent le groupe.\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, LiteLLM, Pydantic, Qdrant, PostgreSQL, NetworkX, D3.js, Docker, pytest, GitHub Actions",
+    },
+    summary: {
+      en: "Twelve AI commissioners, served by seven LLM providers and grounded by RAG, debate and vote on the bills of the French presidential race. First result of my thesis: asked to play citizens, the models guess the vote from the profile more than they simulate a voter.",
+      fr: "Douze commissaires IA, servis par sept fournisseurs de LLM et ancrés par RAG, débattent et votent des projets de loi de la présidentielle. Premier résultat de mon mémoire : les modèles devinent le vote d'un citoyen d'après son profil plus qu'ils ne le simulent.",
     },
     // 12 Angry Agents is private: replace its `privateRepo: true` with
     // ghLink "https://github.com/yanimohellebi26/12_angry_man_geopol" when it goes public.
@@ -94,6 +119,7 @@ export const projects = [
     // One card for two repositories: RAG-Master1 (version 1), RAG-M1 (version 2), decision of 2026-12-11.
     id: "course-assistant-m1",
     imgPath: ragImg,
+    imgSize: [900, 562],
     category: "agentic",
     featured: true,
     title: {
@@ -105,8 +131,8 @@ export const projects = [
       fr: "Assistant de révision pour les cours du Master 1 Informatique (Université de Bourgogne), en deux versions.\n**v1, RAG évalué (RAG-Master1) :** recherche hybride BM25 + sémantique sur ChromaDB, réponses en streaming avec sources citées, module d'évaluation (fidélité, pertinence, complétude) et son tableau de bord, serveurs MCP pour l'acquisition de contenu.\n**v2, multi-agents (RAG-M1) :** un orchestrateur LLM confie chaque question à six agents spécialisés (cours, fiches, exercices, quiz, Angular, recherche) ; bge-m3 dans Qdrant, re-ranking par cross-encoder.\n\n**Technologies utilisées :** Python, Flask, FastAPI, LangChain, ChromaDB, Qdrant, OpenAI, BGE-M3, SDK GitHub Copilot, MCP, React, Docker, pytest, GitHub Actions",
     },
     summary: {
-      en: "RAG assistant over Master 1 course material: hybrid BM25 and semantic search, cited answers and automatic evaluation. A second version routes each question to one of six specialised agents.",
-      fr: "Assistant RAG sur les cours du master 1 : recherche hybride BM25 et sémantique, réponses sourcées et évaluation automatique. Une seconde version confie chaque question à l'un de six agents spécialisés.",
+      en: "RAG assistant over Master 1 course material, with hybrid search and cited answers. It scores 84% overall on a set of 13 questions, graded by an LLM judge whose instability between runs I measured. A second version routes each question to one of six specialised agents.",
+      fr: "Assistant RAG sur les cours du master 1, avec recherche hybride et réponses sourcées : 84 % de score global sur 13 questions, notées par un juge LLM dont j'ai mesuré l'instabilité. Une seconde version confie chaque question à l'un de six agents spécialisés.",
     },
     // RAG-M1 is private: replace its `privateRepo: true` with
     // ghLink "https://github.com/yanimohellebi26/RAG-M1" when it goes public.
@@ -153,15 +179,20 @@ export const projects = [
   {
     id: "lyon",
     imgPath: lyonImg,
+    imgSize: [800, 464],
     category: "web",
     featured: true,
     title: {
       en: "Lyon Night Guide — Nightlife guide with an LLM assistant",
       fr: "Lyon Night Guide — Guide des nuits lyonnaises avec assistant LLM",
     },
+    summary: {
+      en: "Online guide to 791 bars and clubs in Lyon on a Mapbox map, with filters, a comparison view and a weekly events calendar. The assistant searches the local venues first, then a model writes an answer limited to them. 108 unit tests and end-to-end tests cover it.",
+      fr: "Guide de 791 bars et clubs lyonnais sur une carte Mapbox, avec filtres, comparateur et agenda hebdomadaire. L'assistant cherche d'abord dans les lieux locaux, puis un modèle rédige une réponse limitée à ces lieux. 108 tests unitaires et des tests de bout en bout.",
+    },
     description: {
-      en: "Nightlife guide for Lyon: 791 geocoded bars and clubs on a clustered Mapbox map, filters (music, price, district, rating, open tonight), a venue comparator and an events calendar scraped every week by a GitHub Action. The AI assistant retrieves matching venues from the local data and streams an answer limited to them (Gemini 2.0 Flash, GPT-4o-mini fallback), with each venue rendered as a clickable card. Bilingual FR/EN, light/dark theme, PWA. 104 Vitest tests and Playwright end-to-end tests.\n\n**Tech stack:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Mapbox GL JS, Vercel AI SDK, Gemini, OpenAI, Supabase, next-intl, Vitest, Playwright",
-      fr: "Guide de la vie nocturne lyonnaise : 791 bars et clubs géocodés sur une carte Mapbox avec regroupement, filtres (musique, prix, arrondissement, note, ouvert ce soir), comparateur de lieux et agenda d'événements collecté chaque semaine par une GitHub Action. L'assistant IA retrouve les lieux correspondants dans les données locales et diffuse une réponse limitée à ces lieux (Gemini 2.0 Flash, repli GPT-4o-mini), chaque lieu s'affichant en fiche cliquable. Bilingue FR/EN, thème clair/sombre, PWA. 104 tests Vitest et tests Playwright de bout en bout.\n\n**Technologies utilisées :** Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Mapbox GL JS, Vercel AI SDK, Gemini, OpenAI, Supabase, next-intl, Vitest, Playwright",
+      en: "Nightlife guide for Lyon: 791 geocoded bars and clubs on a clustered Mapbox map, filters (music, price, district, rating, open tonight), a venue comparator and an events calendar scraped every week by a GitHub Action. The AI assistant retrieves matching venues from the local data and streams an answer limited to them (Gemini 2.0 Flash, GPT-4o-mini fallback), with each venue rendered as a clickable card. Bilingual FR/EN, light/dark theme, PWA. 108 Vitest tests and Playwright end-to-end tests.\n\n**Tech stack:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Mapbox GL JS, Vercel AI SDK, Gemini, OpenAI, Supabase, next-intl, Vitest, Playwright",
+      fr: "Guide de la vie nocturne lyonnaise : 791 bars et clubs géocodés sur une carte Mapbox avec regroupement, filtres (musique, prix, arrondissement, note, ouvert ce soir), comparateur de lieux et agenda d'événements collecté chaque semaine par une GitHub Action. L'assistant IA retrouve les lieux correspondants dans les données locales et diffuse une réponse limitée à ces lieux (Gemini 2.0 Flash, repli GPT-4o-mini), chaque lieu s'affichant en fiche cliquable. Bilingue FR/EN, thème clair/sombre, PWA. 108 tests Vitest et tests Playwright de bout en bout.\n\n**Technologies utilisées :** Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Mapbox GL JS, Vercel AI SDK, Gemini, OpenAI, Supabase, next-intl, Vitest, Playwright",
     },
     ghLink: "https://github.com/yanimohellebi26/LyonByNight",
     demoLink: "https://lyon-inky.vercel.app/fr",
@@ -169,6 +200,7 @@ export const projects = [
   {
     id: "pontifex",
     imgPath: pontifexImg,
+    imgSize: [800, 440],
     category: "academic",
     title: {
       en: "Pontifex — Solitaire cipher and RAG assistant",
@@ -194,22 +226,23 @@ export const projects = [
       fr: "Chatbot LinkedIn — Rédaction de messages avec un LLM",
     },
     description: {
-      en: "AI assistant for LinkedIn users to craft personalised connection requests, follow-ups, and engagement posts. LLM maintains professional tone with real-time streaming dialogue.\n\n**Tech stack:** Python, FastAPI, React, Vite, OpenAI API, LLM Prompt Engineering",
-      fr: "Assistant IA pour LinkedIn : demandes de connexion, relances et publications personnalisées. LLM avec ton professionnel et dialogue en streaming temps réel.\n\n**Technologies utilisées :** Python, FastAPI, React, Vite, OpenAI API, Prompt Engineering",
+      en: "Drafts personalised LinkedIn connection requests, follow-up messages and posts with an LLM. The model keeps a professional tone, and the conversation is streamed as it is written.\n\n**Tech stack:** Python, FastAPI, React, Vite, OpenAI API, LLM Prompt Engineering",
+      fr: "Rédige avec un LLM des demandes de connexion, des relances et des publications LinkedIn personnalisées. Le modèle garde un ton professionnel, et la conversation s'affiche en streaming.\n\n**Technologies utilisées :** Python, FastAPI, React, Vite, OpenAI API, Prompt Engineering",
     },
     privateRepo: true,
   },
   {
     id: "book-rec",
     imgPath: bookbotImg,
+    imgSize: [800, 500],
     category: "agentic",
     title: {
       en: "BookBot — Book recommendations",
       fr: "BookBot — Recommandation de livres",
     },
     description: {
-      en: "Deployed literary recommendation app. Describe what you loved about a book: BookBot analyses your emotions and reader profile to suggest 3 personalised picks (Popular, Deep, Character-driven) via GPT.\n\n**Tech stack:** Python, FastAPI, React, OpenAI API, Open Library API, Vercel",
-      fr: "Application de recommandation littéraire déployée. Décrivez ce que vous avez aimé dans un livre : BookBot analyse vos émotions et votre profil de lecteur pour proposer 3 suggestions personnalisées via GPT.\n\n**Technologies utilisées :** Python, FastAPI, React, OpenAI API, Open Library API, Vercel",
+      en: "Book recommendation app, online. You describe what you liked in a book; a GPT model reads the emotions and the reader profile in your text, then suggests three books: a popular one, a deeper one and a character-driven one.\n\n**Tech stack:** Python, FastAPI, React, OpenAI API, Open Library API, Vercel",
+      fr: "Application de recommandation de livres, en ligne. Vous décrivez ce que vous avez aimé dans un livre ; un modèle GPT en tire vos émotions et votre profil de lecteur, puis propose trois livres : un titre populaire, un titre plus profond et un titre porté par ses personnages.\n\n**Technologies utilisées :** Python, FastAPI, React, OpenAI API, Open Library API, Vercel",
     },
     demoLink: "https://recommendation-livre.vercel.app/",
     privateRepo: true,
@@ -218,6 +251,7 @@ export const projects = [
   {
     id: "xai-graph",
     imgPath: xaiGraphImg,
+    imgSize: [1000, 392],
     imgFit: "figure",
     category: "ml",
     featured: true,
@@ -230,15 +264,16 @@ export const projects = [
       fr: "Peut-on expliquer une prédiction à partir du graphe ? Projet de recherche (Université Paris Dauphine-PSL) sur un Property Graph Neo4j (MovieLens + TMDB) : un modèle transparent par score de chemins en Cypher et une boîte noire FastRP, sept stratégies d'explication (chemins, voisins, méta-chemins, occlusion, contrefactuel…) mesurées par nécessité, suffisance, stabilité, taille et coût. Résultat principal : la qualité d'une explication dépend d'abord de la redondance des chemins ; une règle hybride (la structure choisit le niveau de détail, le modèle vérifie dans Neo4j) donne une explication nécessaire, suffisante et lisible pour toutes les prédictions de test de MovieLens (critère décisionnel). Rapport, notebook Colab, CI.\n\n**Technologies utilisées :** Neo4j 5.26, Graph Data Science, Cypher, Python, NumPy, pandas, scikit-learn, pytest, Docker Compose, Google Colab, GitHub Actions",
     },
     summary: {
-      en: "A transparent path-based model against a black box, on a Neo4j graph of films (MovieLens and TMDB). Explanations are scored on necessity, sufficiency and stability.",
-      fr: "Un modèle transparent par chemins face à une boîte noire, sur un graphe Neo4j de films (MovieLens et TMDB). Les explications sont notées en nécessité, suffisance et stabilité.",
+      en: "On a Neo4j graph of films, I compared seven ways of explaining a link prediction, against a transparent model and a black box. The finding: explanation quality depends first on path redundancy.",
+      fr: "Sur un graphe Neo4j de films, j'ai comparé sept façons d'expliquer une prédiction de lien, face à un modèle transparent et à une boîte noire. Résultat : la qualité d'une explication dépend d'abord de la redondance des chemins.",
     },
     ghLink: "https://github.com/yanimohellebi26/xai-graph-neo4j",
     collabLink: "https://github.com/yanimohellebi26/xai-graph-neo4j/issues/new",
     moreLinks: [
       {
-        label: { en: "Report (PDF, in French)", fr: "Rapport (PDF)" },
-        href: "https://github.com/yanimohellebi26/xai-graph-neo4j/blob/main/rapport/rapport.pdf",
+        // The raw address opens the PDF itself; GitHub's page viewer is cramped on a phone.
+        label: { en: "Report (PDF, 49 pages, in French)", fr: "Rapport (PDF, 49 pages)" },
+        href: "https://github.com/yanimohellebi26/xai-graph-neo4j/raw/main/rapport/rapport.pdf",
       },
     ],
     // demoLink "https://yanimohellebi26.github.io/xai-graph-neo4j/" once GitHub
@@ -250,6 +285,7 @@ export const projects = [
     // until each project's portfolio-upgrade branch is on GitHub (see their fiches-proposees).
     id: "point-cloud-3d",
     imgPath: pointCloudImg,
+    imgSize: [800, 440],
     imgFit: "figure",
     category: "ml",
     title: {
@@ -269,6 +305,7 @@ export const projects = [
   {
     id: "cheat",
     imgPath: cheatImg,
+    imgSize: [966, 726],
     imgFit: "figure",
     category: "ml",
     title: {
@@ -286,6 +323,7 @@ export const projects = [
   {
     id: "spam",
     imgPath: spamEvalImg,
+    imgSize: [974, 440],
     imgFit: "figure",
     category: "ml",
     title: {
@@ -304,6 +342,7 @@ export const projects = [
     // One card for two repositories: NeutraView and RAWVIEW (decision of 2026-12-11).
     id: "unbiased-reviews",
     imgPath: neutraviewImg,
+    imgSize: [880, 481],
     category: "ml",
     title: {
       en: "Unbiased Film Reviews — NeutraView and RAWVIEW",
@@ -328,8 +367,8 @@ export const projects = [
       fr: "SUBSENSE — Analyse de vidéos Instagram",
     },
     description: {
-      en: "Full web app for deep analysis of Instagram videos. Extracts audio, generates multilingual transcripts with Whisper, then evaluates speaker personalities and content with NLP models.\n\n**Tech stack:** FastAPI, React, Whisper, FFmpeg, yt-dlp, GPT-4, PyTorch, SentenceTransformer",
-      fr: "Application web pour l'analyse approfondie de vidéos Instagram. Extraction audio, transcription multilingue Whisper, puis évaluation des personnalités et du contenu par NLP.\n\n**Technologies utilisées :** FastAPI, React, Whisper, FFmpeg, yt-dlp, GPT-4, PyTorch, SentenceTransformer",
+      en: "Web app that analyses Instagram videos: it extracts the audio, transcribes it in several languages with Whisper, then assesses the speakers' personalities and the content with NLP models.\n\n**Tech stack:** FastAPI, React, Whisper, FFmpeg, yt-dlp, GPT-4, PyTorch, SentenceTransformer",
+      fr: "Application web qui analyse des vidéos Instagram : elle extrait l'audio, le transcrit en plusieurs langues avec Whisper, puis évalue la personnalité des intervenants et le contenu avec des modèles de NLP.\n\n**Technologies utilisées :** FastAPI, React, Whisper, FFmpeg, yt-dlp, GPT-4, PyTorch, SentenceTransformer",
     },
     privateRepo: true,
   },
@@ -341,8 +380,8 @@ export const projects = [
       fr: "Package ML et API — Pipeline Python",
     },
     description: {
-      en: "Complete Python ML walkthrough: custom OLS regression as a pip-installable package, exposed via a Flask REST API, served with Gunicorn, and containerised with Docker for reproducible deployment.\n\n**Tech stack:** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, Matplotlib, pip Packaging",
-      fr: "Parcours ML complet : régression OLS packagée pip, exposée via une API REST Flask, servie avec Gunicorn et conteneurisée Docker pour un déploiement reproductible.\n\n**Technologies utilisées :** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, Matplotlib, pip Packaging",
+      en: "An ordinary least squares regression of my own, packaged for pip, exposed through a Flask REST API, served with Gunicorn and containerised with Docker so that the deployment can be reproduced.\n\n**Tech stack:** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, Matplotlib, pip Packaging",
+      fr: "Une régression par moindres carrés ordinaires écrite par mes soins, empaquetée pour pip, exposée par une API REST Flask, servie par Gunicorn et conteneurisée avec Docker pour un déploiement reproductible.\n\n**Technologies utilisées :** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, Matplotlib, pip Packaging",
     },
     ghLink: "https://github.com/yanimohellebi26/question2_project",
   },
@@ -354,8 +393,8 @@ export const projects = [
       fr: "NUTRI-MIND — Nutrition et musculation pour étudiants",
     },
     description: {
-      en: "End-to-end app for budget-conscious strength athletes. Computes daily macros, generates a weekly meal plan, a budget-aware shopping list, and simple recipes.\n\n**Tech stack:** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
-      fr: "Application complète pour pratiquants de musculation à petit budget. Calcul de macros, menu hebdomadaire, liste de courses budgétée et recettes simples.\n\n**Technologies utilisées :** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
+      en: "App for people who lift on a small budget. It computes the daily macros, then builds a weekly meal plan, a shopping list that fits the budget and simple recipes.\n\n**Tech stack:** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
+      fr: "Application pour les pratiquants de musculation à petit budget. Elle calcule les macros du jour, puis compose un menu pour la semaine, une liste de courses qui tient dans le budget et des recettes simples.\n\n**Technologies utilisées :** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
     },
     privateRepo: true,
   },
@@ -363,6 +402,7 @@ export const projects = [
   {
     id: "serie",
     imgPath: serieImg,
+    imgSize: [800, 440],
     category: "web",
     title: {
       en: "SÉRIE. — Mobile workout log",
@@ -379,11 +419,16 @@ export const projects = [
   {
     id: "ais",
     imgPath: aisImg,
+    imgSize: [900, 562],
     category: "academic",
     featured: true,
     title: {
       en: "Sea Sight — AIS maritime traffic platform",
       fr: "Sea Sight — Plateforme de trafic maritime AIS",
+    },
+    summary: {
+      en: "Team platform (nine contributors) that maps NOAA ship traffic data. My part: the front-end and Docker setup, accounts and roles, and the model that predicts a ship's next ten minutes. Its first run is 4.4 km off on average, with an overfitting that I diagnosed.",
+      fr: "Plateforme d'équipe (neuf contributeurs) sur le trafic maritime de la NOAA. Ma part : le socle frontend et Docker, les comptes, et le modèle qui prédit les dix prochaines minutes d'un navire. Premier entraînement : 4,4 km d'erreur moyenne, surapprentissage diagnostiqué.",
     },
     description: {
       en: "Team Master's project (9 contributors): a platform that ingests NOAA AIS ship data into PostgreSQL/PostGIS and serves a traffic map, analytics dashboards and an ETL control panel. Python ETL (FastAPI, Celery) driven by YAML, Spring Boot 3 API (JWT), React 19 + MapLibre front end, Docker Compose, CI. My part: front-end and Docker bootstrap, account and role pages, ship-ownership requests, and the AI work: an LSTM + Transformer that predicts the next 10 minutes of a ship's track (15.9M parameters, 22M positions); first run at 4.4 km test ADE, overfitting diagnosed, v2 planned.\n\n**Tech stack:** Java 17, Spring Boot 3, React 19, TypeScript, MapLibre, Python, FastAPI, Celery, PostgreSQL 16, PostGIS, PyTorch, Docker Compose, Prometheus, Grafana, GitHub Actions",
@@ -394,6 +439,7 @@ export const projects = [
   {
     id: "movie-card",
     imgPath: moviecardImg,
+    imgSize: [800, 500],
     category: "web",
     title: {
       en: "MovieCard — Learning world cinema, one card at a time",
@@ -414,6 +460,7 @@ export const projects = [
   {
     id: "portfolio",
     imgPath: portfolioImg,
+    imgSize: [800, 500],
     category: "web",
     title: {
       en: "Portfolio — This website and its assistant",
@@ -445,6 +492,7 @@ export const projects = [
   {
     id: "bucket-sort",
     imgPath: bucketImg,
+    imgSize: [800, 281],
     imgFit: "figure",
     category: "academic",
     title: {
@@ -460,6 +508,7 @@ export const projects = [
   {
     id: "graph-color",
     imgPath: graphImg,
+    imgSize: [680, 680],
     imgFit: "figure",
     category: "academic",
     title: {
@@ -541,6 +590,7 @@ export const projects = [
   {
     id: "shield",
     imgPath: shieldImg,
+    imgSize: [800, 450],
     category: "else",
     title: {
       en: "SHIELD — Online card and bluff game",

@@ -54,6 +54,8 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scroll-padding-top: 5rem;
+    /* The page keeps its width whether or not it scrolls: nothing shifts between a short page and a long one. */
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -152,8 +154,25 @@
     @apply decoration-onplateSoft;
   }
 
+  /* Links that stand alone (a row of links, a label, a way back), as opposed to links in a sentence.
+     On a touch screen each one gets more room to be hit; the highlight stays on the words. */
+  @media (pointer: coarse) {
+    .links {
+      row-gap: 0;
+    }
+    .links .link {
+      @apply -mx-1 inline-block bg-clip-content px-1 py-[0.45rem];
+    }
+  }
+
+  /* Names of the projects that have their own page: a faint rule, and the signal colour under the pointer. */
+  .title-link {
+    @apply rounded-sm underline decoration-line decoration-1 underline-offset-[0.16em] transition-colors duration-150 hover:bg-signal hover:text-onsignal hover:decoration-transparent;
+  }
+
+  /* Buttons and switches give way by a pixel when pressed. */
   .btn {
-    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-md px-4 text-[0.975rem] font-medium leading-none transition-colors duration-150;
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-md px-4 text-[0.975rem] font-medium leading-none transition-[color,background-color,border-color,transform] duration-150 active:translate-y-px;
   }
   .btn-primary {
     @apply bg-signal text-onsignal hover:bg-signalDeep;
@@ -167,7 +186,7 @@
 
   /* Filter and mode switches. */
   .chip {
-    @apply inline-flex min-h-[2.25rem] items-center gap-1.5 whitespace-nowrap rounded-full border border-edge px-3.5 text-[0.9rem] text-ink transition-colors duration-150 hover:bg-wash;
+    @apply inline-flex min-h-[2.75rem] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-edge px-3.5 text-[0.9rem] text-ink transition-[color,background-color,border-color,transform] duration-150 hover:bg-wash active:translate-y-px sm:min-h-[2.25rem];
   }
   .chip[aria-pressed="true"] {
     @apply border-ink bg-ink text-paper hover:bg-ink;
@@ -175,7 +194,7 @@
 
   /* The same switches as a list down the side column of a wide screen: a rule marks the chosen one. */
   .filter {
-    @apply chip lg:flex lg:w-full lg:justify-between lg:rounded-none lg:border-0 lg:border-l-2 lg:border-line lg:py-1.5 lg:pl-3 lg:pr-0 lg:text-left lg:text-[0.975rem] lg:text-soft lg:hover:bg-transparent lg:hover:text-ink;
+    @apply chip lg:flex lg:w-full lg:justify-between lg:rounded-none lg:border-0 lg:border-l-2 lg:border-line lg:py-1.5 lg:pl-3 lg:pr-0 lg:text-left lg:text-[0.975rem] lg:text-soft lg:hover:bg-transparent lg:hover:text-ink lg:active:translate-y-0;
   }
   .filter[aria-pressed="true"] {
     @apply border-ink bg-ink text-paper hover:bg-ink lg:border-ink lg:bg-transparent lg:font-medium lg:text-ink lg:hover:bg-transparent;
@@ -196,15 +215,118 @@
   .bullets {
     @apply list-disc space-y-2 pl-5 marker:text-edge;
   }
+
+  /* The entry of the projects list that a link asked for: a rule in the signal colour down its side. */
+  .entry-current {
+    @apply -ml-[1.125rem] border-l-2 border-signal pl-4;
+  }
 }
 
-/* Page change: a short fade, only after a click (never on the landing page). */
+/* A picture that leads somewhere (a project page, or its own larger view) answers the pointer. */
+.shot img,
+.zoomable img {
+  transition: transform 0.3s ease-out;
+}
+.shot:hover img,
+.zoomable:hover img {
+  transform: scale(1.02);
+}
+
+/* The row of filters on a phone: no scrollbar, and a faded right edge that says the row goes on. */
+.filters {
+  scrollbar-width: none;
+}
+.filters::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 639px) {
+  .filters {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+}
+
+/* The larger view of a picture. On a phone it is wider than the screen and is panned sideways. */
+dialog.zoom {
+  margin: auto;
+  padding: 0;
+  width: fit-content;
+  max-width: min(96vw, 90rem);
+  max-height: 92vh;
+  overflow: hidden;
+  border: 1px solid rgb(var(--edge));
+  border-radius: 0.75rem;
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  overscroll-behavior: contain;
+}
+dialog.zoom[open] {
+  display: flex;
+  flex-direction: column;
+  animation: pop-in 0.16s ease-out;
+}
+dialog.zoom > :last-child {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+dialog.zoom::backdrop {
+  background: rgb(0 24 43 / 0.62);
+}
+.zoom-img {
+  width: var(--natural);
+  max-width: 100%;
+  min-width: min(var(--natural), 52rem);
+}
+html:has(dialog.zoom[open]) {
+  overflow: hidden;
+}
+
+/* Panels that open on a click (the assistant, the phone menu, a larger picture) arrive in 160 ms. */
+.pop-in {
+  animation: pop-in 0.16s ease-out backwards;
+  transform-origin: bottom right;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+.menu-in {
+  animation: menu-in 0.15s ease-out backwards;
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* Details unfold instead of jumping open, where the browser can animate a height to "auto". */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.18s ease-out,
+      content-visibility 0.18s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* Page change: a short fade and a rise of a few pixels, only after a click (never on the landing page). */
 .page-enter {
   animation: page-enter 0.22s ease-out backwards;
 }
 @keyframes page-enter {
   from {
     opacity: 0;
+    transform: translateY(6px);
   }
 }
 

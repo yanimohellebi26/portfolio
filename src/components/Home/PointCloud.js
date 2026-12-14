@@ -290,7 +290,7 @@ export default function PointCloud() {
   };
 
   return (
-    <figure className="on-plate no-print m-0 w-full overflow-hidden rounded-xl bg-plate text-onplate">
+    <figure className="on-plate no-print m-0 w-full overflow-hidden rounded-xl border border-transparent bg-plate text-onplate dark:border-plateLine">
       <div className="relative aspect-[1/0.8]">
         <canvas
           ref={canvasRef}
@@ -338,14 +338,15 @@ export default function PointCloud() {
               key={c.id}
               type="button"
               aria-pressed={focus === c.id}
-              disabled={!segmented}
               onClick={() => {
+                // Choosing a class labels the cloud first if it is still raw: no button is ever inert.
                 state.current.acted = true;
+                setSegmented(true);
                 setFocus(focus === c.id ? null : c.id);
               }}
-              className={`inline-flex h-8 items-center gap-1.5 rounded border px-2 text-[0.875rem] transition-colors duration-150 disabled:cursor-default disabled:opacity-40 ${
-                focus === c.id ? "border-onplate text-onplate" : "border-transparent text-onplateSoft enabled:hover:text-onplate"
-              }`}
+              className={`inline-flex h-8 items-center gap-1.5 rounded border px-2 text-[0.875rem] transition-colors duration-150 ${
+                focus === c.id ? "border-onplate text-onplate" : "border-transparent text-onplateSoft hover:text-onplate"
+              } ${segmented ? "" : "opacity-75"}`}
             >
               <i className="h-2.5 w-2.5 rounded-sm" style={{ background: `rgb(${c.rgb.join(",")})` }} aria-hidden="true" />
               {t(c)}

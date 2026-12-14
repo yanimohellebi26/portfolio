@@ -3,7 +3,8 @@ import { useLocation, useNavigationType } from "react-router-dom";
 
 /**
  * Scroll handling between pages:
- * - new navigation (link click): start at the top, before the new page is painted;
+ * - new navigation (link click): start at the top, before the new page is painted, or at the
+ *   place the link names (/research#w-whypath) when the page has it;
  * - back / forward: come back to where the visitor was on that page;
  * - same page, address rewritten in place (a filter of the projects list): stay put.
  */
@@ -43,9 +44,11 @@ function ScrollToTop() {
       // Content (images, cards) can still grow during the first frames: retry once.
       requestAnimationFrame(() => window.scrollTo(0, saved));
     } else if (!(samePage && navigationType === "REPLACE")) {
-      window.scrollTo(0, 0);
+      const place = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+      if (place?.scrollIntoView) place.scrollIntoView({ block: "start" });
+      else window.scrollTo(0, 0);
     }
-  }, [location.key, location.pathname, navigationType]);
+  }, [location.key, location.pathname, location.hash, navigationType]);
 
   return null;
 }

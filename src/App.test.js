@@ -1,6 +1,17 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import App from "./App";
-import { person } from "./data/profile";
+import { typo } from "./i18n";
+import { SITE_URL, person } from "./data/profile";
+import { FEATURED_IDS, pageOf, projects } from "./data/projects";
+import { projectName } from "./data/projectText";
+import { studies } from "./data/studies";
+
+const renderAt = (address) => {
+  window.history.pushState({}, "", address);
+  return render(<App />);
+};
+
+afterEach(() => window.history.pushState({}, "", "/"));
 
 test("the home page shows who the site is about and when he is available", () => {
   render(<App />);
@@ -14,4 +25,106 @@ test("the main pages are one click away, and the content can be reached without 
   const links = within(nav).getAllByRole("link");
   expect(links.map((a) => a.getAttribute("href"))).toEqual(["/project", "/research", "/about", "/resume", "/contact"]);
   expect(screen.getByRole("link", { name: "Skip to content" })).toHaveAttribute("href", "#main-content");
+});
+
+test("the first screen leads to every page: each line of the summary is a link", () => {
+  render(<App />);
+  const hero = screen.getByRole("region", { name: person.name });
+  const targets = within(hero)
+    .getAllByRole("link")
+    .map((a) => a.getAttribute("href"));
+  expect(targets).toEqual(expect.arrayContaining(["/resume", "/contact", "/about", "/about#education", "/research", "/project"]));
+  // The first selected projects are named, each a link to its own page.
+  FEATURED_IDS.slice(0, 3).forEach((id) => expect(targets).toContain(`/project/${id}`));
+});
+
+test("the selected projects of the home page lead to their own pages", () => {
+  render(<App />);
+  const band = screen.getByRole("region", { name: "Selected projects" });
+  FEATURED_IDS.forEach((id) => {
+    const project = projects.find((p) => p.id === id);
+    expect(within(band).getByRole("link", { name: projectName(project, "en") })).toHaveAttribute("href", `/project/${id}`);
+  });
+});
+
+test.each(Object.keys(studies))("the page of %s shows its write-up, its links and a way on", (id) => {
+  renderAt(`/project/${id}`);
+  const project = projects.find((p) => p.id === id);
+  const study = studies[id];
+  expect(screen.getByRole("heading", { level: 1, name: projectName(project, "en") })).toBeInTheDocument();
+  expect(document.title).toContain(projectName(project, "en"));
+  // The first paragraph of each section the write-up fills, as displayed (bold marks read, apostrophes curled).
+  const page = screen.getByRole("main");
+  ["question", "built", "results", "limits"]
+    .flatMap((key) => (study[key] || []).slice(0, 1))
+    .forEach((paragraph) => expect(page).toHaveTextContent(typo(paragraph.en.replace(/\*\*/g, ""), "en")));
+  const hrefs = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
+  expect(hrefs).toEqual(expect.arrayContaining([project.demoLink, project.ghLink].filter(Boolean)));
+  expect(screen.getByRole("navigation", { name: "Where to go next" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "All projects" })).toHaveAttribute("href", "/project");
+});
+
+test("a project without a write-up has no page of its own: its address shows its entry in the list", () => {
+  const plain = projects.find((p) => !pageOf(p));
+  renderAt(`/project/${plain.id}`);
+  expect(window.location.pathname).toBe("/project");
+  expect(window.location.hash).toBe(`#p-${plain.id}`);
+  expect(screen.getByRole("heading", { level: 1, name: "Projects" })).toBeInTheDocument();
+});
+
+test("an unknown project address is a page not found", () => {
+  renderAt("/project/does-not-exist");
+  expect(screen.getByRole("heading", { level: 1, name: "This page does not exist" })).toBeInTheDocument();
+  // The page's metadata is not reachable through the queries of Testing Library.
+  // eslint-disable-next-line testing-library/no-node-access
+  expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+});
+
+test("a link can ask for a language", () => {
+  window.localStorage.setItem("portfolio-language", "en");
+  renderAt("/research?lang=fr");
+  expect(screen.getByRole("heading", { level: 1, name: "Recherche" })).toBeInTheDocument();
+  window.localStorage.removeItem("portfolio-language");
+});
+
+test("the assistant opens from the phone menu, the footer and the home page, where it has no button of its own on a phone", () => {
+  render(<App />);
+  const panel = () => screen.queryByRole("dialog", { name: "Site assistant" });
+  const closePanel = () => fireEvent.click(screen.getByRole("button", { name: "Close the assistant" }));
+  expect(panel()).not.toBeInTheDocument();
+
+  // From the menu of a phone: the menu closes and the panel opens.
+  fireEvent.click(screen.getByRole("button", { name: "Open the menu" }));
+  fireEvent.click(within(screen.getByRole("banner")).getByRole("button", { name: "Ask a question" }));
+  expect(panel()).toBeInTheDocument();
+  expect(screen.queryByRole("navigation", { name: "Menu" })).not.toBeInTheDocument();
+  closePanel();
+  expect(panel()).not.toBeInTheDocument();
+
+  // From the footer of any page.
+  fireEvent.click(within(screen.getByRole("contentinfo")).getByRole("button", { name: "Site assistant" }));
+  expect(panel()).toBeInTheDocument();
+  closePanel();
+
+  // From the contact band of the home page.
+  fireEvent.click(within(screen.getByRole("main")).getByRole("button", { name: "The site assistant" }));
+  expect(panel()).toBeInTheDocument();
+});
+
+test("an answer of the assistant that names a page of the site links to it in place", async () => {
+  const page = pageOf(projects.find((p) => p.id === FEATURED_IDS[0]));
+  const fetchMock = jest.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve({ reply: `The details are on ${SITE_URL}${page}.` }) }));
+  global.fetch = fetchMock;
+  render(<App />);
+  fireEvent.click(within(screen.getByRole("contentinfo")).getByRole("button", { name: "Site assistant" }));
+  const panel = screen.getByRole("dialog", { name: "Site assistant" });
+  fireEvent.change(within(panel).getByRole("textbox"), { target: { value: "Where can I read about the first project?" } });
+  fireEvent.click(within(panel).getByRole("button", { name: "Send" }));
+  // A link of the site itself: no new tab, the address of the page.
+  const link = await within(panel).findByRole("link", { name: `${SITE_URL.replace(/^https?:\/\/(www\.)?/, "")}${page}` });
+  expect(link).toHaveAttribute("href", page);
+  expect(link).not.toHaveAttribute("target");
+  fireEvent.click(link);
+  await waitFor(() => expect(window.location.pathname).toBe(page));
+  delete global.fetch;
 });

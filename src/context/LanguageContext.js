@@ -8,8 +8,17 @@ const LanguageContext = createContext({
   toggleLanguage: () => {},
 });
 
-/** A visitor's own choice wins; otherwise French for French-speaking browsers, English for the rest. */
+/**
+ * A link that names a language wins (?lang=en, to send the English site to someone), then the
+ * visitor's own earlier choice; otherwise French for French-speaking browsers, English for the rest.
+ */
 export function initialLanguage() {
+  try {
+    const asked = new URLSearchParams(window.location.search).get("lang");
+    if (asked === "en" || asked === "fr") return asked;
+  } catch {
+    /* no address to read */
+  }
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored === "en" || stored === "fr") return stored;

@@ -7,7 +7,7 @@
  *   localAnswer()         answer by topic, used when the model cannot be reached.
  */
 import { SITE_URL, education, engagements, experience, links, person, research, skills, spoken } from "./profile";
-import { FEATURED_IDS, projects, publicRepoLinks } from "./projects";
+import { FEATURED_IDS, pageOf, projects, publicRepoLinks } from "./projects";
 import { projectText } from "./projectText";
 
 const plain = (text) => text.replace(/\*\*/g, "");
@@ -19,7 +19,9 @@ const of = (value, language) => (typeof value === "string" ? value : value[langu
 function projectLine(project, language) {
   const text = projectText(project, language);
   const where = [project.demoLink, ...publicRepoLinks(project)].filter(Boolean);
-  return `- ${text.name} (${text.tagline || text.name}) : ${plain(text.summary)}${where.length ? ` Liens : ${where.join(" , ")}` : " Dépôt privé."}`;
+  // The project's own page on the site, which the assistant can send the visitor to.
+  const page = pageOf(project) ? ` Page détaillée : ${SITE_URL}${pageOf(project)}` : "";
+  return `- ${text.name} (${text.tagline || text.name}) : ${plain(text.summary)}${where.length ? ` Liens : ${where.join(" , ")}` : " Dépôt privé."}${page}`;
 }
 
 export function buildSystemPrompt() {

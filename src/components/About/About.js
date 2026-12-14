@@ -1,12 +1,12 @@
 import React from "react";
 import { useT } from "../../i18n";
-import { Band, Entry, PageHeader, PageLink, Rich, Stack } from "../ui";
+import { Band, Entry, Onward, PageHeader, PageLink, Rich, Stack } from "../ui";
 import { education, engagements, experience, person, skills, spoken } from "../../data/profile";
-import { projects } from "../../data/projects";
+import { projectHref, projects } from "../../data/projects";
 import { projectName } from "../../data/projectText";
 
 /**
- * "Hémicycle 12, Lyon Night Guide et SHIELD.", each a link to its entry in the projects list.
+ * "Hémicycle 12, Lyon Night Guide et SHIELD.", each a link to the project (its page or its entry in the list).
  * The sentence's full stop is left out after a name that brings its own ("SÉRIE.").
  */
 function ProjectLinks({ ids }) {
@@ -18,13 +18,15 @@ function ProjectLinks({ ids }) {
       {found.map((project, index) => (
         <React.Fragment key={project.id}>
           {index > 0 && (index === found.length - 1 ? t({ fr: " et ", en: " and " }) : ", ")}
-          <PageLink to={`/project#p-${project.id}`}>{t(names[index])}</PageLink>
+          <PageLink to={projectHref(project)}>{t(names[index])}</PageLink>
         </React.Fragment>
       ))}
       {names.length > 0 && !names[names.length - 1].endsWith(".") && "."}
     </>
   );
 }
+
+const hrefOf = (id) => projectHref(projects.find((project) => project.id === id) || { id });
 
 /** Background page: the content of the résumé, as text. */
 export default function About() {
@@ -48,7 +50,7 @@ export default function About() {
                 <Stack items={job.stack} className="mt-4" />
                 {job.project && (
                   <p className="mt-3 text-[0.975rem]">
-                    <PageLink to={`/project#p-${job.project}`}>{t({ fr: "Code et résultats du stage", en: "Code and results of the internship" })}</PageLink>
+                    <PageLink to={hrefOf(job.project)}>{t({ fr: "Code et résultats du stage", en: "Code and results of the internship" })}</PageLink>
                   </p>
                 )}
               </Entry>
@@ -98,13 +100,25 @@ export default function About() {
               {item.project && (
                 <>
                   {" "}
-                  <PageLink to={`/project#p-${item.project}`}>{t({ fr: "Voir le projet", en: "See the project" })}</PageLink>
+                  <PageLink to={hrefOf(item.project)}>{t({ fr: "Voir le projet", en: "See the project" })}</PageLink>
                 </>
               )}
             </li>
           ))}
         </ul>
       </Band>
+
+      <Onward
+        label={{ fr: "Page suivante", en: "Next page" }}
+        to="/resume"
+        title={{ fr: "CV", en: "Résumé" }}
+        more={[
+          { to: "/project", label: { fr: "Projets", en: "Projects" } },
+          { to: "/contact", label: { fr: "Contact", en: "Contact" } },
+        ]}
+      >
+        {t({ fr: "Le même parcours sur une page, en PDF, en français et en anglais.", en: "The same background on one page, as a PDF, in English and French." })}
+      </Onward>
     </>
   );
 }

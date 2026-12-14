@@ -1,69 +1,113 @@
 import React from "react";
 import { useT } from "../../i18n";
-import { Band, Entry, Ext, PageHeader, PageLink, Stack } from "../ui";
+import { Band, Entry, Ext, Onward, PageHeader, PageLink, Stack } from "../ui";
+import { ProjectPicture } from "../Projects/ProjectCards";
 import { person, research, researchThemes } from "../../data/profile";
-import { projects, publicRepoLinks } from "../../data/projects";
+import { pageOf, projectHref, projects, publicRepoLinks } from "../../data/projects";
 import { projectName } from "../../data/projectText";
 
-/** Where a piece of work can be checked: its demo, its code, its report, then its project entry. */
+const projectOf = (work) => (work.project ? projects.find((p) => p.id === work.project) : null);
+
+/** Where a piece of work can be checked: its project page, its demo, its code, its report. */
 function WorkLinks({ work }) {
   const t = useT();
-  const project = work.project ? projects.find((p) => p.id === work.project) : null;
+  const project = projectOf(work);
   const items = [];
   if (project?.demoLink) items.push({ href: project.demoLink, label: t(project.demoLabel || { fr: "Démo en ligne", en: "Live demo" }) });
   const repos = project ? publicRepoLinks(project) : [];
   if (repos.length === 1) items.push({ href: repos[0], label: "Code" });
   [...(project?.moreLinks || []), ...(work.links || [])].forEach((link) => items.push({ href: link.href, label: t(link.label) }));
   if (items.length === 0 && !project) return null;
+  const pageLabel = pageOf(project || {})
+    ? { fr: "Le projet en détail", en: "The project in detail" }
+    : repos.length > 1
+      ? { fr: "Code et détails du projet", en: "Code and project details" }
+      : { fr: "Détails du projet", en: "Project details" };
   return (
-    <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[0.975rem]">
+    <ul className="links mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[0.975rem]">
+      {project && (
+        <li>
+          <PageLink to={projectHref(project)} className="link font-medium">
+            {t(pageLabel)}
+            <span className="sr-only">, {projectName(project, t.language)}</span>
+          </PageLink>
+        </li>
+      )}
       {items.map((item) => (
         <li key={item.href}>
           <Ext href={item.href}>{item.label}</Ext>
         </li>
       ))}
-      {project && (
-        <li>
-          <PageLink to={`/project#p-${project.id}`}>
-            {repos.length > 1 ? t({ fr: "Code et détails du projet", en: "Code and project details" }) : t({ fr: "Détails du projet", en: "Project details" })}
-            <span className="sr-only">, {projectName(project, t.language)}</span>
-          </PageLink>
-        </li>
-      )}
     </ul>
   );
 }
 
+/** One piece of work: what it is, then its capture or figure when its project has one. */
+function Work({ work }) {
+  const t = useT();
+  const project = projectOf(work);
+  const name = project ? projectName(project, t.language) : "";
+  return (
+    <li id={`w-${work.id}`} className="scroll-mt-24">
+      <div className={`grid gap-x-10 gap-y-5 ${project?.imgPath ? "md:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_17rem]" : ""}`}>
+        <Entry title={work.title} org={work.kind} when={work.when}>
+          <p>{t(work.text)}</p>
+          <Stack items={work.stack} className="mt-2" />
+          <WorkLinks work={work} />
+        </Entry>
+        {project?.imgPath && (
+          <div className="self-start md:mt-1.5">
+            <ProjectPicture name={name} to={pageOf(project)} imgPath={project.imgPath} imgSize={project.imgSize} imgFit={project.imgFit} />
+          </div>
+        )}
+      </div>
+    </li>
+  );
+}
+
+/** Research page: each subject with the works that belong to it, then the earlier work. */
 export default function Research() {
   const t = useT();
+  const grouped = researchThemes.flatMap((theme) => theme.works || []);
+  const earlier = research.filter((work) => !grouped.includes(work.id));
+
   return (
     <>
       <PageHeader title={t({ fr: "Recherche", en: "Research" })}>{t(person.researchLine)}</PageHeader>
 
-      <Band id="themes" title={t({ fr: "Sujets", en: "Subjects" })}>
-        <ul className="space-y-8">
-          {researchThemes.map((theme) => (
-            <li key={theme.id}>
-              <h3 className="subtitle">{t(theme.title)}</h3>
-              <p className="mt-2 max-w-measure">{t(theme.text)}</p>
-            </li>
-          ))}
-        </ul>
-      </Band>
+      {researchThemes.map((theme) => (
+        <Band key={theme.id} id={theme.id} title={t(theme.short || theme.title)}>
+          <p className="lead max-w-measure">{t(theme.text)}</p>
+          <ul className="mt-10 space-y-12">
+            {(theme.works || []).map((id) => {
+              const work = research.find((item) => item.id === id);
+              return work ? <Work key={work.id} work={work} /> : null;
+            })}
+          </ul>
+        </Band>
+      ))}
 
-      <Band id="works" title={t({ fr: "Travaux", en: "Works" })}>
-        <ul className="space-y-12">
-          {research.map((work) => (
-            <li key={work.id}>
-              <Entry title={work.title} org={work.kind} when={work.when}>
-                <p>{t(work.text)}</p>
-                <Stack items={work.stack} className="mt-2" />
-                <WorkLinks work={work} />
-              </Entry>
-            </li>
-          ))}
-        </ul>
-      </Band>
+      {earlier.length > 0 && (
+        <Band id="earlier" title={t({ fr: "Travail antérieur", en: "Earlier work" })}>
+          <ul className="space-y-12">
+            {earlier.map((work) => (
+              <Work key={work.id} work={work} />
+            ))}
+          </ul>
+        </Band>
+      )}
+
+      <Onward
+        label={{ fr: "Page suivante", en: "Next page" }}
+        to="/about"
+        title={{ fr: "Parcours", en: "Background" }}
+        more={[
+          { to: "/project", label: { fr: "Projets", en: "Projects" } },
+          { to: "/contact", label: { fr: "Me proposer un sujet de thèse", en: "Suggest a PhD subject" } },
+        ]}
+      >
+        {t({ fr: "Expérience chez Siemens et au laboratoire LE2I, formation et compétences.", en: "Experience at Siemens and the LE2I lab, education and skills." })}
+      </Onward>
     </>
   );
 }

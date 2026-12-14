@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { FiMenu, FiMoon, FiSearch, FiSun, FiX } from "react-icons/fi";
+import { FiMenu, FiMessageSquare, FiMoon, FiSearch, FiSun, FiX } from "react-icons/fi";
 import { useLanguage } from "../context/LanguageContext";
 import { useTheme } from "../context/ThemeContext";
 import { useT } from "../i18n";
@@ -61,10 +61,31 @@ function ThemeSwitch() {
   );
 }
 
+/**
+ * On the home page the name is already the page's title: the header shows it only once that
+ * title has scrolled out of view. Every other page shows it from the start.
+ */
+function useBrandShown(pathname) {
+  const [shown, setShown] = useState(pathname !== "/");
+  useEffect(() => {
+    const title = pathname === "/" ? document.getElementById("hero-title") : null;
+    if (!title || typeof IntersectionObserver === "undefined") {
+      setShown(true);
+      return undefined;
+    }
+    // The header covers the top 4rem of the window: the title is gone once it is under it.
+    const observer = new IntersectionObserver(([entry]) => setShown(!entry.isIntersecting), { rootMargin: "-64px 0px 0px 0px" });
+    observer.observe(title);
+    return () => observer.disconnect();
+  }, [pathname]);
+  return shown;
+}
+
 export default function Navbar() {
   const t = useT();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const brandShown = useBrandShown(pathname);
 
   // The menu closes when the page changes and on Escape.
   useEffect(() => setOpen(false), [pathname]);
@@ -89,7 +110,12 @@ export default function Navbar() {
         {t({ fr: "Aller au contenu", en: "Skip to content" })}
       </a>
       <div className="page flex h-16 items-center gap-4">
-        <Link to="/" className="mr-auto rounded-sm font-display text-[1.5rem] leading-none tracking-[-0.01em]">
+        <Link
+          to="/"
+          className={`mr-auto rounded-sm py-2 font-display text-[1.5rem] leading-none tracking-[-0.01em] transition-opacity duration-200 ${brandShown ? "" : "pointer-events-none opacity-0"}`}
+          tabIndex={brandShown ? undefined : -1}
+          aria-hidden={brandShown ? undefined : true}
+        >
           {person.name}
         </Link>
 
@@ -129,23 +155,45 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-line bg-paper md:hidden">
-          <nav className="page flex flex-col py-2" aria-label={t({ fr: "Navigation principale", en: "Main navigation" })}>
-            {NAV.map(({ to, label }) => (
+        <div id="mobile-menu" className="menu-in border-t border-line bg-paper md:hidden">
+          <nav className="page flex flex-col py-2" aria-label="Menu">
+            {[{ to: "/", label: { fr: "Accueil", en: "Home" } }, ...NAV].map(({ to, label }) => (
               <NavLink
                 key={to}
                 to={to}
+                end={to === "/"}
                 className={({ isActive }) =>
-                  `border-b border-line py-3.5 font-display text-[1.6rem] leading-none last:border-b-0 ${isActive ? "text-ink" : "text-soft"}`
+                  `flex items-center justify-between border-b border-line py-3.5 font-display text-[1.6rem] leading-none last:border-b-0 ${isActive ? "text-ink" : "text-soft"}`
                 }
               >
-                {t(label)}
+                {({ isActive }) => (
+                  <>
+                    {t(label)}
+                    {/* The page being read: the same yellow as the highlighted date of the home page. */}
+                    {isActive && <span className="h-2.5 w-2.5 rounded-full bg-signal" aria-hidden="true" />}
+                  </>
+                )}
               </NavLink>
             ))}
           </nav>
-          <div className="page flex items-center justify-between border-t border-line py-3">
-            <LanguageSwitch />
-            <ThemeSwitch />
+          <div className="page border-t border-line py-3">
+            {/* On a phone the assistant has no button of its own over the page: it is opened from here. */}
+            <button
+              type="button"
+              className="btn btn-quiet w-full"
+              aria-haspopup="dialog"
+              onClick={() => {
+                setOpen(false);
+                window.dispatchEvent(new CustomEvent("portfolio:ask"));
+              }}
+            >
+              <FiMessageSquare aria-hidden="true" />
+              {t({ fr: "Poser une question", en: "Ask a question" })}
+            </button>
+            <div className="mt-3 flex items-center justify-between">
+              <LanguageSwitch />
+              <ThemeSwitch />
+            </div>
           </div>
         </div>
       )}

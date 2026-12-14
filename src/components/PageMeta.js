@@ -3,6 +3,8 @@ import { useLocation } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 import { SITE_URL, person } from "../data/profile";
 import { projects } from "../data/projects";
+import { projectText } from "../data/projectText";
+import { studies } from "../data/studies";
 
 const SITE = SITE_URL;
 const NAME = person.name;
@@ -35,6 +37,17 @@ const META = {
   },
 };
 
+/* A project page is named after its project and described by the line shown in lists. */
+projects
+  .filter((project) => studies[project.id])
+  .forEach((project) => {
+    const entry = (language) => {
+      const text = projectText(project, language);
+      return [`${text.name} | ${NAME}`, text.summary.replace(/\*\*/g, "")];
+    };
+    META[`/project/${project.id}`] = { fr: entry("fr"), en: entry("en") };
+  });
+
 function setMeta(selector, attr, value) {
   const el = document.head.querySelector(selector);
   if (el) el.setAttribute(attr, value);
@@ -42,7 +55,9 @@ function setMeta(selector, attr, value) {
 
 /** Keeps the tab title, description and canonical URL in sync with the current page and language. */
 export default function PageMeta() {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  // "/project/" and "/project" are the same page.
+  const pathname = location.pathname.replace(/(.)\/+$/, "$1");
   const { language } = useLanguage();
 
   useEffect(() => {

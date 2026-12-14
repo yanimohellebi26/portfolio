@@ -261,10 +261,13 @@ export const engagements = [
   },
 ];
 
+/* The two subjects, each with the works (ids of `research` below) that belong to it. */
 export const researchThemes = [
   {
     id: "graphs",
+    works: ["whypath", "xai"],
     title: { fr: "Explicabilité de l'apprentissage sur graphes", en: "Explainability of machine learning on graphs" },
+    short: { fr: "Explicabilité sur graphes", en: "Explainability on graphs" },
     text: {
       fr: "Quand un modèle prédit un lien dans un graphe, quels chemins justifient vraiment la prédiction ? Je cherche des explications que le modèle lui-même confirme : sans elles la prédiction tombe, avec elles seules elle tient.",
       en: "When a model predicts a link in a graph, which paths really justify the prediction? I look for explanations that the model itself confirms: without them the prediction falls, with them alone it holds.",
@@ -272,7 +275,9 @@ export const researchThemes = [
   },
   {
     id: "agents",
+    works: ["hemicycle"],
     title: { fr: "Systèmes multi-agents LLM", en: "Multi-agent LLM systems" },
+    short: { fr: "Systèmes multi-agents", en: "Multi-agent systems" },
     text: {
       fr: "Que se passe-t-il quand plusieurs modèles de langage débattent et votent ? Dans Hémicycle 12, je mesure tour par tour si leurs positions convergent ou se polarisent, et qui influence qui.",
       en: "What happens when several language models debate and vote? In Hémicycle 12 I measure, round by round, whether their positions converge or polarise, and who influences whom.",
