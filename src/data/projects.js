@@ -468,8 +468,9 @@ export const projects = [
       fr: "Carnet de musculation pour téléphone, en PWA et en application Android/iOS (Capacitor) : routines, saisie des séries à côté de la séance précédente, minuteur de repos, records et courbes de progression sur 646 exercices. Chaque carnet est une ligne JSONB Supabase protégée par RLS, écrite avec un numéro de révision pour que deux appareils ne s'écrasent jamais en silence. Une fonction serverless demande à Gemini un JSON contraint par schéma pour reconnaître une machine sur photo. Coach mouvement expérimental (MediaPipe Pose, sur l'appareil), peu fiable sur de vraies vidéos, ce que le README indique. 59 tests unitaires, 57 parcours Playwright avec audits axe-core, CI.\n\n**Technologies utilisées :** JavaScript, esbuild, Supabase (Auth, PostgreSQL, RLS), Capacitor, MediaPipe, API Gemini, Vercel, Playwright, axe-core, GitHub Actions",
     },
     privateRepo: true,
-    // demoLink "https://gym-static-kohl.vercel.app/" left out: its Supabase project does not
-    // answer (checked again on 2026-12-13), so visitors cannot log in (task P2 of gym-static).
+    // Opens in visitor mode (sample notebook, nothing saved): it needs no account, and the app's
+    // Supabase project did not answer when checked on 2026-12-14.
+    demoLink: "https://gym-static-kohl.vercel.app/?visiteur",
   },
   {
     id: "ais",
