@@ -1,12 +1,15 @@
 import React from "react";
 import { useT } from "../../i18n";
-import { Band, Entry, Ext, PageLink, Rich, Stack } from "../ui";
+import { Band, Entry, Ext, PageLink, Rich, Stack, lift } from "../ui";
 import ProjectCard from "../Projects/ProjectCards";
 import PointCloud from "./PointCloud";
 import { experience, links, person, research, researchThemes } from "../../data/profile";
 import { FEATURED_IDS, pageOf, projectHref, projects } from "../../data/projects";
 import { projectName } from "../../data/projectText";
 import { studyOf } from "../../data/studies";
+import portrait256 from "../../Assets/portrait-256.webp";
+import portrait384 from "../../Assets/portrait-384.webp";
+import portrait640 from "../../Assets/portrait-640.webp";
 
 const ROW = "grid gap-x-6 gap-y-0.5 border-b border-line py-3 sm:grid-cols-[7.5rem_1fr]";
 
@@ -29,6 +32,10 @@ function NamedProjects({ items }) {
 /**
  * The first screen reads like the head of a résumé: who, what, how to reach him, then five lines.
  * Each line's label leads to the page that says more.
+ *
+ * One line crosses it: on the left it is the rule over the five lines, on the right the top edge of
+ * the point cloud's plate, and the portrait stands on it. On a narrow screen the plate comes last
+ * and the portrait stands on the rule, beside the buttons (see .hero in index.css).
  */
 function Hero() {
   const t = useT();
@@ -59,17 +66,20 @@ function Hero() {
     },
   ];
 
+  // Under a mouse a whole line leads where its label leads.
+  const line = lift(true, "row");
+
   return (
     <div className="ground">
-      <section className="page grid items-start gap-x-14 gap-y-10 pb-14 pt-10 sm:pb-20 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)]" aria-labelledby="hero-title">
-        <div>
+      <section className="hero page pb-14 pt-10 sm:pb-20 sm:pt-16" aria-labelledby="hero-title">
+        <div className="hero-head pb-8">
           <h1 className="display" id="hero-title">
             {person.name}
           </h1>
           <p className="mt-5 max-w-[36ch] font-display text-[1.6rem] leading-[1.25] sm:text-[1.95rem]">{t(person.tagline)}</p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <span className="flex items-center gap-x-3">
+          <div className="hero-actions mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <span className="flex flex-wrap items-center gap-x-3 gap-y-3">
               <PageLink to="/resume" className="btn btn-primary">
                 {t({ fr: "Voir le CV", en: "View the résumé" })}
               </PageLink>
@@ -82,22 +92,34 @@ function Hero() {
               <Ext href={links.github}>GitHub</Ext>
             </span>
           </div>
-
-          <dl className="mt-8 max-w-measure border-t border-line">
-            {rows.map((row) => (
-              <div key={row.to} className={ROW}>
-                <dt className="links">
-                  <PageLink to={row.to} className="link text-soft">
-                    {t(row.label)}
-                  </PageLink>
-                </dt>
-                <dd className="m-0">{row.text}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
-        <PointCloud />
+        <img
+          className="hero-portrait"
+          src={portrait384}
+          srcSet={`${portrait256} 256w, ${portrait384} 384w, ${portrait640} 640w`}
+          sizes="(min-width: 1024px) 17rem, (min-width: 640px) 9rem, 7.5rem"
+          width="640"
+          height="634"
+          alt={t({ fr: `Portrait de ${person.name}`, en: `Portrait of ${person.name}` })}
+        />
+
+        <dl className="hero-facts max-w-measure border-t border-line">
+          {rows.map((row) => (
+            <div key={row.to} {...line} className={`${ROW} ${line.className}`}>
+              <dt className="links">
+                <PageLink to={row.to} data-main className="link marker text-soft">
+                  {t(row.label)}
+                </PageLink>
+              </dt>
+              <dd className="m-0">{row.text}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="hero-plate">
+          <PointCloud />
+        </div>
       </section>
     </div>
   );

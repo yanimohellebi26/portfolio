@@ -65,14 +65,14 @@ function openBlock(event) {
 
 /**
  * Makes a whole block the target of what it opens, for a mouse: spread on the block, it adds the
- * `lift` class (the block rises under the pointer, see index.css) and a click anywhere on it
- * follows the block's main link (the one marked `data-main`) or, without one, folds and unfolds
+ * `lift` class (the block comes forward under the pointer, see index.css) and a click anywhere on
+ * it follows the block's main link (the one marked `data-main`) or, without one, folds and unfolds
  * its <details>. The link and the <summary> stay the only controls a keyboard or a screen reader
  * meets, so the block itself takes no role and no tab stop. Pass false for a block that opens
- * nothing: it stays flat.
+ * nothing: it stays flat. `kind` is "row" for a line of a table, which gets no sheet.
  */
-export function lift(opens = true) {
-  return opens ? { className: "lift", onClick: openBlock } : {};
+export function lift(opens = true, kind = "sheet") {
+  return opens ? { className: kind === "row" ? "lift-row" : "lift", onClick: openBlock } : {};
 }
 
 /** Top of an inner page: its title and one sentence saying what the page holds. */
@@ -116,7 +116,9 @@ export function Entry({ title, org, place, when, children, level = 3 }) {
     <article>
       {/* Wide screens: what on the left, when on the right, where under them. Phones: what, where, when. */}
       <div className="entry-head">
-        <Heading className="subtitle">{t(title)}</Heading>
+        <Heading className="subtitle">
+          <span className="marker">{t(title)}</span>
+        </Heading>
         {when && <p className="entry-when order-last sm:order-none">{t(when)}</p>}
         {where && <p className="text-soft sm:col-span-2">{where}</p>}
       </div>
@@ -401,7 +403,7 @@ export function Onward({ label, to, title, children, more = [] }) {
         <div {...block} className={`${block.className} max-w-measure [--lift-y:1rem]`}>
           <p className="text-soft">{t(label)}</p>
           <p className="mt-1.5">
-            <PageLink to={to} data-main className="link font-display text-[1.9rem] leading-[1.12] sm:text-[2.5rem]">
+            <PageLink to={to} data-main className="link marker font-display text-[1.9rem] leading-[1.12] sm:text-[2.5rem]">
               {t(title)}
             </PageLink>
           </p>

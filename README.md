@@ -44,12 +44,22 @@ fall on the edges of the text column. The grid is drawn with CSS gradients, so t
 image to download, and it fades out under the heading: the rest of the page is read on a
 flat colour.
 
-Under a mouse, a block that opens something lifts off the page: it takes a lighter sheet
-with a shadow and rises by two pixels, while the other entries of its list step back one
-tone. This applies to a project with its own page, a project whose details unfold, a
-research work and the block that names the next page, and a click anywhere on such a block
+The home page shows my portrait, cut out from its background. On a wide screen it stands on
+the top edge of the point cloud's plate, level with the rule above the facts under my name;
+on a narrower screen it stands on that rule, next to the buttons.
+
+Under a mouse, a soft light follows the pointer across the page. It lies under the text and
+the pictures, on the background and the grid. A block that opens something comes forward
+when the pointer reaches it: a translucent sheet grows in behind it with a soft shadow, the
+light shows on the sheet where the pointer is, the block rises by two pixels and its picture
+comes 3 % closer. A yellow highlighter runs under its name, and the other entries of its
+list step back one tone. In the blue theme the name turns yellow over a yellow line instead,
+since a translucent yellow band looks olive on blue. This applies to a project with its own
+page, a project whose details unfold, a research work, the block that names the next page
+and the five lines under my name on the home page, and a click anywhere on such a block
 follows its link or unfolds its details. A block that opens nothing stays flat. A touch
-screen gets the plain page, and with reduced motion the tones change but nothing moves.
+screen gets the plain page, and with reduced motion there is no light and nothing moves,
+though the tones still change.
 
 Headings use Latin Modern Roman 17, the typeface of my LaTeX résumé, and the text uses Fira
 Sans. Both are served from `public/fonts`, so the site makes no third-party font request.

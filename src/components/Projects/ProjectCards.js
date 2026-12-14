@@ -191,11 +191,11 @@ export default function ProjectCard({
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <Heading className="subtitle">
             {to ? (
-              <PageLink to={to} data-main className="title-link">
+              <PageLink to={to} data-main className="title-link marker">
                 {name}
               </PageLink>
             ) : (
-              name
+              <span className="marker">{name}</span>
             )}
           </Heading>
           {status === "wip" && (

@@ -168,3 +168,54 @@ test("under a mouse, a research work and the block of the next page are one targ
     window.matchMedia = original;
   }
 });
+
+test("the home page shows his portrait, in three sizes the browser picks from", () => {
+  render(<App />);
+  const portrait = screen.getByRole("img", { name: `Portrait of ${person.name}` });
+  expect(portrait.getAttribute("srcset").split(", ").map((candidate) => candidate.split(" ")[1])).toEqual(["256w", "384w", "640w"]);
+  // Its frame is known before the file arrives, so nothing moves when it does.
+  expect(portrait).toHaveAttribute("width", "640");
+  expect(portrait).toHaveAttribute("height", "634");
+});
+
+describe("a light that follows the mouse over the page", () => {
+  const original = window.matchMedia;
+  const screenWith = ({ mouse, lessMotion = false }) => (query) => ({
+    matches: query.includes("reduced-motion") ? lessMotion : mouse,
+    media: query,
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+  });
+  afterEach(() => {
+    window.matchMedia = original;
+  });
+  const lightOf = (container) =>
+    // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access -- the light is hidden from assistive technology.
+    container.querySelector(".pointer-light");
+  const moveTo = (x, y) => window.dispatchEvent(new MouseEvent("pointermove", { clientX: x, clientY: y }));
+  const aFrameLater = () => new Promise((done) => setTimeout(done, 60));
+
+  test("comes on where the mouse is, and is hidden from assistive technology", async () => {
+    window.matchMedia = screenWith({ mouse: true });
+    const { container } = render(<App />);
+    const light = lightOf(container);
+    expect(light).toHaveAttribute("aria-hidden", "true");
+    expect(light).not.toHaveAttribute("data-on");
+    moveTo(120, 80);
+    await waitFor(() => expect(light).toHaveAttribute("data-on"));
+    expect(light.style.transform).toBe("translate3d(120px, 80px, 0)");
+  });
+
+  test("stays off on a screen without a mouse, and for a visitor who asked for less motion", async () => {
+    for (const screenKind of [{ mouse: false }, { mouse: true, lessMotion: true }]) {
+      window.matchMedia = screenWith(screenKind);
+      const { container, unmount } = render(<App />);
+      moveTo(120, 80);
+      await aFrameLater();
+      expect(lightOf(container)).not.toHaveAttribute("data-on");
+      unmount();
+    }
+  });
+});

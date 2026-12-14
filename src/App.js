@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import PointerLight from "./components/PointerLight";
 import Chatbot from "./components/Chatbot/Chatbot";
 import ScrollToTop from "./components/ScrollToTop";
 import CommandPalette from "./components/CommandPalette";
@@ -57,6 +58,7 @@ function App() {
             <AnimatedRoutes />
           </main>
           <Footer />
+          <PointerLight />
           <Chatbot />
           <CommandPalette />
         </Router>
