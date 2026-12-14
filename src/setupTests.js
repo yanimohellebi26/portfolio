@@ -9,3 +9,9 @@ import '@testing-library/jest-dom';
 // test output free of "Not implemented" noise.
 HTMLCanvasElement.prototype.getContext = () => null;
 window.scrollTo = () => {};
+// Nor does it play media: a demo clip "plays" at once and silently. jsdom also fires `volumechange`
+// in the middle of the assignment to `muted`, which React 17 reports as an update during rendering;
+// browsers fire it afterwards, so here `muted` is a plain value.
+window.HTMLMediaElement.prototype.play = () => Promise.resolve();
+window.HTMLMediaElement.prototype.pause = () => {};
+Object.defineProperty(window.HTMLMediaElement.prototype, "muted", { configurable: true, writable: true, value: false });

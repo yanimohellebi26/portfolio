@@ -1,225 +1,157 @@
 import React, { useState } from "react";
-import { FiMail, FiCopy, FiCheck, FiFileText } from "react-icons/fi";
-import { FaLinkedinIn } from "react-icons/fa";
-import { BsGithub } from "react-icons/bs";
-import pdf from "../../Assets/CV.pdf";
 import emailjs from "emailjs-com";
-import { useLanguage } from "../../context/LanguageContext";
-import "../GlobalFuturistic.css";
+import { useT } from "../../i18n";
+import { Ext, PageHeader, PageLink } from "../ui";
+import { links, person } from "../../data/profile";
 
-function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [status, setStatus] = useState("idle"); // idle | sending | success | error
-  const { language } = useLanguage();
+/* EmailJS identifiers (public by design: the service only accepts this site's template). */
+const EMAILJS = { service: "service_a091azb", template: "template_hq93ohv", key: "w6zAF_jeZxe0ft_gA" };
 
-  const copy = {
-    en: {
-      heading: {
-        lead: "Contact",
-        highlight: "Me",
-      },
-      nameLabel: "Name",
-      namePlaceholder: "Enter your name",
-      emailLabel: "Email",
-      emailPlaceholder: "Enter your email",
-      messageLabel: "Message",
-      messagePlaceholder: "Enter your message",
-      submit: "Send",
-      sending: "Sending...",
-      success: "Message sent successfully!",
-      error: "An error occurred. Please try again.",
-    },
-    fr: {
-      heading: {
-        lead: "Contactez",
-        highlight: "Moi",
-      },
-      nameLabel: "Nom",
-      namePlaceholder: "Entrez votre nom",
-      emailLabel: "Email",
-      emailPlaceholder: "Entrez votre email",
-      messageLabel: "Message",
-      messagePlaceholder: "Entrez votre message",
-      submit: "Envoyer",
-      sending: "Envoi en cours...",
-      success: "Message envoyé avec succès !",
-      error: "Une erreur est survenue. Veuillez réessayer.",
-    },
-  };
-
-  const text = copy[language] || copy.en;
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setStatus("sending");
-    emailjs.sendForm('service_a091azb', 'template_hq93ohv', e.target, 'w6zAF_jeZxe0ft_gA')
-      .then(() => {
-          setStatus("success");
-          setFormData({ name: "", email: "", message: "" });
-          setTimeout(() => setStatus("idle"), 5000);
-      }, (error) => {
-          console.error("[contact] EmailJS error:", error.text);
-          setStatus("error");
-          setTimeout(() => setStatus("idle"), 5000);
-      });
-  };
-
+/** Copies the address; where the clipboard is unavailable, opens the mail client instead. */
+function CopyEmail() {
+  const t = useT();
   const [copied, setCopied] = useState(false);
-  const copyEmail = async () => {
+  const copy = async () => {
     try {
-      await navigator.clipboard.writeText("yanimohellebi@gmail.com");
+      await navigator.clipboard.writeText(links.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 2500);
     } catch {
-      window.location.href = "mailto:yanimohellebi@gmail.com";
+      window.location.href = `mailto:${links.email}`;
     }
   };
-
   return (
-    <section className="section-futuristic" id="contact">
-      {/* Effets de fond */}
-      <div className="floating-light floating-light-1" />
-      <div className="floating-light floating-light-2" />
-      <div className="cyber-grid-bg" />
-
-      <div className="relative z-10 mx-auto grid max-w-6xl gap-8 px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
-        <aside className="space-y-6 animate-fade-in">
-          <div className="space-y-3">
-            <h2 className="font-display text-2xl font-semibold text-white">
-              {language === "fr" ? "Me joindre directement" : "Reach me directly"}
-            </h2>
-            <p className="text-brand-text/75">
-              {language === "fr"
-                ? "Un poste en IA / ML, un projet ou une question technique : je réponds rapidement."
-                : "An AI / ML role, a project or a technical question: I reply quickly."}
-            </p>
-          </div>
-          <ul className="space-y-3">
-            <li className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-              <span className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-xl bg-brand-accent/15 text-brand-accent">
-                <FiMail aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-xs text-brand-muted">Email</p>
-                <a href="mailto:yanimohellebi@gmail.com" className="break-all font-semibold text-white hover:text-brand-accent">
-                  yanimohellebi@gmail.com
-                </a>
-              </div>
-              <button
-                type="button"
-                onClick={copyEmail}
-                className="ml-auto grid h-9 w-9 flex-shrink-0 place-items-center rounded-full border border-white/10 text-brand-muted transition hover:border-brand-accent/40 hover:text-white"
-                aria-label={language === "fr" ? "Copier l’adresse email" : "Copy email address"}
-              >
-                {copied ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
-              </button>
-            </li>
-            {[
-              [FaLinkedinIn, "LinkedIn", "/in/yani-m", "https://www.linkedin.com/in/yani-m/"],
-              [BsGithub, "GitHub", "@yanimohellebi26", "https://github.com/yanimohellebi26"],
-              [FiFileText, language === "fr" ? "CV" : "Résumé", language === "fr" ? "Ouvrir le PDF" : "Open the PDF", pdf],
-            ].map(([Icon, label, value, href]) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition hover:border-brand-accent/40 hover:bg-brand-accent/10"
-                >
-                  <span className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-xl bg-brand-accent/15 text-brand-accent">
-                    <Icon aria-hidden="true" />
-                  </span>
-                  <span>
-                    <span className="block text-xs text-brand-muted">{label}</span>
-                    <span className="block font-semibold text-white">{value}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="inline-flex items-center gap-2 text-sm text-brand-text/75">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
-            {language === "fr" ? "Basé à Lyon · disponible pour un poste d’ingénieur IA / ML" : "Based in Lyon · open to AI / ML engineering roles"}
-          </p>
-        </aside>
-        <div className="glass-card-futuristic p-8 sm:p-10 animate-fade-in">
-          <h1 className="text-3xl font-semibold text-white sm:text-4xl mb-8">
-            {text.heading.lead} <span className="text-gradient-futuristic">{text.heading.highlight}</span>
-          </h1>
-
-          {status === "success" && (
-            <div role="status" className="mb-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4 text-sm text-emerald-300">
-              {text.success}
-            </div>
-          )}
-          {status === "error" && (
-            <div role="alert" className="mb-6 rounded-2xl border border-red-500/30 bg-red-500/10 px-5 py-4 text-sm text-red-300">
-              {text.error}
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid gap-6 sm:grid-cols-2">
-              <label className="flex flex-col gap-2 text-sm font-medium text-brand-text/80">
-                <span>{text.nameLabel}</span>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder={text.namePlaceholder}
-                  required
-                  className="input-futuristic"
-                />
-              </label>
-              <label className="flex flex-col gap-2 text-sm font-medium text-brand-text/80">
-                <span>{text.emailLabel}</span>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder={text.emailPlaceholder}
-                  required
-                  className="input-futuristic"
-                />
-              </label>
-            </div>
-            <label className="flex flex-col gap-2 text-sm font-medium text-brand-text/80">
-              <span>{text.messageLabel}</span>
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                rows={5}
-                placeholder={text.messagePlaceholder}
-                required
-                className="input-futuristic textarea-futuristic"
-              />
-            </label>
-            <button
-              type="submit"
-              disabled={status === "sending"}
-              className={`btn-futuristic-global text-sm uppercase tracking-wider ${
-                status === "sending" ? "opacity-60 cursor-not-allowed" : ""
-              }`}
-            >
-              {status === "sending" ? text.sending : text.submit}
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
+    <button type="button" onClick={copy} className="btn btn-quiet min-h-[2.25rem] px-3 text-[0.9rem]">
+      <span role="status">{copied ? t({ fr: "Adresse copiée", en: "Address copied" }) : t({ fr: "Copier l'adresse", en: "Copy the address" })}</span>
+    </button>
   );
 }
 
-export default Contact;
+export default function Contact() {
+  const t = useT();
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
+
+  const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+  const submit = (e) => {
+    e.preventDefault();
+    // Robots fill every field, including the one people never see.
+    if (e.target.elements.website?.value) {
+      setStatus("sent");
+      return;
+    }
+    setStatus("sending");
+    emailjs.sendForm(EMAILJS.service, EMAILJS.template, e.target, EMAILJS.key).then(
+      () => {
+        setStatus("sent");
+        setForm({ name: "", email: "", message: "" });
+      },
+      (error) => {
+        console.error("[contact] EmailJS error:", error?.text || error);
+        setStatus("failed");
+      },
+    );
+  };
+
+  const label = "mb-1.5 block text-[0.9375rem] font-medium";
+
+  return (
+    <>
+      <PageHeader title="Contact">{t(person.contactLine)}</PageHeader>
+
+      <section className="border-t border-line py-12 sm:py-16" aria-label={t({ fr: "Moyens de contact", en: "Ways to reach me" })}>
+        <div className="page grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+          <div>
+            <h2 className="subtitle">{t({ fr: "Directement", en: "Directly" })}</h2>
+            <dl className="mt-5 border-t border-line">
+              <div className="grid gap-x-6 gap-y-1 border-b border-line py-3.5 sm:grid-cols-[6.5rem_1fr]">
+                <dt className="text-soft">{t({ fr: "E-mail", en: "Email" })}</dt>
+                <dd className="links m-0 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <a href={`mailto:${links.email}`} className="link break-all">
+                    {links.email}
+                  </a>
+                  <CopyEmail />
+                </dd>
+              </div>
+              <div className="grid gap-x-6 gap-y-1 border-b border-line py-3.5 sm:grid-cols-[6.5rem_1fr]">
+                <dt className="text-soft">LinkedIn</dt>
+                <dd className="links m-0">
+                  <Ext href={links.linkedin}>{links.linkedinHandle}</Ext>
+                </dd>
+              </div>
+              <div className="grid gap-x-6 gap-y-1 border-b border-line py-3.5 sm:grid-cols-[6.5rem_1fr]">
+                <dt className="text-soft">GitHub</dt>
+                <dd className="links m-0">
+                  <Ext href={links.github}>{links.githubHandle}</Ext>
+                </dd>
+              </div>
+              <div className="grid gap-x-6 gap-y-1 border-b border-line py-3.5 sm:grid-cols-[6.5rem_1fr]">
+                <dt className="text-soft">{t({ fr: "CV", en: "Résumé" })}</dt>
+                <dd className="links m-0">
+                  <PageLink to="/resume">{t({ fr: "Une page, en PDF", en: "One page, as a PDF" })}</PageLink>
+                </dd>
+              </div>
+            </dl>
+            <p className="note mt-5 max-w-measure">
+              {t(person.location)}. {t(person.availability)}
+            </p>
+          </div>
+
+          <div>
+            <h2 className="subtitle">{t({ fr: "Par ce formulaire", en: "With this form" })}</h2>
+            {status === "sent" ? (
+              <div className="mt-5 rounded-md border border-line bg-wash p-5" role="status">
+                <p className="font-medium">{t({ fr: "Message envoyé.", en: "Message sent." })}</p>
+                <p className="mt-1 text-soft">{t({ fr: "Je vous réponds par e-mail.", en: "I will answer by email." })}</p>
+                <button type="button" className="btn btn-quiet mt-4" onClick={() => setStatus("idle")}>
+                  {t({ fr: "Écrire un autre message", en: "Write another message" })}
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={submit} className="mt-5 space-y-5">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="contact-name" className={label}>
+                      {t({ fr: "Nom", en: "Name" })}
+                    </label>
+                    <input id="contact-name" type="text" name="name" autoComplete="name" required value={form.name} onChange={change} className="field" />
+                  </div>
+                  <div>
+                    <label htmlFor="contact-email" className={label}>
+                      {t({ fr: "E-mail", en: "Email" })}
+                    </label>
+                    <input id="contact-email" type="email" name="email" autoComplete="email" required value={form.email} onChange={change} className="field" />
+                  </div>
+                </div>
+                <div>
+                  <label htmlFor="contact-message" className={label}>
+                    {t({ fr: "Message", en: "Message" })}
+                  </label>
+                  <textarea id="contact-message" name="message" rows={7} required value={form.message} onChange={change} className="field resize-y" />
+                </div>
+                {/* Left empty by people (hidden, out of the tab order), filled by robots. */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="contact-website">Website</label>
+                  <input id="contact-website" type="text" name="website" tabIndex={-1} autoComplete="off" />
+                </div>
+                {status === "failed" && (
+                  <p role="alert" className="rounded-md border border-bad/40 px-4 py-3 text-bad">
+                    {t({ fr: "Le message n'est pas parti. Réessayez, ou écrivez à ", en: "The message was not sent. Try again, or write to " })}
+                    <a href={`mailto:${links.email}`} className="underline">
+                      {links.email}
+                    </a>
+                    .
+                  </p>
+                )}
+                <button type="submit" disabled={status === "sending"} className="btn btn-primary disabled:cursor-wait disabled:opacity-60">
+                  {status === "sending" ? t({ fr: "Envoi en cours", en: "Sending" }) : t({ fr: "Envoyer le message", en: "Send the message" })}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

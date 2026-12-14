@@ -81,8 +81,9 @@ module.exports = async function handler(req, res) {
   try {
     const response = await openai.chat.completions.create({
       model: process.env.OPENAI_MODEL || "gpt-4o-mini",
-      temperature: 0.7,
-      max_tokens: 200,
+      // Low temperature: the assistant reports facts, it does not improvise.
+      temperature: 0.2,
+      max_tokens: 320,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         ...sanitizedHistory,

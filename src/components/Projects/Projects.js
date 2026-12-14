@@ -1,122 +1,184 @@
-import React, { useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef } from "react";
+import { useLocation, useSearchParams } from "react-router-dom";
 import ProjectCard from "./ProjectCards";
-import { projects, CATEGORIES } from "../../data/projects";
-import { useLanguage } from "../../context/LanguageContext";
-import "./ProjectsFuturistic.css";
+import { Onward, PageHeader } from "../ui";
+import { useT } from "../../i18n";
+import { CATEGORIES, pageOf, projects } from "../../data/projects";
+import { research } from "../../data/profile";
 
-/* Cards in the first row of the grid (3 columns on wide screens). */
-const FIRST_ROW = 3;
+const countIn = (category) => (category === "all" ? projects.length : projects.filter((p) => p.category === category).length);
+const withDemo = projects.filter((p) => p.demoLink).length;
 
-function Projects() {
-  const { language } = useLanguage();
-  const [activeFilter, setActiveFilter] = useState("all");
+/**
+ * Every project as a list of entries (data in src/data/projects.js): the ones that have their own
+ * page first, then the others, AI work first in both groups.
+ * Filters live in the address (?cat=ml&demo=1) so a filtered list can be shared and survives a
+ * reload; /project#p-<id> opens on one entry, marked and with its details unfolded.
+ */
+export default function Projects() {
+  const t = useT();
+  const [params, setParams] = useSearchParams();
+  const { hash, key } = useLocation();
+  const listRef = useRef(null);
+  const filtersRef = useRef(null);
+  const target = hash.startsWith("#p-") && projects.some((p) => p.id === hash.slice(3)) ? hash.slice(3) : null;
 
-  const copy = {
-    en: {
-      heading: { lead: "My", highlight: "Projects" },
-      subtitle: "A complete overview of everything I've built — filter by domain or explore my favourites.",
-      count: (n) => `${n} project${n > 1 ? "s" : ""}`,
-    },
-    fr: {
-      heading: { lead: "Mes", highlight: "Projets" },
-      subtitle: "Vue d'ensemble de tout ce que j'ai construit — filtrez par domaine ou explorez mes favoris.",
-      count: (n) => `${n} projet${n > 1 ? "s" : ""}`,
-    },
+  // A link to one entry shows the whole list: the entry must not be filtered out.
+  const asked = params.get("cat");
+  const category = !target && CATEGORIES.some((c) => c.id === asked) ? asked : "all";
+  const demoOnly = !target && params.get("demo") === "1";
+
+  const show = (next) => {
+    const query = new URLSearchParams();
+    if (next.category !== "all") query.set("cat", next.category);
+    if (next.demoOnly) query.set("demo", "1");
+    setParams(query, { replace: true });
+    // Filtering from the middle of the list: bring the reader back to the top of the new one.
+    const list = listRef.current;
+    if (list?.getBoundingClientRect && list.getBoundingClientRect().top < 0) list.scrollIntoView?.({ block: "start" });
   };
 
-  const text = copy[language] || copy.en;
+  const listed = projects.filter((p) => (category === "all" || p.category === category) && (!demoOnly || p.demoLink));
+  const groups = [
+    { id: "pages", title: { fr: "Avec une page détaillée", en: "With a detailed page" }, items: listed.filter((p) => pageOf(p)) },
+    { id: "others", title: { fr: "Les autres projets", en: "The other projects" }, items: listed.filter((p) => !pageOf(p)) },
+  ].filter((group) => group.items.length > 0);
 
-  /* Project data lives in src/data/projects.js (already ordered: AI work first). */
+  // The entry named in the address, each time a link asks for it (the same link twice included).
+  useLayoutEffect(() => {
+    if (!target) return;
+    const entry = document.getElementById(`p-${target}`);
+    entry?.scrollIntoView?.({ block: "start" });
+    entry?.focus?.({ preventScroll: true });
+  }, [target, key]);
 
-  /* ── filter logic ── */
-  const filtered = activeFilter === "all"
-    ? projects
-    : activeFilter === "featured"
-    ? projects.filter((p) => p.featured)
-    : projects.filter((p) => p.category === activeFilter);
+  // On a phone the filters are one scrolling row: keep the chosen one in view, without moving the page.
+  useEffect(() => {
+    const row = filtersRef.current;
+    const chosen = row?.querySelector('[aria-pressed="true"]');
+    if (!chosen || row.scrollWidth <= row.clientWidth) return;
+    row.scrollTo?.({ left: chosen.offsetLeft - (row.clientWidth - chosen.offsetWidth) / 2 });
+  }, [category]);
 
+  const count = listed.length;
+  const chosen = CATEGORIES.find((c) => c.id === category);
+  const countText =
+    count === 0
+      ? t({ fr: "Aucun projet", en: "No project" })
+      : [
+          t({ fr: `${count} projet${count > 1 ? "s" : ""}`, en: `${count} project${count > 1 ? "s" : ""}` }),
+          category !== "all" && t(chosen),
+          demoOnly && t({ fr: "avec une démo", en: "with a demo" }),
+        ]
+          .filter(Boolean)
+          .join(", ");
+
+  let position = 0;
   return (
-    <section className="section-shell projects-section-futuristic" id="projects">
-      {/* Effet de grille futuriste en arrière-plan */}
-      <div className="cyber-grid" />
+    <>
+      <PageHeader title={t({ fr: "Projets", en: "Projects" })}>
+        {t({
+          fr: `${projects.length} projets personnels et universitaires, ceux d'IA en premier. Chaque fiche renvoie vers une démo, le code ou un rapport quand ils sont publics.`,
+          en: `${projects.length} personal and university projects, AI work first. Each entry links to a demo, the code or a report when they are public.`,
+        })}
+      </PageHeader>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-        {/* En-tête */}
-        <div className="mx-auto max-w-3xl space-y-6 text-center mb-12">
-          <div className="relative inline-block">
-            <h1 className="text-4xl font-bold text-white sm:text-5xl lg:text-6xl animate-rise">
-              {text.heading.lead}{" "}
-              <span className="relative inline-block">
-                <span className="bg-gradient-to-r from-brand-accent via-purple-400 to-pink-400 bg-clip-text text-transparent animate-gradient">
-                  {text.heading.highlight}
-                </span>
-                <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-brand-accent to-transparent animate-pulse" />
-              </span>
-            </h1>
-          </div>
-          <p className="text-lg text-gray-400 animate-fade-in-delay">{text.subtitle}</p>
-
-          {/* Ligne décorative */}
-          <div className="flex items-center justify-center gap-4 pt-4">
-            <div className="h-[2px] w-16 bg-gradient-to-r from-transparent to-brand-accent animate-expand" />
-            <div className="h-2 w-2 rounded-full bg-brand-accent animate-pulse" />
-            <div className="h-[2px] w-16 bg-gradient-to-l from-transparent to-brand-accent animate-expand" />
-          </div>
-        </div>
-
-        {/* ── Filter bar ── */}
-        <div className="filter-bar-wrapper">
-          <div className="filter-bar">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                className={`filter-btn ${activeFilter === cat.id ? "filter-btn-active" : ""}`}
-                onClick={() => setActiveFilter(cat.id)}
-              >
-                <span className="filter-icon">{cat.icon}</span>
-                <span>{cat[language] || cat.en}</span>
-              </button>
-            ))}
-          </div>
-          <p className="project-count">{text.count(filtered.length)}</p>
-        </div>
-
-        {/* ── Project grid ── */}
-        {/* Screen readers get a section heading between the page title and the card titles. */}
-        <h2 className="sr-only">{language === "fr" ? "Liste des projets" : "Project list"}</h2>
-        {/* The first row (up to 3 cards on wide screens) is visible on arrival: its images are
-            fetched first and it slides in without starting from opacity 0, so the first image
-            counts for Largest Contentful Paint as soon as it is drawn. */}
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((project, index) => (
+      <section ref={listRef} className="border-t border-line lg:py-16" aria-labelledby="project-list-title">
+        <div className="page gap-x-12 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+          {/*
+            The filters: one row of switches that stays under the header on a phone, a column
+            that stays in view on a wide screen.
+          */}
+          <div className="sticky top-16 z-20 -mx-5 border-b border-line bg-paper px-5 py-2.5 sm:-mx-8 sm:px-8 lg:top-24 lg:z-auto lg:mx-0 lg:self-start lg:border-b-0 lg:bg-transparent lg:p-0">
             <div
-              key={project.id}
-              className={index < FIRST_ROW ? "animate-rise" : "animate-fade-in-up"}
-              style={{ animationDelay: `${index * 0.08}s` }}
+              ref={filtersRef}
+              className="filters -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 lg:flex-col lg:flex-nowrap lg:gap-0"
+              role="group"
+              aria-label={t({ fr: "Filtrer les projets", en: "Filter the projects" })}
             >
-              <ProjectCard
-                imgPath={project.imgPath}
-                imgFit={project.imgFit}
-                title={project.title[language] || project.title.en}
-                description={project.description[language] || project.description.en}
-                ghLink={project.ghLink}
-                privateRepo={project.privateRepo}
-                demoLink={project.demoLink}
-                collabLink={project.collabLink}
-                category={
-                  CATEGORIES.find((c) => c.id === project.category)?.[language] ||
-                  CATEGORIES.find((c) => c.id === project.category)?.en
-                }
-                featured={project.featured}
-                status={project.status}
-                imagePriority={index === 0 ? "high" : index < FIRST_ROW ? "eager" : undefined}
-              />
+              {CATEGORIES.map((c) => (
+                <button key={c.id} type="button" className="filter" aria-pressed={category === c.id} onClick={() => show({ category: c.id, demoOnly })}>
+                  {t(c)}
+                  <span className="tabular-nums">{countIn(c.id)}</span>
+                </button>
+              ))}
+              <button type="button" className="filter lg:mt-5" aria-pressed={demoOnly} onClick={() => show({ category, demoOnly: !demoOnly })}>
+                {t({ fr: "Avec une démo", en: "With a demo" })}
+                <span className="tabular-nums">{withDemo}</span>
+              </button>
+              {/* Room for the last switch to scroll clear of the faded edge. */}
+              <span className="w-6 shrink-0 sm:hidden" aria-hidden="true" />
             </div>
-          ))}
+            <p className="note mt-5 hidden pl-3.5 tabular-nums lg:block" aria-hidden="true">
+              {countText}
+            </p>
+          </div>
+
+          <div className="cards min-w-0 pb-12 pt-5 sm:pb-16 lg:p-0">
+            {/* Screen readers get a section heading between the page title and the groups. */}
+            <h2 className="sr-only" id="project-list-title">
+              {t({ fr: "Liste des projets", en: "Project list" })}
+            </h2>
+            <p className="note tabular-nums lg:sr-only" role="status">
+              {countText}
+            </p>
+
+            {count === 0 ? (
+              <div className="mt-6 lg:mt-0">
+                <p className="lead">{t({ fr: "Aucun projet de ce domaine n'a de démo en ligne.", en: "No project in this field has a live demo." })}</p>
+                <button type="button" className="btn btn-quiet mt-5" onClick={() => show({ category: "all", demoOnly: false })}>
+                  {t({ fr: "Afficher tous les projets", en: "Show every project" })}
+                </button>
+              </div>
+            ) : (
+              groups.map((group, groupIndex) => (
+                <section key={group.id} aria-labelledby={`group-${group.id}`} className={groupIndex > 0 ? "mt-4 border-t border-edge pt-8" : "mt-5 lg:mt-0"}>
+                  {/* With one group on screen there is nothing to tell apart: its name is kept for screen readers. */}
+                  <h3 id={`group-${group.id}`} className={groups.length > 1 ? "text-soft" : "sr-only"}>
+                    {t(group.title)}
+                  </h3>
+                  <ul className="divide-y divide-line [--row-bottom:2rem] [--row-top:2rem]">
+                    {group.items.map((project) => {
+                      const index = position;
+                      position += 1;
+                      const current = project.id === target;
+                      return (
+                        <li key={project.id} className={current ? "entry-current" : undefined}>
+                          <ProjectCard
+                            {...project}
+                            to={pageOf(project)}
+                            title={t(project.title)}
+                            description={t(project.description)}
+                            summary={project.summary ? t(project.summary) : undefined}
+                            image={index === 0 ? "high" : index < 3 ? "eager" : "lazy"}
+                            open={current}
+                            headingLevel={4}
+                          />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              ))
+            )}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <Onward
+        label={{ fr: "Page suivante", en: "Next page" }}
+        to="/research"
+        title={{ fr: "Recherche", en: "Research" }}
+        more={[
+          { to: "/about", label: { fr: "Parcours", en: "Background" } },
+          { to: "/resume", label: { fr: "CV", en: "Résumé" } },
+        ]}
+      >
+        {t({
+          fr: `Deux sujets et ${research.length} travaux : explicabilité sur graphes et systèmes multi-agents LLM.`,
+          en: `Two subjects and ${research.length} works: explainability on graphs and multi-agent LLM systems.`,
+        })}
+      </Onward>
+    </>
   );
 }
-
-export default Projects;

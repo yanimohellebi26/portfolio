@@ -1,63 +1,124 @@
 import React from "react";
-import Engagements from "./Engagements";
-import Techstack from "./Techstack";
-import Experience from "./Experience";
-import Toolstack from "./Toolstack";
-import { useLanguage } from "../../context/LanguageContext";
-import "../GlobalFuturistic.css";
+import { useT } from "../../i18n";
+import { Band, Entry, Onward, PageHeader, PageLink, Rich, Stack } from "../ui";
+import { education, engagements, experience, person, skills, spoken } from "../../data/profile";
+import { projectHref, projects } from "../../data/projects";
+import { projectName } from "../../data/projectText";
 
-function About() {
-  const { language } = useLanguage();
-
-  const copy = {
-    en: {
-      skills: { lead: "Professional", highlight: "Skills" },
-      tools: { lead: "Tools", tail: "I use" },
-    },
-    fr: {
-      skills: { lead: "Compétences", highlight: "Professionnelles" },
-      tools: { lead: "Outils", tail: "que j'utilise" },
-    },
-  };
-
-  const { skills, tools } = copy[language] || copy.en;
-
+/**
+ * "Hémicycle 12, Lyon Night Guide et SHIELD.", each a link to the project (its page or its entry in the list).
+ * The sentence's full stop is left out after a name that brings its own ("SÉRIE.").
+ */
+function ProjectLinks({ ids }) {
+  const t = useT();
+  const found = ids.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
+  const names = found.map((project) => projectName(project, t.language));
   return (
-    <section id="about" className="section-futuristic">
-      {/* Lumières flottantes */}
-      <div className="floating-light floating-light-1" />
-      <div className="floating-light floating-light-2" />
-      <div className="floating-light floating-light-3" />
-      <div className="cyber-grid-bg" />
-      
-      <div className="relative z-10 mx-auto max-w-6xl px-6 lg:px-8">
-        {/* Sections avec animations */}
-        <div className="space-y-16">
-          <div className="space-y-6 animate-fade-in">
-            <h2 className="text-2xl font-semibold text-white sm:text-3xl">
-              {skills.lead} <span className="text-gradient-futuristic">{skills.highlight}</span>
-            </h2>
-            <Techstack />
-          </div>
-
-          <div className="space-y-6 animate-fade-in-delay" style={{ animationDelay: '0.1s' }}>
-            <h2 className="text-2xl font-semibold text-white sm:text-3xl">
-              <span className="text-gradient-futuristic">{tools.lead}</span> {tools.tail}
-            </h2>
-            <Toolstack />
-          </div>
-
-          <div className="space-y-6 animate-fade-in-delay" style={{ animationDelay: '0.2s' }}>
-            <Experience />
-          </div>
-
-          <div className="animate-fade-in-delay" style={{ animationDelay: '0.3s' }}>
-            <Engagements />
-          </div>
-        </div>
-      </div>
-    </section>
+    <>
+      {found.map((project, index) => (
+        <React.Fragment key={project.id}>
+          {index > 0 && (index === found.length - 1 ? t({ fr: " et ", en: " and " }) : ", ")}
+          <PageLink to={projectHref(project)}>{t(names[index])}</PageLink>
+        </React.Fragment>
+      ))}
+      {names.length > 0 && !names[names.length - 1].endsWith(".") && "."}
+    </>
   );
 }
 
-export default About;
+const hrefOf = (id) => projectHref(projects.find((project) => project.id === id) || { id });
+
+/** Background page: the content of the résumé, as text. */
+export default function About() {
+  const t = useT();
+  return (
+    <>
+      <PageHeader title={t({ fr: "Parcours", en: "Background" })}>{t(person.bio)}</PageHeader>
+
+      <Band id="experience" title={t({ fr: "Expérience", en: "Experience" })}>
+        <ul className="space-y-12">
+          {experience.map((job) => (
+            <li key={job.id}>
+              <Entry title={job.title} org={job.org} place={job.place} when={job.when}>
+                <ul className="bullets">
+                  {job.points.map((point) => (
+                    <li key={point.en}>
+                      <Rich>{point}</Rich>
+                    </li>
+                  ))}
+                </ul>
+                <Stack items={job.stack} className="mt-4" />
+                {job.project && (
+                  <p className="mt-3 text-[0.975rem]">
+                    <PageLink to={hrefOf(job.project)}>{t({ fr: "Code et résultats du stage", en: "Code and results of the internship" })}</PageLink>
+                  </p>
+                )}
+              </Entry>
+            </li>
+          ))}
+        </ul>
+      </Band>
+
+      <Band id="education" title={t({ fr: "Formation", en: "Education" })}>
+        <ul className="space-y-8">
+          {education.map((item) => (
+            <li key={item.id}>
+              <Entry title={item.title} org={item.org} when={item.when}>
+                <p>
+                  <Rich>{item.text}</Rich>
+                </p>
+              </Entry>
+            </li>
+          ))}
+        </ul>
+      </Band>
+
+      <Band id="skills" title={t({ fr: "Compétences", en: "Skills" })}>
+        <div className="grid gap-x-14 gap-y-10 md:grid-cols-2">
+          {skills.map((group) => (
+            <article key={group.id}>
+              <h3 className="subtitle">{t(group.title)}</h3>
+              <p className="mt-3 max-w-measure">{t(group.items)}</p>
+              <p className="note mt-2 max-w-measure">
+                {t({ fr: "À voir dans ", en: "See it in " })}
+                <ProjectLinks ids={group.proof} />
+              </p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-10 max-w-measure">
+          <span className="text-soft">{t({ fr: "Langues : ", en: "Languages: " })}</span>
+          {t(spoken)}
+        </p>
+      </Band>
+
+      <Band id="engagements" title={t({ fr: "Engagements", en: "Activities" })}>
+        <ul className="bullets max-w-measure">
+          {engagements.map((item) => (
+            <li key={item.id}>
+              {t(item.text)}
+              {item.project && (
+                <>
+                  {" "}
+                  <PageLink to={hrefOf(item.project)}>{t({ fr: "Voir le projet", en: "See the project" })}</PageLink>
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+      </Band>
+
+      <Onward
+        label={{ fr: "Page suivante", en: "Next page" }}
+        to="/resume"
+        title={{ fr: "CV", en: "Résumé" }}
+        more={[
+          { to: "/project", label: { fr: "Projets", en: "Projects" } },
+          { to: "/contact", label: { fr: "Contact", en: "Contact" } },
+        ]}
+      >
+        {t({ fr: "Le même parcours sur une page, en PDF, en français et en anglais.", en: "The same background on one page, as a PDF, in English and French." })}
+      </Onward>
+    </>
+  );
+}

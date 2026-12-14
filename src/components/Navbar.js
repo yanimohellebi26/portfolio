@@ -1,214 +1,202 @@
 import React, { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import {
-  AiOutlineHome,
-  AiOutlineFundProjectionScreen,
-  AiOutlineUser,
-  AiOutlineMail,
-} from "react-icons/ai";
-import { CgFileDocument } from "react-icons/cg";
-import { BsPencilSquare } from "react-icons/bs";
-import { FiSearch } from "react-icons/fi";
-import { openPalette } from "./CommandPalette";
-import { preloadRoute } from "../routes";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { FiMenu, FiMessageSquare, FiMoon, FiSearch, FiSun, FiX } from "react-icons/fi";
 import { useLanguage } from "../context/LanguageContext";
-import "./GlobalFuturistic.css";
+import { useTheme } from "../context/ThemeContext";
+import { useT } from "../i18n";
+import { openPalette } from "./CommandPalette";
+import { person } from "../data/profile";
 
-function NavBar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const { language, toggleLanguage } = useLanguage();
-  const location = useLocation();
+export const NAV = [
+  { to: "/project", label: { fr: "Projets", en: "Projects" } },
+  { to: "/research", label: { fr: "Recherche", en: "Research" } },
+  { to: "/about", label: { fr: "Parcours", en: "Background" } },
+  { to: "/resume", label: { fr: "CV", en: "Résumé" } },
+  { to: "/contact", label: { fr: "Contact", en: "Contact" } },
+];
 
-  const labels = {
-    en: {
-      home: "Home",
-      about: "About",
-      projects: "Projects",
-      resume: "Resume",
-      blog: "Blog",
-      contact: "Contact",
-    },
-    fr: {
-      home: "Accueil",
-      about: "À propos",
-      projects: "Projets",
-      resume: "CV",
-      blog: "Blog",
-      contact: "Contact",
-    },
-  };
+const iconButton =
+  "inline-flex h-10 w-10 items-center justify-center rounded-md text-ink transition-colors duration-150 hover:bg-wash";
 
-  const navText = labels[language] || labels.en;
-
-  const links = [
-    { id: "home", label: navText.home, icon: AiOutlineHome, to: "/" },
-    { id: "about", label: navText.about, icon: AiOutlineUser, to: "/about" },
-    {
-      id: "projects",
-      label: navText.projects,
-      icon: AiOutlineFundProjectionScreen,
-      to: "/project",
-    },
-    { id: "resume", label: navText.resume, icon: CgFileDocument, to: "/resume" },
-    { id: "blog", label: navText.blog, icon: BsPencilSquare, to: "/blog" },
-    { id: "contact", label: navText.contact, icon: AiOutlineMail, to: "/contact" },
-  ];
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 18);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    setIsOpen(false);
-  }, [location.pathname]);
-
+function LanguageSwitch() {
+  const { language, setLanguage } = useLanguage();
+  const t = useT();
   return (
-    <header
-      className={`navbar-futuristic ${
-        isScrolled ? "navbar-scrolled" : ""
-      }`}
-    >
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-brand-accent focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-brand-bg"
-      >
-        {language === "fr" ? "Aller au contenu" : "Skip to content"}
-      </a>
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 md:px-8">
-        <Link
-          to="/"
-          className="flex items-center gap-2 font-display text-lg tracking-wide text-white transition hover:text-brand-accent group"
-        >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-accent/60 bg-gradient-to-br from-brand-accent/20 to-purple-500/20 backdrop-blur-sm text-base font-semibold text-brand-accent shadow-glow group-hover:shadow-[0_0_30px_rgba(199,112,240,0.5)] transition-all duration-300">
-            YM
-          </span>
-          <span className="hidden text-sm font-semibold uppercase tracking-[0.3em] text-brand-text/90 sm:block">
-            Portfolio
-          </span>
-        </Link>
-        <nav className="hidden items-center gap-2 md:flex">
-          {links.map(({ id, label, icon: Icon, to }) => {
-            const isActive = location.pathname === to;
-            return (
-              <Link
-                key={id}
-                to={to}
-                onMouseEnter={() => preloadRoute(to)}
-                onFocus={() => preloadRoute(to)}
-                className={`nav-link-futuristic ${
-                  isActive ? "nav-link-active" : ""
-                }`}
-              >
-                <Icon className="h-4 w-4 relative z-10" aria-hidden="true" />
-                <span className="relative z-10">{label}</span>
-              </Link>
-            );
-          })}
-          <button
-            type="button"
-            onClick={openPalette}
-            className="nav-link-futuristic ml-1 flex items-center gap-2 text-xs"
-            // The accessible name contains the visible "⌘K" (WCAG 2.5.3, label in name).
-            aria-label={language === "fr" ? "Rechercher, ⌘K ou Ctrl+K" : "Search, ⌘K or Ctrl+K"}
-            aria-keyshortcuts="Control+K Meta+K"
-            title={language === "fr" ? "Rechercher, ⌘K ou Ctrl+K" : "Search, ⌘K or Ctrl+K"}
-          >
-            <FiSearch className="h-4 w-4 relative z-10" aria-hidden="true" />
-            <kbd className="relative z-10 rounded border border-white/15 px-1.5 py-0.5 font-mono text-[10px] text-brand-muted">⌘K</kbd>
-          </button>
-          <button
-            type="button"
-            onClick={toggleLanguage}
-            className="nav-link-futuristic ml-1 flex items-center gap-1.5 text-xs uppercase tracking-widest"
-            // The accessible name starts with the visible text (WCAG 2.5.3, label in name),
-            // so voice-control users can say "click FR".
-            aria-label={language === "fr" ? "EN, switch to English" : "FR, passer en français"}
-            title={language === "fr" ? "Switch to English" : "Passer en français"}
-          >
-            <span aria-hidden="true">🌐</span>
-            {language === "fr" ? "EN" : "FR"}
-          </button>
-        </nav>
-        <div className="flex items-center gap-2 md:hidden">
+    <div className="flex items-center rounded-md border border-line p-0.5" role="group" aria-label={t({ fr: "Langue", en: "Language" })}>
+      {[
+        ["fr", "FR", "Français"],
+        ["en", "EN", "English"],
+      ].map(([code, short, full]) => (
         <button
+          key={code}
           type="button"
-          onClick={openPalette}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white backdrop-blur-sm transition hover:border-brand-accent/40 hover:bg-brand-accent/10 hover:text-brand-accent"
-          aria-label={language === "fr" ? "Rechercher" : "Search"}
+          lang={code}
+          aria-pressed={language === code}
+          aria-label={`${short}, ${full}`}
+          onClick={() => setLanguage(code)}
+          className={`h-8 rounded px-2 text-[0.85rem] font-medium transition-colors duration-150 ${
+            language === code ? "bg-ink text-paper" : "text-soft hover:text-ink"
+          }`}
         >
-          <FiSearch className="h-5 w-5" aria-hidden="true" />
+          {short}
         </button>
-        <button
-          type="button"
-          onClick={() => setIsOpen((prev) => !prev)}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-white shadow-inner transition hover:border-brand-accent/40 hover:bg-brand-accent/10 hover:text-brand-accent md:hidden"
-          aria-expanded={isOpen}
-          aria-label="Toggle navigation"
-        >
-          <div className="space-y-1.5">
-            <span
-              className={`block h-0.5 w-6 transform rounded bg-current transition ${
-                isOpen ? "translate-y-2 rotate-45" : ""
-              }`}
-            />
-            <span
-              className={`block h-0.5 w-6 rounded bg-current transition ${
-                isOpen ? "opacity-0" : ""
-              }`}
-            />
-            <span
-              className={`block h-0.5 w-6 transform rounded bg-current transition ${
-                isOpen ? "-translate-y-2 -rotate-45" : ""
-              }`}
-            />
-          </div>
-        </button>
-        </div>
-      </div>
-      <div
-        className={`md:hidden ${
-          isOpen ? "max-h-[32rem] opacity-100" : "max-h-0 opacity-0"
-        } overflow-hidden bg-brand-bg/95 px-5 pb-4 backdrop-blur-xl transition-all duration-300`}
-      >
-        <nav className="flex flex-col gap-2">
-          {links.map(({ id, label, icon: Icon, to }) => {
-            const isActive = location.pathname === to;
-            return (
-              <Link
-                key={`mobile-${id}`}
-                to={to}
-                onTouchStart={() => preloadRoute(to)}
-                className={`glass-card-futuristic flex items-center gap-3 px-4 py-3 text-sm font-medium transition ${
-                  isActive
-                    ? "border-brand-accent/40 bg-brand-accent/15 text-brand-accent"
-                    : "text-brand-text/80 hover:text-white"
-                }`}
-              >
-                <Icon className="h-4 w-4" aria-hidden="true" />
-                <span>{label}</span>
-              </Link>
-            );
-          })}
-          <button
-            type="button"
-            onClick={toggleLanguage}
-            className="glass-card-futuristic flex items-center gap-3 px-4 py-3 text-sm font-medium text-brand-text/80 hover:text-white transition"
-            aria-label={language === "fr" ? "Switch to English" : "Passer en français"}
-          >
-            <span aria-hidden="true">🌐</span>
-            <span>{language === "fr" ? "English" : "Français"}</span>
-          </button>
-        </nav>
-      </div>
-    </header>
+      ))}
+    </div>
   );
 }
 
-export default NavBar;
+function ThemeSwitch() {
+  const { theme, toggleTheme } = useTheme();
+  const t = useT();
+  const dark = theme === "dark";
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      className={iconButton}
+      aria-label={dark ? t({ fr: "Passer au thème clair", en: "Switch to the light theme" }) : t({ fr: "Passer au thème sombre", en: "Switch to the dark theme" })}
+    >
+      {dark ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}
+    </button>
+  );
+}
+
+/**
+ * On the home page the name is already the page's title: the header shows it only once that
+ * title has scrolled out of view. Every other page shows it from the start.
+ */
+function useBrandShown(pathname) {
+  const [shown, setShown] = useState(pathname !== "/");
+  useEffect(() => {
+    const title = pathname === "/" ? document.getElementById("hero-title") : null;
+    if (!title || typeof IntersectionObserver === "undefined") {
+      setShown(true);
+      return undefined;
+    }
+    // The header covers the top 4rem of the window: the title is gone once it is under it.
+    const observer = new IntersectionObserver(([entry]) => setShown(!entry.isIntersecting), { rootMargin: "-64px 0px 0px 0px" });
+    observer.observe(title);
+    return () => observer.disconnect();
+  }, [pathname]);
+  return shown;
+}
+
+export default function Navbar() {
+  const t = useT();
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const brandShown = useBrandShown(pathname);
+
+  // The menu closes when the page changes and on Escape.
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const linkClass = ({ isActive }) =>
+    `rounded-sm py-1 text-[0.975rem] underline-offset-[0.45em] transition-colors duration-150 ${
+      isActive ? "text-ink underline decoration-2" : "text-soft hover:text-ink"
+    }`;
+
+  return (
+    <header className="no-print sticky top-0 z-40 border-b border-line bg-lit">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-signal focus:px-4 focus:py-2 focus:text-onsignal"
+      >
+        {t({ fr: "Aller au contenu", en: "Skip to content" })}
+      </a>
+      <div className="page flex h-16 items-center gap-4">
+        <Link
+          to="/"
+          className={`mr-auto rounded-sm py-2 font-display text-[1.5rem] leading-none tracking-[-0.01em] transition-opacity duration-200 ${brandShown ? "" : "pointer-events-none opacity-0"}`}
+          tabIndex={brandShown ? undefined : -1}
+          aria-hidden={brandShown ? undefined : true}
+        >
+          {person.name}
+        </Link>
+
+        <nav className="hidden items-center gap-7 md:flex" aria-label={t({ fr: "Navigation principale", en: "Main navigation" })}>
+          {NAV.map(({ to, label }) => (
+            <NavLink key={to} to={to} className={linkClass}>
+              {t(label)}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-1 md:ml-3">
+          <button
+            type="button"
+            onClick={openPalette}
+            className={iconButton}
+            aria-label={t({ fr: "Rechercher une page ou un projet (Ctrl K)", en: "Search a page or project (Ctrl K)" })}
+            aria-keyshortcuts="Control+K Meta+K"
+          >
+            <FiSearch aria-hidden="true" />
+          </button>
+          <div className="hidden items-center gap-1 md:flex">
+            <ThemeSwitch />
+            <LanguageSwitch />
+          </div>
+          <button
+            type="button"
+            className={`${iconButton} md:hidden`}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? t({ fr: "Fermer le menu", en: "Close the menu" }) : t({ fr: "Ouvrir le menu", en: "Open the menu" })}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div id="mobile-menu" className="menu-in border-t border-line bg-lit md:hidden">
+          <nav className="page flex flex-col py-2" aria-label="Menu">
+            {[{ to: "/", label: { fr: "Accueil", en: "Home" } }, ...NAV].map(({ to, label }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === "/"}
+                className={({ isActive }) =>
+                  `flex items-center justify-between border-b border-line py-3.5 font-display text-[1.6rem] leading-none last:border-b-0 ${isActive ? "text-ink" : "text-soft"}`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    {t(label)}
+                    {/* The page being read: the same yellow as the highlighted date of the home page. */}
+                    {isActive && <span className="h-2.5 w-2.5 rounded-full bg-signal" aria-hidden="true" />}
+                  </>
+                )}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="page border-t border-line py-3">
+            {/* On a phone the assistant has no button of its own over the page: it is opened from here. */}
+            <button
+              type="button"
+              className="btn btn-quiet w-full"
+              aria-haspopup="dialog"
+              onClick={() => {
+                setOpen(false);
+                window.dispatchEvent(new CustomEvent("portfolio:ask"));
+              }}
+            >
+              <FiMessageSquare aria-hidden="true" />
+              {t({ fr: "Poser une question", en: "Ask a question" })}
+            </button>
+            <div className="mt-3 flex items-center justify-between">
+              <LanguageSwitch />
+              <ThemeSwitch />
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

@@ -1,45 +1,33 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { FiArrowLeft, FiSearch, FiFolder } from "react-icons/fi";
-import { useLanguage } from "../context/LanguageContext";
+import { useT } from "../i18n";
+import { PageLink } from "./ui";
 import { openPalette } from "./CommandPalette";
 
-/** Friendly 404 instead of a silent redirect, with the most useful ways out. */
+/** Unknown address: say so, and give the ways out. */
 export default function NotFound() {
-  const { language } = useLanguage();
-  const fr = language === "fr";
+  const t = useT();
   return (
-    <section className="relative z-10 mx-auto flex min-h-[70vh] max-w-3xl flex-col items-center justify-center px-6 pt-28 text-center">
-      <p className="font-display text-7xl font-semibold text-gradient-futuristic sm:text-8xl">404</p>
-      <h1 className="mt-4 font-display text-3xl font-semibold text-white sm:text-4xl">
-        {fr ? "Cette page n’existe pas" : "This page doesn’t exist"}
-      </h1>
-      <p className="mt-4 max-w-md text-brand-text/75">
-        {fr
-          ? "Le lien est peut-être ancien ou mal copié. Voici de quoi retrouver votre chemin."
-          : "The link may be outdated or mistyped. Here is how to find your way."}
-      </p>
-      <div className="mt-8 flex flex-wrap justify-center gap-4">
-        <Link to="/" className="btn-gradient">
-          <FiArrowLeft aria-hidden="true" />
-          {fr ? "Retour à l’accueil" : "Back to home"}
-        </Link>
-        <Link
-          to="/project"
-          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-brand-text transition hover:border-brand-accent/40 hover:bg-brand-accent/10 hover:text-white"
-        >
-          <FiFolder aria-hidden="true" />
-          {fr ? "Voir les projets" : "See the projects"}
-        </Link>
-        <button
-          type="button"
-          onClick={openPalette}
-          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-brand-text transition hover:border-brand-accent/40 hover:bg-brand-accent/10 hover:text-white"
-        >
-          <FiSearch aria-hidden="true" />
-          {fr ? "Rechercher (Ctrl K)" : "Search (Ctrl K)"}
-        </button>
-      </div>
-    </section>
+    <div className="ground">
+      <section className="page pb-24 pt-16 sm:pt-24">
+        <h1 className="display">{t({ fr: "Cette page n'existe pas", en: "This page does not exist" })}</h1>
+        <p className="lead mt-5 max-w-measure text-soft">
+          {t({
+            fr: "L'adresse est peut-être ancienne ou mal recopiée. Le site a changé en décembre 2026 : l'ancien blog est devenu la page Recherche.",
+            en: "The address may be old or mistyped. The site changed in December 2026: the former blog became the Research page.",
+          })}
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <PageLink to="/" className="btn btn-primary">
+            {t({ fr: "Aller à l'accueil", en: "Go to the home page" })}
+          </PageLink>
+          <PageLink to="/project" className="btn btn-quiet">
+            {t({ fr: "Voir les projets", en: "See the projects" })}
+          </PageLink>
+          <button type="button" onClick={openPalette} className="btn btn-quiet">
+            {t({ fr: "Rechercher sur le site", en: "Search the site" })}
+          </button>
+        </div>
+      </section>
+    </div>
   );
 }

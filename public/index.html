@@ -3,49 +3,119 @@
 
 <head>
   <meta charset="utf-8" />
-  <link rel="icon" href="%PUBLIC_URL%/favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0f0b22" />
+  <meta name="theme-color" content="#083e66" />
+  <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="%PUBLIC_URL%/favicon.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
   <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
-  <!-- Preconnect to font providers (eliminates DNS+TLS latency from critical chain) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://api.fontshare.com">
-  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <!-- Theme and language are set before the first paint: a visitor's own choice, else the blue theme and the browser's language. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem("portfolio-theme");
+        if (theme !== "light" && theme !== "dark") theme = "dark";
+        root.dataset.theme = theme;
+        var language = localStorage.getItem("portfolio-language");
+        if (language !== "fr" && language !== "en") language = /^fr/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "fr" : "en";
+        root.lang = language;
+      } catch (e) {
+        root.dataset.theme = "dark";
+      }
+    })();
+  </script>
 
-  <!-- Web fonts, loaded without blocking the first paint (text shows in the fallback font, then swaps) -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap">
-  </noscript>
+  <!-- Fonts served by the site itself. The two faces of the first screen are fetched at once;
+       the rules live here because their addresses are public files, not bundled ones. -->
+  <link rel="preload" href="%PUBLIC_URL%/fonts/lmroman17-regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="%PUBLIC_URL%/fonts/fira-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: "LM Roman 17";
+      src: url("%PUBLIC_URL%/fonts/lmroman17-regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "LM Roman 17";
+      src: url("%PUBLIC_URL%/fonts/lmroman10-italic.woff2") format("woff2");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Fira Sans";
+      src: url("%PUBLIC_URL%/fonts/fira-sans-400.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Fira Sans";
+      src: url("%PUBLIC_URL%/fonts/fira-sans-400-italic.woff2") format("woff2");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Fira Sans";
+      src: url("%PUBLIC_URL%/fonts/fira-sans-500.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Fira Sans";
+      src: url("%PUBLIC_URL%/fonts/fira-sans-600.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    /* System fonts resized to the web fonts' metrics: the text keeps its lines when the fonts arrive. */
+    @font-face {
+      font-family: "LM Roman Fallback";
+      src: local("Times New Roman"), local("Liberation Serif"), local("Times");
+      size-adjust: 100.4%;
+      ascent-override: 112%;
+      descent-override: 28.5%;
+      line-gap-override: 0%;
+    }
+    @font-face {
+      font-family: "Fira Sans Fallback";
+      src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+      size-adjust: 103.9%;
+      ascent-override: 90%;
+      descent-override: 25.5%;
+      line-gap-override: 0%;
+    }
+  </style>
 
-  <title>Yani Mohellebi · Ingénieur IA / ML</title>
-  <meta name="description" content="Yani Mohellebi, ingénieur R&amp;D IA chez Siemens Digital Industries Software et étudiant à Paris Dauphine–PSL. Agents LLM, systèmes RAG et vision 3D : projets, parcours et contact.">
+  <title>Yani Mohellebi | Ingénieur IA</title>
+  <meta name="description" content="Ingénieur R&amp;D IA en alternance chez Siemens Digital Industries Software à Lyon et étudiant en master 2 IASD à l'Université Paris Dauphine-PSL. Agents LLM, RAG, évaluation et explicabilité sur graphes. Disponible en septembre 2027.">
   <meta name="author" content="Yani Mohellebi">
   <link rel="canonical" href="https://www.yanimohellebi.tech/">
 
-  <!-- Open Graph (LinkedIn, Facebook, WhatsApp, Slack…) -->
+  <!-- Open Graph (LinkedIn, WhatsApp, Slack…) -->
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Yani Mohellebi">
   <meta property="og:url" content="https://www.yanimohellebi.tech/">
-  <meta property="og:title" content="Yani Mohellebi · Ingénieur IA / ML">
-  <meta property="og:description" content="Yani Mohellebi, ingénieur R&amp;D IA chez Siemens Digital Industries Software et étudiant à Paris Dauphine–PSL. Agents LLM, systèmes RAG et vision 3D : projets, parcours et contact.">
+  <meta property="og:title" content="Yani Mohellebi | Ingénieur IA">
+  <meta property="og:description" content="Ingénieur R&amp;D IA en alternance chez Siemens Digital Industries Software à Lyon et étudiant en master 2 IASD à l'Université Paris Dauphine-PSL. Agents LLM, RAG, évaluation et explicabilité sur graphes. Disponible en septembre 2027.">
   <meta property="og:image" content="https://www.yanimohellebi.tech/portfolio-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Yani Mohellebi, ingénieur R&amp;D IA chez Siemens DISW">
+  <meta property="og:image:alt" content="Yani Mohellebi, ingénieur IA : agents LLM, RAG, évaluation. Disponible en septembre 2027.">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:locale:alternate" content="en_GB">
   <meta property="profile:first_name" content="Yani">
   <meta property="profile:last_name" content="Mohellebi">
 
-  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Yani Mohellebi · Ingénieur IA / ML">
-  <meta name="twitter:description" content="Yani Mohellebi, ingénieur R&amp;D IA chez Siemens Digital Industries Software et étudiant à Paris Dauphine–PSL. Agents LLM, systèmes RAG et vision 3D : projets, parcours et contact.">
+  <meta name="twitter:title" content="Yani Mohellebi | Ingénieur IA">
+  <meta name="twitter:description" content="Ingénieur R&amp;D IA en alternance chez Siemens Digital Industries Software à Lyon et étudiant en master 2 IASD à l'Université Paris Dauphine-PSL. Agents LLM, RAG, évaluation et explicabilité sur graphes. Disponible en septembre 2027.">
   <meta name="twitter:image" content="https://www.yanimohellebi.tech/portfolio-preview.png">
 
   <!-- Structured data: helps search engines connect the site to the person -->
@@ -58,17 +128,22 @@
     "image": "https://www.yanimohellebi.tech/portfolio-preview.png",
     "jobTitle": "Ingénieur R&D IA",
     "worksFor": { "@type": "Organization", "name": "Siemens Digital Industries Software" },
-    "affiliation": { "@type": "CollegeOrUniversity", "name": "Université Paris Dauphine–PSL" },
-    "address": { "@type": "PostalAddress", "addressLocality": "Lyon", "addressCountry": "FR" },
-    "knowsAbout": ["Agents LLM", "LangGraph", "RAG", "Model Context Protocol", "Vision 3D", "PointNet", "Python", "TypeScript"],
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Université Paris Dauphine-PSL" },
+    "knowsLanguage": ["fr", "en", "ar"],
+    "knowsAbout": ["Agents LLM", "RAG", "LangGraph", "Model Context Protocol", "Évaluation de LLM", "Apprentissage sur graphes", "Explicabilité", "Python", "TypeScript", "PyTorch"],
     "sameAs": ["https://www.linkedin.com/in/yani-m/", "https://github.com/yanimohellebi26"]
   }
   </script>
-
 </head>
 
 <body>
-  <noscript>Vous devez activer JavaScript pour afficher ce site.</noscript>
+  <noscript>
+    <div style="max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; font-family: Georgia, serif; color: #003153; line-height: 1.6;">
+      <h1 style="font-weight: normal;">Yani Mohellebi</h1>
+      <p>Ingénieur IA. Agents LLM, RAG, évaluation. Disponible en septembre 2027 pour un CDI, un graduate programme ou une thèse.</p>
+      <p>Ce site a besoin de JavaScript pour afficher ses pages. Sans lui : <a href="mailto:yanimohellebi@gmail.com">yanimohellebi@gmail.com</a>, <a href="https://www.linkedin.com/in/yani-m/">LinkedIn</a>, <a href="https://github.com/yanimohellebi26">GitHub</a>.</p>
+    </div>
+  </noscript>
   <div id="root"></div>
 </body>
 

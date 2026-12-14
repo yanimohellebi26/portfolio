@@ -1,4 +1,9 @@
-/* Web fonts (Manrope, Clash Display) are loaded without blocking rendering from public/index.html. */
+/*
+ * One ink on paper: Prussian blue text on a faintly tinted white, and a single dark surface (the
+ * "plate" that holds the point cloud). The dark theme is the negative of the same print, a blueprint,
+ * and it is the one the site opens on. The fonts are served by the site (public/fonts); their
+ * @font-face rules are in public/index.html, next to their preload links.
+ */
 
 @tailwind base;
 @tailwind components;
@@ -6,21 +11,107 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
+    --paper: 243 246 250;
+    --wash: 232 239 246;
+    /* The head of a page and the bar above it: the brightest part of the sheet. */
+    --lit: 255 255 255;
+    --grid: 0 49 83;
+    --grid-fine: 0.05;
+    --grid-heavy: 0.085;
+    --glow: 255 255 255;
+    --glow-strength: 0.9;
+    --ink: 0 49 83;
+    --soft: 63 92 118;
+    --line: 199 212 224;
+    --edge: 120 146 172;
+    --plate: 0 42 72;
+    --plate-up: 11 61 99;
+    --plate-line: 34 88 130;
+    --on-plate: 240 246 251;
+    --on-plate-soft: 168 194 216;
+    --signal: 255 216 77;
+    --signal-deep: 245 196 0;
+    --on-signal: 0 49 83;
+    --ok: 15 110 68;
+    --bad: 173 38 30;
+    --shadow: 0 49 83;
+    /* A block that comes forward (see .lift): the film it stands on, the shadow under it, the light
+       the pointer throws on it, the highlighter over its name, and how far its neighbours step back. */
+    --sheet-film: 0.94;
+    --sheet-light: 255 216 77 / 0.2;
+    --lift-shadow: 0 0 0 1px rgb(var(--line) / 0.55), 0 30px 54px -26px rgb(var(--shadow) / 0.34), 0 8px 18px -10px rgb(var(--shadow) / 0.1);
+    --lift-dim: 0.85;
+    --marker: 255 216 77 / 0.85;
+    --marker-h: 0.46em;
+    --marker-y: 88%;
+    --marker-ink: var(--ink);
+    /* The light that follows the pointer over the page (see PointerLight.js): its colour and its
+       strength at the centre. */
+    --pointer-light: 255 255 255;
+    --pointer-strength: 0.8;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Screens only: a page printed from the dark theme uses the light values, ink on white paper. */
+  @media screen {
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: 0 36 62;
+      --wash: 6 50 82;
+      --lit: 8 62 102;
+      --grid: 236 243 249;
+      --grid-fine: 0.05;
+      --grid-heavy: 0.1;
+      --glow: 26 108 160;
+      --glow-strength: 0.28;
+      --ink: 236 243 249;
+      --soft: 166 192 214;
+      --line: 30 74 107;
+      --edge: 84 124 156;
+      --plate: 0 24 43;
+      --plate-up: 8 52 86;
+      --plate-line: 30 80 120;
+      --ok: 122 214 170;
+      --bad: 255 170 160;
+      --shadow: 0 10 20;
+      /* On a dark sheet a shadow hardly shows: a light edge along the top says the block is raised. */
+      --sheet-film: 0.62;
+      --sheet-light: 26 108 160 / 0.3;
+      --lift-shadow: inset 0 1px 0 rgb(var(--grid) / 0.13), 0 0 0 1px rgb(var(--grid) / 0.04), 0 34px 60px -28px rgb(var(--shadow) / 0.95);
+      --lift-dim: 0.8;
+      /* On the dark sheet the highlighter cannot sit behind light letters: the name takes its colour,
+         over a line drawn in it. */
+      --marker: 255 216 77 / 1;
+      --marker-h: 0.085em;
+      --marker-y: 100%;
+      --marker-ink: var(--signal);
+      --pointer-light: 26 108 160;
+      --pointer-strength: 0.26;
+    }
   }
 
   html {
-    background: #0f0b22; /* Fallback de base si l'AIBackground ne charge pas */
+    background: rgb(var(--paper));
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+    /* The page keeps its width whether or not it scrolls: nothing shifts between a short page and a long one. */
+    scrollbar-gutter: stable;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: rgb(var(--paper));
+    color: rgb(var(--ink));
+    font-family: "Fira Sans", "Fira Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-feature-settings: "kern", "liga";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: transparent; /* Transparent pour laisser passer l'AIBackground */
-    color: #f4f4ff;
+    text-rendering: optimizeLegibility;
   }
 
   #root {
@@ -28,145 +119,653 @@
     display: flex;
     flex-direction: column;
   }
+
+  ::selection {
+    background: rgb(var(--signal));
+    color: rgb(var(--on-signal));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    font-weight: inherit;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  mark {
+    background: rgb(var(--signal));
+    color: rgb(var(--on-signal));
+    padding: 0.05em 0.3em;
+    border-radius: 2px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Keyboard focus is always visible; on the plate it switches to the signal colour. */
+  :focus-visible {
+    outline: 2px solid rgb(var(--ink));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  #main-content:focus {
+    outline: none;
+  }
 }
 
 @layer components {
-  .glass-card {
+  /* What is read sits one layer above the light that follows the pointer (see .pointer-light):
+     the light falls on the page and on the grounds, never on the words or the pictures. */
+  .page {
+    @apply relative z-[1] mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+
+  /*
+   * The head of a page is the lit corner of the sheet: a brighter tone that sinks into the paper
+   * colour, under a drafting grid that fades out before the text to read. The grid starts from the
+   * middle of the page, so on a wide screen its heavier lines fall on the two edges of the column.
+   * Gradients only: nothing to download and nothing that moves.
+   */
+  .ground {
     position: relative;
-    overflow: hidden;
-    border-radius: 1.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    /* Amélioration du contraste avec un fond légèrement plus opaque */
-    background: linear-gradient(
-      135deg,
-      rgba(24, 19, 47, 0.85) 0%,
-      rgba(30, 25, 60, 0.75) 50%,
-      rgba(24, 19, 47, 0.85) 100%
-    );
-    box-shadow: 
-      0 8px 32px rgba(0, 0, 0, 0.5),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1),
-      0 0 60px rgba(199, 112, 240, 0.05);
+    background-image:
+      radial-gradient(ellipse 40rem 26rem at 76% 46%, rgb(var(--glow) / var(--glow-strength)) 0, rgb(var(--glow) / 0) 70%),
+      linear-gradient(to bottom, rgb(var(--lit)) 0, rgb(var(--lit) / 0) 100%);
+  }
+  .ground::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgb(var(--grid) / var(--grid-heavy)) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--grid) / var(--grid-heavy)) 1px, transparent 1px),
+      linear-gradient(to right, rgb(var(--grid) / var(--grid-fine)) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--grid) / var(--grid-fine)) 1px, transparent 1px);
+    background-size:
+      8.5rem 8.5rem,
+      8.5rem 8.5rem,
+      2.125rem 2.125rem,
+      2.125rem 2.125rem;
+    background-position:
+      calc(50% + 4.25rem) -1px,
+      calc(50% + 4.25rem) -1px,
+      calc(50% + 1.0625rem) -1px,
+      calc(50% + 1.0625rem) -1px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 5rem, transparent min(100%, 26rem));
+    mask-image: linear-gradient(to bottom, #000 0, #000 5rem, transparent min(100%, 26rem));
+  }
+  /* A reader who asks for more contrast, or for their own colours, gets the plain sheet. */
+  @media (prefers-contrast: more), (forced-colors: active) {
+    .ground::before {
+      display: none;
+    }
   }
 
-  .btn-gradient {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-slate-950 shadow-glow transition hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(199,112,240,0.45)];
-    /* explicit gradient: the Tailwind "to-" stop was not applied and the button faded to black */
-    background-image: linear-gradient(90deg, #c770f0 0%, #a580ff 60%, #8b9cff 100%);
+  /* A page section: a rule across the column, then air. */
+  .band {
+    @apply border-t border-line py-12 sm:py-16;
   }
 
-  .section-shell {
-    @apply relative z-[1] overflow-hidden py-24 sm:py-28;
+  .display {
+    @apply font-display text-[2.75rem] leading-[1.02] tracking-[-0.015em] sm:text-6xl lg:text-[4.5rem];
+  }
+  .title {
+    @apply font-display text-[2rem] leading-[1.1] tracking-[-0.01em] sm:text-[2.25rem];
+  }
+  .subtitle {
+    @apply font-display text-[1.55rem] leading-[1.2] sm:text-[1.75rem];
+  }
+  .lead {
+    @apply text-[1.15rem] leading-[1.55] sm:text-[1.25rem];
+  }
+  .note {
+    @apply text-[0.9375rem] leading-[1.5] text-soft;
+  }
+
+  /* Text links: underlined, and filled with the signal colour under the pointer. */
+  .link {
+    @apply rounded-sm underline decoration-edge decoration-1 underline-offset-[0.2em] transition-colors duration-150 hover:bg-signal hover:text-onsignal hover:decoration-transparent;
+  }
+
+  /* Links that stand alone (a row of links, a label, a way back), as opposed to links in a sentence.
+     On a touch screen each one gets more room to be hit; the highlight stays on the words. */
+  @media (pointer: coarse) {
+    .links {
+      row-gap: 0;
+    }
+    .links .link {
+      @apply -mx-1 inline-block bg-clip-content px-1 py-[0.45rem];
+    }
+  }
+
+  /* Names of the projects that have their own page: a faint rule, and the signal colour under the pointer. */
+  .title-link {
+    @apply rounded-sm underline decoration-line decoration-1 underline-offset-[0.16em] transition-colors duration-150 hover:bg-signal hover:text-onsignal hover:decoration-transparent;
+  }
+
+  /* Buttons and switches give way by a pixel when pressed. */
+  .btn {
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-md px-4 text-[0.975rem] font-medium leading-none transition-[color,background-color,border-color,transform] duration-150 active:translate-y-px;
+  }
+  .btn-primary {
+    @apply bg-signal text-onsignal hover:bg-signalDeep;
+  }
+  .btn-quiet {
+    @apply border border-edge text-ink hover:bg-wash;
+  }
+
+  /* Filter and mode switches. */
+  .chip {
+    @apply inline-flex min-h-[2.75rem] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-edge px-3.5 text-[0.9rem] text-ink transition-[color,background-color,border-color,transform] duration-150 hover:bg-wash active:translate-y-px sm:min-h-[2.25rem];
+  }
+  .chip[aria-pressed="true"] {
+    @apply border-ink bg-ink text-paper hover:bg-ink;
+  }
+
+  /* The same switches as a list down the side column of a wide screen: a rule marks the chosen one. */
+  .filter {
+    @apply chip lg:flex lg:w-full lg:justify-between lg:rounded-none lg:border-0 lg:border-l-2 lg:border-line lg:py-1.5 lg:pl-3 lg:pr-0 lg:text-left lg:text-[0.975rem] lg:text-soft lg:hover:bg-transparent lg:hover:text-ink lg:active:translate-y-0;
+  }
+  .filter[aria-pressed="true"] {
+    @apply border-ink bg-ink text-paper hover:bg-ink lg:border-ink lg:bg-transparent lg:font-medium lg:text-ink lg:hover:bg-transparent;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-edge bg-paper px-3.5 py-2.5 text-ink placeholder:text-soft/80 focus:border-ink;
+  }
+
+  /* Résumé-like head: what on the left, when on the right, where below; one column on phones. */
+  .entry-head {
+    @apply grid gap-x-6 gap-y-1 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline;
+  }
+  .entry-when {
+    @apply shrink-0 text-[0.9375rem] tabular-nums text-soft;
+  }
+
+  .bullets {
+    @apply list-disc space-y-2 pl-5 marker:text-edge;
+  }
+
+  /* The entry of the projects list that a link asked for: a rule in the signal colour down its side.
+     Its colour is forced: the list also colours the borders of its entries, for the rules between them. */
+  .entry-current {
+    @apply -ml-[1.125rem] border-l-2 !border-l-signal pl-4;
   }
 }
 
-@layer utilities {
-  .wave {
-    display: inline-block;
-    transform-origin: 70% 70%;
-    animation: wave 2.1s infinite;
-  }
-
-  .fade-section {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-  }
-
-  .fade-section.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Accessibility: respect user motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-#tsparticles {
-  position: fixed;
+/* A recording of the demo over its picture: it fades in once its first image is there. */
+.clip {
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  opacity: 0;
   pointer-events: none;
-  z-index: 0;
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.3s ease-out;
+}
+.clip[data-shown] {
+  opacity: 1;
+}
+/* Its button sits on the picture, whatever the picture shows: the plate colours, in both themes. */
+.clip-control {
+  @apply absolute bottom-2 left-2 z-10 inline-flex min-h-[2rem] items-center gap-1.5 rounded-full border border-plateLine bg-plate px-3 text-[0.8125rem] font-medium leading-none text-onplate transition-colors duration-150 hover:bg-plateUp;
+}
+.clip-control svg {
+  width: 0.8125rem;
+  height: 0.8125rem;
+  fill: currentColor;
+}
+/* The picture under the button is light or dark: its focus ring carries both tones. */
+.clip-control:focus-visible {
+  outline: 2px solid rgb(var(--on-plate));
+  outline-offset: 1px;
+  box-shadow: 0 0 0 5px rgb(var(--plate));
+}
+/* A finger gets a larger target than the pill shows. */
+.clip-control::after {
+  content: "";
+  position: absolute;
+  inset: -0.4rem;
 }
 
-::-webkit-scrollbar {
-  width: 0.5rem;
+/* A picture that leads somewhere (a project page, or its own larger view) answers the pointer. */
+.shot img,
+.zoomable img {
+  transition: transform 0.3s ease-out;
+}
+/* The clip moves with the picture it covers, so one fades into the other without a jump. */
+.shot:hover img,
+.zoomable:hover img,
+.shot:hover .clip,
+.zoomable:hover .clip {
+  transform: scale(1.02);
 }
 
-::-webkit-scrollbar-track {
-  background: rgba(34, 28, 58, 0.8);
+/*
+ * A block that opens something answers the pointer: it comes forward. A sheet grows in behind it, a
+ * film of the lit tone with a soft shadow and no outline, and the light of the pointer shows on it
+ * where the pointer is (--px and --py, kept by PointerLight.js). The block rises by two pixels, the
+ * highlighter runs under its name, its picture comes closer, and the other entries of its list step
+ * back one tone (never below the contrast a text needs). The whole block is then one large target;
+ * the link or the disclosure inside stays the real control (see `lift` in ui.js).
+ * For a mouse only: a finger meets the plain page, and a keyboard gets the same sheet around the
+ * entry it is in. A block that opens nothing stays flat.
+ *
+ * `.lift-row` is the same promise on a line of a table: no sheet, the highlighter and the rule.
+ * `.row` gives an entry of a ruled list its air above and below (--row-top, --row-bottom, set by
+ * the list), so the sheet knows how far it is from the rules. `.card` is an entry that can step
+ * back, inside `.cards`. `.marker` is the text the highlighter runs under.
+ */
+.row {
+  padding-block: var(--row-top, 0rem) var(--row-bottom, 0rem);
+}
+.lift {
+  position: relative;
+  isolation: isolate;
+}
+.pointer-light {
+  display: none;
+}
+.marker {
+  background-image: linear-gradient(rgb(var(--marker)), rgb(var(--marker)));
+  background-repeat: no-repeat;
+  background-position: 0 var(--marker-y);
+  background-size: 0% var(--marker-h);
+  transition:
+    background-size 320ms var(--ease),
+    color 150ms,
+    text-decoration-color 150ms,
+    background-color 150ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lift,
+  .lift-row {
+    cursor: pointer;
+  }
+  .lift::before,
+  .lift::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--row-top, 0rem) - var(--lift-y, 1.25rem)) -1rem calc(var(--row-bottom, 0rem) - var(--lift-y, 1.25rem));
+    z-index: -1;
+    border-radius: 0.75rem;
+  }
+  /* The sheet. Under it, ::after is the place it grew from: it keeps the pointer while the sheet moves. */
+  .lift::before {
+    pointer-events: none;
+    background-color: rgb(var(--lit) / var(--sheet-film));
+    background-image: radial-gradient(
+      24rem circle at calc(var(--px, 50%) + 1rem) calc(var(--py, 0px) - var(--row-top, 0rem) + var(--lift-y, 1.25rem)),
+      rgb(var(--sheet-light)),
+      transparent 72%
+    );
+    box-shadow: var(--lift-shadow);
+    opacity: 0;
+    transition:
+      opacity 200ms var(--ease),
+      transform 200ms var(--ease);
+  }
+  .lift > * {
+    transition: transform 200ms var(--ease);
+  }
+  .lift:is(:hover, :has(:focus-visible))::before {
+    opacity: 1;
+    transition-duration: 340ms;
+  }
+  .lift:is(:hover, :has(:focus-visible)) > * {
+    transition-duration: 340ms;
+  }
+
+  /* What the block opens says so: the highlighter runs under its name, the rule under its link is
+     inked, its disclosure darkens. */
+  .lift:hover .marker,
+  .lift-row:hover .marker {
+    background-size: 100% var(--marker-h);
+  }
+  .lift:hover .marker:not(a:hover),
+  .lift-row:hover .marker:not(a:hover) {
+    color: rgb(var(--marker-ink));
+    text-decoration-color: transparent;
+  }
+  .lift:hover a[data-main]:not(.marker):not(:hover) {
+    text-decoration-color: currentColor;
+  }
+  .lift:hover summary {
+    color: rgb(var(--ink));
+  }
+  .lift-row {
+    transition: border-color 200ms var(--ease);
+  }
+  .lift-row:hover {
+    border-bottom-color: rgb(var(--edge));
+  }
+  /* The text a block has unfolded is read, not clicked. */
+  .lift details > :not(summary) {
+    cursor: auto;
+  }
+
+  /* The other entries of the list step back, and the rules next to the sheet make room for it. */
+  .card {
+    transition: opacity 240ms var(--ease);
+  }
+  .cards:has(.lift:hover) .card:not(:hover) {
+    opacity: var(--lift-dim);
+  }
+  .cards li {
+    transition: border-color 200ms var(--ease);
+  }
+  .cards li:has(> .lift:hover),
+  .cards li:has(> .lift:hover) + li,
+  .cards li:has(> .lift :focus-visible),
+  .cards li:has(> .lift :focus-visible) + li {
+    border-top-color: transparent;
+  }
+}
+/* What moves, for a visitor who has not asked for less motion: the sheet grows in, what it carries
+   rises by two pixels, the picture comes closer, the disclosure leans forward, a button steps up to
+   the pointer and gives way when pressed, and a light follows the pointer over the page. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lift::before {
+    transform: scale(0.965);
+  }
+  .lift:is(:hover, :has(:focus-visible))::before,
+  .lift:is(:hover, :has(:focus-visible)) > * {
+    transform: translateY(-2px);
+  }
+  .lift:hover .shot img,
+  .lift:hover .shot .clip {
+    transform: scale(1.03);
+  }
+  .lift:hover details:not([open]) > summary > [aria-hidden] {
+    transform: translateX(3px);
+  }
+  .btn:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+  .btn:not(:disabled):active {
+    transform: translateY(1px) scale(0.985);
+  }
+  /* One disc, moved by the compositor: nothing is painted again while the pointer moves. Its light
+     falls off like a lamp's (a bell curve), so it shows neither a bright point nor a rim. */
+  .pointer-light {
+    display: block;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 0;
+    width: 64rem;
+    height: 64rem;
+    margin: -32rem 0 0 -32rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgb(var(--pointer-light) / var(--pointer-strength)),
+      rgb(var(--pointer-light) / calc(var(--pointer-strength) * 0.92)) 15%,
+      rgb(var(--pointer-light) / calc(var(--pointer-strength) * 0.70)) 30%,
+      rgb(var(--pointer-light) / calc(var(--pointer-strength) * 0.45)) 45%,
+      rgb(var(--pointer-light) / calc(var(--pointer-strength) * 0.25)) 60%,
+      rgb(var(--pointer-light) / calc(var(--pointer-strength) * 0.11)) 75%,
+      rgb(var(--pointer-light) / calc(var(--pointer-strength) * 0.04)) 90%,
+      transparent
+    );
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 500ms ease-out;
+    will-change: transform;
+  }
+  .pointer-light[data-on] {
+    opacity: 1;
+  }
+}
+/* A reader who asks for more contrast keeps every entry at full strength, and gets no light. */
+@media (prefers-contrast: more), (forced-colors: active) {
+  .cards .card {
+    opacity: 1 !important;
+  }
+  .pointer-light {
+    display: none !important;
+  }
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(199, 112, 240, 0.65);
-  border-radius: 999px;
+/*
+ * The home page's first screen (see Hero in Home.js). A narrow screen reads it in one column: the
+ * head, then the five lines. The portrait shares the head's cell, at its bottom right, beside the
+ * buttons, which keep clear of it. A wide screen gives it a column of its own, beside the name
+ * and the five lines.
+ *
+ * The portrait is a bust whose shoulders and sides fade out in the file itself, so it melts into
+ * the page in both themes; a light behind the head keeps dark hair apart from a dark ground, and
+ * on a wide screen the drafting grid reaches down around the shoulders (.hero-ground), faintly.
+ */
+.hero {
+  --portrait: 9rem;
+  display: grid;
+  grid-template-columns: minmax(0, 42rem);
+  grid-template-areas: "head" "facts";
+  column-gap: 3.5rem;
+}
+.hero-head {
+  grid-area: head;
+}
+.hero-actions {
+  padding-right: calc(var(--portrait) + 1rem);
+  /* As tall as the portrait beside them (its height is 1.25 its width, less the air above and below
+     the buttons), so that its hair never reaches the line above, however the buttons wrap. */
+  min-height: calc(var(--portrait) * 1.25 - 3.25rem);
+  align-content: flex-start;
+}
+.hero-facts {
+  grid-area: facts;
+}
+.hero-portrait {
+  grid-area: head;
+  justify-self: end;
+  align-self: end;
+  width: var(--portrait);
+  height: auto;
+  background: radial-gradient(ellipse 60% 45% at 50% 38%, rgb(var(--glow) / calc(var(--glow-strength) * 2.2)), transparent 75%);
+}
+/* Below 360 pixels the buttons need the whole width: the portrait gets a row of its own. */
+@media (max-width: 359.98px) {
+  .hero {
+    grid-template-areas: "head" "portrait" "facts";
+  }
+  .hero-head {
+    padding-bottom: 1.5rem;
+  }
+  .hero-actions {
+    padding-right: 0;
+    min-height: 0;
+  }
+  .hero-portrait {
+    grid-area: portrait;
+  }
+}
+@media (min-width: 768px) {
+  .hero {
+    --portrait: 10rem;
+  }
+  /* From here the line above is short enough to leave the portrait room. */
+  .hero-actions {
+    min-height: 0;
+  }
+}
+@media (min-width: 1024px) {
+  .hero {
+    --portrait: 24rem;
+    grid-template-columns: minmax(0, 1fr) var(--portrait);
+    grid-template-areas: "head portrait" "facts portrait";
+  }
+  .hero-actions {
+    padding-right: 0;
+  }
+  .hero-portrait {
+    grid-area: portrait;
+    align-self: start;
+    /* Up into the section's top padding: the head level with the name. */
+    margin-top: -2.5rem;
+  }
+  /* The grid fades out under the heading, except around the portrait's shoulders. */
+  .hero-ground::before {
+    --around: radial-gradient(
+      ellipse 18rem 22.8rem at min(calc(50% + 22rem), calc(100% - 14rem)) 22.8rem,
+      rgb(0 0 0 / 0.75) 0,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 5rem, transparent min(100%, 26rem)), var(--around);
+    mask-image: linear-gradient(to bottom, #000 0, #000 5rem, transparent min(100%, 26rem)), var(--around);
+  }
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(199, 112, 240, 0.85);
+/* The row of filters on a phone: no scrollbar, and a faded right edge that says the row goes on. */
+.filters {
+  scrollbar-width: none;
+}
+.filters::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 639px) {
+  .filters {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
 }
 
-/* ───────── Smooth scrolling: decorative loops only run where they are seen ─────────
-   Measured on 2026-11-22 (4x CPU throttle): these loops repainted large areas every
-   frame. They now play on hover only; the grid stays visible but static. */
-.social-card-futuristic,
-.social-card-futuristic::before,
-.social-card-futuristic::after,
-.social-card-futuristic *,
-.card-border-glow,
-.card-border-glow::before,
-.card-border-glow::after,
-.project-card-inner,
-.project-card-inner::before,
-.project-card-inner::after,
-.featured-star {
-  animation-play-state: paused;
+/* The larger view of a picture. On a phone it is wider than the screen and is panned sideways. */
+dialog.zoom {
+  margin: auto;
+  padding: 0;
+  width: fit-content;
+  max-width: min(96vw, 90rem);
+  max-height: 92vh;
+  overflow: hidden;
+  border: 1px solid rgb(var(--edge));
+  border-radius: 0.75rem;
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  overscroll-behavior: contain;
 }
-.social-card-futuristic:hover,
-.social-card-futuristic:hover::before,
-.social-card-futuristic:hover::after,
-.social-card-futuristic:hover *,
-.project-card-futuristic:hover .card-border-glow,
-.project-card-futuristic:hover .card-border-glow::before,
-.project-card-futuristic:hover .card-border-glow::after,
-.project-card-futuristic:hover .project-card-inner,
-.project-card-futuristic:hover .project-card-inner::before,
-.project-card-futuristic:hover .project-card-inner::after,
-.project-card-futuristic:hover .featured-star {
-  animation-play-state: running;
+dialog.zoom[open] {
+  display: flex;
+  flex-direction: column;
+  animation: pop-in 0.16s ease-out;
 }
-.cyber-grid-bg,
-.cyber-grid {
-  animation: none !important;
+dialog.zoom > :last-child {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+dialog.zoom::backdrop {
+  background: rgb(0 24 43 / 0.62);
+}
+.zoom-img {
+  width: var(--natural);
+  max-width: 100%;
+  min-width: min(var(--natural), 52rem);
+}
+html:has(dialog.zoom[open]) {
+  overflow: hidden;
 }
 
-/* ───────── Page transitions ───────── */
-.page-enter {
-  animation: page-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+/* Panels that open on a click (the assistant, the phone menu, a larger picture) arrive in 160 ms. */
+.pop-in {
+  animation: pop-in 0.16s ease-out backwards;
+  transform-origin: bottom right;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+.menu-in {
+  animation: menu-in 0.15s ease-out backwards;
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* Details unfold instead of jumping open, where the browser can animate a height to "auto". */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.18s ease-out,
+      content-visibility 0.18s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* Page change: a short fade and a rise of a few pixels, only after a click (never on the landing page).
+   What is read fades in, the ground it lies on stays: a fade of the whole page would lift the
+   ground and the words into one layer, and the light of the pointer would pass over the words. */
+.page-enter .page {
+  animation: page-enter 0.22s ease-out backwards;
 }
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
 }
 
-/* ───────── Keyboard focus: always visible for links and buttons ───────── */
-a:focus-visible,
-button:focus-visible,
-[tabindex]:focus-visible,
-summary:focus-visible {
-  outline: 2px solid #c770f0;
-  outline-offset: 3px;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Tones still change under the pointer; a picture does not come closer (see also .lift). */
+  .shot:hover img,
+  .zoomable:hover img,
+  .shot:hover .clip,
+  .zoomable:hover .clip {
+    transform: none;
+  }
 }
-#main-content:focus {
-  outline: none;
+
+@media print {
+  /* Ink on white paper: no tint, no grid. */
+  :root {
+    --paper: 255 255 255;
+  }
+  .ground {
+    background-image: none;
+  }
+  .ground::before {
+    display: none;
+  }
+
+  .no-print,
+  .clip {
+    display: none !important;
+  }
+
+  /* Printers drop backgrounds: without its yellow, the highlighted date keeps no padding either. */
+  mark {
+    margin: 0;
+    padding: 0;
+    font-weight: 500;
+  }
 }

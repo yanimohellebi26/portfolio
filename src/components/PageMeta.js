@@ -1,35 +1,52 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
+import { SITE_URL, person } from "../data/profile";
+import { projects } from "../data/projects";
+import { projectText } from "../data/projectText";
+import { studies } from "../data/studies";
 
-const SITE = "https://www.yanimohellebi.tech";
+const SITE = SITE_URL;
+const NAME = person.name;
 
+/* [tab title, description] per page and language. */
 const META = {
   "/": {
-    fr: ["Yani Mohellebi · Ingénieur IA / ML", "Ingénieur R&D IA chez Siemens DISW et étudiant à Paris Dauphine–PSL. Agents LLM, systèmes RAG et vision 3D."],
-    en: ["Yani Mohellebi · AI / ML Engineer", "AI R&D engineer at Siemens DISW and student at Paris Dauphine–PSL. LLM agents, RAG systems and 3D vision."],
-  },
-  "/about": {
-    fr: ["À propos · Yani Mohellebi", "Parcours, expériences chez Siemens et au laboratoire LE2I, compétences et engagements."],
-    en: ["About · Yani Mohellebi", "Background, experience at Siemens and the LE2I lab, skills and involvement."],
+    fr: [`${NAME} | Ingénieur IA`, person.intro.fr],
+    en: [`${NAME} | AI engineer`, person.intro.en],
   },
   "/project": {
-    fr: ["Projets · Yani Mohellebi", "34 projets : systèmes multi-agents, RAG, vision 3D, machine learning et applications full-stack."],
-    en: ["Projects · Yani Mohellebi", "34 projects: multi-agent systems, RAG, 3D vision, machine learning and full-stack apps."],
+    fr: [`Projets | ${NAME}`, `${projects.length} projets : agents LLM, RAG, machine learning, applications web, avec démos et code.`],
+    en: [`Projects | ${NAME}`, `${projects.length} projects: LLM agents, RAG, machine learning and web apps, with demos and code.`],
+  },
+  "/research": {
+    fr: [`Recherche | ${NAME}`, person.researchLine.fr],
+    en: [`Research | ${NAME}`, person.researchLine.en],
+  },
+  "/about": {
+    fr: [`Parcours | ${NAME}`, "Expérience chez Siemens et au laboratoire LE2I, formation, compétences et engagements."],
+    en: [`Background | ${NAME}`, "Experience at Siemens and the LE2I lab, education, skills and activities."],
   },
   "/resume": {
-    fr: ["CV · Yani Mohellebi", "CV de Yani Mohellebi, ingénieur R&D IA : formation, expériences et compétences."],
-    en: ["Résumé · Yani Mohellebi", "Résumé of Yani Mohellebi, AI R&D engineer: education, experience and skills."],
-  },
-  "/blog": {
-    fr: ["Blog · Yani Mohellebi", "Notes de recherche et de terrain : deep learning 3D, Transformers et graphes, IA chez Siemens."],
-    en: ["Blog · Yani Mohellebi", "Research and field notes: 3D deep learning, Transformers and graphs, AI at Siemens."],
+    fr: [`CV | ${NAME}`, `CV d'une page de ${NAME}, ingénieur IA, en PDF, en français et en anglais.`],
+    en: [`Résumé | ${NAME}`, `One-page résumé of ${NAME}, AI engineer, as a PDF in English and French.`],
   },
   "/contact": {
-    fr: ["Contact · Yani Mohellebi", "Un poste en IA / ML ou un projet ? Contactez Yani Mohellebi par email ou LinkedIn."],
-    en: ["Contact · Yani Mohellebi", "An AI / ML role or a project? Reach Yani Mohellebi by email or LinkedIn."],
+    fr: [`Contact | ${NAME}`, person.contactLine.fr],
+    en: [`Contact | ${NAME}`, person.contactLine.en],
   },
 };
+
+/* A project page is named after its project and described by the line shown in lists. */
+projects
+  .filter((project) => studies[project.id])
+  .forEach((project) => {
+    const entry = (language) => {
+      const text = projectText(project, language);
+      return [`${text.name} | ${NAME}`, text.summary.replace(/\*\*/g, "")];
+    };
+    META[`/project/${project.id}`] = { fr: entry("fr"), en: entry("en") };
+  });
 
 function setMeta(selector, attr, value) {
   const el = document.head.querySelector(selector);
@@ -38,14 +55,16 @@ function setMeta(selector, attr, value) {
 
 /** Keeps the tab title, description and canonical URL in sync with the current page and language. */
 export default function PageMeta() {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  // "/project/" and "/project" are the same page.
+  const pathname = location.pathname.replace(/(.)\/+$/, "$1");
   const { language } = useLanguage();
 
   useEffect(() => {
     const known = Boolean(META[pathname]);
     const entry = META[pathname] || META["/"];
     const [pageTitle, description] = entry[language] || entry.fr;
-    const title = known ? pageTitle : language === "fr" ? "Page introuvable · Yani Mohellebi" : "Page not found · Yani Mohellebi";
+    const title = known ? pageTitle : language === "fr" ? `Page introuvable | ${NAME}` : `Page not found | ${NAME}`;
     const url = SITE + (known ? pathname : "/");
     document.title = title;
     // Unknown URLs render the 404 page: keep them out of search results.

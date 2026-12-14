@@ -1,26 +1,22 @@
-import React, { Suspense, useEffect, useRef } from "react";
+import React, { useRef } from "react";
+import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import AIBackground from "./components/AIBackground";
+import PointerLight from "./components/PointerLight";
 import Chatbot from "./components/Chatbot/Chatbot";
-import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
-  useLocation,
-} from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 import CommandPalette from "./components/CommandPalette";
 import PageMeta from "./components/PageMeta";
 import NotFound from "./components/NotFound";
-import BackToTop from "./components/BackToTop";
+import ProjectPage from "./components/Projects/ProjectPage";
+import { SITE_URL, person } from "./data/profile";
 import { LanguageProvider } from "./context/LanguageContext";
-import { pages, preloadAllWhenIdle } from "./routes";
+import { ThemeProvider } from "./context/ThemeContext";
+import { aliases, pages } from "./routes";
 
 /**
- * Routes wrapped in a keyed container so each page change gets a short fade-in.
- * The first page is not faded: it would sit at opacity 0 while it first paints,
- * which delays Largest Contentful Paint on the landing page.
+ * Routes wrapped in a keyed container so a page change gets a short fade.
+ * The landing page is not faded: it would sit at opacity 0 while it first paints.
  */
 function AnimatedRoutes() {
   const location = useLocation();
@@ -29,9 +25,20 @@ function AnimatedRoutes() {
   if (location.pathname !== landingPath.current) navigated.current = true;
   return (
     <div key={location.pathname} className={navigated.current ? "page-enter" : undefined}>
+      {/* On paper the header and the footer are gone: the sheet still says whose it is and where it comes from. */}
+      {location.pathname !== "/" && (
+        <p className="page hidden pt-6 text-[0.9rem] text-soft print:block">
+          {person.name}, {SITE_URL.replace(/^https?:\/\//, "")}
+          {location.pathname.replace(/\/+$/, "")}
+        </p>
+      )}
       <Routes location={location}>
         {Object.entries(pages).map(([path, Page]) => (
           <Route key={path} path={path} element={<Page />} />
+        ))}
+        <Route path="/project/:id" element={<ProjectPage />} />
+        {Object.entries(aliases).map(([from, to]) => (
+          <Route key={from} path={from} element={<Navigate to={to} replace />} />
         ))}
         <Route path="*" element={<NotFound />} />
       </Routes>
@@ -40,37 +47,23 @@ function AnimatedRoutes() {
 }
 
 function App() {
-  // Pages are code-split; fetch the others once the first one is idle so navigation is instant.
-  useEffect(() => {
-    preloadAllWhenIdle();
-  }, []);
-
   return (
-    <LanguageProvider>
-      <Router>
-        <AIBackground />
-        <div className="relative flex min-h-screen flex-col bg-transparent">
+    <ThemeProvider>
+      <LanguageProvider>
+        <Router>
           <Navbar />
           <ScrollToTop />
           <PageMeta />
-          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-            <Suspense
-              fallback={
-                <div className="flex min-h-screen items-center justify-center">
-                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-accent border-t-transparent" />
-                </div>
-              }
-            >
-              <AnimatedRoutes />
-            </Suspense>
+          <main id="main-content" tabIndex={-1} className="flex-1">
+            <AnimatedRoutes />
           </main>
           <Footer />
-          <BackToTop />
+          <PointerLight />
           <Chatbot />
           <CommandPalette />
-        </div>
-      </Router>
-    </LanguageProvider>
+        </Router>
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }
 

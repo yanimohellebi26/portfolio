@@ -1,313 +1,303 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { FaComments, FaPaperPlane, FaTimes } from "react-icons/fa";
-import { useLanguage } from "../../context/LanguageContext";
-import { normalizeMessage, KNOWLEDGE_BASE } from "./chatbotKnowledge";
-import "./Chatbot.css";
+import { FiMessageSquare, FiX } from "react-icons/fi";
+import { typo, useT } from "../../i18n";
+import { SUGGESTIONS, localAnswer } from "../../data/assistant";
+import { SITE_URL } from "../../data/profile";
+import { PageLink } from "../ui";
 
-/* ── i18n copy ── */
-const UI_COPY = {
-  fr: {
-    welcome:
-      "👋 Bonjour ! Je suis l'assistant virtuel du portfolio de Yani.\n\n💬 Pose-moi des questions sur :\n• 🎓 Sa formation\n• 💼 Ses projets\n• 💻 Ses compétences\n• 📧 Comment le contacter",
-    header: "Assistant Portfolio",
-    subheader: "En ligne",
-    placeholder: "Pose ta question ici...",
-    inputAriaLabel: "Zone de saisie de la question",
-    sendAriaLabel: "Envoyer le message",
-    closeAriaLabel: "Fermer la discussion",
-    openAriaLabel: "Ouvrir la discussion",
-    fallback:
-      "Merci pour ta question ! Je n'ai pas encore la réponse, mais tu peux consulter les sections de mon portfolio ou m'envoyer un message via le formulaire de contact.",
-    suggestions: ["Quels sont tes projets ?", "Stack technique ?", "Expérience pro ?", "Contact"],
+const STORAGE_KEY = "assistant-messages-v2";
+const MAX_LENGTH = 500;
+
+const COPY = {
+  open: { fr: "Poser une question", en: "Ask a question" },
+  title: { fr: "Assistant du site", en: "Site assistant" },
+  // The whole panel is the assistant speaking about Yani: no sentence in his own voice here.
+  notice: {
+    fr: "Un modèle de langage répond à partir du CV et des projets de Yani. Il peut se tromper : en cas de doute, le CV fait foi.",
+    en: "A language model answers from Yani's résumé and projects. It can be wrong: when in doubt, the résumé is the reference.",
   },
-  en: {
-    welcome:
-      "👋 Hi! I'm Yani's portfolio virtual assistant.\n\n💬 Ask me about:\n• 🎓 His education\n• 💼 His projects\n• 💻 His skills\n• 📧 How to contact him",
-    header: "Portfolio Assistant",
-    subheader: "Online",
-    placeholder: "Ask your question here...",
-    inputAriaLabel: "Question input area",
-    sendAriaLabel: "Send message",
-    closeAriaLabel: "Close chat",
-    openAriaLabel: "Open chat",
-    fallback:
-      "Thanks for your question! I don't have the answer yet, but you can browse the portfolio sections or send a message via the contact form.",
-    suggestions: ["What are your projects?", "Tech stack?", "Experience?", "Contact"],
+  welcome: {
+    fr: "Bonjour. Je réponds aux questions sur le parcours de Yani : son poste, sa formation, sa recherche, ses projets.",
+    en: "Hello. I answer questions about Yani's background: his role, education, research and projects.",
   },
+  placeholder: { fr: "Votre question", en: "Your question" },
+  send: { fr: "Envoyer", en: "Send" },
+  close: { fr: "Fermer l'assistant", en: "Close the assistant" },
+  writing: { fr: "L'assistant écrit", en: "The assistant is writing" },
+  suggestions: { fr: "Exemples de questions", en: "Example questions" },
 };
 
-/* ── Format bot messages (bold **text** and links) ── */
-const formatMessage = (msg) => {
-  const lines = msg.split("\n");
-  return lines.map((line, i) => {
-    // Parse **bold** segments and links
-    const parts = line.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s]+)/g);
-    const rendered = parts.map((part, j) => {
-      if (part.startsWith("**") && part.endsWith("**")) {
-        return <strong key={j}>{part.slice(2, -2)}</strong>;
-      }
-      if (/^https?:\/\//.test(part)) {
-        return (
-          <a key={j} href={part} target="_blank" rel="noopener noreferrer" className="chatbot__link">
-            {part.replace(/^https?:\/\//, "")}
-          </a>
-        );
-      }
-      return part;
-    });
-    return (
-      <span key={i}>
-        {rendered}
-        {i < lines.length - 1 && <br />}
-      </span>
-    );
-  });
-};
+const EMAIL = /^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/;
 
-/* ── Typing indicator ── */
-const TypingIndicator = () => (
-  <div className="chatbot__message chatbot__message--bot chatbot__typing">
-    <span className="chatbot__dot" />
-    <span className="chatbot__dot" />
-    <span className="chatbot__dot" />
-  </div>
-);
+/** A keyboard and a mouse: the question field can take the focus without a screen keyboard covering the panel. */
+const finePointer = () => typeof window !== "undefined" && Boolean(window.matchMedia?.("(hover: hover) and (pointer: fine)").matches);
 
-/* ── Main Component ── */
-const Chatbot = () => {
-  const { language } = useLanguage();
-  const text = UI_COPY[language] || UI_COPY.en;
+/**
+ * Assistant answers may hold **strong** passages, web and e-mail addresses; the rest gets the site's
+ * typography. An address of this site opens in place, without a new tab (`onNavigate` is called then).
+ */
+function Formatted({ text, language, onNavigate }) {
+  return text.split("\n").map((line, i) => (
+    // eslint-disable-next-line react/no-array-index-key
+    <span key={i} className="block">
+      {line.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)]+[^\s).,;:]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g).map((part, j) => {
+        if (part.startsWith("**") && part.endsWith("**")) {
+          // eslint-disable-next-line react/no-array-index-key
+          return <strong key={j}>{typo(part.slice(2, -2), language)}</strong>;
+        }
+        if (EMAIL.test(part)) {
+          return (
+            // eslint-disable-next-line react/no-array-index-key
+            <a key={j} href={`mailto:${part}`} className="link break-all">
+              {part}
+            </a>
+          );
+        }
+        if (/^https?:\/\//.test(part)) {
+          const label = part.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+          if (part === SITE_URL || part.startsWith(`${SITE_URL}/`)) {
+            return (
+              // eslint-disable-next-line react/no-array-index-key
+              <PageLink key={j} to={part.slice(SITE_URL.length) || "/"} className="link break-all" onClick={onNavigate}>
+                {label}
+              </PageLink>
+            );
+          }
+          return (
+            // eslint-disable-next-line react/no-array-index-key
+            <a key={j} href={part} target="_blank" rel="noopener noreferrer" className="link break-all">
+              {label}
+            </a>
+          );
+        }
+        return typo(part, language);
+      })}
+    </span>
+  ));
+}
 
-  const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState(() => {
-    // Restore from sessionStorage if available
-    try {
-      const saved = sessionStorage.getItem("chatbot-messages");
-      if (saved) return JSON.parse(saved);
-    } catch { /* ignore */ }
-    return [{ sender: "bot", text: (UI_COPY[language] || UI_COPY.en).welcome, ts: Date.now() }];
-  });
-  const [inputValue, setInputValue] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [showSuggestions, setShowSuggestions] = useState(true);
+function restore() {
+  try {
+    const saved = JSON.parse(window.sessionStorage.getItem(STORAGE_KEY));
+    if (Array.isArray(saved) && saved.every((m) => typeof m?.text === "string" && (m.sender === "bot" || m.sender === "user"))) return saved;
+  } catch {
+    /* nothing saved, or storage unavailable */
+  }
+  return [];
+}
 
-  const messagesEndRef = useRef(null);
+/**
+ * Site assistant: a button in the corner, then a small panel. Questions go to /api/chat (a
+ * language model given the facts of data/assistant.js); when it cannot be reached, the answer
+ * comes from the same facts, by topic.
+ */
+export default function Chatbot() {
+  const t = useT();
+  const language = t.language;
+  const [open, setOpen] = useState(false);
+  const [messages, setMessages] = useState(restore);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const logRef = useRef(null);
   const inputRef = useRef(null);
-  const prevLangRef = useRef(language);
+  const titleRef = useRef(null);
+  const launcherRef = useRef(null);
+  // What had the focus when the panel opened (the corner button, or a link elsewhere on the page).
+  const openerRef = useRef(null);
+  const wasOpen = useRef(false);
 
-  // Persist messages to sessionStorage
   useEffect(() => {
-    try { sessionStorage.setItem("chatbot-messages", JSON.stringify(messages)); } catch { /* ignore */ }
+    try {
+      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+    } catch {
+      /* storage unavailable */
+    }
   }, [messages]);
 
-  // Reset welcome message when language changes
+  const openPanel = useCallback(() => {
+    openerRef.current = document.activeElement;
+    setOpen(true);
+  }, []);
+  const close = useCallback(() => setOpen(false), []);
+
+  // The command palette and the pages can open the assistant ("portfolio:ask").
   useEffect(() => {
-    if (prevLangRef.current !== language) {
-      prevLangRef.current = language;
-      const currentText = UI_COPY[language] || UI_COPY.en;
-      setMessages([{ sender: "bot", text: currentText.welcome, ts: Date.now() }]);
-      setShowSuggestions(true);
-    }
-  }, [language]);
+    window.addEventListener("portfolio:ask", openPanel);
+    return () => window.removeEventListener("portfolio:ask", openPanel);
+  }, [openPanel]);
 
-  // Scroll to bottom on new messages
+  // A link of an answer opens a page of the site: on a phone, where the panel covers the page, it closes.
+  const leaveForPage = useCallback(() => {
+    if (!finePointer()) setOpen(false);
+  }, []);
+
+  // Typing can start at once with a keyboard; on a touch screen the focus goes to the panel's
+  // title, so the screen keyboard does not hide the example questions.
+  const focusPanel = useCallback(() => (finePointer() ? inputRef.current : titleRef.current)?.focus(), []);
+
   useEffect(() => {
-    if (messagesEndRef.current?.scrollIntoView) {
-      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
-    }
-  }, [messages, isLoading]);
-
-  // Focus textarea when chat opens
-  useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 300);
-    }
-  }, [isOpen]);
-
-  // Close on Escape
-  useEffect(() => {
-    const handleEsc = (e) => {
-      if (e.key === "Escape" && isOpen) setIsOpen(false);
-    };
-    document.addEventListener("keydown", handleEsc);
-    return () => document.removeEventListener("keydown", handleEsc);
-  }, [isOpen]);
-
-  const toggleChat = () => setIsOpen((prev) => !prev);
-
-  const getBotResponse = useCallback((message) => {
-    const normalizedMessage = normalizeMessage(message);
-    // Score-based matching: prioritize entries with more keyword hits
-    let bestEntry = null;
-    let bestScore = 0;
-    for (const item of KNOWLEDGE_BASE) {
-      const score = item.keywords.reduce(
-        (acc, kw) => acc + (normalizedMessage.includes(kw) ? 1 : 0),
-        0
-      );
-      if (score > bestScore) {
-        bestScore = score;
-        bestEntry = item;
+    if (!open) {
+      // Closed: the focus goes back where it was; failing that, to the corner button, or on a
+      // phone (where that button is not shown) to the button of the menu the assistant was opened from.
+      if (wasOpen.current) {
+        const shown = (element) => Boolean(element && element !== document.body && document.contains(element) && element.getClientRects().length);
+        const target = [openerRef.current, launcherRef.current, document.querySelector('[aria-controls="mobile-menu"]')].find(shown);
+        target?.focus?.();
       }
+      wasOpen.current = false;
+      return undefined;
     }
+    wasOpen.current = true;
+    focusPanel();
+    const onKey = (e) => e.key === "Escape" && close();
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, close, focusPanel]);
 
-    if (bestEntry) {
-      if (typeof bestEntry.answer === "object") {
-        return bestEntry.answer[language] || bestEntry.answer.en;
+  useEffect(() => {
+    const log = logRef.current;
+    if (log) log.scrollTop = log.scrollHeight;
+  }, [messages, loading, open]);
+
+  const send = useCallback(
+    async (raw) => {
+      const question = raw.trim().slice(0, MAX_LENGTH);
+      if (!question || loading) return;
+      const history = messages.slice(-10);
+      setMessages((prev) => [...prev, { sender: "user", text: question }]);
+      setInput("");
+      setLoading(true);
+      let reply;
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: question, history }),
+        });
+        if (!res.ok) throw new Error(`status ${res.status}`);
+        reply = (await res.json()).reply;
+        if (!reply) throw new Error("empty reply");
+      } catch {
+        reply = localAnswer(question, language);
       }
-      return bestEntry.answer;
-    }
+      setMessages((prev) => [...prev, { sender: "bot", text: reply }]);
+      setLoading(false);
+    },
+    [language, loading, messages],
+  );
 
-    return text.fallback;
-  }, [language, text.fallback]);
-
-  const sendMessage = useCallback(async (messageText) => {
-    const trimmedMessage = messageText.trim();
-    if (!trimmedMessage || isLoading) return;
-
-    setMessages((prev) => [...prev, { sender: "user", text: trimmedMessage, ts: Date.now() }]);
-    setInputValue("");
-    setIsLoading(true);
-    setShowSuggestions(false);
-
-    try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: trimmedMessage,
-          history: messages.slice(-10),
-        }),
-      });
-
-      if (!res.ok) throw new Error(`Server responded with ${res.status}`);
-      const data = await res.json();
-      if (!data.reply) throw new Error("Empty reply from server");
-
-      setMessages((prev) => [...prev, { sender: "bot", text: data.reply, ts: Date.now() }]);
-    } catch (error) {
-      console.error("[chatbot] Error:", error);
-      const fallbackResponse = getBotResponse(trimmedMessage);
-      setMessages((prev) => [...prev, { sender: "bot", text: fallbackResponse, ts: Date.now() }]);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [isLoading, messages, getBotResponse]);
-
-  const handleSendMessage = () => sendMessage(inputValue);
-
-  const handleKeyDown = (event) => {
-    if (event.key === "Enter" && !event.shiftKey) {
-      event.preventDefault();
-      handleSendMessage();
+  const onSubmit = (e) => {
+    e.preventDefault();
+    send(input);
+  };
+  const onKeyDown = (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      send(input);
     }
   };
 
-  const handleSuggestion = (suggestion) => {
-    sendMessage(suggestion);
-  };
+  // The example questions not asked yet stay on offer under the answers.
+  const suggestions = (SUGGESTIONS[language] || SUGGESTIONS.en).filter((question) => !messages.some((message) => message.text === question));
+
+  if (!open) {
+    // A round button of one size on every page and at every scroll position: it never changes
+    // shape over the text being read. It names itself when pointed at or reached with the keyboard.
+    // A phone has no margin to put it in: there the assistant is opened from the menu and the footer.
+    return (
+      <button
+        ref={launcherRef}
+        type="button"
+        onClick={openPanel}
+        className="group no-print fixed bottom-6 right-6 z-30 hidden h-12 w-12 items-center justify-center rounded-full border border-edge bg-paper text-ink shadow-[0_2px_12px_rgb(var(--shadow)/0.16)] transition-colors duration-150 hover:bg-wash md:inline-flex"
+        aria-haspopup="dialog"
+        aria-label={t(COPY.open)}
+      >
+        <FiMessageSquare aria-hidden="true" className="text-[1.15rem]" />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-full mr-2.5 whitespace-nowrap rounded-md border border-line bg-paper px-2.5 py-1.5 text-[0.875rem] opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+        >
+          {t(COPY.open)}
+        </span>
+      </button>
+    );
+  }
 
   return (
-    <div className={`chatbot ${isOpen ? "chatbot--open" : ""}`}>
-      {/* Chat window */}
-      <div className={`chatbot__window ${isOpen ? "chatbot__window--visible" : ""}`} aria-hidden={!isOpen}>
-        <header className="chatbot__header">
-          <div className="chatbot__header-info">
-            <div className="chatbot__avatar">🤖</div>
-            <div>
-              <strong>{text.header}</strong>
-              <span className="chatbot__status">
-                <span className="chatbot__status-dot" />
-                {text.subheader}
-              </span>
+    <section
+      role="dialog"
+      aria-label={t(COPY.title)}
+      className="pop-in no-print fixed inset-x-3 bottom-3 z-50 flex max-h-[min(36rem,calc(100vh-5.5rem))] flex-col overflow-hidden rounded-xl border border-edge bg-paper shadow-lift sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[25rem]"
+    >
+      <header className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
+        <div>
+          <h2 ref={titleRef} tabIndex={-1} className="font-display text-[1.3rem] leading-tight focus:outline-none">
+            {t(COPY.title)}
+          </h2>
+          <p className="mt-1 text-[0.8125rem] leading-[1.45] text-soft">{t(COPY.notice)}</p>
+        </div>
+        <button type="button" onClick={close} className="-mr-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md hover:bg-wash" aria-label={t(COPY.close)}>
+          <FiX aria-hidden="true" />
+        </button>
+      </header>
+
+      <div ref={logRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4 text-[0.95rem] leading-[1.5]" role="log" aria-live="polite">
+        <p className="max-w-[92%] rounded-lg rounded-tl-sm bg-wash px-3 py-2">{t(COPY.welcome)}</p>
+        {messages.map((message, index) =>
+          message.sender === "user" ? (
+            // eslint-disable-next-line react/no-array-index-key
+            <p key={index} className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-lg rounded-tr-sm bg-ink px-3 py-2 text-paper">
+              {message.text}
+            </p>
+          ) : (
+            // eslint-disable-next-line react/no-array-index-key
+            <div key={index} className="max-w-[92%] space-y-1 break-words rounded-lg rounded-tl-sm bg-wash px-3 py-2">
+              <Formatted text={message.text} language={language} onNavigate={leaveForPage} />
             </div>
-          </div>
-          <button
-            type="button"
-            className="chatbot__close"
-            onClick={toggleChat}
-            aria-label={text.closeAriaLabel}
-          >
-            <FaTimes />
-          </button>
-        </header>
-
-        <div
-          className="chatbot__messages"
-          role="log"
-          aria-live="polite"
-          aria-relevant="additions"
-        >
-          {messages.map((message, index) => (
-            <div
-              key={index}
-              className={`chatbot__message chatbot__message--${message.sender}`}
-            >
-              {message.sender === "bot" && <div className="chatbot__msg-avatar">🤖</div>}
-              <div className="chatbot__msg-content">
-                {message.sender === "bot" ? formatMessage(message.text) : <span>{message.text}</span>}
-              </div>
-            </div>
-          ))}
-
-          {isLoading && <TypingIndicator />}
-
-          {/* Quick reply suggestions */}
-          {showSuggestions && messages.length <= 1 && !isLoading && (
-            <div className="chatbot__suggestions">
-              {text.suggestions.map((s) => (
+          ),
+        )}
+        {loading && <p className="text-soft">{t(COPY.writing)}…</p>}
+        {suggestions.length > 0 && !loading && (
+          <ul className="flex flex-wrap gap-2 pt-1" aria-label={t(COPY.suggestions)}>
+            {suggestions.map((question) => (
+              <li key={question}>
                 <button
-                  key={s}
                   type="button"
-                  className="chatbot__suggestion-btn"
-                  onClick={() => handleSuggestion(s)}
+                  className="chip h-auto min-h-[2.25rem] whitespace-normal py-1.5 text-left text-[0.875rem]"
+                  onClick={() => {
+                    send(question);
+                    // The button disappears with its question: the focus must not be lost with it.
+                    focusPanel();
+                  }}
                 >
-                  {s}
+                  {t(question)}
                 </button>
-              ))}
-            </div>
-          )}
-
-          <div ref={messagesEndRef} />
-        </div>
-
-        <div className="chatbot__input">
-          <textarea
-            ref={inputRef}
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder={text.placeholder}
-            aria-label={text.inputAriaLabel}
-            rows={1}
-            maxLength={500}
-          />
-          <button
-            type="button"
-            onClick={handleSendMessage}
-            aria-label={text.sendAriaLabel}
-            disabled={isLoading || !inputValue.trim()}
-            className={inputValue.trim() ? "chatbot__send--active" : ""}
-          >
-            <FaPaperPlane />
-          </button>
-        </div>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
-      {/* Toggle button */}
-      <button
-        type="button"
-        className="chatbot__toggle"
-        onClick={toggleChat}
-        aria-label={isOpen ? text.closeAriaLabel : text.openAriaLabel}
-      >
-        <span className={`chatbot__toggle-icon ${isOpen ? "chatbot__toggle-icon--close" : ""}`}>
-          {isOpen ? <FaTimes /> : <FaComments />}
-        </span>
-        {!isOpen && <span className="chatbot__badge" />}
-      </button>
-    </div>
+      <form onSubmit={onSubmit} className="flex items-end gap-2 border-t border-line p-3">
+        <label htmlFor="assistant-input" className="sr-only">
+          {t(COPY.placeholder)}
+        </label>
+        <textarea
+          id="assistant-input"
+          ref={inputRef}
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={onKeyDown}
+          placeholder={t(COPY.placeholder)}
+          rows={1}
+          maxLength={MAX_LENGTH}
+          className="field max-h-28 min-h-[2.75rem] flex-1 resize-none py-2.5 text-[0.95rem]"
+        />
+        <button type="submit" disabled={loading || !input.trim()} className="btn btn-primary disabled:opacity-50">
+          {t(COPY.send)}
+        </button>
+      </form>
+    </section>
   );
-};
-
-export default Chatbot;
+}

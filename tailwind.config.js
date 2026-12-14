@@ -1,44 +1,43 @@
 /** @type {import('tailwindcss').Config} */
+
+/* Colours are CSS variables (see src/index.css) so the light and dark themes share one set of classes. */
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 module.exports = {
   content: ["./public/index.html", "./src/**/*.{js,jsx,ts,tsx}"],
+  darkMode: ["class", '[data-theme="dark"]'],
   theme: {
     extend: {
       fontFamily: {
-        sans: ["'Manrope'", "system-ui", "-apple-system", "BlinkMacSystemFont", "'Segoe UI'", "sans-serif"],
-        display: ["'Clash Display'", "'Manrope'", "sans-serif"],
+        // Latin Modern is the typeface of the PDF résumé (LaTeX); Fira Sans carries text and controls.
+        display: ["'LM Roman 17'", "'Latin Modern Roman'", "'LM Roman Fallback'", "Georgia", "'Times New Roman'", "serif"],
+        sans: ["'Fira Sans'", "'Fira Sans Fallback'", "system-ui", "-apple-system", "'Segoe UI'", "Roboto", "sans-serif"],
       },
       colors: {
-        brand: {
-          bg: "#0f0b22",
-          surface: "#18132f",
-          surfaceAlt: "#211a3f",
-          accent: "#c770f0",
-          accentSoft: "#a580ff",
-          text: "#f4f4ff",
-          muted: "#a3a6c6",
-        },
+        paper: token("paper"),
+        wash: token("wash"),
+        lit: token("lit"),
+        ink: token("ink"),
+        soft: token("soft"),
+        line: token("line"),
+        edge: token("edge"),
+        plate: token("plate"),
+        plateUp: token("plate-up"),
+        plateLine: token("plate-line"),
+        onplate: token("on-plate"),
+        onplateSoft: token("on-plate-soft"),
+        signal: token("signal"),
+        signalDeep: token("signal-deep"),
+        onsignal: token("on-signal"),
+        ok: token("ok"),
+        bad: token("bad"),
+      },
+      maxWidth: {
+        page: "72rem",
+        measure: "42rem",
       },
       boxShadow: {
-        glass: "0 16px 40px rgba(17, 12, 28, 0.45)",
-        glow: "0 0 45px rgba(199, 112, 240, 0.45)",
-      },
-      backgroundImage: {
-        'noise-soft': "radial-gradient(circle at 15% 20%, rgba(199, 112, 240, 0.35), transparent 40%), radial-gradient(circle at 85% 30%, rgba(68, 33, 139, 0.45), transparent 55%), radial-gradient(circle at 10% 80%, rgba(40, 198, 255, 0.35), transparent 50%)",
-      },
-      animation: {
-        wave: "wave 2.1s infinite",
-      },
-      keyframes: {
-        wave: {
-          "0%": { transform: "rotate(0deg)" },
-          "10%": { transform: "rotate(14deg)" },
-          "20%": { transform: "rotate(-8deg)" },
-          "30%": { transform: "rotate(14deg)" },
-          "40%": { transform: "rotate(-4deg)" },
-          "50%": { transform: "rotate(10deg)" },
-          "60%": { transform: "rotate(0deg)" },
-          "100%": { transform: "rotate(0deg)" },
-        },
+        lift: "0 18px 50px rgb(var(--shadow) / 0.2), 0 2px 6px rgb(var(--shadow) / 0.12)",
       },
     },
   },

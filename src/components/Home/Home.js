@@ -1,280 +1,217 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { FiArrowRight, FiDownload, FiMail, FiCheckCircle } from "react-icons/fi";
-import { FaLinkedinIn } from "react-icons/fa";
-import pdf from "../../Assets/CV.pdf";
-import Home2 from "./Home2";
-import Type from "./Type";
-import PointCloud from "./PointCloud";
-import GitHubActivity from "./GitHubActivity";
+import { useT } from "../../i18n";
+import { Band, Entry, Ext, PageLink, Rich, Stack, lift } from "../ui";
 import ProjectCard from "../Projects/ProjectCards";
-import { projects, CATEGORIES } from "../../data/projects";
-import { useLanguage } from "../../context/LanguageContext";
-import "../GlobalFuturistic.css";
+import { experience, links, person, research, researchThemes } from "../../data/profile";
+import { FEATURED_IDS, pageOf, projectHref, projects } from "../../data/projects";
+import { projectName } from "../../data/projectText";
+import portrait288 from "../../Assets/portrait-288.webp";
+import portrait384 from "../../Assets/portrait-384.webp";
+import portrait576 from "../../Assets/portrait-576.webp";
+import portrait768 from "../../Assets/portrait-768.webp";
 
-const FEATURED = ["angry-geopol", "rag", "hackathon"];
+const ROW = "grid gap-x-6 gap-y-0.5 border-b border-line py-3 sm:grid-cols-[7.5rem_1fr]";
 
-function SectionTitle({ lead, highlight, subtitle }) {
+const featured = FEATURED_IDS.map((id) => projects.find((project) => project.id === id)).filter(Boolean);
+
+/* "Article en préparation" inside a sentence; the proper nouns that follow keep their capitals. */
+const lowerFirst = (text) => text.charAt(0).toLowerCase() + text.slice(1);
+
+/** "Hémicycle 12, Assistant de cours M1 et XAI sur graphe", each name a link to the project. */
+function NamedProjects({ items }) {
+  const t = useT();
+  return items.map((project, index) => (
+    <React.Fragment key={project.id}>
+      {index > 0 && (index === items.length - 1 ? t({ fr: " et ", en: " and " }) : ", ")}
+      <PageLink to={projectHref(project)}>{t(projectName(project, t.language))}</PageLink>
+    </React.Fragment>
+  ));
+}
+
+/**
+ * The first screen reads like the head of a résumé: who, what, how to reach him, then five lines.
+ * Each line's label leads to the page that says more.
+ *
+ * The portrait is a bust whose shoulders fade into the page, the grid showing faintly around them:
+ * on a wide screen at the right of the name and the five lines, on a narrower one smaller, beside
+ * the buttons (see .hero in index.css).
+ */
+function Hero() {
+  const t = useT();
+  const [role, studies, researchRow] = person.summary;
+  const rows = [
+    {
+      to: "/contact",
+      label: person.availabilityRow.label,
+      text: (
+        <>
+          <mark>{t(person.availabilityRow.when)}</mark>
+          {t(person.availabilityRow.rest)}
+        </>
+      ),
+    },
+    { to: "/about", label: role.label, text: t(role.text) },
+    { to: "/about#education", label: studies.label, text: t(studies.text) },
+    { to: "/research", label: researchRow.label, text: t(researchRow.text) },
+    {
+      to: "/project",
+      label: { fr: "Projets", en: "Projects" },
+      text: (
+        <>
+          <NamedProjects items={featured.slice(0, 3)} />
+          {t({ fr: `, parmi ${projects.length}.`, en: `, out of ${projects.length}.` })}
+        </>
+      ),
+    },
+  ];
+
+  // Under a mouse a whole line leads where its label leads.
+  const line = lift(true, "row");
+
   return (
-    <div className="mb-10 space-y-3">
-      <h2 className="font-display text-3xl font-semibold text-white sm:text-4xl">
-        {lead} <span className="text-gradient-futuristic">{highlight}</span>
-      </h2>
-      {subtitle && <p className="max-w-2xl text-base text-brand-text/75">{subtitle}</p>}
+    <div className="ground hero-ground">
+      <section className="hero page pb-14 pt-10 sm:pb-20 sm:pt-16" aria-labelledby="hero-title">
+        <div className="hero-head pb-8">
+          <h1 className="display" id="hero-title">
+            {person.name}
+          </h1>
+          <p className="mt-5 max-w-[36ch] font-display text-[1.6rem] leading-[1.25] sm:text-[1.95rem]">{t(person.tagline)}</p>
+
+          <div className="hero-actions mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <span className="flex flex-wrap items-center gap-x-3 gap-y-3">
+              <PageLink to="/resume" className="btn btn-primary">
+                {t({ fr: "Voir le CV", en: "View the résumé" })}
+              </PageLink>
+              <a href={`mailto:${links.email}`} className="btn btn-quiet">
+                {t({ fr: "M'écrire", en: "Email me" })}
+              </a>
+            </span>
+            <span className="links flex items-center gap-x-5">
+              <Ext href={links.linkedin}>LinkedIn</Ext>
+              <Ext href={links.github}>GitHub</Ext>
+            </span>
+          </div>
+        </div>
+
+        <img
+          className="hero-portrait"
+          src={portrait384}
+          srcSet={`${portrait288} 288w, ${portrait384} 384w, ${portrait576} 576w, ${portrait768} 768w`}
+          sizes="(min-width: 1024px) 24rem, (min-width: 768px) 10rem, 9rem"
+          width="768"
+          height="958"
+          alt={t({ fr: `Portrait de ${person.name}`, en: `Portrait of ${person.name}` })}
+        />
+
+        <dl className="hero-facts max-w-measure border-t border-line">
+          {rows.map((row) => (
+            <div key={row.to} {...line} className={`${ROW} ${line.className}`}>
+              <dt className="links">
+                <PageLink to={row.to} data-main className="link marker text-soft">
+                  {t(row.label)}
+                </PageLink>
+              </dt>
+              <dd className="m-0">{row.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </div>
   );
 }
 
-function Home() {
-  const { language } = useLanguage();
-  const isFrench = language === "fr";
-  const featured = FEATURED.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
-  const categoryLabel = (id) => {
-    const c = CATEGORIES.find((cat) => cat.id === id);
-    return c ? c[language] || c.en : undefined;
-  };
+export default function Home() {
+  const t = useT();
+  const job = experience.find((entry) => entry.current);
+  const works = (theme) => (theme.works || []).map((id) => research.find((work) => work.id === id)).filter(Boolean);
 
   return (
-    <section id="home" className="section-futuristic relative overflow-hidden">
-      <div className="floating-light floating-light-1" />
-      <div className="cyber-grid-bg" />
+    <>
+      <Hero />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 pb-24 pt-28 lg:px-8 lg:pt-36">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          {/* Hero content — staggered entrance */}
-          <div className="space-y-8">
-            <p className="animate-fade-in inline-flex items-center gap-2 rounded-full border border-brand-accent/25 bg-brand-accent/[0.07] px-4 py-1.5 text-xs font-medium tracking-wide text-brand-accent">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
-              {isFrench
-                ? "Ingénieur R&D IA @ Siemens DISW · ouvert aux opportunités"
-                : "AI R&D Engineer @ Siemens DISW · open to opportunities"}
-            </p>
-
-            <h1
-              className="animate-rise font-display text-5xl font-bold leading-[1.1] tracking-tight text-white sm:text-6xl lg:text-7xl"
-              style={{ animationDelay: "0.15s" }}
-            >
-              Yani{" "}
-              <span className="text-gradient-futuristic inline-block">Mohellebi</span>
-            </h1>
-
-            <div className="animate-rise" style={{ animationDelay: "0.3s" }}>
-              <Type language={language} />
-            </div>
-
-            <p
-              className="animate-rise max-w-lg text-base leading-relaxed text-brand-text/90"
-              style={{ animationDelay: "0.45s" }}
-            >
-              {isFrench ? (
-                <>
-                  Ingénieur R&D IA en alternance chez <strong className="font-semibold text-white">Siemens Digital Industries Software</strong> et
-                  étudiant à <strong className="font-semibold text-white">Paris Dauphine–PSL</strong>. Je conçois des systèmes multi-agents et des
-                  pipelines RAG, dont un outil de revue de code utilisé par{" "}
-                  <strong className="font-semibold text-brand-accent">103 développeurs dans 14 équipes</strong>.
-                </>
-              ) : (
-                <>
-                  AI R&D engineer apprentice at <strong className="font-semibold text-white">Siemens Digital Industries Software</strong> and
-                  student at <strong className="font-semibold text-white">Paris Dauphine–PSL</strong>. I build multi-agent systems and RAG
-                  pipelines, including a code-review tool used by{" "}
-                  <strong className="font-semibold text-brand-accent">103 developers across 14 teams</strong>.
-                </>
-              )}
-            </p>
-
-            <div className="animate-fade-in flex flex-wrap gap-4" style={{ animationDelay: "0.6s" }}>
-              <Link to="/project" className="btn-gradient">
-                {isFrench ? "Voir mes projets" : "View Projects"}
-                <FiArrowRight aria-hidden="true" />
-              </Link>
-              <a
-                href={pdf}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-brand-text transition hover:border-brand-accent/40 hover:bg-brand-accent/10 hover:text-white"
-              >
-                <FiDownload aria-hidden="true" />
-                {isFrench ? "Télécharger le CV" : "Download CV"}
-              </a>
-            </div>
-          </div>
-
-          {/* Interactive 3D point cloud (replaces the stock illustration) */}
-          <div className="relative flex justify-center lg:justify-end animate-fade-in" style={{ animationDelay: "0.3s" }}>
-            <div className="relative w-full max-w-md md:max-w-lg">
-              <div
-                className="absolute -inset-10 -z-10 rounded-[40px] bg-gradient-to-br from-brand-accent/30 via-purple-500/20 to-cyan-400/20 blur-3xl animate-float"
-                aria-hidden="true"
-              />
-              <PointCloud />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <Home2 />
-
-      {/* ───────── Siemens highlight ───────── */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-16 lg:px-8">
-        <SectionTitle
-          lead={isFrench ? "Mon travail chez" : "My work at"}
-          highlight="Siemens"
-          subtitle={
-            isFrench
-              ? "Le projet que je mène en autonomie depuis octobre 2025."
-              : "The project I have been leading on my own since October 2025."
-          }
-        />
-        <article className="grid overflow-hidden rounded-3xl border border-brand-accent/15 bg-white/[0.05] lg:grid-cols-[1.35fr_0.65fr]">
-          <div className="space-y-6 p-8 sm:p-10">
-            <div>
-              <h3 className="font-display text-2xl font-semibold text-white sm:text-3xl">AI GitLab Review</h3>
-              <p className="mt-2 text-sm text-brand-muted">
-                {isFrench
-                  ? "Revue de code automatisée par un système multi-agents"
-                  : "Automated code review with a multi-agent system"}
-              </p>
-            </div>
-            <ul className="space-y-4">
-              {(isFrench
-                ? [
-                    ["Le problème", "Les revues de merge requests prennent du temps et les retours arrivent tard."],
-                    ["Ce que j’ai fait", "Un système multi-agents (LangGraph, MCP) qui analyse chaque merge request et publie ses commentaires directement dans GitLab."],
-                    ["Le résultat", "Déployé auprès de 14 équipes, 103 utilisateurs actifs. Je gère l’architecture, le prompt engineering, la CI/CD et la roadmap."],
-                  ]
-                : [
-                    ["The problem", "Merge request reviews take time and feedback arrives late."],
-                    ["What I built", "A multi-agent system (LangGraph, MCP) that analyses each merge request and posts its comments directly in GitLab."],
-                    ["The result", "Rolled out to 14 teams, 103 active users. I own the architecture, prompt engineering, CI/CD and roadmap."],
-                  ]
-              ).map(([title, text]) => (
-                <li key={title} className="flex gap-3">
-                  <FiCheckCircle className="mt-1 flex-shrink-0 text-brand-accent" aria-hidden="true" />
-                  <p className="text-brand-text/85">
-                    <span className="font-semibold text-white">{title} : </span>
-                    {text}
-                  </p>
-                </li>
-              ))}
-            </ul>
-            <ul className="flex flex-wrap gap-2">
-              {["TypeScript", "LangGraph", "MCP", "Azure OpenAI", "GitLab CI/CD", "LangSmith"].map((t) => (
-                <li
-                  key={t}
-                  className="rounded-lg border border-brand-accent/20 bg-brand-accent/10 px-3 py-1 text-xs font-medium text-brand-accent"
-                >
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="grid content-center gap-8 border-t border-white/10 bg-brand-accent/[0.06] p-8 sm:grid-cols-3 sm:p-10 lg:grid-cols-1 lg:border-l lg:border-t-0">
-            {[
-              ["103", isFrench ? "utilisateurs actifs" : "active users"],
-              ["14", isFrench ? "équipes de développement" : "development teams"],
-              ["4", isFrench ? "agents spécialisés" : "specialised agents"],
-            ].map(([value, label]) => (
-              <div key={label}>
-                <p className="font-display text-5xl font-semibold text-gradient-futuristic">{value}</p>
-                <p className="mt-1 text-sm text-brand-text/75">{label}</p>
-              </div>
+      <Band
+        id="role"
+        title={t({ fr: "Poste actuel", en: "Current role" })}
+        aside={<PageLink to="/about">{t({ fr: "Tout le parcours", en: "Full background" })}</PageLink>}
+      >
+        <Entry title={job.title} org={job.org} place={job.place} when={job.when}>
+          <ul className="bullets">
+            {job.points.map((point) => (
+              <li key={point.en}>
+                <Rich>{point}</Rich>
+              </li>
             ))}
-          </div>
-        </article>
-      </div>
+          </ul>
+          <Stack items={job.stack} className="mt-4" />
+        </Entry>
+      </Band>
 
-      {/* ───────── Featured projects ───────── */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-16 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionTitle
-            lead={isFrench ? "Projets" : "Featured"}
-            highlight={isFrench ? "phares" : "projects"}
-            subtitle={
-              isFrench
-                ? "Systèmes multi-agents, RAG et créativité : trois projets dont je suis fier."
-                : "Multi-agent systems, RAG and creativity: three projects I’m proud of."
-            }
-          />
-          <Link
-            to="/project"
-            className="mb-10 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-brand-text transition hover:border-brand-accent/40 hover:bg-brand-accent/10 hover:text-white"
-          >
-            {isFrench ? `Voir les ${projects.length} projets` : `See all ${projects.length} projects`}
-            <FiArrowRight aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      <Band
+        id="projects"
+        title={t({ fr: "Projets choisis", en: "Selected projects" })}
+        aside={<PageLink to="/project">{t({ fr: `Les ${projects.length} projets`, en: `All ${projects.length} projects` })}</PageLink>}
+      >
+        <ul className="cards divide-y divide-line [--row-bottom:2.5rem] [--row-top:2.5rem]">
           {featured.map((project) => (
-            <ProjectCard
-              key={project.id}
-              imgPath={project.imgPath}
-                imgFit={project.imgFit}
-              title={project.title[language] || project.title.en}
-              description={project.description[language] || project.description.en}
-              ghLink={project.ghLink}
-              privateRepo={project.privateRepo}
-              demoLink={project.demoLink}
-              collabLink={project.collabLink}
-              category={categoryLabel(project.category)}
-              featured={project.featured}
-              status={project.status}
-            />
+            <li key={project.id} className="first:[--row-top:0rem] last:[--row-bottom:0rem]">
+              <ProjectCard
+                {...project}
+                id={undefined}
+                to={pageOf(project)}
+                title={t(project.title)}
+                description={t(project.description)}
+                summary={project.summary ? t(project.summary) : undefined}
+              />
+            </li>
           ))}
-        </div>
-      </div>
+        </ul>
+      </Band>
 
-      {/* ───────── Live GitHub activity ───────── */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-16 lg:px-8">
-        <SectionTitle
-          lead={isFrench ? "Récemment sur" : "Recently on"}
-          highlight="GitHub"
-          subtitle={
-            isFrench
-              ? "Mis à jour automatiquement depuis mon profil : ce sur quoi je travaille en ce moment."
-              : "Updated automatically from my profile: what I'm working on right now."
-          }
-        />
-        <GitHubActivity />
-      </div>
+      <Band
+        id="research"
+        title={t({ fr: "Recherche", en: "Research" })}
+        aside={<PageLink to="/research">{t({ fr: `Les ${research.length} travaux`, en: `All ${research.length} works` })}</PageLink>}
+      >
+        <ul className="space-y-8">
+          {researchThemes.map((theme) => (
+            <li key={theme.id}>
+              <h3 className="subtitle">{t(theme.title)}</h3>
+              <p className="mt-2 max-w-measure">{t(theme.text)}</p>
+              <ul className="mt-3 max-w-measure space-y-2 text-[0.975rem]">
+                {works(theme).map((work) => (
+                  <li key={work.id}>
+                    <PageLink to={`/research#w-${work.id}`}>{t(work.title)}</PageLink>
+                    <span className="text-soft"> ({lowerFirst(t(work.kind))})</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </Band>
 
-      {/* ───────── Contact call to action ───────── */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-24 pt-16 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-brand-accent/20 bg-gradient-to-br from-brand-accent/15 via-white/[0.04] to-cyan-400/10 p-10 text-center sm:p-14">
-          <h2 className="font-display text-3xl font-semibold text-white sm:text-4xl">
-            {isFrench ? "Un poste en IA / ML ? " : "Hiring for AI / ML? "}
-            <span className="text-gradient-futuristic">{isFrench ? "Parlons-en." : "Let’s talk."}</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-brand-text/80">
-            {isFrench
-              ? "Je cherche à rejoindre une équipe qui construit des produits IA. Écrivez-moi, je réponds rapidement."
-              : "I’m looking to join a team building AI products. Write to me, I reply quickly."}
-          </p>
-          <a
-            href="mailto:yanimohellebi@gmail.com"
-            className="mt-6 inline-block font-display text-xl text-brand-accent underline decoration-brand-accent/40 underline-offset-8 transition hover:text-white sm:text-2xl"
-          >
-            yanimohellebi@gmail.com
+      <Band id="contact" title={t({ fr: "Me joindre", en: "Get in touch" })}>
+        <p className="max-w-measure">{t(person.contactLine)}</p>
+        <p className="mt-5">
+          <a href={`mailto:${links.email}`} className="link break-all font-display text-[1.6rem] leading-tight sm:text-[2.1rem]">
+            {links.email}
           </a>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link to="/contact" className="btn-gradient">
-              <FiMail aria-hidden="true" />
-              {isFrench ? "Me contacter" : "Contact me"}
-            </Link>
-            <a
-              href="https://www.linkedin.com/in/yani-m/"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-brand-text transition hover:border-brand-accent/40 hover:bg-brand-accent/10 hover:text-white"
-            >
-              <FaLinkedinIn aria-hidden="true" />
-              LinkedIn
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
+        </p>
+        <p className="links mt-5 flex flex-wrap gap-x-5 gap-y-2">
+          <Ext href={links.linkedin}>LinkedIn</Ext>
+          <Ext href={links.github}>GitHub</Ext>
+          <PageLink to="/contact">{t({ fr: "Formulaire de contact", en: "Contact form" })}</PageLink>
+        </p>
+        <p className="note mt-6 max-w-measure">
+          <button type="button" className="link" onClick={() => window.dispatchEvent(new CustomEvent("portfolio:ask"))}>
+            {t({ fr: "L'assistant du site", en: "The site assistant" })}
+          </button>
+          {t({
+            fr: " répond aussi aux questions sur mon parcours, à partir de mon CV et de mes projets.",
+            en: " also answers questions about my background, from my résumé and projects.",
+          })}
+        </p>
+      </Band>
+    </>
   );
 }
-
-export default Home;

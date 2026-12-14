@@ -1,127 +1,190 @@
 /* Project data shared by the Projects page and the Home page. */
-/* Real screenshots and figures taken from the repos and live demos. */
 /*
+ * Pictures:
+ *   imgPath     a capture of the running project or a figure from its results (Assets/Projects/real).
+ *               A project without one is listed without a picture: generated cover art says
+ *               nothing a reader can check, so the old covers are no longer shown.
+ *   imgSize     [width, height] of that file in pixels: the page keeps its place before it loads
+ *               (a test compares these numbers with the file)
+ *   imgFit      "figure" for a chart or diagram, shown whole on a white sheet of fixed proportions;
+ *               a capture keeps its own proportions and is never cropped
+ *   clip        { mp4, webm, size: [width, height], seconds, shows }: a silent recording of the
+ *               live demo (demoLink), a few seconds long, of the same proportions as the picture
+ *               and as the cover of the project's page. It plays over the picture when a mouse
+ *               rests on it or from its button, and is fetched at that moment only. Filmed from
+ *               the real demo, never staged; both files stay under 600 kB (tests check sizes and
+ *               proportions). `shows` says in one sentence what happens in it, in both languages,
+ *               for a visitor who cannot see it.
+ *               { live, seconds, shows } instead: a demo drawn in the page (`live` names it, see
+ *               LIVE in components/ui.js), for a project whose work cannot run online. It plays
+ *               over the picture the same way, in rounds of `seconds`, and `shows` says what it
+ *               is, never more than it is.
+ *
  * Links:
  *   ghLink      public repository (must not answer 404 to an anonymous visitor)
  *   privateRepo the repository exists but is private: the card shows a badge
  *               instead of a dead link. When the repo goes public, replace
  *               `privateRepo: true` with its `ghLink`.
- *   demoLink    live demo or video
+ *   repos       instead of ghLink/privateRepo, for a card that groups several
+ *               projects: [{ label, ghLink }] or [{ label, privateRepo: true }],
+ *               label being a string or { en, fr }
+ *   demoLink    live demo, video or notebook; checked by opening it, not by its HTTP status
+ *               (a page can answer 200 while its database is paused)
+ *   demoLabel   optional { en, fr } name for demoLink when it is not a live demo
+ *   moreLinks   optional [{ label: { en, fr }, href }], e.g. a report
  *   collabLink  "open an issue" link, only for public repositories
+ *
+ * Texts:
+ *   title       "Name — what it is": the list shows the name, then the rest as a subtitle
+ *   description free text, then "**Tech stack:** a, b, c" ("**Technologies utilisées :**" in French).
+ *               Its first sentence is the line shown in lists (see projectText.js).
+ *   summary     optional { en, fr } replacing that first sentence when it reads badly alone.
+ *               For a featured project it also says what came out of it, not only what it is.
+ *
+ * A project with a longer write-up (data/studies.js) has its own page, /project/<id>; the others
+ * are reached at /project#p-<id>. Use projectHref() rather than building either address by hand.
  */
+import { studies } from "./studies";
 import spamEvalImg from "../Assets/Projects/real/spam-eval.webp";
 import bookbotImg from "../Assets/Projects/real/bookbot-demo.webp";
-import lyonImg from "../Assets/Projects/real/lyonbynight-demo.webp";
+import lyonImg from "../Assets/Projects/real/lyonbynight-carte.webp";
 import moviecardImg from "../Assets/Projects/real/moviecard-demo.webp";
 import pontifexImg from "../Assets/Projects/real/pontifex-demo.webp";
 import shieldImg from "../Assets/Projects/real/shield-table.webp";
 import hemicycleImg from "../Assets/Projects/real/hemicycle-12.webp";
-import ragM1Img from "../Assets/Projects/real/rag-m1-architecture.webp";
 import xaiGraphImg from "../Assets/Projects/real/xai-graph-explication.webp";
 import serieImg from "../Assets/Projects/real/serie-screens.webp";
 import aisImg from "../Assets/Projects/real/ais-map.webp";
-import recoImg from "../Assets/Projects/real/reco-maison-preds.webp";
-import cubeImg from "../Assets/Projects/real/seg-cube-3d.webp";
+import pointCloudImg from "../Assets/Projects/real/point-cloud-3d.webp";
 import bucketImg from "../Assets/Projects/real/bucket-sort-perf.webp";
 import graphImg from "../Assets/Projects/real/graph-dsatur.webp";
-import mindImg from "../Assets/Projects/mind.webp";
-import drollImg from "../Assets/Projects/droll.webp";
+import portfolioImg from "../Assets/Projects/real/portfolio-home.webp";
 import cheatImg from "../Assets/Projects/real/cheat-pipeline.webp";
 import neutraviewImg from "../Assets/Projects/real/neutraview-demo.webp";
-import subsenseImg from "../Assets/Projects/subsense.webp";
-import nutrimindImg from "../Assets/Projects/nutrimand.webp";
-import rawviewImg from "../Assets/Projects/rawview-gemini.webp";
 import ragImg from "../Assets/Projects/real/rag-master1-evaluation.webp";
-import segUrbanImg from "../Assets/Projects/reconnaissance-maison.webp";
-import ecommerceImg from "../Assets/Projects/ecommerce.webp";
-import angryGeoImg from "../Assets/Projects/real/angry-geopol-abc.webp";
-import angryReproImg from "../Assets/Projects/angry-men-repro.webp";
-import cineAgentImg from "../Assets/Projects/cine-agent.webp";
-import legendesImg from "../Assets/Projects/legendes-amazighes.webp";
-import linkedinImg from "../Assets/Projects/linkedin-chatbot.webp";
-import movieQuotesImg from "../Assets/Projects/movie-quotes.webp";
-import hackathonImg from "../Assets/Projects/hackathon-mistral.webp";
-import poissonImg from "../Assets/Projects/poisson-opengl.webp";
-import question2Img from "../Assets/Projects/question2-ml.webp";
-import flowersImg from "../Assets/Projects/flowers.webp";
+import hemicycleClipMp4 from "../Assets/Projects/real/hemicycle-12-clip.mp4";
+import hemicycleClipWebm from "../Assets/Projects/real/hemicycle-12-clip.webm";
+import ragClipMp4 from "../Assets/Projects/real/rag-master1-clip.mp4";
+import ragClipWebm from "../Assets/Projects/real/rag-master1-clip.webm";
+import lyonClipMp4 from "../Assets/Projects/real/lyonbynight-clip.mp4";
+import lyonClipWebm from "../Assets/Projects/real/lyonbynight-clip.webm";
 
 export const CATEGORIES = [
-  { id: "all",       icon: "🔥", en: "All",               fr: "Tous" },
-  { id: "featured",  icon: "⭐", en: "Favorites",          fr: "Favoris" },
-  { id: "academic",  icon: "🎓", en: "Academic",          fr: "Académique" },
-  { id: "deployed",  icon: "🚀", en: "Deployed",          fr: "Déployé" },
-  { id: "agentic",   icon: "🤖", en: "Agentic Workflow",  fr: "Agentic Workflow" },
-  { id: "ml",        icon: "🧠", en: "ML & Data",         fr: "Machine Learning & Data" },
-  { id: "else",      icon: "🎮", en: "Games & Creative",  fr: "Jeux & Créatif" },
+  { id: "all",      en: "All",                fr: "Tous" },
+  { id: "agentic",  en: "Agents and LLM",     fr: "Agents et LLM" },
+  { id: "ml",       en: "ML and data",        fr: "ML et données" },
+  { id: "web",      en: "Web and apps",       fr: "Web et applications" },
+  { id: "academic", en: "University work",    fr: "Travaux universitaires" },
+  { id: "else",     en: "Games and creative", fr: "Jeux et créatif" },
 ];
+
+/*
+ * Featured selection ("à la une"), provisional (decision of 2026-12-11), in display order on
+ * the home page. Each of these cards also carries `featured: true`.
+ * WhyPath joins once its supervisor agrees, SHIELD once its RL and LLM part is done,
+ * Amazigh Odyssey once it has a demo video.
+ */
+export const FEATURED_IDS = ["hemicycle-12", "course-assistant-m1", "xai-graph", "ais", "lyon"];
+
+/** Address of a project's own page, for the projects that have a write-up (undefined for the others). */
+export const pageOf = (project) => (studies[project.id] ? `/project/${project.id}` : undefined);
+
+/** Where a project is read on the site: its own page when it has one, else its entry in the list. */
+export const projectHref = (project) => pageOf(project) || `/project#p-${project.id}`;
+
+/** The projects that have a page, in reading order: the featured ones first. */
+export const studied = () => {
+  const ids = [...FEATURED_IDS, ...Object.keys(studies)].filter((id, index, all) => studies[id] && all.indexOf(id) === index);
+  return ids.map((id) => projects.find((project) => project.id === id)).filter(Boolean);
+};
+
+/** Public repository URLs of a card, whether it has one repository or several. */
+export const publicRepoLinks = (project) =>
+  [project.ghLink, ...(project.repos || []).map((repo) => repo.ghLink)].filter(Boolean);
 
 export const projects = [
   /* ── Agentic AI, LLM & RAG ─────────────────────── */
   {
-    id: "angry-geopol",
-    imgPath: angryGeoImg,
-    category: "agentic",
-    featured: true,
-    title: {
-      en: "12 Angry Agents — Geopolitical Debate Simulator",
-      fr: "12 Angry Agents — Simulateur de Débat Géopolitique",
-    },
-    description: {
-      en: "Twelve LLM agents (9 model families, 7 providers via LiteLLM) with geopolitical personas debate in rounds and vote, under a strict Pydantic-validated JSON contract. A 3-layer RAG pipeline (embedding, Qdrant, Cohere rerank) over a frozen corpus grounds one configuration. Convergence, entropy, polarization, flip rate, PageRank influence and Louvain communities stream live over WebSocket to a D3 dashboard. First 12-agent sweep (2 debates per configuration, indicative only): same-model agents converge, mixed models and then RAG make the group more polarized.\n\n**Tech stack:** Python, LiteLLM, Pydantic, FastAPI (REST + WebSocket), PostgreSQL (async SQLAlchemy), Qdrant, Cohere Rerank, NetworkX, D3.js, Docker, pytest, GitHub Actions",
-      fr: "Douze agents LLM (9 familles de modèles, 7 fournisseurs via LiteLLM) aux personas géopolitiques débattent par tours et votent, sous un contrat JSON strict validé par Pydantic. Un RAG à 3 couches (embedding, Qdrant, rerank Cohere) sur un corpus figé ancre l'une des configurations. Convergence, entropie, polarisation, taux de revirement, influence (PageRank) et communautés (Louvain) sont diffusés en direct par WebSocket vers un dashboard D3. Première campagne à 12 agents (2 débats par configuration, résultat indicatif) : avec un seul modèle les agents convergent ; avec des modèles différents, puis le RAG, le groupe se polarise.\n\n**Technologies utilisées :** Python, LiteLLM, Pydantic, FastAPI (REST + WebSocket), PostgreSQL (SQLAlchemy async), Qdrant, Cohere Rerank, NetworkX, D3.js, Docker, pytest, GitHub Actions",
-    },
-    privateRepo: true,
-  },
-  {
+    // One card for two repositories: 12 Angry Agents is the first version (decision of 2026-12-11).
     id: "hemicycle-12",
     imgPath: hemicycleImg,
+    imgSize: [800, 533],
+    clip: {
+      mp4: hemicycleClipMp4,
+      webm: hemicycleClipWebm,
+      size: [960, 640],
+      seconds: 9,
+      shows: {
+        en: "A recorded session is replayed: round after round, arrows link the twelve commissioners and the measures of the round appear, until the vote is closed.",
+        fr: "Une séance enregistrée est rejouée : tour après tour, des flèches relient les douze commissaires et les mesures du tour s'affichent, jusqu'au scrutin clos.",
+      },
+    },
     category: "agentic",
     featured: true,
     title: {
-      en: "Hémicycle 12 — Multi-Agent Simulation of French Political Deliberation",
+      en: "Hémicycle 12 — Multi-agent simulation of French political deliberation",
       fr: "Hémicycle 12 — Simulation multi-agents de délibération politique française",
     },
     description: {
-      en: "12 AI commissioners (parties, unions, employers, Constitutional Council, Court of Audit) served by 7 LLM providers debate and vote on the flagship bills of the French presidential race, each grounded by RAG on French institutional reports. A live D3 dashboard tracks convergence, Shannon entropy, bimodal polarisation and an influence graph (PageRank, Louvain). The same code base simulates citizens drawn from the INSEE census to test what LLMs really simulate of the French electorate (master's research thesis, in progress).\n\n**Tech stack:** Python, FastAPI, WebSocket, LiteLLM, RAG, PostgreSQL, NetworkX, D3.js, pytest, GitHub Actions",
-      fr: "12 commissaires IA (partis, syndicats, patronat, Conseil constitutionnel, Cour des comptes) servis par 7 fournisseurs de LLM débattent et votent sur les projets de loi phares de la présidentielle, chacun ancré par RAG dans des rapports institutionnels français. Un tableau de bord D3 en direct mesure convergence, entropie de Shannon, polarisation bimodale et graphe d'influence (PageRank, Louvain). La même base de code fait débattre des citoyens tirés du recensement INSEE pour mesurer ce que les LLM simulent vraiment de l'électorat français (mémoire de master recherche en cours).\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, LiteLLM, RAG, PostgreSQL, NetworkX, D3.js, pytest, GitHub Actions",
+      en: "12 AI commissioners (parties, unions, employers, Constitutional Council, Court of Audit), served by 7 LLM providers and grounded by RAG in institutional reports, debate and vote on the flagship bills of the French presidential race. Live D3 dashboard: convergence, entropy, polarisation, influence (PageRank, Louvain). Master's research thesis in progress: what LLMs really simulate of the electorate (citizens drawn from the INSEE census).\n**First version, 12 Angry Agents:** twelve geopolitical personas on 9 model families, RAG with Qdrant and Cohere rerank; indicative first sweep: one model converges, mixed models then RAG polarise the group.\n\n**Tech stack:** Python, FastAPI, WebSocket, LiteLLM, Pydantic, Qdrant, PostgreSQL, NetworkX, D3.js, Docker, pytest, GitHub Actions",
+      fr: "12 commissaires IA (partis, syndicats, patronat, Conseil constitutionnel, Cour des comptes), servis par 7 fournisseurs de LLM et ancrés par RAG dans des rapports institutionnels, débattent et votent sur les projets de loi phares de la présidentielle. Tableau de bord D3 en direct : convergence, entropie, polarisation, influence (PageRank, Louvain). Mémoire de master recherche en cours : ce que les LLM simulent vraiment de l'électorat (citoyens tirés du recensement INSEE).\n**Première version, 12 Angry Agents :** douze personas géopolitiques sur 9 familles de modèles, RAG Qdrant et rerank Cohere ; première campagne, indicative : un seul modèle converge, des modèles différents puis le RAG polarisent le groupe.\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, LiteLLM, Pydantic, Qdrant, PostgreSQL, NetworkX, D3.js, Docker, pytest, GitHub Actions",
     },
-    privateRepo: true,
+    summary: {
+      en: "Twelve AI commissioners, served by seven LLM providers and grounded by RAG, debate and vote on the bills of the French presidential race. First result of my thesis: asked to play citizens, the models guess the vote from the profile more than they simulate a voter.",
+      fr: "Douze commissaires IA, servis par sept fournisseurs de LLM et ancrés par RAG, débattent et votent des projets de loi de la présidentielle. Premier résultat de mon mémoire : les modèles devinent le vote d'un citoyen d'après son profil plus qu'ils ne le simulent.",
+    },
+    // 12 Angry Agents is private: replace its `privateRepo: true` with
+    // ghLink "https://github.com/yanimohellebi26/12_angry_man_geopol" when it goes public.
+    repos: [
+      { label: "Hémicycle 12", ghLink: "https://github.com/yanimohellebi26/hemicycle-12" },
+      { label: "12 Angry Agents (v1)", privateRepo: true },
+    ],
+    // Static replay of a recorded session: no key, no backend.
+    demoLink: "https://hemicycle-12.vercel.app",
   },
   {
-    id: "rag",
+    // One card for two repositories: RAG-Master1 (version 1), RAG-M1 (version 2), decision of 2026-12-11.
+    id: "course-assistant-m1",
     imgPath: ragImg,
+    imgSize: [900, 562],
+    clip: {
+      mp4: ragClipMp4,
+      webm: ragClipWebm,
+      size: [960, 600],
+      seconds: 9,
+      shows: {
+        en: "A suggested question is sent in the chat, the answer lists the passages ranked first by BM25 with the words of the question highlighted, then the Evaluation tab shows the recorded scores.",
+        fr: "Une question suggérée part dans le chat, la réponse liste les passages les mieux classés par BM25 avec les mots de la question surlignés, puis l'onglet Évaluation affiche les scores enregistrés.",
+      },
+    },
     category: "agentic",
     featured: true,
     title: {
-      en: "RAG-Master1 — AI Teaching Assistant",
-      fr: "RAG-Master1 — Assistant Pédagogique IA",
+      en: "M1 Course Assistant — From evaluated RAG to multi-agent",
+      fr: "Assistant de cours M1 — Du RAG évalué au multi-agents",
     },
     description: {
-      en: "RAG teaching assistant for the Master 1 Computer Science courses at Université de Bourgogne: query rewriting, hybrid BM25 + semantic search over ChromaDB, optional LLM re-ranking, streamed answers with cited sources and per-subject filters. Built-in evaluation module (faithfulness, relevance, completeness, semantic similarity, latency) with its own dashboard. Revision tools (quizzes, flashcards, mind maps) through the GitHub Copilot SDK, and a registry of MCP servers for content acquisition. Offline test suite, GitHub Actions CI, Docker image with a public demo mode (per-IP quota).\n\n**Tech stack:** Python, Flask, LangChain, ChromaDB, OpenAI (gpt-4o-mini, text-embedding-3-small), React/Vite, GitHub Copilot SDK, MCP, Docker, GitHub Actions",
-      fr: "Assistant pédagogique RAG sur les cours du Master 1 Informatique de l'Université de Bourgogne : reformulation de requête, recherche hybride BM25 + sémantique sur ChromaDB, re-ranking LLM optionnel, réponses en streaming avec sources citées et filtre par matière. Module d'évaluation automatique (fidélité, pertinence, complétude, similarité sémantique, latence) avec son tableau de bord. Outils de révision (quiz, flashcards, cartes mentales) via le SDK GitHub Copilot, et registre de serveurs MCP pour l'acquisition de contenu. Tests hors ligne, CI GitHub Actions, image Docker avec mode démo public (quota par IP).\n\n**Technologies utilisées :** Python, Flask, LangChain, ChromaDB, OpenAI (gpt-4o-mini, text-embedding-3-small), React/Vite, GitHub Copilot SDK, MCP, Docker, GitHub Actions",
+      en: "A study assistant for the Master 1 Computer Science courses (Université de Bourgogne), in two versions.\n**v1, evaluated RAG (RAG-Master1):** hybrid BM25 + semantic search over ChromaDB, streamed answers with cited sources, an evaluation module (faithfulness, relevance, completeness) with its dashboard, MCP servers for content acquisition.\n**v2, multi-agent (RAG-M1):** an LLM orchestrator hands each question to six specialised agents (course, notes, exercises, quizzes, Angular, research); bge-m3 in Qdrant, cross-encoder re-ranking.\n\n**Tech stack:** Python, Flask, FastAPI, LangChain, ChromaDB, Qdrant, OpenAI, BGE-M3, GitHub Copilot SDK, MCP, React, Docker, pytest, GitHub Actions",
+      fr: "Assistant de révision pour les cours du Master 1 Informatique (Université de Bourgogne), en deux versions.\n**v1, RAG évalué (RAG-Master1) :** recherche hybride BM25 + sémantique sur ChromaDB, réponses en streaming avec sources citées, module d'évaluation (fidélité, pertinence, complétude) et son tableau de bord, serveurs MCP pour l'acquisition de contenu.\n**v2, multi-agents (RAG-M1) :** un orchestrateur LLM confie chaque question à six agents spécialisés (cours, fiches, exercices, quiz, Angular, recherche) ; bge-m3 dans Qdrant, re-ranking par cross-encoder.\n\n**Technologies utilisées :** Python, Flask, FastAPI, LangChain, ChromaDB, Qdrant, OpenAI, BGE-M3, SDK GitHub Copilot, MCP, React, Docker, pytest, GitHub Actions",
     },
-    ghLink: "https://github.com/yanimohellebi26/RAG-Master1",
-  },
-  {
-    id: "rag-m1",
-    imgPath: ragM1Img,
-    imgFit: "figure",
-    category: "agentic",
-    title: {
-      en: "RAG-M1 — Multi-Agent Course Assistant",
-      fr: "RAG-M1 — Assistant de cours multi-agents",
+    summary: {
+      en: "RAG assistant over Master 1 course material, with hybrid search and cited answers. It scores 84% overall on a set of 13 questions, graded by an LLM judge whose instability between runs I measured. A second version routes each question to one of six specialised agents.",
+      fr: "Assistant RAG sur les cours du master 1, avec recherche hybride et réponses sourcées : 84 % de score global sur 13 questions, notées par un juge LLM dont j'ai mesuré l'instabilité. Une seconde version confie chaque question à l'un de six agents spécialisés.",
     },
-    description: {
-      en: "Multi-agent RAG system for revising Master 1 Computer Science courses. An LLM orchestrator routes each question (JSON decision: primary agent, supporting agents, subject and document-type filters) to six specialised agents — course Q&A, revision notes, exercises, flashcards and quizzes, Angular/TypeScript, research — then merges their answers. Retrieval: BAAI/bge-m3 embeddings in Qdrant (20 candidates), re-ranked by the bge-reranker-v2-m3 cross-encoder down to 5 excerpts cited as sources. Typer/Rich CLI, FastAPI API, Qdrant under Docker Compose, pytest and GitHub Actions CI.\n\n**Tech stack:** Python, GitHub Copilot SDK, sentence-transformers (BGE-M3, BGE reranker), Qdrant, FastAPI, Typer, Rich, PyMuPDF, Docker Compose, pytest, GitHub Actions",
-      fr: "Système RAG multi-agents pour réviser les cours de Master 1 Informatique. Un orchestrateur LLM route chaque question (décision JSON : agent principal, agents de support, filtres matière et type de document) vers six agents spécialisés — questions de cours, fiches de révision, exercices, flashcards et quiz, Angular/TypeScript, recherche documentaire — puis fusionne leurs réponses. Retrieval : embeddings BAAI/bge-m3 dans Qdrant (20 candidats), re-classés par le cross-encoder bge-reranker-v2-m3 pour garder 5 extraits cités en sources. CLI Typer/Rich, API FastAPI, Qdrant sous Docker Compose, tests pytest et CI GitHub Actions.\n\n**Technologies utilisées :** Python, GitHub Copilot SDK, sentence-transformers (BGE-M3, reranker BGE), Qdrant, FastAPI, Typer, Rich, PyMuPDF, Docker Compose, pytest, GitHub Actions",
-    },
-    privateRepo: true,
+    // RAG-M1 is private: replace its `privateRepo: true` with
+    // ghLink "https://github.com/yanimohellebi26/RAG-M1" when it goes public.
+    repos: [
+      { label: "RAG-Master1 (v1)", ghLink: "https://github.com/yanimohellebi26/RAG-Master1" },
+      { label: "RAG-M1 (v2)", privateRepo: true },
+    ],
+    // BM25 search running in the browser on a sample corpus: the full pipeline needs an API key.
+    demoLink: "https://rag-master1.vercel.app",
+    demoLabel: { en: "Offline demo", fr: "Démo hors ligne" },
   },
   {
     id: "hackathon",
-    imgPath: hackathonImg,
     category: "agentic",
-    featured: true,
+    // Not featured until it has a demo video (decision of 2026-12-11).
     title: {
       en: "Amazigh Odyssey — Multi-agent RPG with Mistral",
       fr: "Amazigh Odyssey — RPG multi-agents avec Mistral",
@@ -134,30 +197,49 @@ export const projects = [
   },
   {
     id: "cine-agent",
-    imgPath: cineAgentImg,
     category: "agentic",
     status: "wip", // built and tested, no live demo yet (task P1 of IA/cineAgent)
     title: {
-      en: "CineAgent — AI Alternate Film Endings",
-      fr: "CineAgent — Fins alternatives de films par IA",
+      en: "CineAgent — Alternate film endings written by agents",
+      fr: "CineAgent — Fins alternatives de films écrites par des agents",
     },
     description: {
       en: "Enter a film, pick a twist (change one moment, swap the genre, or hand the ending to a famous director) and watch five LangGraph agents work live: one looks the film up on Wikipedia, one plans the new ending, one writes it token by token, one scores it on four axes and sends it back for a rewrite below 6/10, one assembles the result. FastAPI streams each step as Server-Sent Events; any OpenAI-compatible LLM works, with the key kept server-side behind per-IP quotas. 49 offline tests (scripted fake LLM, mocked HTTP), CI, Docker images. Live demo in progress.\n\n**Tech stack:** Python, LangGraph, LangChain, FastAPI, SSE, SQLAlchemy, Wikipedia API, Next.js 16, React 19, Tailwind CSS, pytest, GitHub Actions, Docker",
       fr: "On saisit un film, on choisit un twist (changer un moment, changer de genre, ou confier la fin à un grand réalisateur) et on regarde cinq agents LangGraph travailler en direct : l'un cherche le film sur Wikipédia, un autre planifie la nouvelle fin, un troisième l'écrit mot à mot, un critique la note sur quatre axes et la renvoie en réécriture sous 6/10, le dernier met en forme le résultat. FastAPI diffuse chaque étape en Server-Sent Events ; tout LLM compatible OpenAI convient, la clé restant côté serveur derrière des quotas par IP. 49 tests hors ligne (faux LLM scripté, HTTP simulé), CI, images Docker. Démo en ligne en cours.\n\n**Technologies utilisées :** Python, LangGraph, LangChain, FastAPI, SSE, SQLAlchemy, API Wikipédia, Next.js 16, React 19, Tailwind CSS, pytest, GitHub Actions, Docker",
+    },
+    summary: {
+      en: "Enter a film, pick a twist, and five LangGraph agents write another ending live: Wikipedia lookup, plan, writing, scored critique and layout.",
+      fr: "On saisit un film, on choisit un twist, et cinq agents LangGraph écrivent une autre fin en direct : recherche sur Wikipédia, plan, écriture, critique notée et mise en forme.",
     },
     privateRepo: true,
   },
   {
     id: "lyon",
     imgPath: lyonImg,
-    category: "deployed",
+    imgSize: [800, 464],
+    clip: {
+      mp4: lyonClipMp4,
+      webm: lyonClipWebm,
+      size: [960, 556],
+      seconds: 9,
+      shows: {
+        en: "On the map of Lyon, two clicks on groups of venues zoom in, and each group splits into smaller ones.",
+        fr: "Sur la carte de Lyon, deux clics sur des groupes de lieux zooment, et chaque groupe se divise en groupes plus petits.",
+      },
+    },
+    category: "web",
+    featured: true,
     title: {
-      en: "Lyon Night Guide — Nightlife PWA with an AI Assistant",
-      fr: "Lyon Night Guide — PWA nocturne avec assistant IA",
+      en: "Lyon Night Guide — Nightlife guide with an LLM assistant",
+      fr: "Lyon Night Guide — Guide des nuits lyonnaises avec assistant LLM",
+    },
+    summary: {
+      en: "Online guide to 791 bars and clubs in Lyon on a Mapbox map, with filters, a comparison view and a weekly events calendar. The assistant searches the local venues first, then a model writes an answer limited to them. 108 unit tests and end-to-end tests cover it.",
+      fr: "Guide de 791 bars et clubs lyonnais sur une carte Mapbox, avec filtres, comparateur et agenda hebdomadaire. L'assistant cherche d'abord dans les lieux locaux, puis un modèle rédige une réponse limitée à ces lieux. 108 tests unitaires et des tests de bout en bout.",
     },
     description: {
-      en: "Nightlife guide for Lyon: 791 geocoded bars and clubs on a clustered Mapbox map, filters (music, price, district, rating, open tonight), a venue comparator and an events calendar scraped every week by a GitHub Action. The AI assistant retrieves matching venues from the local data and streams an answer limited to them (Gemini 2.0 Flash, GPT-4o-mini fallback), with each venue rendered as a clickable card. Bilingual FR/EN, light/dark theme, PWA. 104 Vitest tests and Playwright end-to-end tests.\n\n**Tech stack:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Mapbox GL JS, Vercel AI SDK, Gemini, OpenAI, Supabase, next-intl, Vitest, Playwright",
-      fr: "Guide de la vie nocturne lyonnaise : 791 bars et clubs géocodés sur une carte Mapbox avec regroupement, filtres (musique, prix, arrondissement, note, ouvert ce soir), comparateur de lieux et agenda d'événements collecté chaque semaine par une GitHub Action. L'assistant IA retrouve les lieux correspondants dans les données locales et diffuse une réponse limitée à ces lieux (Gemini 2.0 Flash, repli GPT-4o-mini), chaque lieu s'affichant en fiche cliquable. Bilingue FR/EN, thème clair/sombre, PWA. 104 tests Vitest et tests Playwright de bout en bout.\n\n**Technologies utilisées :** Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Mapbox GL JS, Vercel AI SDK, Gemini, OpenAI, Supabase, next-intl, Vitest, Playwright",
+      en: "Nightlife guide for Lyon: 791 geocoded bars and clubs on a clustered Mapbox map, filters (music, price, district, rating, open tonight), a venue comparator and an events calendar scraped every week by a GitHub Action. The AI assistant retrieves matching venues from the local data and streams an answer limited to them (Gemini 2.0 Flash, GPT-4o-mini fallback), with each venue rendered as a clickable card. Bilingual FR/EN, light/dark theme, PWA. 108 Vitest tests and Playwright end-to-end tests.\n\n**Tech stack:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Mapbox GL JS, Vercel AI SDK, Gemini, OpenAI, Supabase, next-intl, Vitest, Playwright",
+      fr: "Guide de la vie nocturne lyonnaise : 791 bars et clubs géocodés sur une carte Mapbox avec regroupement, filtres (musique, prix, arrondissement, note, ouvert ce soir), comparateur de lieux et agenda d'événements collecté chaque semaine par une GitHub Action. L'assistant IA retrouve les lieux correspondants dans les données locales et diffuse une réponse limitée à ces lieux (Gemini 2.0 Flash, repli GPT-4o-mini), chaque lieu s'affichant en fiche cliquable. Bilingue FR/EN, thème clair/sombre, PWA. 108 tests Vitest et tests Playwright de bout en bout.\n\n**Technologies utilisées :** Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Mapbox GL JS, Vercel AI SDK, Gemini, OpenAI, Supabase, next-intl, Vitest, Playwright",
     },
     ghLink: "https://github.com/yanimohellebi26/LyonByNight",
     demoLink: "https://lyon-inky.vercel.app/fr",
@@ -165,14 +247,19 @@ export const projects = [
   {
     id: "pontifex",
     imgPath: pontifexImg,
-    category: "deployed",
+    imgSize: [800, 440],
+    category: "academic",
     title: {
-      en: "Pontifex — Solitaire Cipher + RAG Assistant",
-      fr: "Pontifex — Chiffre de Solitaire + Assistant RAG",
+      en: "Pontifex — Solitaire cipher and RAG assistant",
+      fr: "Pontifex — Chiffre de Solitaire et assistant RAG",
     },
     description: {
       en: "Bruce Schneier's Solitaire stream cipher (the “Pontifex” of Cryptonomicon) in a Streamlit app: encryption and decryption, a step-by-step demo animating the five deck operations, and keystream analysis (Schneier's test vectors, χ², entropy, index of coincidence, NIST runs test, avalanche effect, Crowley's bias, key-reuse attack). A RAG assistant (ChromaDB + Gemini) answers from Schneier's paper and Crowley's analysis, with an offline mode when no API key is set. 173 pytest tests, GitHub Actions CI, 16-page report.\n\n**Tech stack:** Python, Streamlit, Google Gemini, ChromaDB, NumPy, SciPy, pandas, Plotly, Pillow, pytest, GitHub Actions",
       fr: "Le chiffrement par flux Solitaire de Bruce Schneier (le « Pontifex » de Cryptonomicon) dans une application Streamlit : chiffrement et déchiffrement, démonstration pas à pas qui anime les cinq opérations sur le paquet, et analyse du flux de clés (vecteurs de test de Schneier, χ², entropie, indice de coïncidence, test des runs NIST, effet avalanche, biais de Crowley, attaque par réutilisation de clé). Un assistant RAG (ChromaDB + Gemini) répond à partir de l'article de Schneier et de l'analyse de Crowley, avec un mode hors ligne sans clé API. 173 tests pytest, CI GitHub Actions, rapport de 16 pages.\n\n**Technologies utilisées :** Python, Streamlit, Google Gemini, ChromaDB, NumPy, SciPy, pandas, Plotly, Pillow, pytest, GitHub Actions",
+    },
+    summary: {
+      en: "Bruce Schneier's Solitaire stream cipher in a Streamlit app: encryption, a step-by-step demo of the deck operations and a statistical analysis of the keystream, with a RAG assistant that answers from Schneier's paper.",
+      fr: "Le chiffrement par flux Solitaire de Bruce Schneier dans une application Streamlit : chiffrement, démonstration pas à pas des opérations sur le paquet et analyse statistique du flux de clés, avec un assistant RAG qui répond à partir de l'article de Schneier.",
     },
     ghLink: "https://github.com/yanimohellebi26/crypto",
     // demoLink "https://crypto-master1.streamlit.app/" left out until the app
@@ -180,29 +267,29 @@ export const projects = [
   },
   {
     id: "linkedin-chat",
-    imgPath: linkedinImg,
     category: "agentic",
     title: {
-      en: "LinkedIn AI Chatbot",
-      fr: "Chatbot IA LinkedIn",
+      en: "LinkedIn Chatbot — Drafting messages with an LLM",
+      fr: "Chatbot LinkedIn — Rédaction de messages avec un LLM",
     },
     description: {
-      en: "AI assistant for LinkedIn users to craft personalised connection requests, follow-ups, and engagement posts. LLM maintains professional tone with real-time streaming dialogue.\n\n**Tech stack:** Python, FastAPI, React, Vite, OpenAI API, LLM Prompt Engineering",
-      fr: "Assistant IA pour LinkedIn : demandes de connexion, relances et publications personnalisées. LLM avec ton professionnel et dialogue en streaming temps réel.\n\n**Technologies utilisées :** Python, FastAPI, React, Vite, OpenAI API, Prompt Engineering",
+      en: "Drafts personalised LinkedIn connection requests, follow-up messages and posts with an LLM. The model keeps a professional tone, and the conversation is streamed as it is written.\n\n**Tech stack:** Python, FastAPI, React, Vite, OpenAI API, LLM Prompt Engineering",
+      fr: "Rédige avec un LLM des demandes de connexion, des relances et des publications LinkedIn personnalisées. Le modèle garde un ton professionnel, et la conversation s'affiche en streaming.\n\n**Technologies utilisées :** Python, FastAPI, React, Vite, OpenAI API, Prompt Engineering",
     },
     privateRepo: true,
   },
   {
     id: "book-rec",
     imgPath: bookbotImg,
-    category: "deployed",
+    imgSize: [800, 500],
+    category: "agentic",
     title: {
-      en: "BookBot — Smart Book Recommendation",
-      fr: "BookBot — Recommandation Intelligente de Livres",
+      en: "BookBot — Book recommendations",
+      fr: "BookBot — Recommandation de livres",
     },
     description: {
-      en: "Deployed literary recommendation app. Describe what you loved about a book — BookBot analyses your emotions and reader profile to suggest 3 personalised picks (Popular, Deep, Character-driven) via GPT.\n\n**Tech stack:** Python, FastAPI, React, OpenAI API, Open Library API, Vercel",
-      fr: "Application de recommandation littéraire déployée. Décrivez ce que vous avez aimé dans un livre — BookBot analyse vos émotions et votre profil de lecteur pour proposer 3 suggestions personnalisées via GPT.\n\n**Technologies utilisées :** Python, FastAPI, React, OpenAI API, Open Library API, Vercel",
+      en: "Book recommendation app, online. You describe what you liked in a book; a GPT model reads the emotions and the reader profile in your text, then suggests three books: a popular one, a deeper one and a character-driven one.\n\n**Tech stack:** Python, FastAPI, React, OpenAI API, Open Library API, Vercel",
+      fr: "Application de recommandation de livres, en ligne. Vous décrivez ce que vous avez aimé dans un livre ; un modèle GPT en tire vos émotions et votre profil de lecteur, puis propose trois livres : un titre populaire, un titre plus profond et un titre porté par ses personnages.\n\n**Technologies utilisées :** Python, FastAPI, React, OpenAI API, Open Library API, Vercel",
     },
     demoLink: "https://recommendation-livre.vercel.app/",
     privateRepo: true,
@@ -211,76 +298,74 @@ export const projects = [
   {
     id: "xai-graph",
     imgPath: xaiGraphImg,
+    imgSize: [1000, 392],
     imgFit: "figure",
     category: "ml",
     featured: true,
     title: {
-      en: "XAI on Graphs — Explaining Link Predictions with Neo4j",
-      fr: "XAI sur graphe — expliquer une prédiction avec Neo4j",
+      en: "XAI on Graphs — Explaining link predictions with Neo4j",
+      fr: "XAI sur graphe — Expliquer une prédiction avec Neo4j",
     },
     description: {
-      en: "Can a prediction be explained from the graph itself? Research project (Université Paris Dauphine – PSL) on a Neo4j Property Graph (MovieLens + TMDB): a transparent path-scoring model in Cypher and a FastRP black box, seven explanation strategies (paths, neighbours, meta-paths, occlusion, counterfactual…) scored on necessity, sufficiency, stability, size and cost. Main finding: explanation quality is driven by path redundancy; a hybrid rule (the graph picks the level of detail, the model verifies it in Neo4j) gives a necessary, sufficient and readable explanation for every MovieLens test prediction (decision criterion). Report, Colab notebook, CI.\n\n**Tech stack:** Neo4j 5.26, Graph Data Science, Cypher, Python, NumPy, pandas, scikit-learn, pytest, Docker Compose, Google Colab, GitHub Actions",
-      fr: "Peut-on expliquer une prédiction à partir du graphe ? Projet de recherche (Université Paris Dauphine – PSL) sur un Property Graph Neo4j (MovieLens + TMDB) : un modèle transparent par score de chemins en Cypher et une boîte noire FastRP, sept stratégies d'explication (chemins, voisins, méta-chemins, occlusion, contrefactuel…) mesurées par nécessité, suffisance, stabilité, taille et coût. Résultat principal : la qualité d'une explication dépend d'abord de la redondance des chemins ; une règle hybride (la structure choisit le niveau de détail, le modèle vérifie dans Neo4j) donne une explication nécessaire, suffisante et lisible pour toutes les prédictions de test de MovieLens (critère décisionnel). Rapport, notebook Colab, CI.\n\n**Technologies utilisées :** Neo4j 5.26, Graph Data Science, Cypher, Python, NumPy, pandas, scikit-learn, pytest, Docker Compose, Google Colab, GitHub Actions",
+      en: "Can a prediction be explained from the graph itself? Research project (Université Paris Dauphine-PSL) on a Neo4j Property Graph (MovieLens + TMDB): a transparent path-scoring model in Cypher and a FastRP black box, seven explanation strategies (paths, neighbours, meta-paths, occlusion, counterfactual…) scored on necessity, sufficiency, stability, size and cost. Main finding: explanation quality is driven by path redundancy; a hybrid rule (the graph picks the level of detail, the model verifies it in Neo4j) gives a necessary, sufficient and readable explanation for every MovieLens test prediction (decision criterion). Report, Colab notebook, CI.\n\n**Tech stack:** Neo4j 5.26, Graph Data Science, Cypher, Python, NumPy, pandas, scikit-learn, pytest, Docker Compose, Google Colab, GitHub Actions",
+      fr: "Peut-on expliquer une prédiction à partir du graphe ? Projet de recherche (Université Paris Dauphine-PSL) sur un Property Graph Neo4j (MovieLens + TMDB) : un modèle transparent par score de chemins en Cypher et une boîte noire FastRP, sept stratégies d'explication (chemins, voisins, méta-chemins, occlusion, contrefactuel…) mesurées par nécessité, suffisance, stabilité, taille et coût. Résultat principal : la qualité d'une explication dépend d'abord de la redondance des chemins ; une règle hybride (la structure choisit le niveau de détail, le modèle vérifie dans Neo4j) donne une explication nécessaire, suffisante et lisible pour toutes les prédictions de test de MovieLens (critère décisionnel). Rapport, notebook Colab, CI.\n\n**Technologies utilisées :** Neo4j 5.26, Graph Data Science, Cypher, Python, NumPy, pandas, scikit-learn, pytest, Docker Compose, Google Colab, GitHub Actions",
+    },
+    summary: {
+      en: "On a Neo4j graph of films, I compared seven ways of explaining a link prediction, against a transparent model and a black box. The finding: explanation quality depends first on path redundancy.",
+      fr: "Sur un graphe Neo4j de films, j'ai comparé sept façons d'expliquer une prédiction de lien, face à un modèle transparent et à une boîte noire. Résultat : la qualité d'une explication dépend d'abord de la redondance des chemins.",
     },
     ghLink: "https://github.com/yanimohellebi26/xai-graph-neo4j",
     collabLink: "https://github.com/yanimohellebi26/xai-graph-neo4j/issues/new",
+    moreLinks: [
+      {
+        // The raw address opens the PDF itself; GitHub's page viewer is cramped on a phone.
+        label: { en: "Report (PDF, 49 pages, in French)", fr: "Rapport (PDF, 49 pages)" },
+        href: "https://github.com/yanimohellebi26/xai-graph-neo4j/raw/main/rapport/rapport.pdf",
+      },
+    ],
     // demoLink "https://yanimohellebi26.github.io/xai-graph-neo4j/" once GitHub
     // Pages is enabled and the URL answers (task P1 of IA/xai-graph-neo4j).
   },
   /* ── 3D vision & computer vision ───────────────── */
   {
-    id: "seg-urban",
-    imgPath: segUrbanImg,
-    category: "ml",
-    featured: true,
-    title: {
-      en: "3D Semantic Segmentation — Urban Scenes",
-      fr: "Segmentation Sémantique 3D — Scènes Urbaines",
-    },
-    description: {
-      en: "Full pipeline for 3D semantic segmentation of urban scenes from .ply point clouds (Paris & Lille lidar scans). Block-based training with PointNet and PointNet++, followed by colour-coded reconstruction and visualisation.\n\n**Tech stack:** Python, PyTorch, PointNet, PointNet++, NumPy, .ply format",
-      fr: "Pipeline complet de segmentation sémantique 3D de scènes urbaines à partir de nuages de points .ply (scans lidar de Paris et Lille). Entraînement par blocs avec PointNet et PointNet++, puis reconstruction et visualisation colorée.\n\n**Technologies utilisées :** Python, PyTorch, PointNet, PointNet++, NumPy, format .ply",
-    },
-    ghLink: "https://github.com/yanimohellebi26/segmentation-semantique",
-  },
-  {
-    id: "reco-maison",
-    imgPath: recoImg,
+    // One card for three repositories (decision of 2026-12-11). Results, tests and CI are left out
+    // until each project's portfolio-upgrade branch is on GitHub (see their fiches-proposees).
+    id: "point-cloud-3d",
+    imgPath: pointCloudImg,
+    imgSize: [800, 440],
     imgFit: "figure",
+    clip: {
+      live: "house",
+      seconds: 8,
+      shows: {
+        en: "A synthetic house, like the ones generated with Blender during the internship, turns as a raw point cloud, then each point takes the colour of its part: ground, walls, roof, door, windows.",
+        fr: "Une maison synthétique, comme celles générées avec Blender pendant le stage, tourne en nuage de points brut, puis chaque point prend la couleur de sa partie : sol, murs, toit, porte, fenêtres.",
+      },
+    },
     category: "ml",
     title: {
-      en: "House Style Recognition from Point Clouds",
-      fr: "Reconnaissance de Styles de Maisons en 3D",
+      en: "3D Vision on Point Clouds — Urban scenes, houses, cubes",
+      fr: "Vision 3D sur nuages de points — Scènes urbaines, maisons, cubes",
     },
     description: {
-      en: "Semantic segmentation of 3D house floor plans from point clouds, classifying architectural elements (walls, doors, windows) using PointNet/PointNet++. Dataset procedurally generated with Blender. Developed during an architecture shape-recognition internship.\n\n**Tech stack:** Python, PyTorch, PointNet, PointNet++, Blender (Python API), NumPy, Matplotlib",
-      fr: "Segmentation sémantique de plans de maisons 3D depuis des nuages de points, classifiant les éléments architecturaux (murs, portes, fenêtres) avec PointNet/PointNet++. Jeu de données généré procéduralement avec Blender. Développé lors d'un stage en reconnaissance de formes architecturales.\n\n**Technologies utilisées :** Python, PyTorch, PointNet, PointNet++, Blender (API Python), NumPy, Matplotlib",
+      en: "Three per-point semantic segmentation projects, started during a research internship (LE2I, Université de Bourgogne).\n**City:** lidar scans of Paris and Lille (Paris-Lille-3D) cut into blocks and labelled by PointNet++ (image: ground truth, then prediction).\n**Houses:** PointNet and PointNet++ label the walls, doors, windows and roof of 3D houses generated with Blender's Python API.\n**Cubes:** a synthetic testbed (noise, random rotations) for PointNet with a T-Net and a hand-written KPConv.\n\n**Tech stack:** Python, PyTorch, PointNet, PointNet++, KPConv, Blender (Python API), NumPy, Matplotlib",
+      fr: "Trois projets de segmentation sémantique point par point, commencés pendant un stage de recherche (LE2I, Université de Bourgogne).\n**Ville :** relevés lidar de Paris et de Lille (Paris-Lille-3D) découpés en blocs et étiquetés par PointNet++ (image : vérité terrain, puis prédiction).\n**Maisons :** PointNet et PointNet++ étiquettent murs, portes, fenêtres et toit de maisons 3D générées avec l'API Python de Blender.\n**Cubes :** banc d'essai synthétique (bruit, rotations aléatoires) pour PointNet avec T-Net et un KPConv écrit à la main.\n\n**Technologies utilisées :** Python, PyTorch, PointNet, PointNet++, KPConv, Blender (API Python), NumPy, Matplotlib",
     },
-    ghLink: "https://github.com/yanimohellebi26/reconnaissance_maison-nuage-de-points",
-  },
-  {
-    id: "seg-cube",
-    imgPath: cubeImg,
-    imgFit: "figure",
-    category: "ml",
-    title: {
-      en: "3D Cube Face Segmentation",
-      fr: "Segmentation de Faces de Cube 3D",
-    },
-    description: {
-      en: "Pipeline segmenting all 6 faces of synthetic 3D point-cloud cubes using PointNet (with T-Net spatial transformer) and KPConv. Dataset procedurally generated with Gaussian noise and random rotations for a known ground truth testbed.\n\n**Tech stack:** Python, PyTorch, PointNet (T-Net), KPConv, torch-points3d, NumPy",
-      fr: "Pipeline segmentant les 6 faces de cubes synthétiques en nuages de points 3D via PointNet (avec transformateur spatial T-Net) et KPConv. Jeu de données généré procéduralement avec bruit gaussien et rotations aléatoires.\n\n**Technologies utilisées :** Python, PyTorch, PointNet (T-Net), KPConv, torch-points3d, NumPy",
-    },
-    ghLink: "https://github.com/yanimohellebi26/segmentation-face-cube",
+    repos: [
+      { label: { en: "City", fr: "Ville" }, ghLink: "https://github.com/yanimohellebi26/segmentation-semantique" },
+      { label: { en: "Houses", fr: "Maisons" }, ghLink: "https://github.com/yanimohellebi26/reconnaissance_maison-nuage-de-points" },
+      { label: "Cubes", ghLink: "https://github.com/yanimohellebi26/segmentation-face-cube" },
+    ],
   },
   {
     id: "cheat",
     imgPath: cheatImg,
+    imgSize: [966, 726],
     imgFit: "figure",
     category: "ml",
     title: {
-      en: "Exam Proctoring Assistant (video analysis)",
-      fr: "Aide à la surveillance d'examen (analyse vidéo)",
+      en: "Exam Proctoring Assistant — Video analysis",
+      fr: "Aide à la surveillance d'examen — Analyse vidéo",
     },
     description: {
       en: "FastAPI + React app that analyses an exam video and lists timestamped passages a human proctor should review: candidate out of frame, several faces, face very close to the camera, head turned. Frames sampled at 5 fps go through OpenCV's YuNet face detector (ONNX, CPU); simple rules on faces and landmarks give per-frame signals merged into segments. It never concludes that someone cheated: the proctor jumps to each passage and decides. No face recognition, nothing kept. A synthetic exam video with known ground truth gives a reproducible end-to-end check (4/4 segments, no false alarm), a regression test rather than a real-world score. GDPR / AI Act limits documented; 19 pytest tests, CI.\n\n**Tech stack:** Python, FastAPI, OpenCV (YuNet, ONNX), NumPy, React, Vite, pytest, GitHub Actions",
@@ -293,85 +378,78 @@ export const projects = [
   {
     id: "spam",
     imgPath: spamEvalImg,
+    imgSize: [974, 440],
     imgFit: "figure",
     category: "ml",
     title: {
-      en: "SMS Spam Detector + Telegram Bot",
-      fr: "Détecteur de spam SMS + bot Telegram",
+      en: "SMS Spam Detector — With a Telegram bot",
+      fr: "Détecteur de spam SMS — Avec un bot Telegram",
     },
     description: {
       en: "SMS spam classifier served through a Telegram bot. Text cleaning (NLTK stopwords, Snowball stemming), TF-IDF unigrams and bigrams, and a class-balanced logistic regression trained on the SMS Spam Collection (5,572 English SMS). On a stratified 20% hold-out set: spam F1 0.94, ROC AUC 0.985; the bot's 0.6 decision threshold trades a little recall for fewer false alarms (3 false positives out of 966 legitimate messages). Runnable Colab notebook, pytest tests and GitHub Actions CI.\n\n**Tech stack:** Python, scikit-learn, NLTK, pandas, Matplotlib, python-telegram-bot, pytest, GitHub Actions",
       fr: "Classifieur de spam SMS servi par un bot Telegram. Nettoyage du texte (mots vides NLTK, racinisation Snowball), TF-IDF sur unigrammes et bigrammes et régression logistique pondérée, entraînée sur la SMS Spam Collection (5 572 SMS en anglais). Sur 20 % des messages mis de côté : F1 spam 0,94, AUC ROC 0,985 ; le seuil de 0,6 du bot sacrifie un peu de rappel pour moins de fausses alertes (3 faux positifs sur 966 messages légitimes). Notebook Colab exécutable, tests pytest et CI GitHub Actions.\n\n**Technologies utilisées :** Python, scikit-learn, NLTK, pandas, Matplotlib, python-telegram-bot, pytest, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/detecteur-spam",
+    demoLink: "https://colab.research.google.com/github/yanimohellebi26/detecteur-spam/blob/main/demo.ipynb",
+    demoLabel: { en: "Colab notebook", fr: "Notebook Colab" },
   },
   {
-    id: "neutraview",
+    // One card for two repositories: NeutraView and RAWVIEW (decision of 2026-12-11).
+    id: "unbiased-reviews",
     imgPath: neutraviewImg,
+    imgSize: [880, 481],
     category: "ml",
     title: {
-      en: "NeutraView — Neutral Film Review Analysis",
-      fr: "NeutraView — Analyse neutre des avis de films",
+      en: "Unbiased Film Reviews — NeutraView and RAWVIEW",
+      fr: "Avis de films sans biais — NeutraView et RAWVIEW",
     },
     description: {
-      en: "For a film, NeutraView shows how reviews split (positive, neutral, negative, derived from ratings), extracts the points several reviewers share and the recurring keywords, presents the story without spoilers and suggests works from a one-line wish. The LLM (OpenAI) is optional: without a key, the app runs in demo mode on three films with clearly labelled fictional reviews, and also builds as a fully static demo that replays real backend responses. IMDb and SensCritique scrapers are tested on frozen HTML, but both sites currently block them. pytest and JS/Python parity tests, GitHub Actions CI with a Docker Compose smoke test.\n\n**Tech stack:** Python, FastAPI, Pydantic, OpenAI API, BeautifulSoup, React, Vite, MUI, Docker Compose, nginx, pytest, GitHub Actions",
-      fr: "Pour un film, NeutraView montre la répartition des avis (positif, neutre, négatif, déduite des notes), extrait les points que plusieurs avis partagent et les mots-clés récurrents, présente l'histoire sans spoiler et propose des œuvres à partir d'une envie décrite en une phrase. Le LLM (OpenAI) est optionnel : sans clé, l'application tourne en mode démo sur trois films aux avis fictifs signalés comme tels, et se construit aussi en démo 100 % statique qui rejoue des réponses réelles du backend. Les scrapers IMDb et SensCritique sont testés sur du HTML figé, mais les deux sites les bloquent aujourd'hui. Tests pytest et de parité JS/Python, CI GitHub Actions avec test de fumée Docker Compose.\n\n**Technologies utilisées :** Python, FastAPI, Pydantic, OpenAI API, BeautifulSoup, React, Vite, MUI, Docker Compose, nginx, pytest, GitHub Actions",
+      en: "Reading or writing reviews without the pull of other people's opinion.\n**NeutraView:** for a film, how reviews split (derived from ratings), the points several reviewers share, the story without spoilers and suggestions from a one-line wish; the OpenAI LLM is optional, with a no-key demo on clearly labelled fictional reviews.\n**RAWVIEW:** rate a work without knowing what it is, then see it revealed with the others' average; the API enforces \"rate first\" and an explainable plain-Python engine reads the tone and social-influence cues.\npytest tests, GitHub Actions CI, Docker Compose.\n\n**Tech stack:** Python, FastAPI, Pydantic, OpenAI, SQLAlchemy, PostgreSQL, React, Vite, SvelteKit, TypeScript, Docker Compose, pytest, GitHub Actions",
+      fr: "Lire ou écrire des avis sans subir l'opinion des autres.\n**NeutraView :** pour un film, la répartition des avis (déduite des notes), les points partagés par plusieurs critiques, l'histoire sans spoiler et des suggestions à partir d'une envie ; LLM OpenAI optionnel, démo sans clé sur des avis fictifs signalés comme tels.\n**RAWVIEW :** on note une œuvre sans savoir laquelle, puis elle est révélée avec la moyenne des autres ; l'API impose de noter d'abord et un moteur Python explicable lit le ton et les signaux d'influence sociale.\nTests pytest, CI GitHub Actions, Docker Compose.\n\n**Technologies utilisées :** Python, FastAPI, Pydantic, OpenAI, SQLAlchemy, PostgreSQL, React, Vite, SvelteKit, TypeScript, Docker Compose, pytest, GitHub Actions",
     },
-    privateRepo: true,
-  },
-  {
-    id: "rawview",
-    imgPath: rawviewImg,
-    category: "ml",
-    title: {
-      en: "RAWVIEW — Disconnected Review Interface",
-      fr: "RAWVIEW — Interface d'Avis Déconnectés",
-    },
-    description: {
-      en: "Blind cultural review platform: discover a work (film, book, music) without knowing what it is, submit anonymous reviews, and let AI analyse sincerity, subjectivity, and social bias. Includes review matching and \"guess the work\" challenges.\n\n**Tech stack:** React, FastAPI, PostgreSQL, HuggingFace Transformers, spaCy, Sentence Transformers, Docker Compose",
-      fr: "Plateforme de critique culturelle en aveugle : découvrez une œuvre sans savoir ce que c'est, soumettez un avis anonyme, et laissez l'IA analyser sincérité, subjectivité et biais social. Inclut le matching d'avis et des défis 'devine l'œuvre'.\n\n**Technologies utilisées :** React, FastAPI, PostgreSQL, HuggingFace Transformers, spaCy, Sentence Transformers, Docker Compose",
-    },
-    privateRepo: true,
+    // When a repository goes public, replace its `privateRepo: true` with its ghLink:
+    // https://github.com/yanimohellebi26/NeutraView, https://github.com/yanimohellebi26/review
+    repos: [
+      { label: "NeutraView", privateRepo: true },
+      { label: "RAWVIEW", privateRepo: true },
+    ],
   },
   {
     id: "subsense",
-    imgPath: subsenseImg,
     category: "ml",
     title: {
-      en: "SUBSENSE — Instagram Video Analysis",
-      fr: "SUBSENSE — Analyse de Vidéos Instagram",
+      en: "SUBSENSE — Instagram video analysis",
+      fr: "SUBSENSE — Analyse de vidéos Instagram",
     },
     description: {
-      en: "Full web app for deep analysis of Instagram videos. Extracts audio, generates multilingual transcripts with Whisper, then evaluates speaker personalities and content with NLP models.\n\n**Tech stack:** FastAPI, React, Whisper, FFmpeg, yt-dlp, GPT-4, PyTorch, SentenceTransformer",
-      fr: "Application web pour l'analyse approfondie de vidéos Instagram. Extraction audio, transcription multilingue Whisper, puis évaluation des personnalités et du contenu par NLP.\n\n**Technologies utilisées :** FastAPI, React, Whisper, FFmpeg, yt-dlp, GPT-4, PyTorch, SentenceTransformer",
+      en: "Web app that analyses Instagram videos: it extracts the audio, transcribes it in several languages with Whisper, then assesses the speakers' personalities and the content with NLP models.\n\n**Tech stack:** FastAPI, React, Whisper, FFmpeg, yt-dlp, GPT-4, PyTorch, SentenceTransformer",
+      fr: "Application web qui analyse des vidéos Instagram : elle extrait l'audio, le transcrit en plusieurs langues avec Whisper, puis évalue la personnalité des intervenants et le contenu avec des modèles de NLP.\n\n**Technologies utilisées :** FastAPI, React, Whisper, FFmpeg, yt-dlp, GPT-4, PyTorch, SentenceTransformer",
     },
     privateRepo: true,
   },
   {
     id: "question2",
-    imgPath: question2Img,
     category: "ml",
     title: {
-      en: "ML Package & API — Python Pipeline",
-      fr: "Package ML & API — Pipeline Python",
+      en: "ML Package and API — Python pipeline",
+      fr: "Package ML et API — Pipeline Python",
     },
     description: {
-      en: "Complete Python ML walkthrough: custom OLS regression as a pip-installable package, exposed via a Flask REST API, served with Gunicorn, and containerised with Docker for reproducible deployment.\n\n**Tech stack:** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, Matplotlib, pip Packaging",
-      fr: "Parcours ML complet : régression OLS packagée pip, exposée via une API REST Flask, servie avec Gunicorn et conteneurisée Docker pour un déploiement reproductible.\n\n**Technologies utilisées :** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, Matplotlib, pip Packaging",
+      en: "An ordinary least squares regression of my own, packaged for pip, exposed through a Flask REST API, served with Gunicorn and containerised with Docker so that the deployment can be reproduced.\n\n**Tech stack:** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, Matplotlib, pip Packaging",
+      fr: "Une régression par moindres carrés ordinaires écrite par mes soins, empaquetée pour pip, exposée par une API REST Flask, servie par Gunicorn et conteneurisée avec Docker pour un déploiement reproductible.\n\n**Technologies utilisées :** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, Matplotlib, pip Packaging",
     },
     ghLink: "https://github.com/yanimohellebi26/question2_project",
   },
   {
     id: "nutrimind",
-    imgPath: nutrimindImg,
     category: "ml",
     title: {
-      en: "NUTRI-MIND — Nutrition AI for Student Lifters",
-      fr: "NUTRI-MIND — IA Nutritionnelle Musculation Étudiante",
+      en: "NUTRI-MIND — Nutrition for student lifters",
+      fr: "NUTRI-MIND — Nutrition et musculation pour étudiants",
     },
     description: {
-      en: "End-to-end app for budget-conscious strength athletes. Computes daily macros, generates a weekly meal plan, a budget-aware shopping list, and simple recipes.\n\n**Tech stack:** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
-      fr: "Application complète pour pratiquants de musculation à petit budget. Calcul de macros, menu hebdomadaire, liste de courses budgétée et recettes simples.\n\n**Technologies utilisées :** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
+      en: "App for people who lift on a small budget. It computes the daily macros, then builds a weekly meal plan, a shopping list that fits the budget and simple recipes.\n\n**Tech stack:** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
+      fr: "Application pour les pratiquants de musculation à petit budget. Elle calcule les macros du jour, puis compose un menu pour la semaine, une liste de courses qui tient dans le budget et des recettes simples.\n\n**Technologies utilisées :** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
     },
     privateRepo: true,
   },
@@ -379,9 +457,10 @@ export const projects = [
   {
     id: "serie",
     imgPath: serieImg,
-    category: "deployed",
+    imgSize: [800, 440],
+    category: "web",
     title: {
-      en: "SÉRIE. — Mobile Workout Log",
+      en: "SÉRIE. — Mobile workout log",
       fr: "SÉRIE. — Carnet de musculation mobile",
     },
     description: {
@@ -389,17 +468,22 @@ export const projects = [
       fr: "Carnet de musculation pour téléphone, en PWA et en application Android/iOS (Capacitor) : routines, saisie des séries à côté de la séance précédente, minuteur de repos, records et courbes de progression sur 646 exercices. Chaque carnet est une ligne JSONB Supabase protégée par RLS, écrite avec un numéro de révision pour que deux appareils ne s'écrasent jamais en silence. Une fonction serverless demande à Gemini un JSON contraint par schéma pour reconnaître une machine sur photo. Coach mouvement expérimental (MediaPipe Pose, sur l'appareil), peu fiable sur de vraies vidéos, ce que le README indique. 59 tests unitaires, 57 parcours Playwright avec audits axe-core, CI.\n\n**Technologies utilisées :** JavaScript, esbuild, Supabase (Auth, PostgreSQL, RLS), Capacitor, MediaPipe, API Gemini, Vercel, Playwright, axe-core, GitHub Actions",
     },
     privateRepo: true,
-    // demoLink "https://gym-static-kohl.vercel.app/" left out: its Supabase
-    // project is paused, so visitors cannot log in (task P2 of gym-static).
+    // demoLink "https://gym-static-kohl.vercel.app/" left out: its Supabase project does not
+    // answer (checked again on 2026-12-13), so visitors cannot log in (task P2 of gym-static).
   },
   {
     id: "ais",
     imgPath: aisImg,
+    imgSize: [900, 562],
     category: "academic",
     featured: true,
     title: {
-      en: "Sea Sight — AIS Maritime Traffic Platform",
-      fr: "Sea Sight — plateforme de trafic maritime AIS",
+      en: "Sea Sight — AIS maritime traffic platform",
+      fr: "Sea Sight — Plateforme de trafic maritime AIS",
+    },
+    summary: {
+      en: "Team platform (nine contributors) that maps NOAA ship traffic data. My part: the front-end and Docker setup, accounts and roles, and the model that predicts a ship's next ten minutes. Its first run is 4.4 km off on average, with an overfitting that I diagnosed.",
+      fr: "Plateforme d'équipe (neuf contributeurs) sur le trafic maritime de la NOAA. Ma part : le socle frontend et Docker, les comptes, et le modèle qui prédit les dix prochaines minutes d'un navire. Premier entraînement : 4,4 km d'erreur moyenne, surapprentissage diagnostiqué.",
     },
     description: {
       en: "Team Master's project (9 contributors): a platform that ingests NOAA AIS ship data into PostgreSQL/PostGIS and serves a traffic map, analytics dashboards and an ETL control panel. Python ETL (FastAPI, Celery) driven by YAML, Spring Boot 3 API (JWT), React 19 + MapLibre front end, Docker Compose, CI. My part: front-end and Docker bootstrap, account and role pages, ship-ownership requests, and the AI work: an LSTM + Transformer that predicts the next 10 minutes of a ship's track (15.9M parameters, 22M positions); first run at 4.4 km test ADE, overfitting diagnosed, v2 planned.\n\n**Tech stack:** Java 17, Spring Boot 3, React 19, TypeScript, MapLibre, Python, FastAPI, Celery, PostgreSQL 16, PostGIS, PyTorch, Docker Compose, Prometheus, Grafana, GitHub Actions",
@@ -410,42 +494,46 @@ export const projects = [
   {
     id: "movie-card",
     imgPath: moviecardImg,
-    // "deployed" again once the demo works: its Supabase project is paused,
-    // so the live site is empty (task P2 of Web/MovieCard).
-    category: "else",
+    imgSize: [800, 500],
+    category: "web",
     title: {
-      en: "MovieCard — The Cinephile Builder",
+      en: "MovieCard — Learning world cinema, one card at a time",
       fr: "MovieCard — Devenir cinéphile, carte après carte",
     },
     description: {
       en: "A gamified platform for learning world cinema: 341 curated films from 1920 to today, suggestions that steer you toward genres, countries and decades you have not explored, and a unique collectible card for every film watched, generated deterministically with a seeded PRNG (5 rarities, PNG export). Educational content (22 film movements, director profiles) generated once with Gemini 2.5 Flash; cinephile score, streaks and 50 badges. The CineBot assistant retrieves films from the catalogue and the user's history, then streams a reply from Claude Haiku 4.5. Vitest tests, CI.\n\n**Tech stack:** Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion, Recharts, Supabase (Auth, RLS), TMDB API, Gemini, Claude, Vitest, Vercel",
       fr: "Plateforme ludique pour apprendre le cinéma mondial : 341 films de 1920 à aujourd'hui, des suggestions qui poussent vers les genres, pays et décennies encore inexplorés, et une carte à collectionner unique pour chaque film vu, générée de façon déterministe par un générateur à graine (5 raretés, export PNG). Contenu éducatif (22 mouvements, fiches réalisateurs) généré une fois avec Gemini 2.5 Flash ; score cinéphile, séries et 50 badges. Le chatbot CineBot retrouve des films dans le catalogue et l'historique de l'utilisateur, puis répond en streaming avec Claude Haiku 4.5. Tests Vitest, CI.\n\n**Technologies utilisées :** Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion, Recharts, Supabase (Auth, RLS), API TMDB, Gemini, Claude, Vitest, Vercel",
     },
+    summary: {
+      en: "A platform for learning world cinema: 341 films from 1920 to today, suggestions that steer you toward genres and countries you have not explored, and a collectible card generated for every film watched.",
+      fr: "Une plateforme pour apprendre le cinéma mondial : 341 films de 1920 à aujourd'hui, des suggestions vers les genres et les pays encore inexplorés, et une carte à collectionner générée pour chaque film vu.",
+    },
     privateRepo: true,
-    // demoLink "https://moviecard-seven.vercel.app/" left out until its
-    // Supabase project is restored and the catalogue loads again.
+    // demoLink "https://moviecard-seven.vercel.app/" left out until its Supabase project is
+    // restored: the home page loads but the catalogue answers 500 (checked on 2026-12-13).
   },
   {
     id: "portfolio",
-    category: "deployed",
+    imgPath: portfolioImg,
+    imgSize: [800, 500],
+    category: "web",
     title: {
-      en: "Portfolio — This Website with an AI Assistant",
-      fr: "Portfolio — Ce Site, avec Assistant IA",
+      en: "Portfolio — This website and its assistant",
+      fr: "Portfolio — Ce site et son assistant",
     },
     description: {
-      en: "The site you are browsing: bilingual FR/EN React app with code-split pages, a command palette (Ctrl+K), live GitHub activity and an in-browser résumé. Its chat assistant calls OpenAI through an Express server locally and a Vercel serverless function in production, with input validation and rate limiting.\n\n**Tech stack:** React, Tailwind CSS, Express, Vercel Functions, OpenAI API, react-pdf",
-      fr: "Le site que vous parcourez : application React bilingue FR/EN avec pages chargées à la demande, palette de commandes (Ctrl+K), activité GitHub en direct et CV consultable dans le navigateur. Son assistant conversationnel appelle OpenAI via un serveur Express en local et une fonction serverless Vercel en production, avec validation des entrées et limitation de débit.\n\n**Technologies utilisées :** React, Tailwind CSS, Express, Vercel Functions, OpenAI API, react-pdf",
+      en: "The site you are browsing: a bilingual FR/EN React app with light and dark themes, a command palette (Ctrl+K) and a filterable project list. Pages and the site assistant share one data file: the assistant's prompt is generated from it, and a test fails when it is out of date. The assistant calls OpenAI through a Vercel serverless function, with input validation and rate limiting.\n\n**Tech stack:** React, Tailwind CSS, Express, Vercel Functions, OpenAI API, Jest",
+      fr: "Le site que vous parcourez : application React bilingue FR/EN, thèmes clair et sombre, palette de commandes (Ctrl+K) et liste de projets filtrable. Les pages et l'assistant du site partagent un même fichier de données : le prompt de l'assistant est généré à partir de ce fichier, et un test échoue s'il n'est plus à jour. L'assistant appelle OpenAI par une fonction serverless Vercel, avec validation des entrées et limitation de débit.\n\n**Technologies utilisées :** React, Tailwind CSS, Express, Vercel Functions, OpenAI API, Jest",
     },
     ghLink: "https://github.com/yanimohellebi26/portfolio",
     demoLink: "https://www.yanimohellebi.tech",
   },
   {
     id: "ecommerce",
-    imgPath: ecommerceImg,
     category: "academic",
     title: {
-      en: "Multi-Role E-Commerce Platform",
-      fr: "Plateforme E-Commerce Multi-Rôles",
+      en: "E-commerce Platform — Three user roles",
+      fr: "Plateforme e-commerce — Trois rôles utilisateur",
     },
     description: {
       en: "Group PHP MVC e-commerce platform with three user roles (customer, vendor, admin), each with dedicated dashboards. Custom MVC in vanilla PHP/MySQL with role-based access, shopping cart, and order tracking.\n\n**Tech stack:** PHP, MySQL, PDO, JavaScript, jQuery, CSS, MVC",
@@ -453,16 +541,18 @@ export const projects = [
     },
     privateRepo: true,
     demoLink: "https://youtu.be/t0eva3XYQFA",
+    demoLabel: { en: "Video", fr: "Vidéo" },
   },
   /* ── Algorithms & systems ──────────────────────── */
   {
     id: "bucket-sort",
     imgPath: bucketImg,
+    imgSize: [800, 281],
     imgFit: "figure",
     category: "academic",
     title: {
-      en: "Distributed Bucket Sort — MPI",
-      fr: "Bucket Sort Distribué — MPI",
+      en: "Distributed Bucket Sort — With MPI",
+      fr: "Bucket sort distribué — Avec MPI",
     },
     description: {
       en: "Distributed implementation of Bucket Sort using MPI for parallel processing. Includes benchmarked Top-K extraction and performance comparison across process counts.\n\n**Tech stack:** C, MPI, OpenMPI, Python, Matplotlib, Bash",
@@ -473,11 +563,12 @@ export const projects = [
   {
     id: "graph-color",
     imgPath: graphImg,
+    imgSize: [680, 680],
     imgFit: "figure",
     category: "academic",
     title: {
-      en: "Graph Colouring — Greedy vs DSatur",
-      fr: "Coloration de Graphes — Greedy vs DSatur",
+      en: "Graph Colouring — Greedy against DSatur",
+      fr: "Coloration de graphes — Greedy contre DSatur",
     },
     description: {
       en: "Comparative study of graph colouring algorithms: Greedy vs DSatur. Empirical benchmarks across different graph types with performance visualisations.\n\n**Tech stack:** Java, Graph Theory, DSatur, Greedy, CSV Benchmarking",
@@ -489,8 +580,8 @@ export const projects = [
     id: "oracle-bd",
     category: "academic",
     title: {
-      en: "Oracle Execution Plans — Query Optimisation",
-      fr: "Plans d'Exécution Oracle — Optimisation de Requêtes",
+      en: "Oracle Execution Plans — Query optimisation",
+      fr: "Plans d'exécution Oracle — Optimisation de requêtes",
     },
     description: {
       en: "In-depth study of the Oracle optimiser: index vs full table scan thresholds, B-Tree vs Bitmap, multi-criteria AND/OR predicates. 20+ SQL scripts with cold-read protocol.\n\n**Tech stack:** Oracle Database, PL/SQL, SQL*Plus, AUTOTRACE, DBMS_STATS, DBMS_XPLAN, Bash",
@@ -500,25 +591,23 @@ export const projects = [
   },
   {
     id: "mind",
-    imgPath: mindImg,
     category: "academic",
     title: {
-      en: "The Mind — AI & Network Communication",
-      fr: "The Mind — IA et Communication Réseau",
+      en: "The Mind — Card game in Java and C/C++",
+      fr: "The Mind — Jeu de cartes en Java et en C/C++",
     },
     description: {
-      en: "Dual implementation of The Mind cooperative card game (players silently play numbered cards 1–100 in order): a Java web application (WAR/servlet) and a C/C++ native version with a Python scripting layer.\n\n**Tech stack:** Java (Servlet/WAR), C/C++, Python, Makefile",
-      fr: "Double implémentation du jeu coopératif The Mind (jouer en silence des cartes 1–100 dans l'ordre) : application web Java (WAR/servlet) et version native C/C++ avec couche scripting Python.\n\n**Technologies utilisées :** Java (Servlet/WAR), C/C++, Python, Makefile",
+      en: "Dual implementation of The Mind cooperative card game (players silently play numbered cards 1 to 100 in order): a Java web application (WAR/servlet) and a C/C++ native version with a Python scripting layer.\n\n**Tech stack:** Java (Servlet/WAR), C/C++, Python, Makefile",
+      fr: "Double implémentation du jeu coopératif The Mind (jouer en silence des cartes de 1 à 100 dans l'ordre) : application web Java (WAR/servlet) et version native C/C++ avec couche scripting Python.\n\n**Technologies utilisées :** Java (Servlet/WAR), C/C++, Python, Makefile",
     },
     ghLink: "https://github.com/yanimohellebi26/the_mind",
   },
   {
     id: "drol",
-    imgPath: drollImg,
     category: "academic",
     title: {
-      en: "Modernising the DROL Game",
-      fr: "Modernisation du Jeu DROL",
+      en: "DROL — Remake of a 90s arcade game",
+      fr: "DROL — Refonte d'un jeu d'arcade des années 90",
     },
     description: {
       en: "Pirate-themed remake of the 90s Droll arcade game with a 3-level solo campaign. Partial network multiplayer implementation. Developed in Java on GNU/Linux.\n\n**Tech stack:** Java, Swing, UDP, Linux",
@@ -528,11 +617,10 @@ export const projects = [
   },
   {
     id: "boutique-fleurs",
-    imgPath: flowersImg,
     category: "academic",
     title: {
-      en: "Flower Shop — Desktop Java E-Commerce",
-      fr: "Boutique de Fleurs — E-Commerce Desktop Java",
+      en: "Flower Shop — Desktop shop in Java",
+      fr: "Boutique de fleurs — Application de bureau en Java",
     },
     description: {
       en: "Desktop Java e-commerce application with MVC/DAO/Observer design patterns. 21 domain classes (flowers, bouquets), 9 Swing views, unit tests + UI tests. Collaborative project.\n\n**Tech stack:** Java 21, Swing, SQLite, Maven, JUnit 5, Mockito, AssertJ Swing",
@@ -542,10 +630,9 @@ export const projects = [
   },
   {
     id: "poisson-gl",
-    imgPath: poissonImg,
     category: "academic",
     title: {
-      en: "3D Fish — OpenGL Rendering",
+      en: "3D Fish — OpenGL rendering",
       fr: "Poisson 3D — Rendu OpenGL",
     },
     description: {
@@ -558,9 +645,10 @@ export const projects = [
   {
     id: "shield",
     imgPath: shieldImg,
+    imgSize: [800, 450],
     category: "else",
     title: {
-      en: "SHIELD — Online Card and Bluff Game",
+      en: "SHIELD — Online card and bluff game",
       fr: "SHIELD — Jeu de cartes et de bluff en ligne",
     },
     description: {
@@ -573,10 +661,9 @@ export const projects = [
   },
   {
     id: "legendes",
-    imgPath: legendesImg,
     category: "else",
     title: {
-      en: "Légendes Amazighes — AR/VR Experience",
+      en: "Légendes Amazighes — AR/VR experience",
       fr: "Légendes Amazighes — Expérience AR/VR",
     },
     description: {
@@ -585,49 +672,6 @@ export const projects = [
     },
     ghLink: "https://github.com/yanimohellebi26/Legendes_Amazighes",
   },
-  {
-    id: "bowling",
-    category: "else",
-    title: {
-      en: "Strike du Destin — Cinematic Interactive Experience",
-      fr: "Strike du Destin — Expérience Interactive Cinématique",
-    },
-    description: {
-      en: "Cinematic interactive web experience with AI voice narration (ElevenLabs), multi-act structure, confetti system, and PDF ticket generation via Canvas.\n\n**Tech stack:** HTML5, CSS3, JavaScript, Web Audio API, Canvas, html2canvas, jsPDF, ElevenLabs",
-      fr: "Expérience web interactive cinématique avec narration vocale IA (ElevenLabs), structure multi-actes, système confetti et génération PDF tickets via Canvas.\n\n**Technologies utilisées :** HTML5, CSS3, JavaScript, Web Audio API, Canvas, html2canvas, jsPDF, ElevenLabs",
-    },
-    privateRepo: true,
-  },
-  /* ── Concepts: code not written yet (status: "concept") ── */
-  {
-    id: "angry-repro",
-    imgPath: angryReproImg,
-    category: "agentic",
-    status: "concept",
-    title: {
-      en: "12 Angry Men — Computational Jury Reproduction",
-      fr: "12 Angry Men — Reproduction Computationnelle du Jury",
-    },
-    description: {
-      en: "Concept for a research project: reproduce the jury dynamics of the film '12 Angry Men' with LLM agents, compare models and configurations, and measure fidelity to the film (DTW, Spearman correlation) and the tipping points of persuasion. Implementation not started yet.\n\n**Planned stack:** Python, FastAPI, PostgreSQL, LangGraph, NumPy, NetworkX, SciPy",
-      fr: "Concept de projet de recherche : reproduire la dynamique du jury du film « 12 Hommes en colère » avec des agents LLM, comparer modèles et configurations, et mesurer la fidélité au film (DTW, corrélation de Spearman) ainsi que les points de basculement de la persuasion. Implémentation pas encore commencée.\n\n**Technologies prévues :** Python, FastAPI, PostgreSQL, LangGraph, NumPy, NetworkX, SciPy",
-    },
-    privateRepo: true,
-  },
-  {
-    id: "movie-quotes",
-    imgPath: movieQuotesImg,
-    category: "else",
-    status: "concept",
-    title: {
-      en: "MovieQuotes — Quote Capture Extension",
-      fr: "MovieQuotes — Extension Capture de Citations",
-    },
-    description: {
-      en: "Concept for a Chrome extension and companion app that capture movie quotes from video players with Whisper speech-to-text, later extended to desktop (Rust) and mobile. Implementation not started yet.\n\n**Planned stack:** TypeScript, Next.js, Vercel Serverless, PostgreSQL (Neon), Whisper, Gemini",
-      fr: "Concept d'extension Chrome et d'application compagnon pour capturer des citations de films depuis les lecteurs vidéo grâce à la transcription Whisper, puis l'étendre au desktop (Rust) et au mobile. Implémentation pas encore commencée.\n\n**Technologies prévues :** TypeScript, Next.js, Vercel Serverless, PostgreSQL (Neon), Whisper, Gemini",
-    },
-    privateRepo: true,
-  },
-  /* date-game removed: empty repository */
+  /* Removed from the site (decision of 2026-12-11, the projects themselves are kept):
+     12 Angry Men — Reproduction, MovieQuotes, Strike du Destin. date-game: empty repository. */
 ];

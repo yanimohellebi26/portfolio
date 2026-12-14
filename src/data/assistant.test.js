@@ -1,0 +1,78 @@
+import fs from "fs";
+import path from "path";
+import { SUGGESTIONS, UNKNOWN, buildSystemPrompt, localAnswer, topicOf } from "./assistant";
+import { experience, links } from "./profile";
+
+const FILE = path.resolve(__dirname, "../../shared/systemPrompt.js");
+
+/* The prompt as a CommonJS module (api/chat.js and server/index.js require it), one line of text per line. */
+const asModule = (prompt) =>
+  [
+    '"use strict";',
+    "",
+    "/*",
+    " * Instructions and facts given to the language model behind the site assistant.",
+    " * Generated from src/data/assistant.js: do not edit by hand, run `npm run prompt`.",
+    " */",
+    `module.exports = \`${prompt.replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$\{/g, "\\${")}\`;`,
+    "",
+  ].join("\n");
+
+test("shared/systemPrompt.js is the prompt built from the site's data (npm run prompt rewrites it)", () => {
+  const expected = asModule(buildSystemPrompt());
+  if (process.env.UPDATE_PROMPT) fs.writeFileSync(FILE, expected);
+  expect(fs.readFileSync(FILE, "utf8")).toBe(expected);
+});
+
+test("the prompt states the current education, role and availability", () => {
+  const prompt = buildSystemPrompt();
+  expect(prompt).toContain("Paris Dauphine-PSL");
+  expect(prompt).toContain("Siemens Digital Industries Software");
+  expect(prompt).toContain("septembre 2027");
+  expect(prompt).toContain(links.email);
+});
+
+test("the prompt describes the current role with the same points as the pages", () => {
+  const prompt = buildSystemPrompt();
+  const job = experience.find((entry) => entry.current);
+  job.points.forEach((point) => expect(prompt).toContain(point.fr.replace(/\*\*/g, "")));
+});
+
+test("the prompt holds nothing that must stay out of a public page", () => {
+  const prompt = buildSystemPrompt();
+  // People around the apprenticeship, the office address and the internal team code.
+  expect(prompt).not.toMatch(/tuteur|tutrice|tutor|responsable hiérarchique/i);
+  expect(prompt).not.toMatch(/\b69\d{3}\b|\bBd\b|boulevard|\brue\b/i);
+  expect(prompt).not.toMatch(/\bDI SW\b/);
+  // Claims the source file contradicts.
+  expect(prompt).not.toMatch(/autonomie complète|en autonomie|seul responsable/i);
+});
+
+test.each([
+  ["Quel est son poste actuel ?", "job"],
+  ["Sur quoi porte sa recherche ?", "research"],
+  ["Quand est-il disponible ?", "availability"],
+  ["Comment le contacter ?", "contact"],
+  ["What is his current role?", "job"],
+  ["Where did he study?", "education"],
+  ["Quelles sont ses compétences en Python ?", "skills"],
+  ["Parle-t-il anglais ?", "languages"],
+  ["Tell me about the LE2I internship", "internship"],
+  ["Quels projets a-t-il construits ?", "projects"],
+])("without the model, %s is answered from the %s facts", (question, topic) => {
+  expect(topicOf(question)?.id).toBe(topic);
+  expect(localAnswer(question, "fr").length).toBeGreaterThan(20);
+});
+
+test("every suggested question has an answer without the model", () => {
+  for (const language of ["fr", "en"]) {
+    for (const question of SUGGESTIONS[language]) {
+      expect(localAnswer(question, language)).not.toBe(UNKNOWN[language]);
+    }
+  }
+});
+
+test("a question outside the facts gets an honest answer with the email address", () => {
+  expect(localAnswer("Quel est son plat préféré ?", "fr")).toBe(UNKNOWN.fr);
+  expect(UNKNOWN.en).toContain(links.email);
+});
