@@ -142,3 +142,29 @@ test("a project page plays the clip of its demo over its cover, and enlarging th
   expect(screen.getByRole("dialog")).toBeInTheDocument();
   expect(screen.getByRole("button", { name: `Play the demo, ${project.clip.seconds} s: ${name}`, hidden: true })).toBeInTheDocument();
 });
+
+test("under a mouse, a research work and the block of the next page are one target each", () => {
+  const original = window.matchMedia;
+  window.matchMedia = (query) => ({ matches: query.includes("hover: hover"), media: query, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+  try {
+    renderAt("/research");
+    // A work whose project has a page: a click beside its link opens that page.
+    const project = projects.find((p) => pageOf(p) && screen.queryAllByRole("link").some((a) => a.hasAttribute("data-main") && a.getAttribute("href") === pageOf(p)));
+    const link = screen.getAllByRole("link").find((a) => a.hasAttribute("data-main") && a.getAttribute("href") === pageOf(project));
+    // eslint-disable-next-line testing-library/no-node-access -- the list item around the link is the block.
+    fireEvent.click(link.closest("li"));
+    expect(window.location.pathname).toBe(pageOf(project));
+
+    // The block that names what comes next, at the foot of a page: a click on it, beside its link.
+    const next = within(screen.getByRole("navigation", { name: "Where to go next" }))
+      .getAllByRole("link")
+      .find((a) => a.hasAttribute("data-main"));
+    const target = next.getAttribute("href");
+    expect(target).not.toBe(pageOf(project));
+    // eslint-disable-next-line testing-library/no-node-access -- the block around the link.
+    fireEvent.click(next.closest(".lift"));
+    expect(window.location.pathname).toBe(target);
+  } finally {
+    window.matchMedia = original;
+  }
+});

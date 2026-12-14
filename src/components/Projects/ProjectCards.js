@@ -2,7 +2,7 @@ import React from "react";
 import { FiLock } from "react-icons/fi";
 import { useT } from "../../i18n";
 import { cardText } from "../../data/projectText";
-import { Ext, PageLink, Rich, Stack, Zoomable, useClip } from "../ui";
+import { Ext, PageLink, Rich, Stack, Zoomable, lift, useClip } from "../ui";
 
 const COPY = {
   page: { fr: "Le projet en détail", en: "The project in detail" },
@@ -132,7 +132,10 @@ export function ProjectPicture({ name, to, imgPath, imgSize, imgFit, cover, clip
  *
  * `to` is the project's own page, when it has one: its name and its picture lead there and the
  * entry shows no details of its own. Without a page, the rest of the description unfolds in place
- * and the picture opens larger.
+ * and the picture opens larger. Under a mouse the whole entry is the target of the one or the
+ * other (see `lift` in ui.js); an entry with neither stays flat.
+ *
+ * `className` is for the list the entry sits in (its air above and below, see `.row`).
  *
  * size "lead" is the first entry of the home page, its picture across the column (`cover`, a
  * larger file, when the project has one). `clip` and `image` are passed to the picture (see
@@ -160,6 +163,7 @@ export default function ProjectCard({
   image = "lazy",
   open,
   headingLevel = 3,
+  className = "",
 }) {
   const t = useT();
   const text = cardText({ title, description, summary });
@@ -172,12 +176,14 @@ export default function ProjectCard({
   const hasDetails = !to && (text.details.length > 0 || cut);
 
   const picture = Boolean(imgPath || (lead && cover));
+  const block = lift(Boolean(to) || hasDetails);
 
   return (
     <article
+      {...block}
       id={id ? `p-${id}` : undefined}
       tabIndex={id ? -1 : undefined}
-      className={`grid gap-x-10 focus:outline-none ${lead ? "gap-y-6" : "gap-y-4"} ${
+      className={`card row grid gap-x-10 focus:outline-none ${block.className || ""} ${className} ${lead ? "gap-y-6" : "gap-y-4"} ${
         picture && !lead ? "md:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_17rem]" : ""
       }`}
     >
@@ -185,7 +191,7 @@ export default function ProjectCard({
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <Heading className="subtitle">
             {to ? (
-              <PageLink to={to} className="title-link">
+              <PageLink to={to} data-main className="title-link">
                 {name}
               </PageLink>
             ) : (

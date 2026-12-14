@@ -1,6 +1,6 @@
 import React from "react";
 import { useT } from "../../i18n";
-import { Band, Entry, Ext, Onward, PageHeader, PageLink, Stack } from "../ui";
+import { Band, Entry, Ext, Onward, PageHeader, PageLink, Stack, lift } from "../ui";
 import { ProjectPicture } from "../Projects/ProjectCards";
 import { person, research, researchThemes } from "../../data/profile";
 import { pageOf, projectHref, projects, publicRepoLinks } from "../../data/projects";
@@ -27,7 +27,7 @@ function WorkLinks({ work }) {
     <ul className="links mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[0.975rem]">
       {project && (
         <li>
-          <PageLink to={projectHref(project)} className="link font-medium">
+          <PageLink to={projectHref(project)} data-main className="link font-medium">
             {t(pageLabel)}
             <span className="sr-only">, {projectName(project, t.language)}</span>
           </PageLink>
@@ -42,13 +42,17 @@ function WorkLinks({ work }) {
   );
 }
 
-/** One piece of work: what it is, then its capture or figure when its project has one. */
+/**
+ * One piece of work: what it is, then its capture or figure when its project has one. A work whose
+ * project is on the site is one block to click under a mouse (see `lift` in ui.js).
+ */
 function Work({ work }) {
   const t = useT();
   const project = projectOf(work);
   const name = project ? projectName(project, t.language) : "";
+  const block = lift(Boolean(project));
   return (
-    <li id={`w-${work.id}`} className="scroll-mt-24">
+    <li {...block} id={`w-${work.id}`} className={`card scroll-mt-24 ${block.className || ""}`}>
       <div className={`grid gap-x-10 gap-y-5 ${project?.imgPath ? "md:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_17rem]" : ""}`}>
         <Entry title={work.title} org={work.kind} when={work.when}>
           <p>{t(work.text)}</p>
@@ -78,7 +82,7 @@ export default function Research() {
       {researchThemes.map((theme) => (
         <Band key={theme.id} id={theme.id} title={t(theme.short || theme.title)}>
           <p className="lead max-w-measure">{t(theme.text)}</p>
-          <ul className="mt-10 space-y-12">
+          <ul className="cards mt-10 space-y-12">
             {(theme.works || []).map((id) => {
               const work = research.find((item) => item.id === id);
               return work ? <Work key={work.id} work={work} /> : null;
@@ -89,7 +93,7 @@ export default function Research() {
 
       {earlier.length > 0 && (
         <Band id="earlier" title={t({ fr: "Travail antérieur", en: "Earlier work" })}>
-          <ul className="space-y-12">
+          <ul className="cards space-y-12">
             {earlier.map((work) => (
               <Work key={work.id} work={work} />
             ))}

@@ -114,7 +114,7 @@ export default function Projects() {
             </p>
           </div>
 
-          <div className="min-w-0 pb-12 pt-5 sm:pb-16 lg:p-0">
+          <div className="cards min-w-0 pb-12 pt-5 sm:pb-16 lg:p-0">
             {/* Screen readers get a section heading between the page title and the groups. */}
             <h2 className="sr-only" id="project-list-title">
               {t({ fr: "Liste des projets", en: "Project list" })}
@@ -137,13 +137,13 @@ export default function Projects() {
                   <h3 id={`group-${group.id}`} className={groups.length > 1 ? "text-soft" : "sr-only"}>
                     {t(group.title)}
                   </h3>
-                  <ul className="divide-y divide-line">
+                  <ul className="divide-y divide-line [--row-bottom:2rem] [--row-top:2rem]">
                     {group.items.map((project) => {
                       const index = position;
                       position += 1;
                       const current = project.id === target;
                       return (
-                        <li key={project.id} className={`py-8 ${current ? "entry-current" : ""}`}>
+                        <li key={project.id} className={current ? "entry-current" : undefined}>
                           <ProjectCard
                             {...project}
                             to={pageOf(project)}

@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, useLocation } from "react-router-dom";
 import Projects from "./Projects";
 import ProjectCard from "./ProjectCards";
 import { pageOf, projects } from "../../data/projects";
@@ -343,4 +343,106 @@ test("a clip started with the button keeps playing when the mouse leaves", () =>
   fireEvent.click(within(card).getByRole("button", { name: /^Play the demo/ }));
   fireEvent.mouseLeave(within(card).getByRole("img"));
   expect(card).toContainHTML(mp4Of(p));
+});
+
+describe("under a mouse, a whole entry is the target of what it opens", () => {
+  const original = window.matchMedia;
+  const pointer = (resting) => (query) => ({ matches: resting, media: query, addEventListener() {}, removeEventListener() {} });
+  beforeEach(() => {
+    window.matchMedia = pointer(true);
+  });
+  afterEach(() => {
+    window.matchMedia = original;
+    jest.restoreAllMocks();
+  });
+
+  const Where = () => <output aria-label="address">{useLocation().pathname}</output>;
+  const renderList = () =>
+    render(
+      <MemoryRouter initialEntries={["/project"]}>
+        <Projects />
+        <Where />
+      </MemoryRouter>,
+    );
+  const address = () => screen.getByRole("status", { name: "address" }).textContent;
+  const paged = projects.find((p) => pageOf(p));
+  // A click beside the name: on the entry, and on none of its controls.
+  const beside = (project) => within(cardOf(nameOf(project))).getByRole("heading", { name: nameOf(project) });
+
+  test("an entry that has a page opens it", () => {
+    renderList();
+    fireEvent.click(beside(paged));
+    expect(address()).toBe(pageOf(paged));
+  });
+
+  test("with a modifier key the page opens beside the list", () => {
+    const opened = jest.spyOn(window, "open").mockImplementation(() => null);
+    renderList();
+    fireEvent.click(beside(paged), { ctrlKey: true });
+    expect(opened).toHaveBeenCalledWith(expect.stringMatching(new RegExp(`${pageOf(paged)}$`)), "_blank", "noopener");
+    expect(address()).toBe("/project");
+  });
+
+  test("an entry without a page folds and unfolds its details, and a click in the unfolded text leaves them open", () => {
+    renderList();
+    const disclosure = within(cardOf(nameOf(withDetails))).getByRole("group");
+    const before = disclosure.open;
+    fireEvent.click(beside(withDetails));
+    expect(disclosure.open).toBe(!before);
+    fireEvent.click(beside(withDetails));
+    expect(disclosure.open).toBe(before);
+    if (!disclosure.open) fireEvent.click(beside(withDetails));
+    fireEvent.click(disclosure);
+    expect(disclosure.open).toBe(true);
+    expect(address()).toBe("/project");
+  });
+
+  test("a control inside the entry does its own job only", () => {
+    renderList();
+    const [p] = moving;
+    fireEvent.click(within(cardOf(nameOf(p))).getByRole("button", { name: /^Play the demo/ }));
+    expect(cardOf(nameOf(p))).toContainHTML(mp4Of(p));
+    expect(address()).toBe("/project");
+  });
+
+  test("selecting text is not a click on the entry: neither a drag over some words nor a double click", () => {
+    renderList();
+    fireEvent.click(beside(paged), { detail: 2 });
+    expect(address()).toBe("/project");
+    jest.spyOn(window, "getSelection").mockReturnValue({ toString: () => "selected words" });
+    fireEvent.click(beside(paged));
+    expect(address()).toBe("/project");
+  });
+
+  test("without a mouse the entry is not a target, its links are", () => {
+    window.matchMedia = pointer(false);
+    renderList();
+    fireEvent.click(beside(paged));
+    expect(address()).toBe("/project");
+    window.matchMedia = undefined;
+    fireEvent.click(beside(paged));
+    expect(address()).toBe("/project");
+    fireEvent.click(within(cardOf(nameOf(paged))).getByRole("link", { name: nameOf(paged) }));
+    expect(address()).toBe(pageOf(paged));
+  });
+
+  test("an entry rises only when it opens something, and the link it follows is marked", () => {
+    renderList();
+    const cards = screen.getAllByRole("article");
+    expect(cards).toHaveLength(projects.length);
+    cards.forEach((card) => {
+      const follows = within(card)
+        .queryAllByRole("link")
+        .filter((link) => link.hasAttribute("data-main"));
+      const opens = follows.length > 0 || Boolean(within(card).queryByRole("group"));
+      expect(follows.length).toBeLessThanOrEqual(1);
+      expect(card.classList.contains("lift")).toBe(opens);
+    });
+    expect(within(cardOf(nameOf(paged))).getByRole("link", { name: nameOf(paged) })).toHaveAttribute("data-main");
+  });
+});
+
+test("an entry with nothing to open stays flat", () => {
+  render(<ProjectCard title="Short" description="One sentence." />);
+  expect(screen.getByRole("article")).not.toHaveClass("lift");
 });

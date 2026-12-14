@@ -38,6 +38,43 @@ export function PageLink({ to, className = "link", children, ...rest }) {
   );
 }
 
+/* A mouse that can rest on a block: only then is a whole block a target of its own. */
+const restingPointer = () => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+/* What a click on a block leaves alone: the block's own controls, a picture opened larger, and the
+   text a <details> has unfolded (it is there to be read, not to fold the block back). */
+const CONTROLS = "a, button, details, input, textarea, select, label, dialog, [role='button']";
+
+function openBlock(event) {
+  if (event.defaultPrevented || event.button !== 0 || !restingPointer()) return;
+  if (event.target.closest(CONTROLS)) return;
+  // The second click of a double click selects a word, and a drag selects some of the text:
+  // neither is a click on the block.
+  if (event.detail > 1 || String(window.getSelection?.() ?? "") !== "") return;
+  const block = event.currentTarget;
+  const main = block.querySelector("a[data-main]");
+  if (main) {
+    // With a modifier key the page opens beside this one, as the link itself would.
+    if (event.metaKey || event.ctrlKey || event.shiftKey) window.open(main.href, "_blank", "noopener");
+    else main.click();
+    return;
+  }
+  const details = block.querySelector("details");
+  if (details) details.open = !details.open;
+}
+
+/**
+ * Makes a whole block the target of what it opens, for a mouse: spread on the block, it adds the
+ * `lift` class (the block rises under the pointer, see index.css) and a click anywhere on it
+ * follows the block's main link (the one marked `data-main`) or, without one, folds and unfolds
+ * its <details>. The link and the <summary> stay the only controls a keyboard or a screen reader
+ * meets, so the block itself takes no role and no tab stop. Pass false for a block that opens
+ * nothing: it stays flat.
+ */
+export function lift(opens = true) {
+  return opens ? { className: "lift", onClick: openBlock } : {};
+}
+
 /** Top of an inner page: its title and one sentence saying what the page holds. */
 export function PageHeader({ title, children }) {
   return (
@@ -356,18 +393,22 @@ export function Figure({ picture, clip, name, priority = false, className = "" }
  */
 export function Onward({ label, to, title, children, more = [] }) {
   const t = useT();
+  const block = lift();
   return (
     <nav className="band no-print" aria-label={t({ fr: "Suite de la visite", en: "Where to go next" })}>
       <div className="page">
-        <p className="text-soft">{t(label)}</p>
-        <p className="mt-1.5">
-          <PageLink to={to} className="link font-display text-[1.9rem] leading-[1.12] sm:text-[2.5rem]">
-            {t(title)}
-          </PageLink>
-        </p>
-        {children && <p className="mt-3 max-w-measure text-soft">{children}</p>}
+        {/* The next page is one block to click; the other ways on stay beside it. */}
+        <div {...block} className={`${block.className} max-w-measure [--lift-y:1rem]`}>
+          <p className="text-soft">{t(label)}</p>
+          <p className="mt-1.5">
+            <PageLink to={to} data-main className="link font-display text-[1.9rem] leading-[1.12] sm:text-[2.5rem]">
+              {t(title)}
+            </PageLink>
+          </p>
+          {children && <p className="mt-3 text-soft">{children}</p>}
+        </div>
         {more.length > 0 && (
-          <ul className="links mt-5 flex flex-wrap gap-x-6 gap-y-2">
+          <ul className="links mt-7 flex flex-wrap gap-x-6 gap-y-2">
             {more.map((item) => (
               <li key={item.to || item.href}>
                 {item.to ? <PageLink to={item.to}>{t(item.label)}</PageLink> : <a className="link" href={item.href}>{t(item.label)}</a>}

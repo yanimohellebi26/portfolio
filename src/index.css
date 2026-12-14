@@ -36,6 +36,10 @@
     --ok: 15 110 68;
     --bad: 173 38 30;
     --shadow: 0 49 83;
+    /* A block lifted off the sheet (see .lift): its shadow, and how far its neighbours step back. */
+    --lift-shadow: 0 14px 24px -14px rgb(var(--shadow) / 0.3), 0 2px 5px rgb(var(--shadow) / 0.06);
+    --lift-dim: 0.85;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   /* Screens only: a page printed from the dark theme uses the light values, ink on white paper. */
@@ -60,6 +64,9 @@
       --ok: 122 214 170;
       --bad: 255 170 160;
       --shadow: 0 10 20;
+      /* On a dark sheet a shadow hardly shows: a light edge along the top says the block is raised. */
+      --lift-shadow: inset 0 1px 0 rgb(var(--grid) / 0.14), 0 16px 28px -14px rgb(var(--shadow) / 0.75);
+      --lift-dim: 0.7;
     }
   }
 
@@ -280,7 +287,6 @@
   }
 }
 
-/* A picture that leads somewhere (a project page, or its own larger view) answers the pointer. */
 /* A recording of the demo over its picture: it fades in once its first image is there. */
 .clip {
   position: absolute;
@@ -319,6 +325,7 @@
   inset: -0.4rem;
 }
 
+/* A picture that leads somewhere (a project page, or its own larger view) answers the pointer. */
 .shot img,
 .zoomable img {
   transition: transform 0.3s ease-out;
@@ -329,6 +336,118 @@
 .shot:hover .clip,
 .zoomable:hover .clip {
   transform: scale(1.02);
+}
+
+/*
+ * A block that opens something answers the pointer: it lifts off the sheet. Its corner of the page
+ * takes the lit tone under a hairline and a shadow, it rises by two pixels, and the other entries of
+ * its list step back one tone (never below the contrast a text needs). The whole block is then one
+ * large target; the link or the disclosure inside stays the real control (see `lift` in ui.js).
+ * For a mouse only: a finger meets the plain page, and a keyboard gets the same sheet around the
+ * entry it is in. A block that opens nothing stays flat.
+ *
+ * `.row` gives an entry of a ruled list its air above and below (--row-top, --row-bottom, set by
+ * the list), so the sheet knows how far it is from the rules. `.card` is an entry that can step
+ * back, inside `.cards`.
+ */
+.row {
+  padding-block: var(--row-top, 0rem) var(--row-bottom, 0rem);
+}
+.lift {
+  position: relative;
+  isolation: isolate;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lift {
+    cursor: pointer;
+  }
+  .lift::before,
+  .lift::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--row-top, 0rem) - var(--lift-y, 1.25rem)) -1rem calc(var(--row-bottom, 0rem) - var(--lift-y, 1.25rem));
+    z-index: -1;
+    border-radius: 0.5rem;
+  }
+  /* The sheet. Under it, ::after is the place it rose from: it keeps the pointer while the sheet moves. */
+  .lift::before {
+    pointer-events: none;
+    border: 1px solid rgb(var(--line));
+    background-color: rgb(var(--lit));
+    box-shadow: var(--lift-shadow);
+    opacity: 0;
+    transition:
+      opacity 120ms var(--ease),
+      transform 120ms var(--ease);
+  }
+  .lift > * {
+    transition: transform 120ms var(--ease);
+  }
+  .lift:is(:hover, :has(:focus-visible))::before {
+    opacity: 1;
+    transition-duration: 180ms;
+  }
+  .lift:is(:hover, :has(:focus-visible)) > * {
+    transition-duration: 180ms;
+  }
+
+  /* What the block opens says so: the rule under its link is inked, its disclosure darkens. */
+  .lift:hover a[data-main]:not(:hover) {
+    text-decoration-color: currentColor;
+  }
+  .lift:hover summary {
+    color: rgb(var(--ink));
+  }
+  /* The text a block has unfolded is read, not clicked. */
+  .lift details > :not(summary) {
+    cursor: auto;
+  }
+
+  /* The other entries of the list step back, and the rules next to the sheet make room for it. */
+  .card {
+    transition: opacity 150ms var(--ease);
+  }
+  .cards:has(.lift:hover) .card:not(:hover) {
+    opacity: var(--lift-dim);
+  }
+  .cards li {
+    transition: border-color 150ms var(--ease);
+  }
+  .cards li:has(> .lift:hover),
+  .cards li:has(> .lift:hover) + li,
+  .cards li:has(> .lift :focus-visible),
+  .cards li:has(> .lift :focus-visible) + li {
+    border-top-color: transparent;
+  }
+
+}
+/* What moves, for a visitor who has not asked for less motion: the sheet and what it carries rise by
+   two pixels, the picture comes closer with them, the disclosure leans forward, a button steps up to
+   the pointer and gives way when pressed. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lift:is(:hover, :has(:focus-visible))::before,
+  .lift:is(:hover, :has(:focus-visible)) > * {
+    transform: translateY(-2px);
+  }
+  .lift:hover .shot img,
+  .lift:hover .shot .clip {
+    transform: scale(1.02);
+  }
+  .lift:hover details:not([open]) > summary > [aria-hidden] {
+    transform: translateX(3px);
+  }
+  .btn:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+  .btn:not(:disabled):active {
+    transform: translateY(1px) scale(0.985);
+  }
+}
+/* A reader who asks for more contrast keeps every entry at full strength. */
+@media (prefers-contrast: more), (forced-colors: active) {
+  .cards .card {
+    opacity: 1 !important;
+  }
 }
 
 /* The row of filters on a phone: no scrollbar, and a faded right edge that says the row goes on. */
@@ -437,6 +556,13 @@ html:has(dialog.zoom[open]) {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  /* Tones still change under the pointer; a picture does not come closer (see also .lift). */
+  .shot:hover img,
+  .zoomable:hover img,
+  .shot:hover .clip,
+  .zoomable:hover .clip {
+    transform: none;
   }
 }
 

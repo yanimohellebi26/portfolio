@@ -44,6 +44,13 @@ fall on the edges of the text column. The grid is drawn with CSS gradients, so t
 image to download, and it fades out under the heading: the rest of the page is read on a
 flat colour.
 
+Under a mouse, a block that opens something lifts off the page: it takes a lighter sheet
+with a shadow and rises by two pixels, while the other entries of its list step back one
+tone. This applies to a project with its own page, a project whose details unfold, a
+research work and the block that names the next page, and a click anywhere on such a block
+follows its link or unfolds its details. A block that opens nothing stays flat. A touch
+screen gets the plain page, and with reduced motion the tones change but nothing moves.
+
 Headings use Latin Modern Roman 17, the typeface of my LaTeX résumé, and the text uses Fira
 Sans. Both are served from `public/fonts`, so the site makes no third-party font request.
 

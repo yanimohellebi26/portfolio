@@ -134,9 +134,9 @@ export default function Home() {
         title={t({ fr: "Projets choisis", en: "Selected projects" })}
         aside={<PageLink to="/project">{t({ fr: `Les ${projects.length} projets`, en: `All ${projects.length} projects` })}</PageLink>}
       >
-        <ul className="divide-y divide-line">
+        <ul className="cards divide-y divide-line [--row-bottom:2.5rem] [--row-top:2.5rem]">
           {featured.map((project, index) => (
-            <li key={project.id} className="py-10 first:pt-0 last:pb-0">
+            <li key={project.id} className="first:[--row-top:0rem] last:[--row-bottom:0rem]">
               <ProjectCard
                 {...project}
                 id={undefined}
