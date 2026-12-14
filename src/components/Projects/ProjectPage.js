@@ -50,18 +50,20 @@ export default function ProjectPage() {
   return (
     <article>
       {/* Like the home page: what it is on the left, the picture beside it on a wide screen. */}
-      <header className="page grid items-start gap-x-12 gap-y-9 pb-12 pt-8 sm:pb-16 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,35rem)]">
-        <div>
-          <p className="links text-[0.975rem]">
-            <PageLink to="/project">{t({ fr: "Tous les projets", en: "All projects" })}</PageLink>
-          </p>
-          <h1 className="mt-4 font-display text-[2.5rem] leading-[1.05] tracking-[-0.015em] sm:text-[3.25rem] lg:text-[3.75rem]">{t(text.name)}</h1>
-          {text.tagline && <p className="lead mt-4 max-w-measure">{t(text.tagline)}</p>}
-          <p className="mt-2 max-w-measure text-soft">{t(study.context)}</p>
-          <div className="mt-6">{links}</div>
-        </div>
-        {study.cover && <Figure picture={study.cover} priority className="lg:mt-11" />}
-      </header>
+      <div className="ground">
+        <header className="page grid items-start gap-x-12 gap-y-9 pb-12 pt-8 sm:pb-16 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,35rem)]">
+          <div>
+            <p className="links text-[0.975rem]">
+              <PageLink to="/project">{t({ fr: "Tous les projets", en: "All projects" })}</PageLink>
+            </p>
+            <h1 className="mt-4 font-display text-[2.5rem] leading-[1.05] tracking-[-0.015em] sm:text-[3.25rem] lg:text-[3.75rem]">{t(text.name)}</h1>
+            {text.tagline && <p className="lead mt-4 max-w-measure">{t(text.tagline)}</p>}
+            <p className="mt-2 max-w-measure text-soft">{t(study.context)}</p>
+            <div className="mt-6">{links}</div>
+          </div>
+          {study.cover && <Figure picture={study.cover} priority className="lg:mt-11" />}
+        </header>
+      </div>
 
       {SECTIONS.filter(([key]) => study[key]?.length).map(([key, title]) => (
         <Band key={key} id={key} title={t(study[`${key}Title`] || title)}>

@@ -16,6 +16,7 @@ module.exports = {
       colors: {
         paper: token("paper"),
         wash: token("wash"),
+        lit: token("lit"),
         ink: token("ink"),
         soft: token("soft"),
         line: token("line"),

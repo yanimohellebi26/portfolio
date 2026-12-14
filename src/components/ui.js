@@ -41,10 +41,12 @@ export function PageLink({ to, className = "link", children, ...rest }) {
 /** Top of an inner page: its title and one sentence saying what the page holds. */
 export function PageHeader({ title, children }) {
   return (
-    <header className="page pb-9 pt-10 sm:pb-12 sm:pt-14">
-      <h1 className="display">{title}</h1>
-      {children && <p className="lead mt-5 max-w-measure text-soft">{children}</p>}
-    </header>
+    <div className="ground">
+      <header className="page pb-9 pt-10 sm:pb-12 sm:pt-14">
+        <h1 className="display">{title}</h1>
+        {children && <p className="lead mt-5 max-w-measure text-soft">{children}</p>}
+      </header>
+    </div>
   );
 }
 

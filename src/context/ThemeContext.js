@@ -23,7 +23,7 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#00243e" : "#ffffff");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#083e66" : "#ffffff");
     if (!chosen) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);

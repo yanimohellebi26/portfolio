@@ -60,44 +60,46 @@ function Hero() {
   ];
 
   return (
-    <section className="page grid items-start gap-x-14 gap-y-10 pb-14 pt-10 sm:pb-20 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)]" aria-labelledby="hero-title">
-      <div>
-        <h1 className="display" id="hero-title">
-          {person.name}
-        </h1>
-        <p className="mt-5 max-w-[36ch] font-display text-[1.6rem] leading-[1.25] sm:text-[1.95rem]">{t(person.tagline)}</p>
+    <div className="ground">
+      <section className="page grid items-start gap-x-14 gap-y-10 pb-14 pt-10 sm:pb-20 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)]" aria-labelledby="hero-title">
+        <div>
+          <h1 className="display" id="hero-title">
+            {person.name}
+          </h1>
+          <p className="mt-5 max-w-[36ch] font-display text-[1.6rem] leading-[1.25] sm:text-[1.95rem]">{t(person.tagline)}</p>
 
-        <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <span className="flex items-center gap-x-3">
-            <PageLink to="/resume" className="btn btn-primary">
-              {t({ fr: "Voir le CV", en: "View the résumé" })}
-            </PageLink>
-            <a href={`mailto:${links.email}`} className="btn btn-quiet">
-              {t({ fr: "M'écrire", en: "Email me" })}
-            </a>
-          </span>
-          <span className="links flex items-center gap-x-5">
-            <Ext href={links.linkedin}>LinkedIn</Ext>
-            <Ext href={links.github}>GitHub</Ext>
-          </span>
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <span className="flex items-center gap-x-3">
+              <PageLink to="/resume" className="btn btn-primary">
+                {t({ fr: "Voir le CV", en: "View the résumé" })}
+              </PageLink>
+              <a href={`mailto:${links.email}`} className="btn btn-quiet">
+                {t({ fr: "M'écrire", en: "Email me" })}
+              </a>
+            </span>
+            <span className="links flex items-center gap-x-5">
+              <Ext href={links.linkedin}>LinkedIn</Ext>
+              <Ext href={links.github}>GitHub</Ext>
+            </span>
+          </div>
+
+          <dl className="mt-8 max-w-measure border-t border-line">
+            {rows.map((row) => (
+              <div key={row.to} className={ROW}>
+                <dt className="links">
+                  <PageLink to={row.to} className="link text-soft">
+                    {t(row.label)}
+                  </PageLink>
+                </dt>
+                <dd className="m-0">{row.text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <dl className="mt-8 max-w-measure border-t border-line">
-          {rows.map((row) => (
-            <div key={row.to} className={ROW}>
-              <dt className="links">
-                <PageLink to={row.to} className="link text-soft">
-                  {t(row.label)}
-                </PageLink>
-              </dt>
-              <dd className="m-0">{row.text}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-
-      <PointCloud />
-    </section>
+        <PointCloud />
+      </section>
+    </div>
   );
 }
 

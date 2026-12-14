@@ -102,7 +102,7 @@ export default function Navbar() {
     }`;
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-line bg-paper">
+    <header className="no-print sticky top-0 z-40 border-b border-line bg-lit">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-signal focus:px-4 focus:py-2 focus:text-onsignal"
@@ -155,7 +155,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="menu-in border-t border-line bg-paper md:hidden">
+        <div id="mobile-menu" className="menu-in border-t border-line bg-lit md:hidden">
           <nav className="page flex flex-col py-2" aria-label="Menu">
             {[{ to: "/", label: { fr: "Accueil", en: "Home" } }, ...NAV].map(({ to, label }) => (
               <NavLink

@@ -1,7 +1,8 @@
 /*
- * One ink on paper: Prussian blue text on white, and a single dark surface (the "plate" that holds
- * the point cloud). The dark theme is the negative of the same print. The fonts are served by the site
- * (public/fonts); their @font-face rules are in public/index.html, next to their preload links.
+ * One ink on paper: Prussian blue text on a faintly tinted white, and a single dark surface (the
+ * "plate" that holds the point cloud). The dark theme is the negative of the same print, a blueprint,
+ * and it is the one the site opens on. The fonts are served by the site (public/fonts); their
+ * @font-face rules are in public/index.html, next to their preload links.
  */
 
 @tailwind base;
@@ -11,8 +12,15 @@
 @layer base {
   :root {
     color-scheme: light;
-    --paper: 255 255 255;
-    --wash: 238 243 248;
+    --paper: 243 246 250;
+    --wash: 232 239 246;
+    /* The head of a page and the bar above it: the brightest part of the sheet. */
+    --lit: 255 255 255;
+    --grid: 0 49 83;
+    --grid-fine: 0.05;
+    --grid-heavy: 0.085;
+    --glow: 255 255 255;
+    --glow-strength: 0.9;
     --ink: 0 49 83;
     --soft: 63 92 118;
     --line: 199 212 224;
@@ -36,6 +44,12 @@
       color-scheme: dark;
       --paper: 0 36 62;
       --wash: 6 50 82;
+      --lit: 8 62 102;
+      --grid: 236 243 249;
+      --grid-fine: 0.05;
+      --grid-heavy: 0.1;
+      --glow: 26 108 160;
+      --glow-strength: 0.28;
       --ink: 236 243 249;
       --soft: 166 192 214;
       --line: 30 74 107;
@@ -123,6 +137,50 @@
 @layer components {
   .page {
     @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+
+  /*
+   * The head of a page is the lit corner of the sheet: a brighter tone that sinks into the paper
+   * colour, under a drafting grid that fades out before the text to read. The grid starts from the
+   * middle of the page, so on a wide screen its heavier lines fall on the two edges of the column.
+   * Gradients only: nothing to download and nothing that moves.
+   */
+  .ground {
+    position: relative;
+    isolation: isolate;
+    background-image:
+      radial-gradient(ellipse 40rem 26rem at 76% 46%, rgb(var(--glow) / var(--glow-strength)) 0, rgb(var(--glow) / 0) 70%),
+      linear-gradient(to bottom, rgb(var(--lit)) 0, rgb(var(--lit) / 0) 100%);
+  }
+  .ground::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgb(var(--grid) / var(--grid-heavy)) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--grid) / var(--grid-heavy)) 1px, transparent 1px),
+      linear-gradient(to right, rgb(var(--grid) / var(--grid-fine)) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--grid) / var(--grid-fine)) 1px, transparent 1px);
+    background-size:
+      8.5rem 8.5rem,
+      8.5rem 8.5rem,
+      2.125rem 2.125rem,
+      2.125rem 2.125rem;
+    background-position:
+      calc(50% + 4.25rem) -1px,
+      calc(50% + 4.25rem) -1px,
+      calc(50% + 1.0625rem) -1px,
+      calc(50% + 1.0625rem) -1px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 5rem, transparent min(100%, 26rem));
+    mask-image: linear-gradient(to bottom, #000 0, #000 5rem, transparent min(100%, 26rem));
+  }
+  /* A reader who asks for more contrast, or for their own colours, gets the plain sheet. */
+  @media (prefers-contrast: more), (forced-colors: active) {
+    .ground::before {
+      display: none;
+    }
   }
 
   /* A page section: a rule across the column, then air. */
@@ -342,6 +400,17 @@ html:has(dialog.zoom[open]) {
 }
 
 @media print {
+  /* Ink on white paper: no tint, no grid. */
+  :root {
+    --paper: 255 255 255;
+  }
+  .ground {
+    background-image: none;
+  }
+  .ground::before {
+    display: none;
+  }
+
   .no-print {
     display: none !important;
   }
