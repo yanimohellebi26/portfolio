@@ -1,4 +1,4 @@
-const OpenAI = require("openai");
+const { createAssistantModel } = require("../shared/llm");
 const SYSTEM_PROMPT = require("../shared/systemPrompt");
 
 const MAX_MESSAGE_LENGTH = 500;
@@ -67,20 +67,21 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  const apiKey = process.env.OPENAI_API_KEY;
+  const assistant = createAssistantModel();
 
-  if (!apiKey) {
-    return res.status(500).json({
-      error: "Le serveur n'est pas configuré avec une clé OpenAI.",
+  if (!assistant) {
+    console.error("[chatbot] no model key: set VERTEX_API_KEY and VERTEX_PROJECT (or OPENAI_API_KEY)");
+    return res.status(503).json({
+      error: "L'assistant est indisponible pour le moment.",
     });
   }
 
-  const openai = new OpenAI({ apiKey });
   const sanitizedHistory = normalizeHistory(history);
 
   try {
-    const response = await openai.chat.completions.create({
-      model: process.env.OPENAI_MODEL || "gpt-4o-mini",
+    const response = await assistant.client.chat.completions.create({
+      model: assistant.model,
+      ...assistant.extra,
       // Low temperature: the assistant reports facts, it does not improvise.
       temperature: 0.2,
       max_tokens: 320,
@@ -97,7 +98,7 @@ module.exports = async function handler(req, res) {
 
     return res.status(200).json({ reply });
   } catch (error) {
-    console.error("[chatbot] OpenAI error:", error?.message || error);
+    console.error(`[chatbot] ${assistant.provider} error:`, error?.status || "", error?.message || error);
     return res.status(502).json({
       error: "Impossible d'obtenir une réponse de l'assistant pour le moment.",
     });

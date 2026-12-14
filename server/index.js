@@ -3,7 +3,7 @@
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
-const OpenAI = require("openai");
+const { createAssistantModel } = require("../shared/llm");
 const rateLimit = require("express-rate-limit");
 const SYSTEM_PROMPT = require("../shared/systemPrompt");
 
@@ -11,17 +11,14 @@ dotenv.config();
 
 const app = express();
 const port = process.env.PORT || 5001;
-const apiKey = process.env.OPENAI_API_KEY || process.env.openIAapi;
 const allowedOrigin = process.env.CLIENT_ORIGIN || null;
 
 const MAX_MESSAGE_LENGTH = 500;
 
-let openaiClient = null;
-if (apiKey) {
-  openaiClient = new OpenAI({ apiKey });
-} else {
+const assistant = createAssistantModel();
+if (!assistant) {
   console.warn(
-    "[chatbot] OpenAI API key is not defined. Set OPENAI_API_KEY in your environment to enable AI responses."
+    "[chatbot] No model key. Set VERTEX_API_KEY and VERTEX_PROJECT (Gemini) or OPENAI_API_KEY in .env to enable AI responses."
   );
 }
 
@@ -77,18 +74,19 @@ app.post("/api/chat", chatLimiter, async (req, res) => {
     });
   }
 
-  if (!openaiClient) {
-    return res.status(500).json({
+  if (!assistant) {
+    return res.status(503).json({
       error:
-        "Le serveur n'est pas configuré avec une clé OpenAI. Ajoutez OPENAI_API_KEY dans votre fichier .env."
+        "L'assistant est indisponible : ajoutez VERTEX_API_KEY et VERTEX_PROJECT (ou OPENAI_API_KEY) dans le fichier .env."
     });
   }
 
   const sanitizedHistory = normalizeHistory(history);
 
   try {
-    const response = await openaiClient.chat.completions.create({
-      model: process.env.OPENAI_MODEL || "gpt-4o-mini",
+    const response = await assistant.client.chat.completions.create({
+      model: assistant.model,
+      ...assistant.extra,
       // Low temperature: the assistant reports facts, it does not improvise.
       temperature: 0.2,
       max_tokens: 320,
@@ -105,7 +103,7 @@ app.post("/api/chat", chatLimiter, async (req, res) => {
 
     return res.json({ reply });
   } catch (error) {
-    console.error("[chatbot] OpenAI error:", error?.response?.data || error?.message || error);
+    console.error(`[chatbot] ${assistant.provider} error:`, error?.response?.data || error?.message || error);
     return res
       .status(502)
       .json({ error: "Impossible d'obtenir une réponse de l'assistant pour le moment." });

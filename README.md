@@ -114,7 +114,7 @@ Requirements: Node.js 22 (the version used by CI) and npm.
 
 ```bash
 npm ci
-cp .env.example .env      # then set OPENAI_API_KEY to get answers from the model
+cp .env.example .env      # then set VERTEX_API_KEY and VERTEX_PROJECT to get answers from the model
 
 npm run server            # terminal 1: assistant API on http://localhost:5001
 npm start                 # terminal 2: site on http://localhost:3000
@@ -127,8 +127,9 @@ site's own data.
 
 | Variable | Used by | Purpose |
 |---|---|---|
-| `OPENAI_API_KEY` | `server/`, `api/` | OpenAI key, server side only (never prefix it with `REACT_APP_`) |
-| `OPENAI_MODEL` | `server/`, `api/` | Optional, defaults to `gpt-4o-mini` |
+| `VERTEX_API_KEY`, `VERTEX_PROJECT` | `server/`, `api/` | Gemini through Vertex AI (express mode key and its project), server side only (never prefix them with `REACT_APP_`) |
+| `VERTEX_LOCATION`, `GEMINI_MODEL` | `server/`, `api/` | Optional, default to `global` and `gemini-3.5-flash` |
+| `OPENAI_API_KEY`, `OPENAI_MODEL` | `server/`, `api/` | Used only when the Vertex variables are absent; model defaults to `gpt-4o-mini` |
 | `CLIENT_ORIGIN` | `server/` | Optional CORS origin for the Express server |
 | `PORT` | `server/` | Optional, defaults to `5001` |
 
@@ -253,8 +254,9 @@ build on every push to `main` and on pull requests.
    `npm run build`, output directory `build`.
 2. Vercel deploys every file of `api/` as a serverless function, so `api/chat.js` serves
    `POST /api/chat` with no extra configuration.
-3. Add `OPENAI_API_KEY` (and optionally `OPENAI_MODEL`) under
-   *Settings → Environment Variables*, then redeploy.
+3. Add `VERTEX_API_KEY` and `VERTEX_PROJECT` (or `OPENAI_API_KEY`) under
+   *Settings → Environment Variables*, then redeploy. `shared/llm.js` picks the provider;
+   `vercel.json` gives `api/chat.js` 35 s, enough for one retry.
 4. The custom domain `www.yanimohellebi.tech` is attached under *Settings → Domains*.
 5. `vercel.json` sets a one-year browser cache on `/static/*` and `/fonts/*`. The build
    files carry a content hash in their name, so a new build gets new addresses. The font
