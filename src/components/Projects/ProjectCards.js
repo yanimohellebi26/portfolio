@@ -81,30 +81,28 @@ export function ProjectLinks({ name, to, ghLink, privateRepo, repos, demoLink, d
 
 /**
  * The picture of a project. A capture keeps its own proportions and is never cropped; a chart
- * (`imgFit` "figure") sits whole on a white sheet of fixed proportions. `cover` replaces it with a
- * larger picture ({ src, width, height, fit }), shown at its own proportions too.
+ * (`imgFit` "figure") sits whole on a white sheet of fixed proportions.
  * With `to`, the picture leads to the project's page; without, it opens larger.
  * `clip` is a recording of the demo, played over the picture when asked (see useClip in ui.js).
  * `image` "high" marks the page's first picture (fetched first), "eager" the next ones above the fold.
  */
-export function ProjectPicture({ name, to, imgPath, imgSize, imgFit, cover, clip, image = "lazy" }) {
+export function ProjectPicture({ name, to, imgPath, imgSize, imgFit, clip, image = "lazy" }) {
   const t = useT();
   const [width, height] = imgSize || [800, 500];
-  const picture = cover || (imgPath ? { src: imgPath, width, height, fit: imgFit } : null);
+  const picture = imgPath ? { src: imgPath, width, height, fit: imgFit } : null;
   // A thumbnail gets the small button: the play mark and the length of the clip.
-  const moving = useClip(to && picture ? clip : null, name, { compact: !cover });
+  const moving = useClip(to && picture ? clip : null, name, { compact: true });
   if (!picture) return null;
   const sheet = picture.fit === "figure";
-  const framed = sheet && !cover;
-  const frame = framed ? "aspect-[16/10]" : "";
-  const fill = framed ? "h-full w-full object-contain" : "h-auto w-full";
+  const frame = sheet ? "aspect-[16/10]" : "";
+  const fill = sheet ? "h-full w-full object-contain" : "h-auto w-full";
   const alt = `${name}, ${t(COPY.screenshot)}`;
   const imageProps =
     image === "high" ? { loading: "eager", fetchpriority: "high" } : image === "eager" ? { loading: "eager" } : { loading: "lazy" };
 
   if (!to) {
     return (
-      <Zoomable src={picture.src} width={picture.width} height={picture.height} alt={alt} fit={picture.fit} frame={frame} imgClassName={fill} clip={clip} name={name} compact={!cover} {...imageProps}>
+      <Zoomable src={picture.src} width={picture.width} height={picture.height} alt={alt} fit={picture.fit} frame={frame} imgClassName={fill} clip={clip} name={name} compact {...imageProps}>
         {name}
       </Zoomable>
     );
@@ -137,9 +135,8 @@ export function ProjectPicture({ name, to, imgPath, imgSize, imgFit, cover, clip
  *
  * `className` is for the list the entry sits in (its air above and below, see `.row`).
  *
- * size "lead" is the first entry of the home page, its picture across the column (`cover`, a
- * larger file, when the project has one). `clip` and `image` are passed to the picture (see
- * ProjectPicture).
+ * Every entry with a picture has it at the same size, beside the text on a wide screen. `clip`
+ * and `image` are passed to the picture (see ProjectPicture).
  */
 export default function ProjectCard({
   id,
@@ -150,7 +147,6 @@ export default function ProjectCard({
   imgPath,
   imgSize,
   imgFit,
-  cover,
   clip,
   ghLink,
   privateRepo,
@@ -159,7 +155,6 @@ export default function ProjectCard({
   demoLabel,
   moreLinks,
   status,
-  size = "row",
   image = "lazy",
   open,
   headingLevel = 3,
@@ -168,14 +163,13 @@ export default function ProjectCard({
   const t = useT();
   const text = cardText({ title, description, summary });
   const name = t(text.name);
-  const lead = size === "lead";
   const Heading = `h${headingLevel}`;
 
   const cut = text.stack.length > STACK_SHOWN + 2;
   const stack = cut ? text.stack.slice(0, STACK_SHOWN) : text.stack;
   const hasDetails = !to && (text.details.length > 0 || cut);
 
-  const picture = Boolean(imgPath || (lead && cover));
+  const picture = Boolean(imgPath);
   const block = lift(Boolean(to) || hasDetails);
 
   return (
@@ -183,8 +177,8 @@ export default function ProjectCard({
       {...block}
       id={id ? `p-${id}` : undefined}
       tabIndex={id ? -1 : undefined}
-      className={`card row grid gap-x-10 focus:outline-none ${block.className || ""} ${className} ${lead ? "gap-y-6" : "gap-y-4"} ${
-        picture && !lead ? "md:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_17rem]" : ""
+      className={`card row grid gap-x-10 focus:outline-none ${block.className || ""} ${className} gap-y-4 ${
+        picture ? "md:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_17rem]" : ""
       }`}
     >
       <div className="min-w-0">
@@ -260,8 +254,8 @@ export default function ProjectCard({
 
       {/* After the text in the page's order; shown beside it on wide screens, above it otherwise. */}
       {picture && (
-        <div className={`order-first self-start ${lead ? "" : "md:order-none md:mt-1.5"}`}>
-          <ProjectPicture name={text.name} to={to} imgPath={imgPath} imgSize={imgSize} imgFit={imgFit} cover={lead ? cover : undefined} clip={clip} image={image} />
+        <div className="order-first self-start md:order-none md:mt-1.5">
+          <ProjectPicture name={text.name} to={to} imgPath={imgPath} imgSize={imgSize} imgFit={imgFit} clip={clip} image={image} />
         </div>
       )}
     </article>

@@ -5,11 +5,10 @@ import ProjectCard from "../Projects/ProjectCards";
 import { experience, links, person, research, researchThemes } from "../../data/profile";
 import { FEATURED_IDS, pageOf, projectHref, projects } from "../../data/projects";
 import { projectName } from "../../data/projectText";
-import { studyOf } from "../../data/studies";
-import portrait256 from "../../Assets/portrait-256.webp";
-import portrait320 from "../../Assets/portrait-320.webp";
-import portrait448 from "../../Assets/portrait-448.webp";
-import portrait640 from "../../Assets/portrait-640.webp";
+import portrait288 from "../../Assets/portrait-288.webp";
+import portrait384 from "../../Assets/portrait-384.webp";
+import portrait576 from "../../Assets/portrait-576.webp";
+import portrait768 from "../../Assets/portrait-768.webp";
 
 const ROW = "grid gap-x-6 gap-y-0.5 border-b border-line py-3 sm:grid-cols-[7.5rem_1fr]";
 
@@ -33,9 +32,9 @@ function NamedProjects({ items }) {
  * The first screen reads like the head of a résumé: who, what, how to reach him, then five lines.
  * Each line's label leads to the page that says more.
  *
- * The portrait stands on the rule over the five lines, as the photo does in the head of a printed
- * résumé: on a wide screen at the right of the name, the rule running on under it to the right
- * edge; on a narrower one smaller, beside the buttons (see .hero in index.css).
+ * The portrait is a bust whose shoulders fade into the page, the grid showing faintly around them:
+ * on a wide screen at the right of the name and the five lines, on a narrower one smaller, beside
+ * the buttons (see .hero in index.css).
  */
 function Hero() {
   const t = useT();
@@ -70,7 +69,7 @@ function Hero() {
   const line = lift(true, "row");
 
   return (
-    <div className="ground">
+    <div className="ground hero-ground">
       <section className="hero page pb-14 pt-10 sm:pb-20 sm:pt-16" aria-labelledby="hero-title">
         <div className="hero-head pb-8">
           <h1 className="display" id="hero-title">
@@ -96,11 +95,11 @@ function Hero() {
 
         <img
           className="hero-portrait"
-          src={portrait448}
-          srcSet={`${portrait256} 256w, ${portrait320} 320w, ${portrait448} 448w, ${portrait640} 640w`}
-          sizes="(min-width: 1024px) 20rem, (min-width: 640px) 9rem, 7.5rem"
-          width="640"
-          height="634"
+          src={portrait384}
+          srcSet={`${portrait288} 288w, ${portrait384} 384w, ${portrait576} 576w, ${portrait768} 768w`}
+          sizes="(min-width: 1024px) 24rem, (min-width: 768px) 10rem, 9rem"
+          width="768"
+          height="958"
           alt={t({ fr: `Portrait de ${person.name}`, en: `Portrait of ${person.name}` })}
         />
 
@@ -153,7 +152,7 @@ export default function Home() {
         aside={<PageLink to="/project">{t({ fr: `Les ${projects.length} projets`, en: `All ${projects.length} projects` })}</PageLink>}
       >
         <ul className="cards divide-y divide-line [--row-bottom:2.5rem] [--row-top:2.5rem]">
-          {featured.map((project, index) => (
+          {featured.map((project) => (
             <li key={project.id} className="first:[--row-top:0rem] last:[--row-bottom:0rem]">
               <ProjectCard
                 {...project}
@@ -162,8 +161,6 @@ export default function Home() {
                 title={t(project.title)}
                 description={t(project.description)}
                 summary={project.summary ? t(project.summary) : undefined}
-                size={index === 0 ? "lead" : "feature"}
-                cover={index === 0 ? studyOf(project.id)?.cover : undefined}
               />
             </li>
           ))}

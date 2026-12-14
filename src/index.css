@@ -539,14 +539,16 @@
 
 /*
  * The home page's first screen (see Hero in Home.js). A narrow screen reads it in one column: the
- * head, then the five lines. The portrait shares the head's cell, at its bottom right, so it stands
- * on the rule over the five lines; the buttons keep clear of it. A wide screen gives the portrait
- * a column of its own at the right of the head, as in a printed résumé, and the rule runs on under
- * it to the right edge; it reaches up into the section's top padding, to be as tall as the head.
- * Either way the whole face is on the first screen, even on a laptop 640 pixels high.
+ * head, then the five lines. The portrait shares the head's cell, at its bottom right, beside the
+ * buttons, which keep clear of it. A wide screen gives it a column of its own, beside the name
+ * and the five lines.
+ *
+ * The portrait is a bust whose shoulders and sides fade out in the file itself, so it melts into
+ * the page in both themes; a light behind the head keeps dark hair apart from a dark ground, and
+ * on a wide screen the drafting grid reaches down around the shoulders (.hero-ground), faintly.
  */
 .hero {
-  --portrait: 7.5rem;
+  --portrait: 9rem;
   display: grid;
   grid-template-columns: minmax(0, 42rem);
   grid-template-areas: "head" "facts";
@@ -557,6 +559,10 @@
 }
 .hero-actions {
   padding-right: calc(var(--portrait) + 1rem);
+  /* As tall as the portrait beside them (its height is 1.25 its width, less the air above and below
+     the buttons), so that its hair never reaches the line above, however the buttons wrap. */
+  min-height: calc(var(--portrait) * 1.25 - 3.25rem);
+  align-content: flex-start;
 }
 .hero-facts {
   grid-area: facts;
@@ -567,10 +573,9 @@
   align-self: end;
   width: var(--portrait);
   height: auto;
-  /* A light behind the head, so dark hair stays apart from a dark ground. */
-  background: radial-gradient(closest-side at 50% 42%, rgb(var(--glow) / calc(var(--glow-strength) * 2)), transparent);
+  background: radial-gradient(ellipse 60% 45% at 50% 38%, rgb(var(--glow) / calc(var(--glow-strength) * 2.2)), transparent 75%);
 }
-/* Below 360 pixels the buttons need the whole width: the portrait gets a row of its own, still on the rule. */
+/* Below 360 pixels the buttons need the whole width: the portrait gets a row of its own. */
 @media (max-width: 359.98px) {
   .hero {
     grid-template-areas: "head" "portrait" "facts";
@@ -580,35 +585,45 @@
   }
   .hero-actions {
     padding-right: 0;
+    min-height: 0;
   }
   .hero-portrait {
     grid-area: portrait;
   }
 }
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .hero {
-    --portrait: 9rem;
+    --portrait: 10rem;
+  }
+  /* From here the line above is short enough to leave the portrait room. */
+  .hero-actions {
+    min-height: 0;
   }
 }
 @media (min-width: 1024px) {
   .hero {
-    --portrait: 20rem;
+    --portrait: 24rem;
     grid-template-columns: minmax(0, 1fr) var(--portrait);
-    grid-template-areas: "head portrait" "facts facts";
-  }
-  .hero::before {
-    content: "";
-    grid-column: 1 / -1;
-    grid-row: 2;
-    align-self: start;
-    border-top: 1px solid rgb(var(--line));
+    grid-template-areas: "head portrait" "facts portrait";
   }
   .hero-actions {
     padding-right: 0;
   }
   .hero-portrait {
     grid-area: portrait;
+    align-self: start;
+    /* Up into the section's top padding: the head level with the name. */
     margin-top: -2.5rem;
+  }
+  /* The grid fades out under the heading, except around the portrait's shoulders. */
+  .hero-ground::before {
+    --around: radial-gradient(
+      ellipse 18rem 22.8rem at min(calc(50% + 22rem), calc(100% - 14rem)) 22.8rem,
+      rgb(0 0 0 / 0.75) 0,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 5rem, transparent min(100%, 26rem)), var(--around);
+    mask-image: linear-gradient(to bottom, #000 0, #000 5rem, transparent min(100%, 26rem)), var(--around);
   }
 }
 

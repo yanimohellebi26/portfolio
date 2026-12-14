@@ -47,6 +47,20 @@ test("the selected projects of the home page lead to their own pages", () => {
   });
 });
 
+test("the selected projects show their own pictures, the first one as small as the others", () => {
+  render(<App />);
+  const band = screen.getByRole("region", { name: "Selected projects" });
+  const shown = within(band)
+    .getAllByRole("img")
+    .map((img) => img.getAttribute("src"));
+  // The thumbnail of each project with a picture, in order: no larger cover for the first one.
+  expect(shown).toEqual(FEATURED_IDS.map((id) => projects.find((p) => p.id === id)).filter((p) => p.imgPath).map((p) => p.imgPath));
+  // And every play button is the small one: the play mark and the length.
+  within(band)
+    .queryAllByRole("button", { name: /^Play the demo/ })
+    .forEach((button) => expect(button).toHaveTextContent(/^\d+ s$/));
+});
+
 test.each(Object.keys(studies))("the page of %s shows its write-up, its links and a way on", (id) => {
   renderAt(`/project/${id}`);
   const project = projects.find((p) => p.id === id);
@@ -172,10 +186,10 @@ test("under a mouse, a research work and the block of the next page are one targ
 test("the home page shows his portrait, in four sizes the browser picks from", () => {
   render(<App />);
   const portrait = screen.getByRole("img", { name: `Portrait of ${person.name}` });
-  expect(portrait.getAttribute("srcset").split(", ").map((candidate) => candidate.split(" ")[1])).toEqual(["256w", "320w", "448w", "640w"]);
+  expect(portrait.getAttribute("srcset").split(", ").map((candidate) => candidate.split(" ")[1])).toEqual(["288w", "384w", "576w", "768w"]);
   // Its frame is known before the file arrives, so nothing moves when it does.
-  expect(portrait).toHaveAttribute("width", "640");
-  expect(portrait).toHaveAttribute("height", "634");
+  expect(portrait).toHaveAttribute("width", "768");
+  expect(portrait).toHaveAttribute("height", "958");
 });
 
 describe("a light that follows the mouse over the page", () => {

@@ -45,11 +45,13 @@ fall on the edges of the text column. The grid is drawn with CSS gradients, so t
 image to download, and it fades out under the heading: the rest of the page is read on a
 flat colour.
 
-The home page shows my portrait, cut out from its background. It stands on the rule above
-the five lines under my name, as the photo does in the head of a printed résumé: on a wide
-screen at the right of my name, with the rule running on under it to the right edge, and on
-a narrower screen smaller, next to the buttons. The whole face fits in the first screen of a
-laptop whose browser window is 640 pixels high.
+The home page shows my portrait as a bust cut out from its background, down to the middle of
+the chest. Its shoulders and sides fade out in the file itself, so it melts into the page in
+both themes, with a faint cool light along the hair and shoulders and a glow behind the head.
+On a wide screen it stands at the right of my name and the five lines under it, and the
+drafting grid reaches down around its shoulders; on a narrower screen it is smaller, next to
+the buttons. The whole bust fits in the first screen of a laptop whose browser window is 640
+pixels high. The selected projects below all show their pictures at one size.
 
 Under a mouse, a soft light follows the pointer across the page. It lies under the text and
 the pictures, on the background and the grid. A block that opens something comes forward
