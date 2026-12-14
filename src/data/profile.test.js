@@ -75,6 +75,8 @@ test("the Siemens entry holds what the employer agreed to publish, and nothing i
     "Team Agent",
     "agentic RAG",
     "bot de support",
+    "more than 3,000 users",
+    "plus de 3 000 utilisateurs",
     "support bot",
   ]);
   expect(siemens.stack).toEqual(["TypeScript", "Python", "LangGraph", "MCP", "Azure OpenAI", "Codex CLI", "FastAPI", "Docker", "GitLab CI"]);
