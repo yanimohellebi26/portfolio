@@ -8,6 +8,13 @@
  *               (a test compares these numbers with the file)
  *   imgFit      "figure" for a chart or diagram, shown whole on a white sheet of fixed proportions;
  *               a capture keeps its own proportions and is never cropped
+ *   clip        { mp4, webm, size: [width, height], seconds, shows }: a silent recording of the
+ *               live demo (demoLink), a few seconds long, of the same proportions as the picture
+ *               and as the cover of the project's page. It plays over the picture when a mouse
+ *               rests on it or from its button, and is fetched at that moment only. Filmed from
+ *               the real demo, never staged; both files stay under 600 kB (tests check sizes and
+ *               proportions). `shows` says in one sentence what happens in it, in both languages,
+ *               for a visitor who cannot see it.
  *
  * Links:
  *   ghLink      public repository (must not answer 404 to an anonymous visitor)
@@ -51,6 +58,12 @@ import portfolioImg from "../Assets/Projects/real/portfolio-home.webp";
 import cheatImg from "../Assets/Projects/real/cheat-pipeline.webp";
 import neutraviewImg from "../Assets/Projects/real/neutraview-demo.webp";
 import ragImg from "../Assets/Projects/real/rag-master1-evaluation.webp";
+import hemicycleClipMp4 from "../Assets/Projects/real/hemicycle-12-clip.mp4";
+import hemicycleClipWebm from "../Assets/Projects/real/hemicycle-12-clip.webm";
+import ragClipMp4 from "../Assets/Projects/real/rag-master1-clip.mp4";
+import ragClipWebm from "../Assets/Projects/real/rag-master1-clip.webm";
+import lyonClipMp4 from "../Assets/Projects/real/lyonbynight-clip.mp4";
+import lyonClipWebm from "../Assets/Projects/real/lyonbynight-clip.webm";
 
 export const CATEGORIES = [
   { id: "all",      en: "All",                fr: "Tous" },
@@ -91,7 +104,17 @@ export const projects = [
     // One card for two repositories: 12 Angry Agents is the first version (decision of 2026-12-11).
     id: "hemicycle-12",
     imgPath: hemicycleImg,
-    imgSize: [800, 409],
+    imgSize: [800, 533],
+    clip: {
+      mp4: hemicycleClipMp4,
+      webm: hemicycleClipWebm,
+      size: [960, 640],
+      seconds: 9,
+      shows: {
+        en: "A recorded session is replayed: round after round, arrows link the twelve commissioners and the measures of the round appear, until the vote is closed.",
+        fr: "Une séance enregistrée est rejouée : tour après tour, des flèches relient les douze commissaires et les mesures du tour s'affichent, jusqu'au scrutin clos.",
+      },
+    },
     category: "agentic",
     featured: true,
     title: {
@@ -120,6 +143,16 @@ export const projects = [
     id: "course-assistant-m1",
     imgPath: ragImg,
     imgSize: [900, 562],
+    clip: {
+      mp4: ragClipMp4,
+      webm: ragClipWebm,
+      size: [960, 600],
+      seconds: 9,
+      shows: {
+        en: "A suggested question is sent in the chat, the answer lists the passages ranked first by BM25 with the words of the question highlighted, then the Evaluation tab shows the recorded scores.",
+        fr: "Une question suggérée part dans le chat, la réponse liste les passages les mieux classés par BM25 avec les mots de la question surlignés, puis l'onglet Évaluation affiche les scores enregistrés.",
+      },
+    },
     category: "agentic",
     featured: true,
     title: {
@@ -180,6 +213,16 @@ export const projects = [
     id: "lyon",
     imgPath: lyonImg,
     imgSize: [800, 464],
+    clip: {
+      mp4: lyonClipMp4,
+      webm: lyonClipWebm,
+      size: [960, 556],
+      seconds: 9,
+      shows: {
+        en: "On the map of Lyon, two clicks on groups of venues zoom in, and each group splits into smaller ones.",
+        fr: "Sur la carte de Lyon, deux clics sur des groupes de lieux zooment, et chaque groupe se divise en groupes plus petits.",
+      },
+    },
     category: "web",
     featured: true,
     title: {

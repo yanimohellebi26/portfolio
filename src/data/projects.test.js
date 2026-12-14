@@ -1,4 +1,5 @@
 import { projects, CATEGORIES, FEATURED_IDS, publicRepoLinks } from "./projects";
+import { studyOf } from "./studies";
 import { cardText, projectName, projectText, splitTitle } from "./projectText";
 
 const categoryIds = CATEGORIES.map((c) => c.id);
@@ -142,4 +143,47 @@ test("each picture is declared with the size of its file, so the page keeps its 
   expect(projects.filter((p) => Boolean(p.imgPath) !== Boolean(p.imgSize)).map((p) => p.id)).toEqual([]);
   // ...and it is the file's.
   expect(declared.map(([name, size]) => [name, size])).toEqual(declared.map(([name]) => [name, webpSize(path.join(__dirname, "..", files[name]))]));
+});
+
+/** Width and height of an MP4 file's picture, read from its track header. */
+function mp4Size(file) {
+  // eslint-disable-next-line global-require
+  const bytes = require("fs").readFileSync(file);
+  const box = bytes.indexOf("tkhd", 0, "ascii");
+  if (box < 0) throw new Error(`No track header in ${file}`);
+  // After the box's name: version and flags, times and ids (longer in version 1), reserved bytes,
+  // layer to volume, the matrix, then width and height as 16.16 numbers.
+  const at = box + 4 + 4 + (bytes[box + 4] === 1 ? 32 : 20) + 8 + 8 + 36;
+  return [bytes.readUInt16BE(at), bytes.readUInt16BE(at + 4)];
+}
+
+test("a demo clip is a light recording of a live demo, shaped like the pictures it plays over", () => {
+  // eslint-disable-next-line global-require
+  const path = require("path");
+  // eslint-disable-next-line global-require
+  const fs = require("fs");
+  const source = fs.readFileSync(path.join(__dirname, "projects.js"), "utf8");
+  const files = Object.fromEntries([...source.matchAll(/^import (\w+) from "\.\.\/([^"]+\.(?:mp4|webm))";$/gm)].map((m) => [m[1], path.join(__dirname, "..", m[2])]));
+  const declared = [...source.matchAll(/^ +clip: \{\n +mp4: (\w+),\n +webm: (\w+),\n +size: \[(\d+), (\d+)\],$/gm)];
+  const moving = projects.filter((p) => p.clip);
+  expect(moving.length).toBeGreaterThan(0);
+  expect(declared).toHaveLength(moving.length);
+  // The declared size is the file's, and neither file is heavy: they are fetched on a phone too.
+  expect(declared.map(([, mp4, , width, height]) => [mp4, [Number(width), Number(height)]])).toEqual(declared.map(([, mp4]) => [mp4, mp4Size(files[mp4])]));
+  expect(declared.flatMap(([, mp4, webm]) => [mp4, webm]).filter((name) => fs.statSync(files[name]).size > 600 * 1024)).toEqual([]);
+  // The WebM file is a WebM file (EBML header), not a renamed copy.
+  expect(declared.map(([, , webm]) => fs.readFileSync(files[webm]).readUInt32BE(0))).toEqual(declared.map(() => 0x1a45dfa3));
+
+  const off = (a, b) => Math.abs(a / b - 1) > 0.015;
+  const shape = (p) => p.clip.size[0] / p.clip.size[1];
+  // It films the demo a visitor can open, over a capture (not a chart)...
+  expect(moving.filter((p) => !p.demoLink || !p.imgPath || p.imgFit).map((p) => p.id)).toEqual([]);
+  // ...with the proportions of the list's picture and of the cover of the project's page...
+  expect(moving.filter((p) => off(p.imgSize[0] / p.imgSize[1], shape(p))).map((p) => p.id)).toEqual([]);
+  expect(moving.filter((p) => studyOf(p.id)?.cover && off(studyOf(p.id).cover.width / studyOf(p.id).cover.height, shape(p))).map((p) => p.id)).toEqual([]);
+  // ...and lasts a few seconds.
+  expect(moving.filter((p) => !(p.clip.seconds >= 4 && p.clip.seconds <= 15)).map((p) => p.id)).toEqual([]);
+  // A sentence in each language says what it shows, for a visitor who cannot see it.
+  const sentence = (text) => typeof text === "string" && text.length >= 40 && text.length <= 220 && text.endsWith(".");
+  expect(moving.filter((p) => !sentence(p.clip.shows?.en) || !sentence(p.clip.shows?.fr)).map((p) => p.id)).toEqual([]);
 });

@@ -2,7 +2,7 @@ import React from "react";
 import { FiLock } from "react-icons/fi";
 import { useT } from "../../i18n";
 import { cardText } from "../../data/projectText";
-import { Ext, PageLink, Rich, Stack, Zoomable } from "../ui";
+import { Ext, PageLink, Rich, Stack, Zoomable, useClip } from "../ui";
 
 const COPY = {
   page: { fr: "Le projet en détail", en: "The project in detail" },
@@ -84,12 +84,15 @@ export function ProjectLinks({ name, to, ghLink, privateRepo, repos, demoLink, d
  * (`imgFit` "figure") sits whole on a white sheet of fixed proportions. `cover` replaces it with a
  * larger picture ({ src, width, height, fit }), shown at its own proportions too.
  * With `to`, the picture leads to the project's page; without, it opens larger.
+ * `clip` is a recording of the demo, played over the picture when asked (see useClip in ui.js).
  * `image` "high" marks the page's first picture (fetched first), "eager" the next ones above the fold.
  */
-export function ProjectPicture({ name, to, imgPath, imgSize, imgFit, cover, image = "lazy" }) {
+export function ProjectPicture({ name, to, imgPath, imgSize, imgFit, cover, clip, image = "lazy" }) {
   const t = useT();
   const [width, height] = imgSize || [800, 500];
   const picture = cover || (imgPath ? { src: imgPath, width, height, fit: imgFit } : null);
+  // A thumbnail gets the small button: the play mark and the length of the clip.
+  const moving = useClip(to && picture ? clip : null, name, { compact: !cover });
   if (!picture) return null;
   const sheet = picture.fit === "figure";
   const framed = sheet && !cover;
@@ -101,16 +104,20 @@ export function ProjectPicture({ name, to, imgPath, imgSize, imgFit, cover, imag
 
   if (!to) {
     return (
-      <Zoomable src={picture.src} width={picture.width} height={picture.height} alt={alt} fit={picture.fit} frame={frame} imgClassName={fill} {...imageProps}>
+      <Zoomable src={picture.src} width={picture.width} height={picture.height} alt={alt} fit={picture.fit} frame={frame} imgClassName={fill} clip={clip} name={name} compact={!cover} {...imageProps}>
         {name}
       </Zoomable>
     );
   }
   return (
-    // The name of the project already leads to its page: this second link is for the pointer only.
-    <PageLink to={to} tabIndex={-1} className={`shot block overflow-hidden rounded-md border border-line ${sheet ? "bg-white p-2" : "bg-wash"} ${frame}`}>
-      <img src={picture.src} alt={alt} width={picture.width} height={picture.height} decoding="async" className={`block ${fill}`} {...imageProps} />
-    </PageLink>
+    <div className="relative" {...moving.bind}>
+      {/* The name of the project already leads to its page: this second link is for the pointer only. */}
+      <PageLink to={to} tabIndex={-1} className={`shot relative block overflow-hidden rounded-md border border-line ${sheet ? "bg-white p-2" : "bg-wash"} ${frame}`}>
+        <img src={picture.src} alt={alt} width={picture.width} height={picture.height} decoding="async" className={`block ${fill}`} {...imageProps} />
+        {moving.video}
+      </PageLink>
+      {moving.control}
+    </div>
   );
 }
 
@@ -128,7 +135,8 @@ export function ProjectPicture({ name, to, imgPath, imgSize, imgFit, cover, imag
  * and the picture opens larger.
  *
  * size "lead" is the first entry of the home page, its picture across the column (`cover`, a
- * larger file, when the project has one). `image` is passed to the picture (see ProjectPicture).
+ * larger file, when the project has one). `clip` and `image` are passed to the picture (see
+ * ProjectPicture).
  */
 export default function ProjectCard({
   id,
@@ -140,6 +148,7 @@ export default function ProjectCard({
   imgSize,
   imgFit,
   cover,
+  clip,
   ghLink,
   privateRepo,
   repos,
@@ -246,7 +255,7 @@ export default function ProjectCard({
       {/* After the text in the page's order; shown beside it on wide screens, above it otherwise. */}
       {picture && (
         <div className={`order-first self-start ${lead ? "" : "md:order-none md:mt-1.5"}`}>
-          <ProjectPicture name={text.name} to={to} imgPath={imgPath} imgSize={imgSize} imgFit={imgFit} cover={lead ? cover : undefined} image={image} />
+          <ProjectPicture name={text.name} to={to} imgPath={imgPath} imgSize={imgSize} imgFit={imgFit} cover={lead ? cover : undefined} clip={clip} image={image} />
         </div>
       )}
     </article>

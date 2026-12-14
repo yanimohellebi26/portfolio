@@ -32,17 +32,26 @@ Live site: <https://www.yanimohellebi.tech>
 
 ## Design
 
-The site is printed in one ink: Prussian blue (`#003153`) on white. A yellow (`#FFD84D`) is
-kept for the main button, link hover and one highlighted date. The only dark surface is the
-plate that holds the point cloud. The dark theme swaps the same colour variables
-(`src/index.css`, `tailwind.config.js`).
+The site is printed in one ink. It opens as a blueprint, pale text on Prussian blue
+(`#00243E`). The light theme is the same print in positive, Prussian blue ink (`#003153`) on
+a faintly blue paper (`#F3F6FA`), where the only dark surface is the plate that holds the
+point cloud. Both themes read the same colour variables (`src/index.css`,
+`tailwind.config.js`). A yellow (`#FFD84D`) is kept for the main button, link hover and one
+highlighted date.
+
+The top of each page sits on a lighter ground crossed by a drafting grid, whose heavy lines
+fall on the edges of the text column. The grid is drawn with CSS gradients, so there is no
+image to download, and it fades out under the heading: the rest of the page is read on a
+flat colour.
 
 Headings use Latin Modern Roman 17, the typeface of my LaTeX résumé, and the text uses Fira
 Sans. Both are served from `public/fonts`, so the site makes no third-party font request.
 
 Text starts on the left edge of a 72rem column, and on wide screens the section names sit in
 a side column, as on a résumé. A project gets a picture only when there is a capture of it
-running or a figure from its results.
+running or a figure from its results. A project with a live demo can also carry a short
+silent recording of it, which plays over the picture when a mouse rests on it, or from the
+button on the picture. The browser fetches the recording at that moment only.
 
 ## Stack
 
@@ -140,6 +149,11 @@ utilisées :**` in French), which becomes the line of technologies. Optional fie
   the width and height of the file (a test compares them with the file, and the page keeps
   the picture's place before it loads). A capture is shown whole, at its own proportions.
   `imgFit: "figure"` puts a chart on a white sheet.
+- `clip`: a recording of the live demo as `{ mp4, webm, size, seconds, shows }`, for a
+  project that has a `demoLink`. It has the proportions of the picture and of the cover of
+  the project's page, since it plays over them. `shows` says in one sentence, in both
+  languages, what happens in it, for a visitor who cannot see it. See
+  [Recording a demo](#recording-a-demo).
 - `summary`: at most 270 characters. It is what a visitor reads in the list, so it says what
   the project found or does, with one figure at most.
 - `ghLink` for a public repository, or `privateRepo: true`, which names the repository as
@@ -166,6 +180,26 @@ missing. The tests also check that both languages carry the same numbers.
 The résumé page shows `src/Assets/CV.pdf` (English) and `CV-fr.pdf` (French) with a picture
 of each. The résumé repository builds the four files (`make site`).
 
+### Recording a demo
+
+A clip is a screen recording of the demo that is online, used as a visitor would use it:
+about nine seconds of one action from start to result (a session replayed, a question
+answered, a map zoomed). The files go in `src/Assets/Projects/real` next to the pictures:
+960 px wide, 15 frames per second, no audio track, under 600 kB each. With ffmpeg, from any
+screen recording:
+
+```bash
+ffmpeg -i recording.mkv -an -vf "fps=15,scale=960:-2,format=yuv420p" \
+  -c:v libx264 -preset slow -crf 27 -movflags +faststart name-clip.mp4
+ffmpeg -i recording.mkv -an -vf "fps=15,scale=960:-2,format=yuv420p" \
+  -c:v libvpx-vp9 -b:v 0 -crf 36 name-clip.webm
+```
+
+The browser takes the MP4 file when it can play it and the WebM file otherwise. When the
+demo has changed since the picture was taken, I retake the picture from the recording, so
+the clip starts from what the visitor was looking at. The tests compare the declared size
+with the file and the proportions with the picture and the cover.
+
 ## Tests and CI
 
 ```bash
@@ -176,7 +210,7 @@ CI=true npm run build     # production build; with CI=true, lint warnings fail i
 
 - `src/App.test.js` renders the whole site: navigation, skip link, pages.
 - `src/components/Projects/Projects.test.js` covers the list: order, filters, links,
-  private repositories, pictures, the link to one entry.
+  private repositories, pictures, demo clips, the link to one entry.
 - `src/data/projects.test.js` and `src/data/profile.test.js` check the data: both languages
   present, ids and links consistent, plain copy, the points that must match the résumé.
 - `src/data/assistant.test.js` checks the generated prompt and the offline answers.

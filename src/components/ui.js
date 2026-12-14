@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { FiX } from "react-icons/fi";
+import { FiPlay, FiSquare, FiX } from "react-icons/fi";
 import { useT } from "../i18n";
 
 /** Text with **strong** passages, as typed in the data files. */
@@ -110,18 +110,176 @@ const PICTURE = {
   figure: "bg-white p-2 sm:p-3",
 };
 
+const CLIP = {
+  // What the button shows in each of its states...
+  play: { fr: "Lire la démo", en: "Play the demo" },
+  loading: { fr: "Chargement", en: "Loading" },
+  stop: { fr: "Arrêter", en: "Stop" },
+  // ...and what it does, said in full to a screen reader. Each name holds the words shown, so a
+  // visitor who speaks to the browser can ask for what is on the button.
+  names: {
+    play: { fr: "Lire la démo", en: "Play the demo" },
+    loading: { fr: "Arrêter le chargement de la démo", en: "Stop loading the demo" },
+    stop: { fr: "Arrêter la démo", en: "Stop the demo" },
+  },
+  // Before what the clip shows: there is nothing to hear in it.
+  silent: { fr: "Vidéo muette de {n} secondes.", en: "Silent video, {n} seconds long." },
+};
+
+/* Only one clip plays at a time: starting one stops the other. */
+let stopPlaying = null;
+/* Each button points to its own description. */
+let clipCount = 0;
+
+/* A mouse that can rest on a picture, and a visitor who asked for neither less motion nor less data. */
+function hoverPlays() {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  return !window.navigator.connection?.saveData;
+}
+
+/**
+ * A short silent recording of a project's demo, played over its picture. A mouse resting on the
+ * picture previews it, and leaving stops it. The button plays it until it is pressed again: it is
+ * the way in for a finger, a keyboard or reduced motion, and a click during a preview keeps the
+ * clip playing. The file is fetched at that moment only, and playing stops when the picture
+ * leaves the screen.
+ *
+ * `clip` is { mp4, webm, seconds, shows }, of the same proportions as the picture; `shows` says
+ * in a sentence what the recording shows, for a visitor who cannot see it. Returns what the
+ * picture needs: `bind` for the element that holds the frame and the button, `video` to place in
+ * the frame after the image, `control` to place beside the frame, and `stop`.
+ */
+export function useClip(clip, name, { compact = false } = {}) {
+  const t = useT();
+  const [mode, setMode] = useState(null); // null, "hover" or "button"
+  const [shown, setShown] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const modeRef = useRef(null);
+  const timer = useRef(null);
+  const holder = useRef(null);
+  const videoRef = useRef(null);
+  const describedBy = useRef(null);
+  if (!describedBy.current) {
+    clipCount += 1;
+    describedBy.current = `clip-${clipCount}`;
+  }
+
+  const stop = useCallback(() => {
+    window.clearTimeout(timer.current);
+    modeRef.current = null;
+    setMode(null);
+    setShown(false);
+  }, []);
+
+  const start = useCallback(
+    (how) => {
+      // A click on the button while the pointer was settling: the button decides.
+      window.clearTimeout(timer.current);
+      if (stopPlaying && stopPlaying !== stop) stopPlaying();
+      stopPlaying = stop;
+      modeRef.current = how;
+      setMode(how);
+    },
+    [stop],
+  );
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(timer.current);
+      if (stopPlaying === stop) stopPlaying = null;
+    },
+    [stop],
+  );
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!mode || !video) return undefined;
+    // React sets `muted` as a property after the element exists: browsers want it before play().
+    video.muted = true;
+    const playing = video.play();
+    // A refusal (or a clip dropped before its first image) only counts for the element still shown.
+    if (playing?.catch) playing.catch(() => videoRef.current === video && stop());
+    if (typeof IntersectionObserver !== "function" || !holder.current) return undefined;
+    const observer = new IntersectionObserver(([entry]) => !entry.isIntersecting && stop());
+    observer.observe(holder.current);
+    return () => observer.disconnect();
+  }, [mode, stop]);
+
+  if (!clip || failed) return { bind: {}, video: null, control: null, stop };
+
+  const bind = {
+    ref: holder,
+    onMouseEnter: () => {
+      if (modeRef.current || !hoverPlays()) return;
+      window.clearTimeout(timer.current);
+      // A pointer that only crosses the picture starts nothing.
+      timer.current = window.setTimeout(() => !modeRef.current && start("hover"), 150);
+    },
+    onMouseLeave: () => {
+      window.clearTimeout(timer.current);
+      if (modeRef.current === "hover") stop();
+    },
+  };
+
+  const video = mode ? (
+    <video ref={videoRef} className="clip" data-shown={shown || undefined} muted loop playsInline preload="auto" disablePictureInPicture aria-hidden="true" tabIndex={-1} onPlaying={() => setShown(true)}>
+      <source src={clip.mp4} type="video/mp4" />
+      <source
+        src={clip.webm}
+        type="video/webm"
+        onError={() => {
+          setFailed(true);
+          stop();
+        }}
+      />
+    </video>
+  ) : null;
+
+  // The button changes only for a clip it started: during a preview, a click still means "play".
+  const pinned = mode === "button";
+  const state = !pinned ? "play" : shown ? "stop" : "loading";
+  const colon = t({ fr: " : ", en: ": " });
+  const length = `${clip.seconds} s`;
+  const control = (
+    <>
+      <button
+        type="button"
+        className="clip-control no-print"
+        aria-label={`${t(CLIP.names[state])}${state === "play" ? `, ${length}` : ""}${colon}${name}`}
+        aria-describedby={describedBy.current}
+        aria-busy={state === "loading" || undefined}
+        onClick={() => (modeRef.current === "button" ? stop() : start("button"))}
+      >
+        {pinned ? <FiSquare aria-hidden="true" /> : <FiPlay aria-hidden="true" />}
+        {state !== "play" && t(CLIP[state])}
+        {state === "play" && !compact && t(CLIP.play)}
+        {state === "play" && <span className={compact ? "" : "text-onplateSoft"}>{compact ? length : `(${length})`}</span>}
+      </button>
+      <span id={describedBy.current} hidden>
+        {t(CLIP.silent).replace("{n}", clip.seconds)} {t(clip.shows)}
+      </span>
+    </>
+  );
+
+  return { bind, video, control, stop };
+}
+
 /**
  * A capture or a chart that opens larger when clicked: in a list it is a thumbnail, and on a phone
  * a wide chart is unreadable at the width of the screen. The larger view is a native <dialog>
  * (Escape and the backdrop close it, focus comes back to the picture).
  *
  * `fit` "figure" is for a chart on white; `frame` adds classes to the picture's frame (its ratio
- * in a list); `loading` and `fetchpriority` are passed to the image.
+ * in a list); `clip` is a recording played over the picture (see useClip), `name` what it shows and
+ * `compact` its small button, for a thumbnail; `loading` and `fetchpriority` are passed to the image.
  */
-export function Zoomable({ src, width, height, alt, fit, frame = "", imgClassName = "h-auto w-full", children, ...imageProps }) {
+export function Zoomable({ src, width, height, alt, fit, frame = "", imgClassName = "h-auto w-full", clip, name, compact, children, ...imageProps }) {
   const t = useT();
   const [open, setOpen] = useState(false);
   const dialogRef = useRef(null);
+  const moving = useClip(clip, name || alt, { compact });
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -142,15 +300,22 @@ export function Zoomable({ src, width, height, alt, fit, frame = "", imgClassNam
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-haspopup="dialog"
-        aria-label={`${t({ fr: "Agrandir l'image", en: "Enlarge the picture" })}${t({ fr: " : ", en: ": " })}${alt}`}
-        className={`zoomable block w-full cursor-zoom-in overflow-hidden rounded-md border border-line ${PICTURE[fit === "figure" ? "figure" : "capture"]} ${frame}`}
-      >
-        <img src={src} alt={alt} width={width} height={height} decoding="async" className={`block ${imgClassName}`} {...imageProps} />
-      </button>
+      <div className="relative" {...moving.bind}>
+        <button
+          type="button"
+          onClick={() => {
+            moving.stop();
+            setOpen(true);
+          }}
+          aria-haspopup="dialog"
+          aria-label={`${t({ fr: "Agrandir l'image", en: "Enlarge the picture" })}${t({ fr: " : ", en: ": " })}${alt}`}
+          className={`zoomable relative block w-full cursor-zoom-in overflow-hidden rounded-md border border-line ${PICTURE[fit === "figure" ? "figure" : "capture"]} ${frame}`}
+        >
+          <img src={src} alt={alt} width={width} height={height} decoding="async" className={`block ${imgClassName}`} {...imageProps} />
+          {moving.video}
+        </button>
+        {moving.control}
+      </div>
       {open && (
         // A click on the backdrop lands on the dialog itself: it closes, a click on the picture does not.
         // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
@@ -170,14 +335,14 @@ export function Zoomable({ src, width, height, alt, fit, frame = "", imgClassNam
   );
 }
 
-/** A picture with its caption, as used on a project page. */
-export function Figure({ picture, priority = false, className = "" }) {
+/** A picture with its caption, as used on a project page; `clip` and `name` as for Zoomable. */
+export function Figure({ picture, clip, name, priority = false, className = "" }) {
   const t = useT();
   const { src, width, height, fit } = picture;
   const caption = t(picture.caption);
   return (
     <figure className={`m-0 ${className}`}>
-      <Zoomable src={src} width={width} height={height} alt={t(picture.alt)} fit={fit} loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : undefined}>
+      <Zoomable src={src} width={width} height={height} alt={t(picture.alt)} fit={fit} clip={clip} name={name} loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : undefined}>
         {caption}
       </Zoomable>
       {caption && <figcaption className="note mt-2.5 max-w-measure">{caption}</figcaption>}

@@ -35,7 +35,7 @@ export const studies = {
     cover: {
       src: hemicycleSession,
       width: 1200,
-      height: 761,
+      height: 800,
       alt: {
         fr: "Séance de la commission : graphe des douze commissaires colorés selon leur vote, métriques du débat et compte-rendu",
         en: "A session of the commission: graph of the twelve commissioners coloured by vote, debate metrics and minutes",

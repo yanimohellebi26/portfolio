@@ -128,3 +128,17 @@ test("an answer of the assistant that names a page of the site links to it in pl
   await waitFor(() => expect(window.location.pathname).toBe(page));
   delete global.fetch;
 });
+
+test("a project page plays the clip of its demo over its cover, and enlarging the picture stops it", () => {
+  const project = projects.find((p) => p.clip && studies[p.id]?.cover);
+  const name = projectName(project, "en");
+  renderAt(`/project/${project.id}`);
+  const play = screen.getByRole("button", { name: `Play the demo, ${project.clip.seconds} s: ${name}` });
+  expect(play).toHaveTextContent(`Play the demo(${project.clip.seconds} s)`);
+  fireEvent.click(play);
+  expect(screen.getByRole("button", { name: `Stop loading the demo: ${name}` })).toBeInTheDocument();
+  // The cover is the first picture of the page.
+  fireEvent.click(screen.getAllByRole("button", { name: /^Enlarge the picture/ })[0]);
+  expect(screen.getByRole("dialog")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: `Play the demo, ${project.clip.seconds} s: ${name}`, hidden: true })).toBeInTheDocument();
+});

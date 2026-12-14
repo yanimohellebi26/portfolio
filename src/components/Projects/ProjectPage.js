@@ -61,7 +61,7 @@ export default function ProjectPage() {
             <p className="mt-2 max-w-measure text-soft">{t(study.context)}</p>
             <div className="mt-6">{links}</div>
           </div>
-          {study.cover && <Figure picture={study.cover} priority className="lg:mt-11" />}
+          {study.cover && <Figure picture={study.cover} clip={project.clip} name={t(text.name)} priority className="lg:mt-11" />}
         </header>
       </div>
 

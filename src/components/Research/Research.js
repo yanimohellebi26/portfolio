@@ -57,7 +57,7 @@ function Work({ work }) {
         </Entry>
         {project?.imgPath && (
           <div className="self-start md:mt-1.5">
-            <ProjectPicture name={name} to={pageOf(project)} imgPath={project.imgPath} imgSize={project.imgSize} imgFit={project.imgFit} />
+            <ProjectPicture name={name} to={pageOf(project)} imgPath={project.imgPath} imgSize={project.imgSize} imgFit={project.imgFit} clip={project.clip} />
           </div>
         )}
       </div>

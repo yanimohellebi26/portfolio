@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Projects from "./Projects";
 import ProjectCard from "./ProjectCards";
@@ -217,4 +217,130 @@ test("the filters show how many projects each one keeps", () => {
   expect(screen.getByRole("button", { name: /^All/ })).toHaveTextContent(String(projects.length));
   expect(screen.getByRole("button", { name: /^With a demo/ })).toHaveTextContent(String(projects.filter((p) => p.demoLink).length));
   expect(screen.getByRole("status")).toHaveTextContent(`${projects.length} projects`);
+});
+
+const moving = projects.filter((p) => p.clip && pageOf(p));
+const mp4Of = (p) => `<source src="${p.clip.mp4}" type="video/mp4">`;
+const playName = (p) => `Play the demo, ${p.clip.seconds} s: ${nameOf(p)}`;
+// jsdom plays nothing: the test says when the first image of the clip is on screen. The clip is
+// hidden from assistive technology, so no role or name leads to it.
+// eslint-disable-next-line testing-library/no-node-access
+const firstImage = (card) => fireEvent.playing(card.querySelector("video"));
+const pictureLink = (card) =>
+  within(card)
+    .getAllByRole("link")
+    .find((a) => within(a).queryByRole("img"));
+
+test("a demo clip is fetched only when asked for: its button plays it over the picture, then stops it", () => {
+  renderPage();
+  const [p] = moving;
+  const card = cardOf(nameOf(p));
+  expect(card).not.toContainHTML(mp4Of(p));
+  const play = within(card).getByRole("button", { name: playName(p) });
+  expect(play).toHaveTextContent(`${p.clip.seconds} s`);
+  // What the recording shows is said in words, for a visitor who cannot see it or hear anything in it.
+  expect(play).toHaveAccessibleDescription(`Silent video, ${p.clip.seconds} seconds long. ${p.clip.shows.en}`);
+  fireEvent.click(play);
+  // Inside the picture's link, which still leads to the project's page; MP4 first, WebM as the other choice.
+  expect(pictureLink(card)).toContainHTML(`${mp4Of(p)}<source src="${p.clip.webm}" type="video/webm">`);
+  expect(pictureLink(card)).toHaveAttribute("href", `/project/${p.id}`);
+  // While the file comes, the button says so, and a click on it gives up.
+  const loading = within(card).getByRole("button", { name: `Stop loading the demo: ${nameOf(p)}` });
+  expect(loading).toHaveTextContent("Loading");
+  expect(loading).toHaveAttribute("aria-busy", "true");
+  firstImage(card);
+  expect(within(card).getByRole("button", { name: `Stop the demo: ${nameOf(p)}` })).toHaveTextContent("Stop");
+  fireEvent.click(within(card).getByRole("button", { name: `Stop the demo: ${nameOf(p)}` }));
+  expect(card).not.toContainHTML(mp4Of(p));
+  expect(within(card).getByRole("button", { name: playName(p) })).toBeInTheDocument();
+});
+
+test("starting a second clip stops the first", () => {
+  renderPage();
+  const [first, second] = moving;
+  fireEvent.click(within(cardOf(nameOf(first))).getByRole("button", { name: /^Play the demo/ }));
+  fireEvent.click(within(cardOf(nameOf(second))).getByRole("button", { name: /^Play the demo/ }));
+  expect(cardOf(nameOf(first))).not.toContainHTML(mp4Of(first));
+  expect(cardOf(nameOf(second))).toContainHTML(mp4Of(second));
+});
+
+describe("a mouse resting on a picture", () => {
+  const original = window.matchMedia;
+  const answer = (yes) => (query) => ({ matches: yes(query), media: query, addEventListener() {}, removeEventListener() {} });
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => {
+    jest.useRealTimers();
+    window.matchMedia = original;
+  });
+  const rest = (card, ms = 300) => {
+    fireEvent.mouseEnter(within(card).getByRole("img"));
+    act(() => {
+      jest.advanceTimersByTime(ms);
+    });
+  };
+
+  test("plays the clip after a moment, and leaving stops it", () => {
+    window.matchMedia = answer((query) => query.includes("hover: hover"));
+    renderPage();
+    const [p] = moving;
+    const card = cardOf(nameOf(p));
+    // Crossing the picture is not resting on it.
+    rest(card, 50);
+    expect(card).not.toContainHTML(mp4Of(p));
+    rest(card);
+    expect(card).toContainHTML(mp4Of(p));
+    fireEvent.mouseLeave(within(card).getByRole("img"));
+    expect(card).not.toContainHTML(mp4Of(p));
+  });
+
+  test("only previews: the button still says play, and a click on it keeps the clip playing after the mouse leaves", () => {
+    window.matchMedia = answer((query) => query.includes("hover: hover"));
+    renderPage();
+    const [p] = moving;
+    const card = cardOf(nameOf(p));
+    rest(card);
+    expect(card).toContainHTML(mp4Of(p));
+    firstImage(card);
+    fireEvent.click(within(card).getByRole("button", { name: playName(p) }));
+    expect(within(card).getByRole("button", { name: `Stop the demo: ${nameOf(p)}` })).toBeInTheDocument();
+    fireEvent.mouseLeave(within(card).getByRole("img"));
+    expect(card).toContainHTML(mp4Of(p));
+  });
+
+  test("does not take over a clip started from the button a moment before", () => {
+    window.matchMedia = answer((query) => query.includes("hover: hover"));
+    renderPage();
+    const [p] = moving;
+    const card = cardOf(nameOf(p));
+    // The pointer arrives on the picture and clicks the button before the clip has started on its own.
+    fireEvent.mouseEnter(within(card).getByRole("img"));
+    fireEvent.click(within(card).getByRole("button", { name: /^Play the demo/ }));
+    act(() => {
+      jest.advanceTimersByTime(300);
+    });
+    fireEvent.mouseLeave(within(card).getByRole("img"));
+    expect(card).toContainHTML(mp4Of(p));
+  });
+
+  test("starts nothing for a visitor who asked for less motion, or on a screen without a mouse", () => {
+    window.matchMedia = answer(() => true);
+    renderPage();
+    const [p] = moving;
+    rest(cardOf(nameOf(p)));
+    expect(cardOf(nameOf(p))).not.toContainHTML(mp4Of(p));
+    window.matchMedia = answer(() => false);
+    rest(cardOf(nameOf(p)));
+    expect(cardOf(nameOf(p))).not.toContainHTML(mp4Of(p));
+    // The button is still there for them.
+    expect(within(cardOf(nameOf(p))).getByRole("button", { name: /^Play the demo/ })).toBeInTheDocument();
+  });
+});
+
+test("a clip started with the button keeps playing when the mouse leaves", () => {
+  renderPage();
+  const [p] = moving;
+  const card = cardOf(nameOf(p));
+  fireEvent.click(within(card).getByRole("button", { name: /^Play the demo/ }));
+  fireEvent.mouseLeave(within(card).getByRole("img"));
+  expect(card).toContainHTML(mp4Of(p));
 });
