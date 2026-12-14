@@ -18,23 +18,32 @@ function vertexBaseURL(project, location) {
   return `https://${host}/v1/projects/${project}/locations/${location}/endpoints/openapi`;
 }
 
+/*
+ * Gemini thinks before answering and its thinking counts against max_tokens: left on, it spent
+ * the whole 320-token budget and the answer was cut off. The value that turns it off differs by
+ * model (measured on 2026-12-14): "none" for gemini-3.5-flash-lite, "minimal" for gemini-3.5-flash.
+ */
+function reasoningOff(model) {
+  return /lite/.test(model) ? "none" : "minimal";
+}
+
 /* Returns { provider, model, client, extra } or null when no key is configured. */
 function createAssistantModel(env = process.env) {
   if (env.VERTEX_API_KEY && env.VERTEX_PROJECT) {
     const location = env.VERTEX_LOCATION || "global";
+    // Flash rather than Flash-Lite: in a test on 2026-12-14 Flash-Lite answered an English
+    // question in French; the visitors are recruiters, the volume is small.
+    const model = env.GEMINI_MODEL || "gemini-3.5-flash";
     return {
       provider: "vertex",
-      model: `google/${env.GEMINI_MODEL || "gemini-3.5-flash"}`,
+      model: `google/${model}`,
       client: new OpenAI({
         apiKey: "vertex-express",
         baseURL: vertexBaseURL(env.VERTEX_PROJECT, location),
         defaultHeaders: { "x-goog-api-key": env.VERTEX_API_KEY },
         ...LIMITS,
       }),
-      // Gemini thinks before answering and its thinking counts against max_tokens: with "low" it
-      // spent the whole 320-token budget thinking and the answer was cut off. "minimal" skips it
-      // (2.5 to 7 s per answer in a test on 2026-12-14).
-      extra: { reasoning_effort: "minimal" },
+      extra: { reasoning_effort: env.GEMINI_REASONING || reasoningOff(model) },
     };
   }
   const apiKey = env.OPENAI_API_KEY || env.openIAapi;
@@ -49,4 +58,4 @@ function createAssistantModel(env = process.env) {
   return null;
 }
 
-module.exports = { createAssistantModel, vertexBaseURL };
+module.exports = { createAssistantModel, vertexBaseURL, reasoningOff };

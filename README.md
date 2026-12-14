@@ -128,7 +128,7 @@ site's own data.
 | Variable | Used by | Purpose |
 |---|---|---|
 | `VERTEX_API_KEY`, `VERTEX_PROJECT` | `server/`, `api/` | Gemini through Vertex AI (express mode key and its project), server side only (never prefix them with `REACT_APP_`) |
-| `VERTEX_LOCATION`, `GEMINI_MODEL` | `server/`, `api/` | Optional, default to `global` and `gemini-3.5-flash` |
+| `VERTEX_LOCATION`, `GEMINI_MODEL` | `server/`, `api/` | Optional, default to `global` and `gemini-3.5-flash` (`gemini-3.5-flash-lite` is cheaper but answered an English question in French) |
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | `server/`, `api/` | Used only when the Vertex variables are absent; model defaults to `gpt-4o-mini` |
 | `CLIENT_ORIGIN` | `server/` | Optional CORS origin for the Express server |
 | `PORT` | `server/` | Optional, defaults to `5001` |

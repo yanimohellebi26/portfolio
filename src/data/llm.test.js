@@ -22,6 +22,13 @@ test("Gemini through Vertex AI comes first, with the key in the x-goog-api-key h
   expect(m.extra).toEqual({ reasoning_effort: "minimal" });
 });
 
+test("the reasoning setting that turns thinking off depends on the model", () => {
+  expect(createAssistantModel({ VERTEX_API_KEY: "k", VERTEX_PROJECT: "p", GEMINI_MODEL: "gemini-3.5-flash-lite" }).extra)
+    .toEqual({ reasoning_effort: "none" });
+  expect(createAssistantModel({ VERTEX_API_KEY: "k", VERTEX_PROJECT: "p", GEMINI_REASONING: "low" }).extra)
+    .toEqual({ reasoning_effort: "low" });
+});
+
 test("a regional location gets its regional host", () => {
   expect(vertexBaseURL("p", "europe-west1")).toBe(
     "https://europe-west1-aiplatform.googleapis.com/v1/projects/p/locations/europe-west1/endpoints/openapi"

@@ -323,8 +323,8 @@ export const projects = [
         href: "https://github.com/yanimohellebi26/xai-graph-neo4j/raw/main/rapport/rapport.pdf",
       },
     ],
-    // demoLink "https://yanimohellebi26.github.io/xai-graph-neo4j/" once GitHub
-    // Pages is enabled and the URL answers (task P1 of IA/xai-graph-neo4j).
+    // On Vercel: GitHub Pages under yanimohellebi26.github.io redirects to this site's domain.
+    demoLink: "https://xai-graph-neo4j.vercel.app",
   },
   /* ── 3D vision & computer vision ───────────────── */
   {
