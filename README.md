@@ -25,17 +25,18 @@ Live site: <https://www.yanimohellebi.tech>
 - A site assistant answers questions about my background (see [Site assistant](#site-assistant)).
 - A command palette (`Ctrl+K` or `⌘K`) opens a page or a project, downloads the résumé or
   copies my email address.
-- The home page draws a 3D point cloud of a house on a canvas, like the synthetic houses I
-  generated during my research internship on point-cloud segmentation. It can be turned with
-  the mouse, a finger or the arrow keys, and it stays still when the system asks for reduced
-  motion.
+- The point-cloud project plays a demo drawn on a canvas, in Earlier work on the research
+  page and in the projects list: a synthetic house like the ones I generated during my
+  research internship turns as a raw point cloud, then each point takes the colour of its
+  part. Its code is fetched the first time it plays, and with reduced motion the button shows
+  the labelled house, still.
 
 ## Design
 
 The site is printed in one ink. It opens as a blueprint, pale text on Prussian blue
 (`#00243E`). The light theme is the same print in positive, Prussian blue ink (`#003153`) on
-a faintly blue paper (`#F3F6FA`), where the only dark surface is the plate that holds the
-point cloud. Both themes read the same colour variables (`src/index.css`,
+a faintly blue paper (`#F3F6FA`), where the only dark surfaces are the buttons on the
+pictures and the plate the point-cloud demo is drawn on. Both themes read the same colour variables (`src/index.css`,
 `tailwind.config.js`). A yellow (`#FFD84D`) is kept for the main button, link hover and one
 highlighted date.
 
@@ -44,9 +45,11 @@ fall on the edges of the text column. The grid is drawn with CSS gradients, so t
 image to download, and it fades out under the heading: the rest of the page is read on a
 flat colour.
 
-The home page shows my portrait, cut out from its background. On a wide screen it stands on
-the top edge of the point cloud's plate, level with the rule above the facts under my name;
-on a narrower screen it stands on that rule, next to the buttons.
+The home page shows my portrait, cut out from its background. It stands on the rule above
+the five lines under my name, as the photo does in the head of a printed résumé: on a wide
+screen at the right of my name, with the rule running on under it to the right edge, and on
+a narrower screen smaller, next to the buttons. The whole face fits in the first screen of a
+laptop whose browser window is 640 pixels high.
 
 Under a mouse, a soft light follows the pointer across the page. It lies under the text and
 the pictures, on the background and the grid. A block that opens something comes forward
@@ -68,7 +71,9 @@ Text starts on the left edge of a 72rem column, and on wide screens the section 
 a side column, as on a résumé. A project gets a picture only when there is a capture of it
 running or a figure from its results. A project with a live demo can also carry a short
 silent recording of it, which plays over the picture when a mouse rests on it, or from the
-button on the picture. The browser fetches the recording at that moment only.
+button on the picture. The browser fetches the recording at that moment only. The
+point-cloud project, whose work cannot run online, plays a demo drawn in the page instead,
+in the same place and the same way.
 
 ## Stack
 
@@ -170,7 +175,11 @@ utilisées :**` in French), which becomes the line of technologies. Optional fie
   project that has a `demoLink`. It has the proportions of the picture and of the cover of
   the project's page, since it plays over them. `shows` says in one sentence, in both
   languages, what happens in it, for a visitor who cannot see it. See
-  [Recording a demo](#recording-a-demo).
+  [Recording a demo](#recording-a-demo). A project whose work cannot run online can have
+  `{ live, seconds, shows }` instead: a demo drawn in the page (`live` names it in `LIVE`,
+  `src/components/ui.js`), played the same way in rounds of `seconds`. Its `shows` says what
+  it is and no more: the house of the point-cloud demo is drawn from the same parts as the
+  internship's houses, and its colours are the labels it was built with.
 - `summary`: at most 270 characters. It is what a visitor reads in the list, so it says what
   the project found or does, with one figure at most.
 - `ghLink` for a public repository, or `privateRepo: true`, which names the repository as

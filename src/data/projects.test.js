@@ -1,6 +1,7 @@
 import { projects, CATEGORIES, FEATURED_IDS, publicRepoLinks } from "./projects";
 import { studyOf } from "./studies";
 import { cardText, projectName, projectText, splitTitle } from "./projectText";
+import { LIVE_DEMOS } from "../components/ui";
 
 const categoryIds = CATEGORIES.map((c) => c.id);
 
@@ -165,7 +166,7 @@ test("a demo clip is a light recording of a live demo, shaped like the pictures 
   const source = fs.readFileSync(path.join(__dirname, "projects.js"), "utf8");
   const files = Object.fromEntries([...source.matchAll(/^import (\w+) from "\.\.\/([^"]+\.(?:mp4|webm))";$/gm)].map((m) => [m[1], path.join(__dirname, "..", m[2])]));
   const declared = [...source.matchAll(/^ +clip: \{\n +mp4: (\w+),\n +webm: (\w+),\n +size: \[(\d+), (\d+)\],$/gm)];
-  const moving = projects.filter((p) => p.clip);
+  const moving = projects.filter((p) => p.clip && !p.clip.live);
   expect(moving.length).toBeGreaterThan(0);
   expect(declared).toHaveLength(moving.length);
   // The declared size is the file's, and neither file is heavy: they are fetched on a phone too.
@@ -186,4 +187,16 @@ test("a demo clip is a light recording of a live demo, shaped like the pictures 
   // A sentence in each language says what it shows, for a visitor who cannot see it.
   const sentence = (text) => typeof text === "string" && text.length >= 40 && text.length <= 220 && text.endsWith(".");
   expect(moving.filter((p) => !sentence(p.clip.shows?.en) || !sentence(p.clip.shows?.fr)).map((p) => p.id)).toEqual([]);
+});
+
+test("a demo drawn in the page is one the site has, plays over its project's picture and says what it is", () => {
+  const drawn = projects.filter((p) => p.clip?.live);
+  // Only a project whose work cannot run online: the others are filmed from their live demo.
+  expect(drawn.map((p) => p.id)).toEqual(["point-cloud-3d"]);
+  expect(drawn.filter((p) => !LIVE_DEMOS.includes(p.clip.live) || !p.imgPath || p.demoLink).map((p) => p.id)).toEqual([]);
+  // Nothing to fetch but its code: no file, no size of its own (it fills the picture's frame).
+  expect(drawn.filter((p) => p.clip.mp4 || p.clip.webm || p.clip.size).map((p) => p.id)).toEqual([]);
+  expect(drawn.filter((p) => !(p.clip.seconds >= 4 && p.clip.seconds <= 15)).map((p) => p.id)).toEqual([]);
+  const sentence = (text) => typeof text === "string" && text.length >= 40 && text.length <= 220 && text.endsWith(".");
+  expect(drawn.filter((p) => !sentence(p.clip.shows?.en) || !sentence(p.clip.shows?.fr)).map((p) => p.id)).toEqual([]);
 });

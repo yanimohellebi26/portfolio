@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiPlay, FiSquare, FiX } from "react-icons/fi";
 import { useT } from "../i18n";
@@ -163,7 +163,38 @@ const CLIP = {
   },
   // Before what the clip shows: there is nothing to hear in it.
   silent: { fr: "Vidéo muette de {n} secondes.", en: "Silent video, {n} seconds long." },
+  drawn: { fr: "Animation muette de {n} secondes.", en: "Silent animation, {n} seconds long." },
 };
+
+/*
+ * Demos drawn in the page instead of recorded, by name (`clip.live` in data/projects.js). Each one
+ * is a component fetched the first time it plays, as a recording would be.
+ */
+const LIVE = {
+  house: lazy(() => import("./Projects/HouseCloud")),
+};
+export const LIVE_DEMOS = Object.keys(LIVE);
+
+/* A drawn demo whose code cannot be fetched (offline, or the site has changed since the page was
+   opened) leaves the picture as it was, and the page with it. */
+class Fallible extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { broken: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { broken: true };
+  }
+
+  componentDidCatch() {
+    this.props.onError();
+  }
+
+  render() {
+    return this.state.broken ? null : this.props.children;
+  }
+}
 
 /* Only one clip plays at a time: starting one stops the other. */
 let stopPlaying = null;
@@ -186,9 +217,11 @@ function hoverPlays() {
  * leaves the screen.
  *
  * `clip` is { mp4, webm, seconds, shows }, of the same proportions as the picture; `shows` says
- * in a sentence what the recording shows, for a visitor who cannot see it. Returns what the
- * picture needs: `bind` for the element that holds the frame and the button, `video` to place in
- * the frame after the image, `control` to place beside the frame, and `stop`.
+ * in a sentence what the recording shows, for a visitor who cannot see it. A demo drawn in the
+ * page is { live, seconds, shows } instead, `live` naming it in LIVE: it plays the same way, in
+ * rounds of `seconds`. Returns what the picture needs: `bind` for the element that holds the frame
+ * and the button, `video` to place in the frame after the image, `control` to place beside the
+ * frame, and `stop`.
  */
 export function useClip(clip, name, { compact = false } = {}) {
   const t = useT();
@@ -233,13 +266,15 @@ export function useClip(clip, name, { compact = false } = {}) {
   );
 
   useEffect(() => {
+    if (!mode) return undefined;
     const video = videoRef.current;
-    if (!mode || !video) return undefined;
-    // React sets `muted` as a property after the element exists: browsers want it before play().
-    video.muted = true;
-    const playing = video.play();
-    // A refusal (or a clip dropped before its first image) only counts for the element still shown.
-    if (playing?.catch) playing.catch(() => videoRef.current === video && stop());
+    if (video) {
+      // React sets `muted` as a property after the element exists: browsers want it before play().
+      video.muted = true;
+      const playing = video.play();
+      // A refusal (or a clip dropped before its first image) only counts for the element still shown.
+      if (playing?.catch) playing.catch(() => videoRef.current === video && stop());
+    }
     if (typeof IntersectionObserver !== "function" || !holder.current) return undefined;
     const observer = new IntersectionObserver(([entry]) => !entry.isIntersecting && stop());
     observer.observe(holder.current);
@@ -262,7 +297,19 @@ export function useClip(clip, name, { compact = false } = {}) {
     },
   };
 
-  const video = mode ? (
+  const Live = clip.live ? LIVE[clip.live] : null;
+  const video = !mode ? null : Live ? (
+    <Fallible
+      onError={() => {
+        setFailed(true);
+        stop();
+      }}
+    >
+      <Suspense fallback={null}>
+        <Live className="clip bg-plate" data-shown={shown || undefined} seconds={clip.seconds} onShown={() => setShown(true)} />
+      </Suspense>
+    </Fallible>
+  ) : (
     <video ref={videoRef} className="clip" data-shown={shown || undefined} muted loop playsInline preload="auto" disablePictureInPicture aria-hidden="true" tabIndex={-1} onPlaying={() => setShown(true)}>
       <source src={clip.mp4} type="video/mp4" />
       <source
@@ -274,7 +321,7 @@ export function useClip(clip, name, { compact = false } = {}) {
         }}
       />
     </video>
-  ) : null;
+  );
 
   // The button changes only for a clip it started: during a preview, a click still means "play".
   const pinned = mode === "button";
@@ -297,7 +344,7 @@ export function useClip(clip, name, { compact = false } = {}) {
         {state === "play" && <span className={compact ? "" : "text-onplateSoft"}>{compact ? length : `(${length})`}</span>}
       </button>
       <span id={describedBy.current} hidden>
-        {t(CLIP.silent).replace("{n}", clip.seconds)} {t(clip.shows)}
+        {t(Live ? CLIP.drawn : CLIP.silent).replace("{n}", clip.seconds)} {t(clip.shows)}
       </span>
     </>
   );

@@ -169,10 +169,10 @@ test("under a mouse, a research work and the block of the next page are one targ
   }
 });
 
-test("the home page shows his portrait, in three sizes the browser picks from", () => {
+test("the home page shows his portrait, in four sizes the browser picks from", () => {
   render(<App />);
   const portrait = screen.getByRole("img", { name: `Portrait of ${person.name}` });
-  expect(portrait.getAttribute("srcset").split(", ").map((candidate) => candidate.split(" ")[1])).toEqual(["256w", "384w", "640w"]);
+  expect(portrait.getAttribute("srcset").split(", ").map((candidate) => candidate.split(" ")[1])).toEqual(["256w", "320w", "448w", "640w"]);
   // Its frame is known before the file arrives, so nothing moves when it does.
   expect(portrait).toHaveAttribute("width", "640");
   expect(portrait).toHaveAttribute("height", "634");

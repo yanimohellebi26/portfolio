@@ -2,13 +2,13 @@ import React from "react";
 import { useT } from "../../i18n";
 import { Band, Entry, Ext, PageLink, Rich, Stack, lift } from "../ui";
 import ProjectCard from "../Projects/ProjectCards";
-import PointCloud from "./PointCloud";
 import { experience, links, person, research, researchThemes } from "../../data/profile";
 import { FEATURED_IDS, pageOf, projectHref, projects } from "../../data/projects";
 import { projectName } from "../../data/projectText";
 import { studyOf } from "../../data/studies";
 import portrait256 from "../../Assets/portrait-256.webp";
-import portrait384 from "../../Assets/portrait-384.webp";
+import portrait320 from "../../Assets/portrait-320.webp";
+import portrait448 from "../../Assets/portrait-448.webp";
 import portrait640 from "../../Assets/portrait-640.webp";
 
 const ROW = "grid gap-x-6 gap-y-0.5 border-b border-line py-3 sm:grid-cols-[7.5rem_1fr]";
@@ -33,9 +33,9 @@ function NamedProjects({ items }) {
  * The first screen reads like the head of a résumé: who, what, how to reach him, then five lines.
  * Each line's label leads to the page that says more.
  *
- * One line crosses it: on the left it is the rule over the five lines, on the right the top edge of
- * the point cloud's plate, and the portrait stands on it. On a narrow screen the plate comes last
- * and the portrait stands on the rule, beside the buttons (see .hero in index.css).
+ * The portrait stands on the rule over the five lines, as the photo does in the head of a printed
+ * résumé: on a wide screen at the right of the name, the rule running on under it to the right
+ * edge; on a narrower one smaller, beside the buttons (see .hero in index.css).
  */
 function Hero() {
   const t = useT();
@@ -96,9 +96,9 @@ function Hero() {
 
         <img
           className="hero-portrait"
-          src={portrait384}
-          srcSet={`${portrait256} 256w, ${portrait384} 384w, ${portrait640} 640w`}
-          sizes="(min-width: 1024px) 17rem, (min-width: 640px) 9rem, 7.5rem"
+          src={portrait448}
+          srcSet={`${portrait256} 256w, ${portrait320} 320w, ${portrait448} 448w, ${portrait640} 640w`}
+          sizes="(min-width: 1024px) 20rem, (min-width: 640px) 9rem, 7.5rem"
           width="640"
           height="634"
           alt={t({ fr: `Portrait de ${person.name}`, en: `Portrait of ${person.name}` })}
@@ -116,10 +116,6 @@ function Hero() {
             </div>
           ))}
         </dl>
-
-        <div className="hero-plate">
-          <PointCloud />
-        </div>
       </section>
     </div>
   );

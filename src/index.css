@@ -154,9 +154,6 @@
     outline-offset: 3px;
     border-radius: 2px;
   }
-  .on-plate :focus-visible {
-    outline-color: rgb(var(--signal));
-  }
   #main-content:focus {
     outline: none;
   }
@@ -236,9 +233,6 @@
   .link {
     @apply rounded-sm underline decoration-edge decoration-1 underline-offset-[0.2em] transition-colors duration-150 hover:bg-signal hover:text-onsignal hover:decoration-transparent;
   }
-  .on-plate .link {
-    @apply decoration-onplateSoft;
-  }
 
   /* Links that stand alone (a row of links, a label, a way back), as opposed to links in a sentence.
      On a touch screen each one gets more room to be hit; the highlight stays on the words. */
@@ -265,9 +259,6 @@
   }
   .btn-quiet {
     @apply border border-edge text-ink hover:bg-wash;
-  }
-  .on-plate .btn-quiet {
-    @apply border-plateLine text-onplate hover:bg-plateUp;
   }
 
   /* Filter and mode switches. */
@@ -548,16 +539,17 @@
 
 /*
  * The home page's first screen (see Hero in Home.js). A narrow screen reads it in one column: the
- * head, the five lines, the plate. The portrait shares the head's cell, at its bottom right, so it
- * stands on the rule over the five lines; the buttons keep clear of it. A wide screen gives the
- * portrait and the plate a column of their own, and the rule over the five lines and the top edge
- * of the plate fall on the same line, the one the portrait stands on.
+ * head, then the five lines. The portrait shares the head's cell, at its bottom right, so it stands
+ * on the rule over the five lines; the buttons keep clear of it. A wide screen gives the portrait
+ * a column of its own at the right of the head, as in a printed résumé, and the rule runs on under
+ * it to the right edge; it reaches up into the section's top padding, to be as tall as the head.
+ * Either way the whole face is on the first screen, even on a laptop 640 pixels high.
  */
 .hero {
   --portrait: 7.5rem;
   display: grid;
   grid-template-columns: minmax(0, 42rem);
-  grid-template-areas: "head" "facts" "plate";
+  grid-template-areas: "head" "facts";
   column-gap: 3.5rem;
 }
 .hero-head {
@@ -568,10 +560,6 @@
 }
 .hero-facts {
   grid-area: facts;
-}
-.hero-plate {
-  grid-area: plate;
-  margin-top: 2.5rem;
 }
 .hero-portrait {
   grid-area: head;
@@ -585,7 +573,7 @@
 /* Below 360 pixels the buttons need the whole width: the portrait gets a row of its own, still on the rule. */
 @media (max-width: 359.98px) {
   .hero {
-    grid-template-areas: "head" "portrait" "facts" "plate";
+    grid-template-areas: "head" "portrait" "facts";
   }
   .hero-head {
     padding-bottom: 1.5rem;
@@ -604,19 +592,23 @@
 }
 @media (min-width: 1024px) {
   .hero {
-    --portrait: 17rem;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
-    grid-template-areas: "head portrait" "facts plate";
+    --portrait: 20rem;
+    grid-template-columns: minmax(0, 1fr) var(--portrait);
+    grid-template-areas: "head portrait" "facts facts";
+  }
+  .hero::before {
+    content: "";
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-self: start;
+    border-top: 1px solid rgb(var(--line));
   }
   .hero-actions {
     padding-right: 0;
   }
   .hero-portrait {
     grid-area: portrait;
-    justify-self: center;
-  }
-  .hero-plate {
-    margin-top: 0;
+    margin-top: -2.5rem;
   }
 }
 

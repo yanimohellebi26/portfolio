@@ -264,6 +264,36 @@ test("starting a second clip stops the first", () => {
   expect(cardOf(nameOf(second))).toContainHTML(mp4Of(second));
 });
 
+test("a project whose work cannot run online plays a demo drawn in the page, its code fetched the first time it plays", async () => {
+  // jsdom draws nothing: here the canvas takes every stroke and keeps none.
+  const getContext = HTMLCanvasElement.prototype.getContext;
+  const strokes = { setTransform() {}, clearRect() {}, fillRect() {}, beginPath() {}, rect() {}, fill() {} };
+  HTMLCanvasElement.prototype.getContext = () => strokes;
+  try {
+    renderPage();
+    const p = projects.find((project) => project.clip?.live);
+    const card = cardOf(nameOf(p));
+    const play = within(card).getByRole("button", { name: playName(p) });
+    expect(play).toHaveTextContent(`${p.clip.seconds} s`);
+    expect(play).toHaveAccessibleDescription(`Silent animation, ${p.clip.seconds} seconds long. ${p.clip.shows.en}`);
+    fireEvent.click(play);
+    // Its first image drawn, the button stops it; nothing was recorded, so there is no video.
+    const stop = await within(card).findByRole("button", { name: `Stop the demo: ${nameOf(p)}` });
+    // eslint-disable-next-line testing-library/no-node-access
+    expect(card.querySelector("canvas.clip[data-shown]")).toHaveAttribute("aria-hidden", "true");
+    // eslint-disable-next-line testing-library/no-node-access
+    expect(card.querySelector("video")).toBeNull();
+    // The picture still opens larger.
+    expect(within(card).getByRole("button", { name: /^Enlarge the picture/ })).toBeInTheDocument();
+    fireEvent.click(stop);
+    // eslint-disable-next-line testing-library/no-node-access
+    expect(card.querySelector("canvas")).toBeNull();
+    expect(within(card).getByRole("button", { name: playName(p) })).toBeInTheDocument();
+  } finally {
+    HTMLCanvasElement.prototype.getContext = getContext;
+  }
+});
+
 describe("a mouse resting on a picture", () => {
   const original = window.matchMedia;
   const answer = (yes) => (query) => ({ matches: yes(query), media: query, addEventListener() {}, removeEventListener() {} });

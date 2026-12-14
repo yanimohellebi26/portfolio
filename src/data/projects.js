@@ -15,6 +15,10 @@
  *               the real demo, never staged; both files stay under 600 kB (tests check sizes and
  *               proportions). `shows` says in one sentence what happens in it, in both languages,
  *               for a visitor who cannot see it.
+ *               { live, seconds, shows } instead: a demo drawn in the page (`live` names it, see
+ *               LIVE in components/ui.js), for a project whose work cannot run online. It plays
+ *               over the picture the same way, in rounds of `seconds`, and `shows` says what it
+ *               is, never more than it is.
  *
  * Links:
  *   ghLink      public repository (must not answer 404 to an anonymous visitor)
@@ -330,6 +334,14 @@ export const projects = [
     imgPath: pointCloudImg,
     imgSize: [800, 440],
     imgFit: "figure",
+    clip: {
+      live: "house",
+      seconds: 8,
+      shows: {
+        en: "A synthetic house, like the ones generated with Blender during the internship, turns as a raw point cloud, then each point takes the colour of its part: ground, walls, roof, door, windows.",
+        fr: "Une maison synthétique, comme celles générées avec Blender pendant le stage, tourne en nuage de points brut, puis chaque point prend la couleur de sa partie : sol, murs, toit, porte, fenêtres.",
+      },
+    },
     category: "ml",
     title: {
       en: "3D Vision on Point Clouds — Urban scenes, houses, cubes",
