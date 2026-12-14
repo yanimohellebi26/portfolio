@@ -10,7 +10,8 @@ Live site: <https://www.yanimohellebi.tech>
 ## What the site does
 
 - Six pages (home, projects, research, background, résumé, contact). The language follows
-  the browser and the theme follows the system, until the visitor picks another. A link can
+  the browser. The site opens on its blue theme; a visitor can switch to the light one and
+  the choice is kept. A link can
   ask for a language (`?lang=en`).
 - Every page reads the same data files, `src/data/profile.js` and `src/data/projects.js`.
   The page descriptions, the command palette and the assistant read them too, so a fact is

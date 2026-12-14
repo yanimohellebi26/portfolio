@@ -2,9 +2,9 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from "
 
 const STORAGE_KEY = "portfolio-theme";
 
-const ThemeContext = createContext({ theme: "light", toggleTheme: () => {} });
+const ThemeContext = createContext({ theme: "dark", toggleTheme: () => {} });
 
-/** A visitor's own choice wins; otherwise the theme follows the system setting. */
+/** A visitor's own choice wins; otherwise the site opens on its blue (dark) theme. */
 export function initialTheme() {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
@@ -12,12 +12,12 @@ export function initialTheme() {
   } catch {
     /* storage unavailable */
   }
-  return typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "dark";
 }
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(initialTheme);
-  // Only an explicit click is remembered: until then the site keeps following the system.
+  // Only an explicit click is remembered: until then the site opens on the blue theme.
   const [chosen, setChosen] = useState(false);
 
   useEffect(() => {

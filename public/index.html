@@ -4,25 +4,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#00243e" />
   <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="%PUBLIC_URL%/favicon.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
   <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
-  <!-- Theme and language are set before the first paint: a visitor's own choice, else the system's. -->
+  <!-- Theme and language are set before the first paint: a visitor's own choice, else the blue theme and the browser's language. -->
   <script>
     (function () {
       var root = document.documentElement;
       try {
         var theme = localStorage.getItem("portfolio-theme");
-        if (theme !== "light" && theme !== "dark") theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        if (theme !== "light" && theme !== "dark") theme = "dark";
         root.dataset.theme = theme;
         var language = localStorage.getItem("portfolio-language");
         if (language !== "fr" && language !== "en") language = /^fr/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "fr" : "en";
         root.lang = language;
       } catch (e) {
-        root.dataset.theme = "light";
+        root.dataset.theme = "dark";
       }
     })();
   </script>
