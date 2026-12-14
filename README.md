@@ -10,12 +10,17 @@ Live site: <https://www.yanimohellebi.tech>
 ## What the site does
 
 - Six pages (home, projects, research, background, résumé, contact). The language follows
-  the browser and the theme follows the system, until the visitor picks another.
-- Every page reads the same two data files, `src/data/profile.js` and
-  `src/data/projects.js`. The page descriptions, the command palette and the assistant read
-  them too, so a fact is written once.
+  the browser and the theme follows the system, until the visitor picks another. A link can
+  ask for a language (`?lang=en`).
+- Every page reads the same data files, `src/data/profile.js` and `src/data/projects.js`.
+  The page descriptions, the command palette and the assistant read them too, so a fact is
+  written once.
+- The five projects of the home page each have their own page (`/project/<id>`): the
+  question, what I built, what I measured and the limits, with captures and figures taken
+  from the project itself. Each page ends on the next project.
 - The projects list filters by field and by "has a demo". The filter is kept in the address
   (`/project?cat=ml&demo=1`) and each entry has its own link (`/project#p-<id>`).
+- Every page ends with a link to the next one, so a visit can go on without the menu.
 - A site assistant answers questions about my background (see [Site assistant](#site-assistant)).
 - A command palette (`Ctrl+K` or `⌘K`) opens a page or a project, downloads the résumé or
   copies my email address.
@@ -61,7 +66,8 @@ src/
   data/profile.js        Who I am: role, education, experience, skills, research
   data/projects.js       The projects: texts, links, pictures, fields
   data/projectText.js    Splits a project's title and description into the parts a page shows
-  data/assistant.js      What the assistant knows, built from the two files above
+  data/studies.js        The write-ups of the projects that have their own page
+  data/assistant.js      What the assistant knows, built from profile.js and projects.js
   components/            One folder per page, plus the navigation, footer, palette, assistant
   components/ui.js       Shared building blocks (page header, section, résumé-like entry)
 public/                  index.html (fonts, meta tags), fonts, icons, sitemap, share image
@@ -129,8 +135,12 @@ description, or `summary` when that sentence reads badly alone. The other senten
 under "Details". A description ends with `**Tech stack:** a, b, c` (`**Technologies
 utilisées :**` in French), which becomes the line of technologies. Optional fields:
 
-- `imgPath`: a capture or a figure stored in `src/Assets/Projects/real`. `imgFit: "figure"`
-  shows a chart whole instead of cropping it.
+- `imgPath`: a capture or a figure stored in `src/Assets/Projects/real`, with `imgSize`,
+  the width and height of the file (a test compares them with the file, and the page keeps
+  the picture's place before it loads). A capture is shown whole, at its own proportions.
+  `imgFit: "figure"` puts a chart on a white sheet.
+- `summary`: at most 270 characters. It is what a visitor reads in the list, so it says what
+  the project found or does, with one figure at most.
 - `ghLink` for a public repository, or `privateRepo: true`, which names the repository as
   private instead of linking to a page that answers 404.
 - `repos` for an entry that groups several repositories: a list of `{ label, ghLink }` or
@@ -143,6 +153,14 @@ utilisées :**` in French), which becomes the line of technologies. Optional fie
 Entries are shown in file order, AI work first. The home page shows `FEATURED_IDS`, in that
 order, and those entries carry `featured: true`. After a change to either file, run
 `npm run prompt`, then the tests.
+
+`src/data/studies.js` holds the project pages, one entry per project `id`. An entry has a
+`context` line, then `question`, `built`, `results` and `limits` (lists of paragraphs in
+both languages; a section left out is not shown), a `cover` and an optional `figure`. Each
+entry starts with a comment that names the README or report its figures come from: check a
+number there before changing it. A project with an entry gets its page and its link in the
+list; its address goes in `public/sitemap.xml` by hand, and a test fails while it is
+missing. The tests also check that both languages carry the same numbers.
 
 The résumé page shows `src/Assets/CV.pdf` (English) and `CV-fr.pdf` (French) with a picture
 of each. The résumé repository builds the four files (`make site`).
