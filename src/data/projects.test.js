@@ -192,7 +192,8 @@ test("a demo clip is a light recording of a live demo, shaped like the pictures 
 test("a demo drawn in the page is one the site has, plays over its project's picture and says what it is", () => {
   const drawn = projects.filter((p) => p.clip?.live);
   // Only a project whose work cannot run online: the others are filmed from their live demo.
-  expect(drawn.map((p) => p.id)).toEqual(["point-cloud-3d"]);
+  // None at the moment: the point-cloud project now has live demos, filmed like the others.
+  expect(drawn.map((p) => p.id)).toEqual([]);
   expect(drawn.filter((p) => !LIVE_DEMOS.includes(p.clip.live) || !p.imgPath || p.demoLink).map((p) => p.id)).toEqual([]);
   // Nothing to fetch but its code: no file, no size of its own (it fills the picture's frame).
   expect(drawn.filter((p) => p.clip.mp4 || p.clip.webm || p.clip.size).map((p) => p.id)).toEqual([]);

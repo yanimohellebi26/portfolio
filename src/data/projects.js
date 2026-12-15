@@ -57,6 +57,10 @@ import xaiGraphImg from "../Assets/Projects/real/xai-graph-explication.webp";
 import serieImg from "../Assets/Projects/real/serie-screens.webp";
 import aisImg from "../Assets/Projects/real/ais-map.webp";
 import pointCloudImg from "../Assets/Projects/real/point-cloud-3d.webp";
+import subsenseImg from "../Assets/Projects/real/subsense-interface.webp";
+import boutiqueImg from "../Assets/Projects/real/boutique-fleurs-bouquet.webp";
+import pointCloudClipMp4 from "../Assets/Projects/real/point-cloud-3d-clip.mp4";
+import pointCloudClipWebm from "../Assets/Projects/real/point-cloud-3d-clip.webm";
 import bucketImg from "../Assets/Projects/real/bucket-sort-perf.webp";
 import graphImg from "../Assets/Projects/real/graph-dsatur.webp";
 import portfolioImg from "../Assets/Projects/real/portfolio-home.webp";
@@ -151,11 +155,9 @@ export const projects = [
       en: "Twelve AI commissioners, served by seven LLM providers and grounded by RAG, debate and vote on the bills of the French presidential race. First result of my thesis: asked to play citizens, the models guess the vote from the profile more than they simulate a voter.",
       fr: "Douze commissaires IA, servis par sept fournisseurs de LLM et ancrés par RAG, débattent et votent des projets de loi de la présidentielle. Premier résultat de mon mémoire : les modèles devinent le vote d'un citoyen d'après son profil plus qu'ils ne le simulent.",
     },
-    // 12 Angry Agents is private: replace its `privateRepo: true` with
-    // ghLink "https://github.com/yanimohellebi26/12_angry_man_geopol" when it goes public.
     repos: [
       { label: "Hémicycle 12", ghLink: "https://github.com/yanimohellebi26/hemicycle-12" },
-      { label: "12 Angry Agents (v1)", privateRepo: true },
+      { label: "12 Angry Agents (v1)", ghLink: "https://github.com/yanimohellebi26/12_angry_man_geopol" },
     ],
     // Static replay of a recorded session: no key, no backend.
     demoLink: "https://hemicycle-12.vercel.app",
@@ -189,11 +191,9 @@ export const projects = [
       en: "RAG assistant over Master 1 course material, with hybrid search and cited answers. It scores 84% overall on a set of 13 questions, graded by an LLM judge whose instability between runs I measured. A second version routes each question to one of six specialised agents.",
       fr: "Assistant RAG sur les cours du master 1, avec recherche hybride et réponses sourcées : 84 % de score global sur 13 questions, notées par un juge LLM dont j'ai mesuré l'instabilité. Une seconde version confie chaque question à l'un de six agents spécialisés.",
     },
-    // RAG-M1 is private: replace its `privateRepo: true` with
-    // ghLink "https://github.com/yanimohellebi26/RAG-M1" when it goes public.
     repos: [
       { label: "RAG-Master1 (v1)", ghLink: "https://github.com/yanimohellebi26/RAG-Master1" },
-      { label: "RAG-M1 (v2)", privateRepo: true },
+      { label: "RAG-M1 (v2)", ghLink: "https://github.com/yanimohellebi26/RAG-M1" },
     ],
     // BM25 search running in the browser on a sample corpus: the full pipeline needs an API key.
     demoLink: "https://rag-master1.vercel.app",
@@ -307,7 +307,7 @@ export const projects = [
       en: "Drafts personalised LinkedIn connection requests, follow-up messages and posts with an LLM. The model keeps a professional tone, and the conversation is streamed as it is written.\n\n**Tech stack:** Python, FastAPI, React, Vite, OpenAI API, LLM Prompt Engineering",
       fr: "Rédige avec un LLM des demandes de connexion, des relances et des publications LinkedIn personnalisées. Le modèle garde un ton professionnel, et la conversation s'affiche en streaming.\n\n**Technologies utilisées :** Python, FastAPI, React, Vite, OpenAI API, Prompt Engineering",
     },
-    privateRepo: true,
+    ghLink: "https://github.com/yanimohellebi26/linkedin-ai-chatbot",
   },
   {
     id: "book-rec",
@@ -329,11 +329,11 @@ export const projects = [
       fr: "BookBot — Recommandation de livres",
     },
     description: {
-      en: "Book recommendation app, online. You describe what you liked in a book; a GPT model reads the emotions and the reader profile in your text, then suggests three books: a popular one, a deeper one and a character-driven one.\n\n**Tech stack:** Python, FastAPI, React, OpenAI API, Open Library API, Vercel",
-      fr: "Application de recommandation de livres, en ligne. Vous décrivez ce que vous avez aimé dans un livre ; un modèle GPT en tire vos émotions et votre profil de lecteur, puis propose trois livres : un titre populaire, un titre plus profond et un titre porté par ses personnages.\n\n**Technologies utilisées :** Python, FastAPI, React, OpenAI API, Open Library API, Vercel",
+      en: "Book recommendations, online. Name a book that stayed with you and say what moved you: BookBot answers with three real books from three angles (a popular pick, a deeper literary one, a character match), each with its Open Library cover and why it matches. The FastAPI backend grounds the prompt with Open Library metadata, asks Gemini for structured JSON (OpenAI as a fallback), then removes the source book and duplicates in code. Rate-limited public demo, pytest suite and CI.\n\n**Tech stack:** Python, FastAPI, Gemini, OpenAI API, Open Library API, React, Vite, pytest, GitHub Actions, Vercel, Render",
+      fr: "Recommandation de livres, en ligne. On cite un livre qui nous a marqué et ce qu'on en a retenu : BookBot répond par trois vrais livres sous trois angles (un choix populaire, un plus littéraire, un proche des personnages), chacun avec sa couverture Open Library et ce qui le rapproche. Le backend FastAPI nourrit le prompt des métadonnées d'Open Library, demande à Gemini un JSON structuré (OpenAI en secours), puis retire dans le code le livre de départ et les doublons. Démo publique limitée en débit, tests pytest et CI.\n\n**Technologies utilisées :** Python, FastAPI, Gemini, API OpenAI, API Open Library, React, Vite, pytest, GitHub Actions, Vercel, Render",
     },
     demoLink: "https://recommendation-livre.vercel.app/",
-    privateRepo: true,
+    ghLink: "https://github.com/yanimohellebi26/recommendation-livre",
   },
   /* ── Graphs & explainability ───────────────────── */
   {
@@ -373,14 +373,15 @@ export const projects = [
     // until each project's portfolio-upgrade branch is on GitHub (see their fiches-proposees).
     id: "point-cloud-3d",
     imgPath: pointCloudImg,
-    imgSize: [800, 440],
-    imgFit: "figure",
+    imgSize: [960, 600],
     clip: {
-      live: "house",
-      seconds: 8,
+      mp4: pointCloudClipMp4,
+      webm: pointCloudClipWebm,
+      size: [960, 600],
+      seconds: 11,
       shows: {
-        en: "A synthetic house, like the ones generated with Blender during the internship, turns as a raw point cloud, then each point takes the colour of its part: ground, walls, roof, door, windows.",
-        fr: "Une maison synthétique, comme celles générées avec Blender pendant le stage, tourne en nuage de points brut, puis chaque point prend la couleur de sa partie : sol, murs, toit, porte, fenêtres.",
+        en: "In the city demo, a block of Lille turns, ground truth beside the PointNet++ prediction, then its errors in red; in the cube demo, PointNet labels the faces of new random cubes.",
+        fr: "Dans la démo de la ville, un bloc de Lille tourne, vérité terrain à côté de la prédiction de PointNet++, puis ses erreurs en rouge ; dans celle des cubes, PointNet étiquette de nouveaux cubes.",
       },
     },
     category: "ml",
@@ -389,9 +390,12 @@ export const projects = [
       fr: "Vision 3D sur nuages de points — Scènes urbaines, maisons, cubes",
     },
     description: {
-      en: "Three per-point semantic segmentation projects, started during a research internship (LE2I, Université de Bourgogne).\n**City:** lidar scans of Paris and Lille (Paris-Lille-3D) cut into blocks and labelled by PointNet++ (image: ground truth, then prediction).\n**Houses:** PointNet and PointNet++ label the walls, doors, windows and roof of 3D houses generated with Blender's Python API.\n**Cubes:** a synthetic testbed (noise, random rotations) for PointNet with a T-Net and a hand-written KPConv.\n\n**Tech stack:** Python, PyTorch, PointNet, PointNet++, KPConv, Blender (Python API), NumPy, Matplotlib",
-      fr: "Trois projets de segmentation sémantique point par point, commencés pendant un stage de recherche (LE2I, Université de Bourgogne).\n**Ville :** relevés lidar de Paris et de Lille (Paris-Lille-3D) découpés en blocs et étiquetés par PointNet++ (image : vérité terrain, puis prédiction).\n**Maisons :** PointNet et PointNet++ étiquettent murs, portes, fenêtres et toit de maisons 3D générées avec l'API Python de Blender.\n**Cubes :** banc d'essai synthétique (bruit, rotations aléatoires) pour PointNet avec T-Net et un KPConv écrit à la main.\n\n**Technologies utilisées :** Python, PyTorch, PointNet, PointNet++, KPConv, Blender (API Python), NumPy, Matplotlib",
+      en: "Three per-point semantic segmentation projects, started during a research internship (LE2I, Université de Bourgogne).\n**City:** lidar scans of Paris and Lille (Paris-Lille-3D) cut into 10 m blocks, each point labelled into one of 12 classes by PointNet++, reimplemented in plain PyTorch so that it runs on a CPU. The online demo replays five test blocks: ground truth, prediction and errors.\n**Houses:** PointNet and PointNet++ label the walls, doors, windows and roof of 3D houses generated with Blender's Python API.\n**Cubes:** a synthetic testbed (noise, random rotations) for PointNet with a T-Net and a hand-written KPConv. The first version stayed close to chance, because the faces were labelled before rotation and a cube has 24 symmetries. Labelled after rotation, PointNet reaches 93.9% point accuracy; its online demo runs in the browser with ONNX Runtime Web.\n\n**Tech stack:** Python, PyTorch, PointNet, PointNet++, KPConv, ONNX Runtime Web, Blender (Python API), NumPy, Matplotlib",
+      fr: "Trois projets de segmentation sémantique point par point, commencés pendant un stage de recherche (LE2I, Université de Bourgogne).\n**Ville :** relevés lidar de Paris et de Lille (Paris-Lille-3D) découpés en blocs de 10 m, chaque point rangé dans l'une de 12 classes par PointNet++, réécrit en PyTorch pur pour tourner sur un simple processeur. La démo en ligne rejoue cinq blocs de test : vérité terrain, prédiction et erreurs.\n**Maisons :** PointNet et PointNet++ étiquettent murs, portes, fenêtres et toit de maisons 3D générées avec l'API Python de Blender.\n**Cubes :** banc d'essai synthétique (bruit, rotations aléatoires) pour PointNet avec T-Net et un KPConv écrit à la main. La première version restait proche du hasard : les faces étaient étiquetées avant la rotation, et un cube a 24 symétries. Étiqueté après la rotation, PointNet atteint 93,9 % de précision par point ; sa démo en ligne tourne dans le navigateur avec ONNX Runtime Web.\n\n**Technologies utilisées :** Python, PyTorch, PointNet, PointNet++, KPConv, ONNX Runtime Web, Blender (API Python), NumPy, Matplotlib",
     },
+    demoLink: "https://segmentation-semantique.vercel.app",
+    demoLabel: { en: "Demo: city", fr: "Démo : ville" },
+    moreLinks: [{ label: { en: "Demo: cubes", fr: "Démo : cubes" }, href: "https://segmentation-face-cube.vercel.app" }],
     repos: [
       { label: { en: "City", fr: "Ville" }, ghLink: "https://github.com/yanimohellebi26/segmentation-semantique" },
       { label: { en: "Houses", fr: "Maisons" }, ghLink: "https://github.com/yanimohellebi26/reconnaissance_maison-nuage-de-points" },
@@ -467,16 +471,22 @@ export const projects = [
   },
   {
     id: "subsense",
+    imgPath: subsenseImg,
+    imgSize: [1000, 400],
     category: "ml",
     title: {
-      en: "SUBSENSE — Instagram video analysis",
-      fr: "SUBSENSE — Analyse de vidéos Instagram",
+      en: "SubSense — Speech analysis of Instagram videos",
+      fr: "SubSense — Analyse du discours de vidéos Instagram",
+    },
+    summary: {
+      en: "Paste an Instagram reel link: the app transcribes the speech, then an LLM sums up its themes, tone and style.",
+      fr: "On colle le lien d'un reel Instagram : l'application transcrit le discours, puis un LLM en résume les thèmes, le ton et le style.",
     },
     description: {
-      en: "Web app that analyses Instagram videos: it extracts the audio, transcribes it in several languages with Whisper, then assesses the speakers' personalities and the content with NLP models.\n\n**Tech stack:** FastAPI, React, Whisper, FFmpeg, yt-dlp, GPT-4, PyTorch, SentenceTransformer",
-      fr: "Application web qui analyse des vidéos Instagram : elle extrait l'audio, le transcrit en plusieurs langues avec Whisper, puis évalue la personnalité des intervenants et le contenu avec des modèles de NLP.\n\n**Technologies utilisées :** FastAPI, React, Whisper, FFmpeg, yt-dlp, GPT-4, PyTorch, SentenceTransformer",
+      en: "Paste the link of an Instagram reel: a FastAPI backend downloads the video with yt-dlp, extracts the audio with FFmpeg and transcribes it with OpenAI's speech-to-text API, then an OpenAI chat model returns a summary, themes, tone, communication style, perceived traits and target audience, checked into six fixed fields. The React page follows each step as the backend streams its progress, and nothing is kept on the server. The README covers Instagram's terms, copyright and GDPR: the perceived traits describe the impression a speech gives, not the speaker. Not evaluated on real videos; 46 backend tests and CI.\n\n**Tech stack:** Python, FastAPI, yt-dlp, FFmpeg, OpenAI API (speech-to-text, GPT-4o mini), React, Vite, pytest, Vitest, GitHub Actions",
+      fr: "On colle le lien d'un reel Instagram : un backend FastAPI télécharge la vidéo avec yt-dlp, extrait le son avec FFmpeg et le transcrit avec l'API de reconnaissance vocale d'OpenAI, puis un modèle de chat d'OpenAI rend un résumé, les thèmes, le ton, le style, les traits perçus et le public visé, vérifiés en six champs fixes. La page React suit chaque étape pendant que le backend diffuse sa progression, et rien n'est gardé sur le serveur. Le README traite des conditions d'Instagram, du droit d'auteur et du RGPD : les traits perçus décrivent l'impression que laisse un discours, pas la personne. Pas évalué sur de vraies vidéos ; 46 tests du backend et une CI.\n\n**Technologies utilisées :** Python, FastAPI, yt-dlp, FFmpeg, API OpenAI (reconnaissance vocale, GPT-4o mini), React, Vite, pytest, Vitest, GitHub Actions",
     },
-    privateRepo: true,
+    ghLink: "https://github.com/yanimohellebi26/instagram-video",
   },
   {
     id: "question2",
@@ -502,7 +512,7 @@ export const projects = [
       en: "App for people who lift on a small budget. It computes the daily macros, then builds a weekly meal plan, a shopping list that fits the budget and simple recipes.\n\n**Tech stack:** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
       fr: "Application pour les pratiquants de musculation à petit budget. Elle calcule les macros du jour, puis compose un menu pour la semaine, une liste de courses qui tient dans le budget et des recettes simples.\n\n**Technologies utilisées :** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
     },
-    privateRepo: true,
+    ghLink: "https://github.com/yanimohellebi26/muscule_ia",
   },
   /* ── Data & full-stack ─────────────────────────── */
   {
@@ -528,7 +538,7 @@ export const projects = [
       en: "Phone-first workout log, as a PWA and an Android/iOS app (Capacitor): routines, set logging next to the previous session, rest timer, records and progress charts over 646 exercises. Each notebook is one Supabase JSONB row behind row-level security, written with a revision number so two devices never silently overwrite each other. A serverless function asks Gemini for schema-constrained JSON to identify a gym machine from a photo. Experimental on-device movement coach (MediaPipe Pose), unreliable on real clips, as the README says. 59 unit tests, 57 Playwright scenarios with axe-core audits, CI.\n\n**Tech stack:** JavaScript, esbuild, Supabase (Auth, PostgreSQL, RLS), Capacitor, MediaPipe, Gemini API, Vercel, Playwright, axe-core, GitHub Actions",
       fr: "Carnet de musculation pour téléphone, en PWA et en application Android/iOS (Capacitor) : routines, saisie des séries à côté de la séance précédente, minuteur de repos, records et courbes de progression sur 646 exercices. Chaque carnet est une ligne JSONB Supabase protégée par RLS, écrite avec un numéro de révision pour que deux appareils ne s'écrasent jamais en silence. Une fonction serverless demande à Gemini un JSON contraint par schéma pour reconnaître une machine sur photo. Coach mouvement expérimental (MediaPipe Pose, sur l'appareil), peu fiable sur de vraies vidéos, ce que le README indique. 59 tests unitaires, 57 parcours Playwright avec audits axe-core, CI.\n\n**Technologies utilisées :** JavaScript, esbuild, Supabase (Auth, PostgreSQL, RLS), Capacitor, MediaPipe, API Gemini, Vercel, Playwright, axe-core, GitHub Actions",
     },
-    privateRepo: true,
+    ghLink: "https://github.com/yanimohellebi26/gym-static",
     // Opens in visitor mode (sample notebook, nothing saved): it needs no account, and the app's
     // Supabase project did not answer when checked on 2026-12-14.
     demoLink: "https://gym-static-kohl.vercel.app/?visiteur",
@@ -592,7 +602,7 @@ export const projects = [
       en: "A platform for learning world cinema: 341 films from 1920 to today, suggestions that steer you toward genres and countries you have not explored, and a collectible card generated for every film watched.",
       fr: "Une plateforme pour apprendre le cinéma mondial : 341 films de 1920 à aujourd'hui, des suggestions vers les genres et les pays encore inexplorés, et une carte à collectionner générée pour chaque film vu.",
     },
-    privateRepo: true,
+    ghLink: "https://github.com/yanimohellebi26/MovieCard",
     // Signs in as the read-only demo account (visitor mode) and opens its collection.
     demoLink: "https://moviecard-seven.vercel.app/visiteur",
   },
@@ -711,14 +721,16 @@ export const projects = [
   },
   {
     id: "boutique-fleurs",
+    imgPath: boutiqueImg,
+    imgSize: [700, 392],
     category: "academic",
     title: {
       en: "Flower Shop — Desktop shop in Java",
-      fr: "Boutique de fleurs — Application de bureau en Java",
+      fr: "Boutique de fleurs — Boutique de bureau en Java",
     },
     description: {
-      en: "Desktop Java e-commerce application with MVC/DAO/Observer design patterns. 21 domain classes (flowers, bouquets), 9 Swing views, unit tests + UI tests. Collaborative project.\n\n**Tech stack:** Java 21, Swing, SQLite, Maven, JUnit 5, Mockito, AssertJ Swing",
-      fr: "Application e-commerce desktop Java avec patterns MVC/DAO/Observer. 21 classes domaine (fleurs, bouquets), 9 vues Swing, tests unitaires + UI. Projet collaboratif.\n\n**Technologies utilisées :** Java 21, Swing, SQLite, Maven, JUnit 5, Mockito, AssertJ Swing",
+      en: "Team project (4 people) for a software engineering course: a desktop shop for a florist in Java Swing, built around the MVC, DAO and Observer patterns. Customers create an account (SQLite through a JDBC DAO layer), compose a bouquet (flowers, wrapping, vase) and manage their cart, whose views an Observer keeps in step. 168 JUnit 5 and Mockito tests, coverage with JaCoCo, CI. The florist's side is still mock-ups.\n\n**Tech stack:** Java 21, Swing, SQLite (JDBC), Maven, JUnit 5, Mockito, JaCoCo, GitHub Actions",
+      fr: "Projet d'équipe (4 personnes) en génie logiciel : une boutique de fleuriste pour le bureau, en Java Swing, construite autour des patrons MVC, DAO et Observateur. Le client crée un compte (SQLite derrière une couche DAO en JDBC), compose un bouquet (fleurs, papier, vase) et gère son panier, dont un Observateur garde les vues à jour. 168 tests JUnit 5 et Mockito, couverture avec JaCoCo, CI. Le côté fleuriste n'est encore qu'une maquette.\n\n**Technologies utilisées :** Java 21, Swing, SQLite (JDBC), Maven, JUnit 5, Mockito, JaCoCo, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/boutique-roses",
   },

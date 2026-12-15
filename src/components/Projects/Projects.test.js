@@ -280,15 +280,18 @@ test("a project whose work cannot run online plays a demo drawn in the page, its
   const strokes = { setTransform() {}, clearRect() {}, fillRect() {}, beginPath() {}, rect() {}, fill() {} };
   HTMLCanvasElement.prototype.getContext = () => strokes;
   try {
-    renderPage();
-    const p = projects.find((project) => project.clip?.live);
-    const card = cardOf(nameOf(p));
-    const play = within(card).getByRole("button", { name: playName(p) });
-    expect(play).toHaveTextContent(`${p.clip.seconds} s`);
-    expect(play).toHaveAccessibleDescription(`Silent animation, ${p.clip.seconds} seconds long. ${p.clip.shows.en}`);
+    // No card plays one at the moment: a card that would is made here.
+    const clip = { live: "house", seconds: 8, shows: { en: "A synthetic house turns as a raw point cloud, then each point takes the colour of its part.", fr: "Une maison tourne en nuage de points, puis chaque point prend la couleur de sa partie." } };
+    const name = "Houses";
+    render(<ProjectCard title={`${name} — A drawn demo`} description={"One house.\n\n**Tech stack:** Python, Blender"} imgPath="house.webp" imgSize={[800, 440]} imgFit="figure" clip={clip} />);
+    const card = cardOf(name);
+    const playLabel = `Play the demo, ${clip.seconds} s: ${name}`;
+    const play = within(card).getByRole("button", { name: playLabel });
+    expect(play).toHaveTextContent(`${clip.seconds} s`);
+    expect(play).toHaveAccessibleDescription(`Silent animation, ${clip.seconds} seconds long. ${clip.shows.en}`);
     fireEvent.click(play);
     // Its first image drawn, the button stops it; nothing was recorded, so there is no video.
-    const stop = await within(card).findByRole("button", { name: `Stop the demo: ${nameOf(p)}` });
+    const stop = await within(card).findByRole("button", { name: `Stop the demo: ${name}` });
     // eslint-disable-next-line testing-library/no-node-access
     expect(card.querySelector("canvas.clip[data-shown]")).toHaveAttribute("aria-hidden", "true");
     // eslint-disable-next-line testing-library/no-node-access
@@ -298,7 +301,7 @@ test("a project whose work cannot run online plays a demo drawn in the page, its
     fireEvent.click(stop);
     // eslint-disable-next-line testing-library/no-node-access
     expect(card.querySelector("canvas")).toBeNull();
-    expect(within(card).getByRole("button", { name: playName(p) })).toBeInTheDocument();
+    expect(within(card).getByRole("button", { name: playLabel })).toBeInTheDocument();
   } finally {
     HTMLCanvasElement.prototype.getContext = getContext;
   }
