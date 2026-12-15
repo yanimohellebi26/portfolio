@@ -126,8 +126,9 @@ test("only concept entries get the concept label", () => {
 test("a project built but not online yet is labelled as in progress", () => {
   renderPage();
   const wip = projects.filter((x) => x.status === "wip");
-  expect(screen.getAllByText("In progress")).toHaveLength(wip.length);
-  expect(within(cardOf(nameOf(wip[0]))).getByText("In progress")).toBeInTheDocument();
+  // There may be none: every built project can be online.
+  expect(screen.queryAllByText("In progress")).toHaveLength(wip.length);
+  wip.forEach((x) => expect(within(cardOf(nameOf(x))).getByText("In progress")).toBeInTheDocument());
 });
 
 test("the address can ask for one field, or for the projects with a demo", () => {

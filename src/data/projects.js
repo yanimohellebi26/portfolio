@@ -62,12 +62,27 @@ import portfolioImg from "../Assets/Projects/real/portfolio-home.webp";
 import cheatImg from "../Assets/Projects/real/cheat-pipeline.webp";
 import neutraviewImg from "../Assets/Projects/real/neutraview-demo.webp";
 import ragImg from "../Assets/Projects/real/rag-master1-evaluation.webp";
+import cineAgentImg from "../Assets/Projects/real/cine-agent-demo.webp";
 import hemicycleClipMp4 from "../Assets/Projects/real/hemicycle-12-clip.mp4";
 import hemicycleClipWebm from "../Assets/Projects/real/hemicycle-12-clip.webm";
 import ragClipMp4 from "../Assets/Projects/real/rag-master1-clip.mp4";
 import ragClipWebm from "../Assets/Projects/real/rag-master1-clip.webm";
 import lyonClipMp4 from "../Assets/Projects/real/lyonbynight-clip.mp4";
 import lyonClipWebm from "../Assets/Projects/real/lyonbynight-clip.webm";
+import bookbotClipMp4 from "../Assets/Projects/real/bookbot-clip.mp4";
+import bookbotClipWebm from "../Assets/Projects/real/bookbot-clip.webm";
+import serieClipMp4 from "../Assets/Projects/real/serie-clip.mp4";
+import serieClipWebm from "../Assets/Projects/real/serie-clip.webm";
+import aisClipMp4 from "../Assets/Projects/real/ais-clip.mp4";
+import aisClipWebm from "../Assets/Projects/real/ais-clip.webm";
+import moviecardClipMp4 from "../Assets/Projects/real/moviecard-clip.mp4";
+import moviecardClipWebm from "../Assets/Projects/real/moviecard-clip.webm";
+import shieldClipMp4 from "../Assets/Projects/real/shield-clip.mp4";
+import shieldClipWebm from "../Assets/Projects/real/shield-clip.webm";
+import neutraviewClipMp4 from "../Assets/Projects/real/neutraview-clip.mp4";
+import neutraviewClipWebm from "../Assets/Projects/real/neutraview-clip.webm";
+import cineAgentClipMp4 from "../Assets/Projects/real/cine-agent-clip.mp4";
+import cineAgentClipWebm from "../Assets/Projects/real/cine-agent-clip.webm";
 
 export const CATEGORIES = [
   { id: "all",      en: "All",                fr: "Tous" },
@@ -197,21 +212,34 @@ export const projects = [
   },
   {
     id: "cine-agent",
+    imgPath: cineAgentImg,
+    imgSize: [1000, 625],
+    clip: {
+      mp4: cineAgentClipMp4,
+      webm: cineAgentClipWebm,
+      size: [960, 600],
+      seconds: 11,
+      shows: {
+        en: "For The Matrix, if Neo takes the blue pill: the five agents work in turn and the ending is written live by Gemini, then scored by the critic; the waits are sped up.",
+        fr: "Pour Matrix, si Neo prend la pilule bleue : les cinq agents travaillent tour à tour, Gemini écrit la fin en direct, puis le critique la note ; les attentes sont accélérées.",
+      },
+    },
     category: "agentic",
-    status: "wip", // built and tested, no live demo yet (task P1 of IA/cineAgent)
     title: {
       en: "CineAgent — Alternate film endings written by agents",
       fr: "CineAgent — Fins alternatives de films écrites par des agents",
     },
     description: {
-      en: "Enter a film, pick a twist (change one moment, swap the genre, or hand the ending to a famous director) and watch five LangGraph agents work live: one looks the film up on Wikipedia, one plans the new ending, one writes it token by token, one scores it on four axes and sends it back for a rewrite below 6/10, one assembles the result. FastAPI streams each step as Server-Sent Events; any OpenAI-compatible LLM works, with the key kept server-side behind per-IP quotas. 49 offline tests (scripted fake LLM, mocked HTTP), CI, Docker images. Live demo in progress.\n\n**Tech stack:** Python, LangGraph, LangChain, FastAPI, SSE, SQLAlchemy, Wikipedia API, Next.js 16, React 19, Tailwind CSS, pytest, GitHub Actions, Docker",
-      fr: "On saisit un film, on choisit un twist (changer un moment, changer de genre, ou confier la fin à un grand réalisateur) et on regarde cinq agents LangGraph travailler en direct : l'un cherche le film sur Wikipédia, un autre planifie la nouvelle fin, un troisième l'écrit mot à mot, un critique la note sur quatre axes et la renvoie en réécriture sous 6/10, le dernier met en forme le résultat. FastAPI diffuse chaque étape en Server-Sent Events ; tout LLM compatible OpenAI convient, la clé restant côté serveur derrière des quotas par IP. 49 tests hors ligne (faux LLM scripté, HTTP simulé), CI, images Docker. Démo en ligne en cours.\n\n**Technologies utilisées :** Python, LangGraph, LangChain, FastAPI, SSE, SQLAlchemy, API Wikipédia, Next.js 16, React 19, Tailwind CSS, pytest, GitHub Actions, Docker",
+      en: "Enter a film, pick a twist (change one moment, swap the genre, or hand the ending to a famous director) and watch five LangGraph agents work live: one looks the film up on Wikipedia, one plans the new ending, one writes it token by token, one scores it on four axes and sends it back for a rewrite below 6/10, one assembles the result. FastAPI streams each step as Server-Sent Events; any OpenAI-compatible LLM works, with the key kept server-side behind per-IP quotas. The online demo runs on Gemini (Vertex AI) within those quotas, and three endings recorded earlier are one click away. 60 offline tests (scripted fake LLM, mocked HTTP), CI, Docker images.\n\n**Tech stack:** Python, LangGraph, LangChain, FastAPI, SSE, SQLAlchemy, Wikipedia API, Gemini (Vertex AI), Next.js 16, React 19, Tailwind CSS, pytest, GitHub Actions, Docker, Vercel",
+      fr: "On saisit un film, on choisit un twist (changer un moment, changer de genre, ou confier la fin à un grand réalisateur) et on regarde cinq agents LangGraph travailler en direct : l'un cherche le film sur Wikipédia, un autre planifie la nouvelle fin, un troisième l'écrit mot à mot, un critique la note sur quatre axes et la renvoie en réécriture sous 6/10, le dernier met en forme le résultat. FastAPI diffuse chaque étape en Server-Sent Events ; tout LLM compatible OpenAI convient, la clé restant côté serveur derrière des quotas par IP. La démo en ligne tourne sur Gemini (Vertex AI) dans ces quotas, et trois fins enregistrées plus tôt sont à un clic. 60 tests hors ligne (faux LLM scripté, HTTP simulé), CI, images Docker.\n\n**Technologies utilisées :** Python, LangGraph, LangChain, FastAPI, SSE, SQLAlchemy, API Wikipédia, Gemini (Vertex AI), Next.js 16, React 19, Tailwind CSS, pytest, GitHub Actions, Docker, Vercel",
     },
     summary: {
       en: "Enter a film, pick a twist, and five LangGraph agents write another ending live: Wikipedia lookup, plan, writing, scored critique and layout.",
       fr: "On saisit un film, on choisit un twist, et cinq agents LangGraph écrivent une autre fin en direct : recherche sur Wikipédia, plan, écriture, critique notée et mise en forme.",
     },
-    privateRepo: true,
+    ghLink: "https://github.com/yanimohellebi26/cineAgent",
+    // Live run: Wikipedia lookup, LangGraph agents and Gemini, a few generations per hour and per IP.
+    demoLink: "https://cineagent-sigma.vercel.app",
   },
   {
     id: "lyon",
@@ -282,6 +310,16 @@ export const projects = [
     id: "book-rec",
     imgPath: bookbotImg,
     imgSize: [800, 500],
+    clip: {
+      mp4: bookbotClipMp4,
+      webm: bookbotClipWebm,
+      size: [960, 600],
+      seconds: 9,
+      shows: {
+        en: "A reader names Norwegian Wood, then what stayed with them; the wait for the model is sped up, and three books come back, each with why it matches.",
+        fr: "Un lecteur cite Norwegian Wood, puis ce qui l'a marqué ; l'attente du modèle est accélérée, et trois livres arrivent, chacun avec ce qui le rapproche du premier.",
+      },
+    },
     category: "agentic",
     title: {
       en: "BookBot — Book recommendations",
@@ -398,6 +436,16 @@ export const projects = [
     id: "unbiased-reviews",
     imgPath: neutraviewImg,
     imgSize: [880, 481],
+    clip: {
+      mp4: neutraviewClipMp4,
+      webm: neutraviewClipWebm,
+      size: [960, 524],
+      seconds: 10,
+      shows: {
+        en: "In the NeutraView demo, a search for Inception shows how its fictional reviews split, the points several of them share, then the story told without spoilers.",
+        fr: "Dans la démo de NeutraView, une recherche sur Inception montre la répartition de ses avis fictifs, les points partagés par plusieurs d'entre eux, puis l'histoire sans spoiler.",
+      },
+    },
     category: "ml",
     title: {
       en: "Unbiased Film Reviews — NeutraView and RAWVIEW",
@@ -407,12 +455,12 @@ export const projects = [
       en: "Reading or writing reviews without the pull of other people's opinion.\n**NeutraView:** for a film, how reviews split (derived from ratings), the points several reviewers share, the story without spoilers and suggestions from a one-line wish; the OpenAI LLM is optional, with a no-key demo on clearly labelled fictional reviews.\n**RAWVIEW:** rate a work without knowing what it is, then see it revealed with the others' average; the API enforces \"rate first\" and an explainable plain-Python engine reads the tone and social-influence cues.\npytest tests, GitHub Actions CI, Docker Compose.\n\n**Tech stack:** Python, FastAPI, Pydantic, OpenAI, SQLAlchemy, PostgreSQL, React, Vite, SvelteKit, TypeScript, Docker Compose, pytest, GitHub Actions",
       fr: "Lire ou écrire des avis sans subir l'opinion des autres.\n**NeutraView :** pour un film, la répartition des avis (déduite des notes), les points partagés par plusieurs critiques, l'histoire sans spoiler et des suggestions à partir d'une envie ; LLM OpenAI optionnel, démo sans clé sur des avis fictifs signalés comme tels.\n**RAWVIEW :** on note une œuvre sans savoir laquelle, puis elle est révélée avec la moyenne des autres ; l'API impose de noter d'abord et un moteur Python explicable lit le ton et les signaux d'influence sociale.\nTests pytest, CI GitHub Actions, Docker Compose.\n\n**Technologies utilisées :** Python, FastAPI, Pydantic, OpenAI, SQLAlchemy, PostgreSQL, React, Vite, SvelteKit, TypeScript, Docker Compose, pytest, GitHub Actions",
     },
-    // When a repository goes public, replace its `privateRepo: true` with its ghLink:
-    // https://github.com/yanimohellebi26/NeutraView, https://github.com/yanimohellebi26/review
     repos: [
-      { label: "NeutraView", privateRepo: true },
-      { label: "RAWVIEW", privateRepo: true },
+      { label: "NeutraView", ghLink: "https://github.com/yanimohellebi26/NeutraView" },
+      { label: "RAWVIEW", ghLink: "https://github.com/yanimohellebi26/review" },
     ],
+    // Static replay of the NeutraView backend on three demo films: no key, no backend.
+    demoLink: "https://neutraview.vercel.app",
   },
   {
     id: "subsense",
@@ -458,6 +506,16 @@ export const projects = [
     id: "serie",
     imgPath: serieImg,
     imgSize: [800, 440],
+    clip: {
+      mp4: serieClipMp4,
+      webm: serieClipWebm,
+      size: [960, 528],
+      seconds: 8,
+      shows: {
+        en: "In the visitor notebook, the Push routine is started, the first bench-press set is logged at 60 kg × 10 and the rest timer starts.",
+        fr: "Dans le carnet du mode visiteur, on lance la routine Push, on valide la première série de développé couché à 60 kg × 10 et le minuteur de repos démarre.",
+      },
+    },
     category: "web",
     title: {
       en: "SÉRIE. — Mobile workout log",
@@ -476,6 +534,16 @@ export const projects = [
     id: "ais",
     imgPath: aisImg,
     imgSize: [900, 562],
+    clip: {
+      mp4: aisClipMp4,
+      webm: aisClipWebm,
+      size: [960, 600],
+      seconds: 10,
+      shows: {
+        en: "In visitor mode, the globe of ship positions is zoomed in on Florida until single vessels show; a click opens one ship's AIS record: speed, course, heading and status.",
+        fr: "En mode visiteur, le globe des positions est zoomé sur la Floride jusqu'aux navires isolés ; un clic ouvre la fiche AIS d'un navire : vitesse, route, cap et statut.",
+      },
+    },
     category: "academic",
     featured: true,
     title: {
@@ -491,11 +559,23 @@ export const projects = [
       fr: "Projet d'équipe de Master (neuf contributeurs) : une plateforme qui charge les données AIS de la NOAA dans PostgreSQL/PostGIS et les restitue en carte du trafic, tableaux de bord et console de pilotage de l'ETL. ETL Python (FastAPI, Celery) piloté par YAML, API Spring Boot 3 (JWT), frontend React 19 + MapLibre, Docker Compose, CI. Ma part : initialisation du frontend et de Docker, pages de compte et par rôle, demandes de propriété de navire, et le volet IA : un LSTM + Transformer qui prédit les 10 minutes suivantes de la route d'un navire (15,9 M de paramètres, 22 M de positions) ; premier entraînement à 4,4 km d'ADE sur le test, surapprentissage diagnostiqué, v2 prévue.\n\n**Technologies utilisées :** Java 17, Spring Boot 3, React 19, TypeScript, MapLibre, Python, FastAPI, Celery, PostgreSQL 16, PostGIS, PyTorch, Docker Compose, Prometheus, Grafana, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/ais",
+    // Visitor mode: the dashboard on a real NOAA sample, read-only, no account.
+    demoLink: "https://sea-sight-delta.vercel.app",
   },
   {
     id: "movie-card",
     imgPath: moviecardImg,
     imgSize: [800, 500],
+    clip: {
+      mp4: moviecardClipMp4,
+      webm: moviecardClipWebm,
+      size: [960, 600],
+      seconds: 9,
+      shows: {
+        en: "In visitor mode, Suggest a film draws The Silence of the Lambs from the catalogue; choosing to watch it tonight opens its page with the synopsis and why the film matters.",
+        fr: "En mode visiteur, « Suggest a film » tire Le Silence des agneaux du catalogue ; le choisir pour ce soir ouvre sa fiche, avec le synopsis et ce qui en fait un film marquant.",
+      },
+    },
     category: "web",
     title: {
       en: "MovieCard — Learning world cinema, one card at a time",
@@ -510,8 +590,8 @@ export const projects = [
       fr: "Une plateforme pour apprendre le cinéma mondial : 341 films de 1920 à aujourd'hui, des suggestions vers les genres et les pays encore inexplorés, et une carte à collectionner générée pour chaque film vu.",
     },
     privateRepo: true,
-    // demoLink "https://moviecard-seven.vercel.app/" left out until its Supabase project is
-    // restored: the home page loads but the catalogue answers 500 (checked on 2026-12-13).
+    // Signs in as the read-only demo account (visitor mode) and opens its collection.
+    demoLink: "https://moviecard-seven.vercel.app/visiteur",
   },
   {
     id: "portfolio",
@@ -647,6 +727,16 @@ export const projects = [
     id: "shield",
     imgPath: shieldImg,
     imgSize: [800, 450],
+    clip: {
+      mp4: shieldClipMp4,
+      webm: shieldClipWebm,
+      size: [960, 540],
+      seconds: 9,
+      shows: {
+        en: "A game against the computer, played twice as fast: the cards are dealt, three opponents take their turn, then it is the player's turn with four possible actions.",
+        fr: "Une partie contre l'ordinateur, en accéléré : les cartes sont distribuées, trois adversaires jouent leur tour, puis c'est au joueur, avec quatre actions possibles.",
+      },
+    },
     category: "else",
     title: {
       en: "SHIELD — Online card and bluff game",
