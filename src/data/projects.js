@@ -212,6 +212,9 @@ export const projects = [
       fr: "Prototype de jeu de rôle 3D dans une Afrique du Nord antique mythifiée, réalisé au Mistral Hackathon 2026. Un client Godot 4 envoie les actions du joueur par WebSocket à un backend FastAPI, où un orchestrateur les confie à quatre agents Mistral (maître du jeu, narrateur, combat, dialogue) qui puisent dans un corpus culturel kabyle de 289 entrées. Le combat est résolu par le code, puis raconté par l'IA ; les sorts se lancent en combinant des lettres tifinagh. Comprend aussi un jeu de données de fine-tuning de 286 exemples avec des scripts LoRA (TRL, PEFT), des évaluations W&B Weave et 42 tests pytest dans GitHub Actions.\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest, GitHub Actions",
     },
     privateRepo: true,
+    // Offline Web export: the NPCs follow lines written in advance, no backend and no key.
+    demoLink: "https://amazigh-odyssey.vercel.app",
+    demoLabel: { en: "Playable demo (scripted, no AI)", fr: "Démo jouable (scriptée, sans IA)" },
   },
   {
     id: "cine-agent",
