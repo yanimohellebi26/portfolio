@@ -163,6 +163,8 @@ const CLIP = {
   },
   // Before what the clip shows: there is nothing to hear in it.
   silent: { fr: "Vidéo muette de {n} secondes.", en: "Silent video, {n} seconds long." },
+  // The recording in the larger view of the picture, where it has the browser's own controls.
+  large: { fr: "Démo", en: "Demo" },
   drawn: { fr: "Animation muette de {n} secondes.", en: "Silent animation, {n} seconds long." },
 };
 
@@ -201,12 +203,16 @@ let stopPlaying = null;
 /* Each button points to its own description. */
 let clipCount = 0;
 
+/* A visitor who asked for less motion or less data: nothing starts moving on its own. */
+function stillWanted() {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return true;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches || Boolean(window.navigator.connection?.saveData);
+}
+
 /* A mouse that can rest on a picture, and a visitor who asked for neither less motion nor less data. */
 function hoverPlays() {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
-  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return false;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  return !window.navigator.connection?.saveData;
+  if (stillWanted()) return false;
+  return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 }
 
 /**
@@ -281,7 +287,10 @@ export function useClip(clip, name, { compact = false } = {}) {
     return () => observer.disconnect();
   }, [mode, stop]);
 
-  if (!clip || failed) return { bind: {}, video: null, control: null, stop };
+  // Where the recording is, for the larger view to go on from there.
+  const time = () => (modeRef.current && videoRef.current ? videoRef.current.currentTime : 0);
+
+  if (!clip || failed) return { bind: {}, video: null, control: null, stop, time };
 
   const bind = {
     ref: holder,
@@ -349,7 +358,82 @@ export function useClip(clip, name, { compact = false } = {}) {
     </>
   );
 
-  return { bind, video, control, stop };
+  return { bind, video, control, stop, time };
+}
+
+/**
+ * The recording in the larger view of its picture, in its own size: a video with the browser's
+ * controls (pause, time, full screen) that goes on from `startAt`, in seconds, and loops. It starts
+ * at once unless the visitor asked for less motion or less data; the picture stays its poster. A
+ * demo drawn in the page plays over the picture instead, and not at all under reduced motion.
+ */
+function LargeClip({ clip, name, src, width, height, startAt = 0 }) {
+  const t = useT();
+  const [still] = useState(stillWanted);
+  const [shown, setShown] = useState(false);
+  const videoRef = useRef(null);
+  const describedBy = useRef(null);
+  if (!describedBy.current) {
+    clipCount += 1;
+    describedBy.current = `clip-${clipCount}`;
+  }
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    if (startAt) video.currentTime = startAt;
+    if (!still) video.play()?.catch?.(() => {});
+  }, [startAt, still]);
+
+  const description = (
+    <span id={describedBy.current} hidden>
+      {t(clip.live ? CLIP.drawn : CLIP.silent).replace("{n}", clip.seconds)} {t(clip.shows)}
+    </span>
+  );
+  const label = `${t(CLIP.large)}${t({ fr: " : ", en: ": " })}${name}`;
+
+  if (clip.live) {
+    const Live = LIVE[clip.live];
+    return (
+      <div className="zoom-img relative" style={{ "--natural": `${width}px` }} role="img" aria-label={label} aria-describedby={describedBy.current}>
+        <img src={src} alt="" width={width} height={height} className="block h-auto w-full" />
+        {!still && (
+          <Fallible onError={() => setShown(false)}>
+            <Suspense fallback={null}>
+              <Live className="clip bg-plate" data-shown={shown || undefined} seconds={clip.seconds} onShown={() => setShown(true)} />
+            </Suspense>
+          </Fallible>
+        )}
+        {description}
+      </div>
+    );
+  }
+  return (
+    <>
+      <video
+        ref={videoRef}
+        className="zoom-img block h-auto"
+        style={{ "--natural": `${clip.size[0]}px` }}
+        width={clip.size[0]}
+        height={clip.size[1]}
+        poster={src}
+        muted
+        loop
+        playsInline
+        controls
+        controlsList="nodownload noremoteplayback"
+        disablePictureInPicture
+        preload="auto"
+        aria-label={label}
+        aria-describedby={describedBy.current}
+      >
+        <source src={clip.mp4} type="video/mp4" />
+        <source src={clip.webm} type="video/webm" />
+      </video>
+      {description}
+    </>
+  );
 }
 
 /**
@@ -360,10 +444,12 @@ export function useClip(clip, name, { compact = false } = {}) {
  * `fit` "figure" is for a chart on white; `frame` adds classes to the picture's frame (its ratio
  * in a list); `clip` is a recording played over the picture (see useClip), `name` what it shows and
  * `compact` its small button, for a thumbnail; `loading` and `fetchpriority` are passed to the image.
+ * With a clip, the larger view plays the recording in its own size (see LargeClip).
  */
 export function Zoomable({ src, width, height, alt, fit, frame = "", imgClassName = "h-auto w-full", clip, name, compact, children, ...imageProps }) {
   const t = useT();
   const [open, setOpen] = useState(false);
+  const [startAt, setStartAt] = useState(0);
   const dialogRef = useRef(null);
   const moving = useClip(clip, name || alt, { compact });
 
@@ -390,6 +476,8 @@ export function Zoomable({ src, width, height, alt, fit, frame = "", imgClassNam
         <button
           type="button"
           onClick={() => {
+            // One recording at a time: the larger view takes over from where the small one was.
+            setStartAt(moving.time());
             moving.stop();
             setOpen(true);
           }}
@@ -413,7 +501,11 @@ export function Zoomable({ src, width, height, alt, fit, frame = "", imgClassNam
             </button>
           </div>
           <div className={`overflow-auto ${fit === "figure" ? "bg-white" : "bg-wash"}`}>
-            <img src={src} alt={alt} width={width} height={height} className="zoom-img block h-auto" style={{ "--natural": `${width}px` }} />
+            {clip ? (
+              <LargeClip clip={clip} name={name || alt} src={src} width={width} height={height} startAt={startAt} />
+            ) : (
+              <img src={src} alt={alt} width={width} height={height} className="zoom-img block h-auto" style={{ "--natural": `${width}px` }} />
+            )}
           </div>
         </dialog>
       )}

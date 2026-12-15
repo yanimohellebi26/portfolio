@@ -143,7 +143,7 @@ test("an answer of the assistant that names a page of the site links to it in pl
   delete global.fetch;
 });
 
-test("a project page plays the clip of its demo over its cover, and enlarging the picture stops it", () => {
+test("a project page plays the clip of its demo over its cover, and the larger view plays it in its own size", () => {
   const project = projects.find((p) => p.clip && studies[p.id]?.cover);
   const name = projectName(project, "en");
   renderAt(`/project/${project.id}`);
@@ -153,8 +153,14 @@ test("a project page plays the clip of its demo over its cover, and enlarging th
   expect(screen.getByRole("button", { name: `Stop loading the demo: ${name}` })).toBeInTheDocument();
   // The cover is the first picture of the page.
   fireEvent.click(screen.getAllByRole("button", { name: /^Enlarge the picture/ })[0]);
-  expect(screen.getByRole("dialog")).toBeInTheDocument();
+  const dialog = screen.getByRole("dialog");
+  // One recording at a time: the small one stops, the larger view plays it with the browser's controls.
   expect(screen.getByRole("button", { name: `Play the demo, ${project.clip.seconds} s: ${name}`, hidden: true })).toBeInTheDocument();
+  const video = within(dialog).getByLabelText(`Demo: ${name}`);
+  expect(video.tagName).toBe("VIDEO");
+  expect(video).toHaveAttribute("controls");
+  expect(video).toHaveAttribute("width", String(project.clip.size[0]));
+  expect(video).toHaveAccessibleDescription(new RegExp(`^Silent video, ${project.clip.seconds} seconds long\\.`));
 });
 
 test("under a mouse, a research work and the block of the next page are one target each", () => {

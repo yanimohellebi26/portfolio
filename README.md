@@ -73,9 +73,10 @@ Text starts on the left edge of a 72rem column, and on wide screens the section 
 a side column, as on a résumé. A project gets a picture only when there is a capture of it
 running or a figure from its results. A project with a live demo can also carry a short
 silent recording of it, which plays over the picture when a mouse rests on it, or from the
-button on the picture. The browser fetches the recording at that moment only. The
-point-cloud project, whose work cannot run online, plays a demo drawn in the page instead,
-in the same place and the same way.
+button on the picture. The browser fetches the recording at that moment only. Opening the
+picture larger plays the recording in its own size, from where it was, with the browser's
+controls (pause, full screen). The point-cloud project, whose work cannot run online, plays a
+demo drawn in the page instead, in the same places and the same way.
 
 ## Stack
 

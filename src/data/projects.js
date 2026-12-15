@@ -11,7 +11,8 @@
  *   clip        { mp4, webm, size: [width, height], seconds, shows }: a silent recording of the
  *               live demo (demoLink), a few seconds long, of the same proportions as the picture
  *               and as the cover of the project's page. It plays over the picture when a mouse
- *               rests on it or from its button, and is fetched at that moment only. Filmed from
+ *               rests on it or from its button, and is fetched at that moment only; the larger
+ *               view of the picture plays it in its own size, with controls. Filmed from
  *               the real demo, never staged; both files stay under 600 kB (tests check sizes and
  *               proportions). `shows` says in one sentence what happens in it, in both languages,
  *               for a visitor who cannot see it.

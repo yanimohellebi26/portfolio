@@ -189,13 +189,22 @@ test("details unfolded by the visitor are still open when the list is shown agai
 
 test("a picture without a page of its own opens larger, and closes again", () => {
   renderPage();
-  const p = projects.find((x) => x.imgPath && !pageOf(x));
+  const p = projects.find((x) => x.imgPath && !pageOf(x) && !x.clip);
   const card = cardOf(nameOf(p));
   fireEvent.click(within(card).getByRole("button", { name: `Enlarge the picture: ${nameOf(p)}, preview` }));
   const dialog = screen.getByRole("dialog", { name: `${nameOf(p)}, preview` });
   expect(within(dialog).getByRole("img")).toHaveAttribute("src", p.imgPath);
   fireEvent.click(within(dialog).getByRole("button", { name: "Close the picture" }));
   expect(screen.queryByRole("dialog")).toBeNull();
+});
+
+test("enlarging a card's picture plays its recording larger, from its picture", () => {
+  renderPage();
+  const p = projects.find((x) => x.clip && !x.clip.live && !pageOf(x));
+  fireEvent.click(within(cardOf(nameOf(p))).getByRole("button", { name: `Enlarge the picture: ${nameOf(p)}, preview` }));
+  const video = within(screen.getByRole("dialog")).getByLabelText(`Demo: ${nameOf(p)}`);
+  expect(video).toHaveAttribute("poster", p.imgPath);
+  expect(video).toHaveAttribute("controls");
 });
 
 test("a picture is shown only for the projects that have a capture or a figure", () => {
