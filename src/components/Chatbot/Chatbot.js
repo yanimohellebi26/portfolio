@@ -33,17 +33,22 @@ const EMAIL = /^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/;
 const finePointer = () => typeof window !== "undefined" && Boolean(window.matchMedia?.("(hover: hover) and (pointer: fine)").matches);
 
 /**
- * Assistant answers may hold **strong** passages, web and e-mail addresses; the rest gets the site's
- * typography. An address of this site opens in place, without a new tab (`onNavigate` is called then).
+ * Assistant answers may hold **strong** and *emphasised* passages (a title, a project's name), web and
+ * e-mail addresses; the rest gets the site's typography. An address of this site opens in place,
+ * without a new tab (`onNavigate` is called then).
  */
-function Formatted({ text, language, onNavigate }) {
+export function Formatted({ text, language, onNavigate }) {
   return text.split("\n").map((line, i) => (
     // eslint-disable-next-line react/no-array-index-key
     <span key={i} className="block">
-      {line.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)]+[^\s).,;:]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g).map((part, j) => {
+      {line.split(/(\*\*[^*]+\*\*|\*[^*\s](?:[^*]*[^*\s])?\*|https?:\/\/[^\s)]+[^\s).,;:]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g).map((part, j) => {
         if (part.startsWith("**") && part.endsWith("**")) {
           // eslint-disable-next-line react/no-array-index-key
           return <strong key={j}>{typo(part.slice(2, -2), language)}</strong>;
+        }
+        if (part.length > 2 && part.startsWith("*") && part.endsWith("*")) {
+          // eslint-disable-next-line react/no-array-index-key
+          return <em key={j}>{typo(part.slice(1, -1), language)}</em>;
         }
         if (EMAIL.test(part)) {
           return (
@@ -156,7 +161,13 @@ export default function Chatbot() {
 
   useEffect(() => {
     const log = logRef.current;
-    if (log) log.scrollTop = log.scrollHeight;
+    if (!log) return;
+    // A new answer taller than the panel is read from its first line; anything else, from the end.
+    const answers = log.querySelectorAll("[data-answer]");
+    const last = answers[answers.length - 1];
+    const answered = !loading && messages[messages.length - 1]?.sender === "bot";
+    if (answered && last && last.offsetHeight > log.clientHeight - 32) log.scrollTop = last.offsetTop - 16;
+    else log.scrollTop = log.scrollHeight;
   }, [messages, loading, open]);
 
   const send = useCallback(
@@ -242,7 +253,7 @@ export default function Chatbot() {
         </button>
       </header>
 
-      <div ref={logRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4 text-[0.95rem] leading-[1.5]" role="log" aria-live="polite">
+      <div ref={logRef} className="relative flex-1 space-y-3 overflow-y-auto px-4 py-4 text-[0.95rem] leading-[1.5]" role="log" aria-live="polite">
         <p className="max-w-[92%] rounded-lg rounded-tl-sm bg-wash px-3 py-2">{t(COPY.welcome)}</p>
         {messages.map((message, index) =>
           message.sender === "user" ? (
@@ -252,7 +263,7 @@ export default function Chatbot() {
             </p>
           ) : (
             // eslint-disable-next-line react/no-array-index-key
-            <div key={index} className="max-w-[92%] space-y-1 break-words rounded-lg rounded-tl-sm bg-wash px-3 py-2">
+            <div key={index} data-answer className="max-w-[92%] space-y-1 break-words rounded-lg rounded-tl-sm bg-wash px-3 py-2">
               <Formatted text={message.text} language={language} onNavigate={leaveForPage} />
             </div>
           ),
