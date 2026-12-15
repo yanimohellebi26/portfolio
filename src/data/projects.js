@@ -83,6 +83,8 @@ import neutraviewClipMp4 from "../Assets/Projects/real/neutraview-clip.mp4";
 import neutraviewClipWebm from "../Assets/Projects/real/neutraview-clip.webm";
 import cineAgentClipMp4 from "../Assets/Projects/real/cine-agent-clip.mp4";
 import cineAgentClipWebm from "../Assets/Projects/real/cine-agent-clip.webm";
+import portfolioClipMp4 from "../Assets/Projects/real/portfolio-clip.mp4";
+import portfolioClipWebm from "../Assets/Projects/real/portfolio-clip.webm";
 
 export const CATEGORIES = [
   { id: "all",      en: "All",                fr: "Tous" },
@@ -597,6 +599,16 @@ export const projects = [
     id: "portfolio",
     imgPath: portfolioImg,
     imgSize: [800, 500],
+    clip: {
+      mp4: portfolioClipMp4,
+      webm: portfolioClipWebm,
+      size: [960, 600],
+      seconds: 8,
+      shows: {
+        en: "On the home page, the site assistant is asked what Yani's research covers, and Gemini answers from the facts of the CV and the projects.",
+        fr: "Sur la page d'accueil, on demande à l'assistant du site sur quoi porte la recherche de Yani, et Gemini répond à partir des faits du CV et des projets.",
+      },
+    },
     category: "web",
     title: {
       en: "Portfolio — This website and its assistant",
