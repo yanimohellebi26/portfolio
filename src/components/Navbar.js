@@ -112,11 +112,18 @@ export default function Navbar() {
       <div className="page flex h-16 items-center gap-4">
         <Link
           to="/"
-          className={`mr-auto rounded-sm py-2 font-display text-[1.5rem] leading-none tracking-[-0.01em] transition-opacity duration-200 ${brandShown ? "" : "pointer-events-none opacity-0"}`}
-          tabIndex={brandShown ? undefined : -1}
-          aria-hidden={brandShown ? undefined : true}
+          className="relative mr-auto inline-flex items-center rounded-sm py-2 font-display text-[1.5rem] leading-none tracking-[-0.01em]"
+          aria-label={person.name}
         >
-          {person.name}
+          <span className={`transition-opacity duration-200 ${brandShown ? "opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={!brandShown || undefined}>
+            {person.name}
+          </span>
+          <span
+            className={`absolute left-0 text-soft transition-opacity duration-200 hover:text-ink ${brandShown ? "pointer-events-none opacity-0" : "opacity-100"}`}
+            aria-hidden="true"
+          >
+            YM
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label={t({ fr: "Navigation principale", en: "Main navigation" })}>

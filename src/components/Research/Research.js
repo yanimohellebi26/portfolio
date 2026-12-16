@@ -16,6 +16,12 @@ function WorkLinks({ work }) {
   if (project?.demoLink) items.push({ href: project.demoLink, label: t(project.demoLabel || { fr: "Démo en ligne", en: "Live demo" }) });
   const repos = project ? publicRepoLinks(project) : [];
   if (repos.length === 1) items.push({ href: repos[0], label: "Code" });
+  else if (project?.repos) {
+    project.repos
+      .filter((repo) => repo.ghLink)
+      .slice(0, 1)
+      .forEach((repo) => items.push({ href: repo.ghLink, label: t({ fr: `Code : ${t(repo.label)}`, en: `Code: ${t(repo.label)}` }) }));
+  }
   [...(project?.moreLinks || []), ...(work.links || [])].forEach((link) => items.push({ href: link.href, label: t(link.label) }));
   if (items.length === 0 && !project) return null;
   const pageLabel = pageOf(project || {})
@@ -53,7 +59,8 @@ function Work({ work }) {
   const block = lift(Boolean(project));
   return (
     <li {...block} id={`w-${work.id}`} className={`card scroll-mt-24 ${block.className || ""}`}>
-      <div className={`grid gap-x-10 gap-y-5 ${project?.imgPath ? "md:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_17rem]" : ""}`}>
+      {/* Keep the same right-hand column across every entry so dates align vertically even without a picture. */}
+      <div className="grid gap-x-10 gap-y-5 md:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_17rem]">
         <Entry title={work.title} org={work.kind} when={work.when}>
           <p>{t(work.text)}</p>
           <Stack items={work.stack} className="mt-2" />
@@ -92,7 +99,7 @@ export default function Research() {
       ))}
 
       {earlier.length > 0 && (
-        <Band id="earlier" title={t({ fr: "Travail antérieur", en: "Earlier work" })}>
+        <Band id="earlier" title={t({ fr: "Autres travaux", en: "Other work" })}>
           <ul className="cards space-y-12">
             {earlier.map((work) => (
               <Work key={work.id} work={work} />

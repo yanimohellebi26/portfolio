@@ -71,7 +71,7 @@ test.each(Object.keys(studies))("the page of %s shows its write-up, its links an
   const page = screen.getByRole("main");
   ["question", "built", "results", "limits"]
     .flatMap((key) => (study[key] || []).slice(0, 1))
-    .forEach((paragraph) => expect(page).toHaveTextContent(typo(paragraph.en.replace(/\*\*/g, ""), "en")));
+    .forEach((paragraph) => expect(page).toHaveTextContent(typo(paragraph.en.replace(/\*\*|`/g, ""), "en")));
   const hrefs = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
   expect(hrefs).toEqual(expect.arrayContaining([project.demoLink, project.ghLink].filter(Boolean)));
   expect(screen.getByRole("navigation", { name: "Where to go next" })).toBeInTheDocument();

@@ -39,9 +39,12 @@ export default function Projects() {
   };
 
   const listed = projects.filter((p) => (category === "all" || p.category === category) && (!demoOnly || p.demoLink));
+  const foldEarlier = category === "all" && !demoOnly && !target;
+  const visibleOthers = foldEarlier ? listed.filter((p) => !pageOf(p) && !p.earlier) : listed.filter((p) => !pageOf(p));
+  const earlierItems = foldEarlier ? listed.filter((p) => !pageOf(p) && p.earlier) : [];
   const groups = [
     { id: "pages", title: { fr: "Avec une page détaillée", en: "With a detailed page" }, items: listed.filter((p) => pageOf(p)) },
-    { id: "others", title: { fr: "Les autres projets", en: "The other projects" }, items: listed.filter((p) => !pageOf(p)) },
+    { id: "others", title: { fr: "Les autres projets", en: "The other projects" }, items: visibleOthers },
   ].filter((group) => group.items.length > 0);
 
   // The entry named in the address, each time a link asks for it (the same link twice included).
@@ -160,6 +163,36 @@ export default function Projects() {
                   </ul>
                 </section>
               ))
+            )}
+
+            {earlierItems.length > 0 && (
+              <details className="group mt-6 border-t border-edge pt-6">
+                <summary className="inline-flex min-h-[2.75rem] cursor-pointer list-none items-center gap-2 rounded-sm text-[1rem] text-soft hover:text-ink [&::-webkit-details-marker]:hidden">
+                  <span className="inline-block w-3 text-center transition-transform duration-150 group-open:rotate-90" aria-hidden="true">
+                    ›
+                  </span>
+                  {t({
+                    fr: `Travaux universitaires antérieurs et maquettes (${earlierItems.length})`,
+                    en: `Earlier university work and mock-ups (${earlierItems.length})`,
+                  })}
+                </summary>
+                <ul className="mt-2 divide-y divide-line [--row-bottom:2rem] [--row-top:2rem]">
+                  {earlierItems.map((project) => (
+                    <li key={project.id}>
+                      <ProjectCard
+                        {...project}
+                        to={pageOf(project)}
+                        title={t(project.title)}
+                        description={t(project.description)}
+                        summary={project.summary ? t(project.summary) : undefined}
+                        image="lazy"
+                        open={false}
+                        headingLevel={4}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </details>
             )}
           </div>
         </div>

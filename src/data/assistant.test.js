@@ -1,9 +1,10 @@
 import fs from "fs";
 import path from "path";
-import { SUGGESTIONS, UNKNOWN, buildSystemPrompt, localAnswer, topicOf } from "./assistant";
+import { SUGGESTIONS, UNKNOWN, buildLlmsTxt, buildSystemPrompt, localAnswer, topicOf } from "./assistant";
 import { experience, links } from "./profile";
 
 const FILE = path.resolve(__dirname, "../../shared/systemPrompt.js");
+const LLMS_FILE = path.resolve(__dirname, "../../public/llms.txt");
 
 /* The prompt as a CommonJS module (api/chat.js and server/index.js require it), one line of text per line. */
 const asModule = (prompt) =>
@@ -22,6 +23,22 @@ test("shared/systemPrompt.js is the prompt built from the site's data (npm run p
   const expected = asModule(buildSystemPrompt());
   if (process.env.UPDATE_PROMPT) fs.writeFileSync(FILE, expected);
   expect(fs.readFileSync(FILE, "utf8")).toBe(expected);
+});
+
+test("public/llms.txt is generated from the site's data and follows llmstxt.org (npm run prompt rewrites it)", () => {
+  const expected = buildLlmsTxt();
+  if (process.env.UPDATE_PROMPT) fs.writeFileSync(LLMS_FILE, expected);
+  expect(fs.readFileSync(LLMS_FILE, "utf8")).toBe(expected);
+  expect(expected).toMatch(/^# Yani Mohellebi\n/);
+  expect(expected).toContain("https://www.yanimohellebi.tech/project/aiguilleur");
+});
+
+test("the prompt knows every detailed project and notable AI/ML project", () => {
+  const prompt = buildSystemPrompt();
+  expect(prompt).toContain("Aiguilleur");
+  expect(prompt).toContain("https://www.yanimohellebi.tech/project/aiguilleur");
+  expect(prompt).toContain("Perte hinge top-K lissée");
+  expect(prompt).toContain("SHIELD");
 });
 
 test("the prompt states the current education, role and availability", () => {

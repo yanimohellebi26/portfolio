@@ -16,15 +16,21 @@ const cardOf = (name) => screen.getAllByRole("article").find((card) => within(ca
 // On the page, the groups are level 3 headings and the project names level 4.
 const names = () => screen.getAllByRole("heading", { level: 4 }).map((h) => h.textContent);
 const nameOf = (project) => projectName(project, "en");
-// The page's order: the projects that have their own page, then the others, each in the data's order.
-const inPageOrder = (list) => [...list.filter((p) => pageOf(p)), ...list.filter((p) => !pageOf(p))];
-const withDetails = projects.find((p) => !pageOf(p) && projectText(p, "en").details.length > 0);
+// The page's order: the projects that have their own page first, then the active projects,
+// and when unfiltered, earlier undergraduate work and mock-ups folded at the end.
+const inPageOrder = (list, folded = false) =>
+  folded
+    ? [...list.filter((p) => pageOf(p)), ...list.filter((p) => !pageOf(p) && !p.earlier), ...list.filter((p) => !pageOf(p) && p.earlier)]
+    : [...list.filter((p) => pageOf(p)), ...list.filter((p) => !pageOf(p))];
+const withDetails = projects.find((p) => !pageOf(p) && !p.earlier && projectText(p, "en").details.length > 0);
 
 test("lists every project by name, the ones with a page first, AI work first in each group", () => {
   renderPage();
-  expect(names()).toEqual(inPageOrder(projects).map(nameOf));
+  expect(names()).toEqual(inPageOrder(projects, true).map(nameOf));
   expect(screen.getByRole("status")).toHaveTextContent(`${projects.length} projects`);
   expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["With a detailed page", "The other projects"]);
+  const earlierCount = projects.filter((p) => !pageOf(p) && p.earlier).length;
+  expect(screen.getByText(`Earlier university work and mock-ups (${earlierCount})`)).toBeInTheDocument();
 });
 
 test("a project that has its own page leads to it by its name, its picture and a link, and unfolds nothing in the list", () => {

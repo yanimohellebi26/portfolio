@@ -105,12 +105,12 @@ export const CATEGORIES = [
 ];
 
 /*
- * Featured selection ("à la une"), provisional (decision of 2026-12-11), in display order on
- * the home page. Each of these cards also carries `featured: true`.
+ * Featured selection ("à la une"), in display order on the home page.
+ * Each of these cards also carries `featured: true` and has a detailed write-up in studies.js.
  * WhyPath joins once its supervisor agrees, SHIELD once its RL and LLM part is done,
  * Amazigh Odyssey once it has a demo video.
  */
-export const FEATURED_IDS = ["hemicycle-12", "course-assistant-m1", "xai-graph", "ais", "lyon"];
+export const FEATURED_IDS = ["hemicycle-12", "aiguilleur", "course-assistant-m1", "xai-graph", "ais"];
 
 /** Address of a project's own page, for the projects that have a write-up (undefined for the others). */
 export const pageOf = (project) => (studies[project.id] ? `/project/${project.id}` : undefined);
@@ -176,6 +176,7 @@ export const projects = [
     imgPath: aiguilleurImg,
     imgSize: [960, 540],
     category: "agentic",
+    featured: true,
     title: {
       en: "Aiguilleur — Multi-provider LLM gateway on Cassandra and Redis",
       fr: "Aiguilleur — Passerelle LLM multi-fournisseurs sur Cassandra et Redis",
@@ -318,7 +319,6 @@ export const projects = [
       },
     },
     category: "web",
-    featured: true,
     title: {
       en: "Lyon Night Guide — Nightlife guide with an LLM assistant",
       fr: "Lyon Night Guide — Guide des nuits lyonnaises avec assistant LLM",
@@ -733,8 +733,8 @@ export const projects = [
       fr: "Portfolio — Ce site et son assistant",
     },
     description: {
-      en: "The site you are browsing: a bilingual FR/EN React app with light and dark themes, a command palette (Ctrl+K) and a filterable project list. Pages and the site assistant share one data file: the assistant's prompt is generated from it, and a test fails when it is out of date. The assistant calls OpenAI through a Vercel serverless function, with input validation and rate limiting.\n\n**Tech stack:** React, Tailwind CSS, Express, Vercel Functions, OpenAI API, Jest",
-      fr: "Le site que vous parcourez : application React bilingue FR/EN, thèmes clair et sombre, palette de commandes (Ctrl+K) et liste de projets filtrable. Les pages et l'assistant du site partagent un même fichier de données : le prompt de l'assistant est généré à partir de ce fichier, et un test échoue s'il n'est plus à jour. L'assistant appelle OpenAI par une fonction serverless Vercel, avec validation des entrées et limitation de débit.\n\n**Technologies utilisées :** React, Tailwind CSS, Express, Vercel Functions, OpenAI API, Jest",
+      en: "The site you are browsing: a bilingual FR/EN React app with light and dark themes, a command palette (Ctrl+K) and a filterable project list. Pages, `llms.txt` and the site assistant share one data layer: the assistant's system prompt is generated from it, and a test fails when it is out of date. The assistant calls Gemini 3.5 Flash on Vertex AI (OpenAI as a fallback) through a Vercel serverless function, with input validation and rate limiting.\n\n**Tech stack:** React, Tailwind CSS, Express, Vercel Functions, Vertex AI (Gemini), OpenAI API, Jest",
+      fr: "Le site que vous parcourez : application React bilingue FR/EN, thèmes clair et sombre, palette de commandes (Ctrl+K) et liste de projets filtrable. Les pages, `llms.txt` et l'assistant du site partagent une même source de données : le prompt de l'assistant en est généré, et un test échoue s'il n'est plus à jour. L'assistant appelle Gemini 3.5 Flash sur Vertex AI (OpenAI en repli) par une fonction serverless Vercel, avec validation des entrées et limitation de débit.\n\n**Technologies utilisées :** React, Tailwind CSS, Express, Vercel Functions, Vertex AI (Gemini), API OpenAI, Jest",
     },
     ghLink: "https://github.com/yanimohellebi26/portfolio",
     demoLink: "https://www.yanimohellebi.tech",
@@ -764,6 +764,7 @@ export const projects = [
   {
     id: "nutrimind",
     category: "web",
+    earlier: true,
     title: {
       en: "NUTRI-MIND — React mock-up for student nutrition",
       fr: "NUTRI-MIND — Maquette React de nutrition étudiante",
@@ -779,6 +780,7 @@ export const projects = [
   {
     id: "ecommerce",
     category: "academic",
+    earlier: true,
     title: {
       en: "E-commerce Platform — Three user roles",
       fr: "Plateforme e-commerce — Trois rôles utilisateur",
@@ -798,6 +800,7 @@ export const projects = [
     imgSize: [800, 281],
     imgFit: "figure",
     category: "academic",
+    earlier: true,
     title: {
       en: "Distributed Bucket Sort — With MPI",
       fr: "Bucket sort distribué — Avec MPI",
@@ -814,6 +817,7 @@ export const projects = [
     imgSize: [680, 680],
     imgFit: "figure",
     category: "academic",
+    earlier: true,
     title: {
       en: "Graph Colouring — Greedy against DSatur",
       fr: "Coloration de graphes — Greedy contre DSatur",
@@ -827,6 +831,7 @@ export const projects = [
   {
     id: "oracle-bd",
     category: "academic",
+    earlier: true,
     title: {
       en: "Oracle Execution Plans — Query optimisation",
       fr: "Plans d'exécution Oracle — Optimisation de requêtes",
@@ -857,6 +862,7 @@ export const projects = [
   {
     id: "drol",
     category: "academic",
+    earlier: true,
     title: {
       en: "DROL — Remake of a 90s arcade game",
       fr: "DROL — Refonte d'un jeu d'arcade des années 90",
@@ -872,6 +878,7 @@ export const projects = [
     imgPath: boutiqueImg,
     imgSize: [700, 392],
     category: "academic",
+    earlier: true,
     title: {
       en: "Flower Shop — Desktop shop in Java",
       fr: "Boutique de fleurs — Boutique de bureau en Java",
@@ -885,6 +892,7 @@ export const projects = [
   {
     id: "poisson-gl",
     category: "academic",
+    earlier: true,
     title: {
       en: "3D Fish — OpenGL rendering",
       fr: "Poisson 3D — Rendu OpenGL",
@@ -926,6 +934,7 @@ export const projects = [
   {
     id: "legendes",
     category: "else",
+    earlier: true,
     title: {
       en: "Légendes Amazighes — AR/VR experience",
       fr: "Légendes Amazighes — Expérience AR/VR",

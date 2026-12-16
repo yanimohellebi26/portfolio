@@ -3,21 +3,30 @@ import { Link } from "react-router-dom";
 import { FiPlay, FiSquare, FiX } from "react-icons/fi";
 import { useT } from "../i18n";
 
-/** Text with **strong** passages, as typed in the data files. */
+/** Text with **strong** and `code` passages, as typed in the data files. */
 export function Rich({ children }) {
   const t = useT();
   const text = t(children);
   if (typeof text !== "string") return text ?? null;
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-    part.startsWith("**") && part.endsWith("**") ? (
-      // eslint-disable-next-line react/no-array-index-key
-      <strong key={i} className="font-semibold">
-        {part.slice(2, -2)}
-      </strong>
-    ) : (
-      part
-    ),
-  );
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        // eslint-disable-next-line react/no-array-index-key
+        <strong key={i} className="font-semibold">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.length > 2 && part.startsWith("`") && part.endsWith("`")) {
+      return (
+        // eslint-disable-next-line react/no-array-index-key
+        <code key={i} className="rounded bg-wash px-1 py-0.5 font-mono text-[0.875em]">
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return part;
+  });
 }
 
 /** Link to another site: opens in a new tab. */
@@ -144,9 +153,9 @@ export function Stack({ items, more = 0, className = "" }) {
 }
 
 const PICTURE = {
-  // A capture fills its frame; a chart drawn on white keeps a white sheet around it in both themes.
+  // A capture fills its frame; a chart drawn on white keeps a paper sheet around it, softened in dark mode.
   capture: "bg-wash",
-  figure: "bg-white p-2 sm:p-3",
+  figure: "figure-sheet p-2 sm:p-3",
 };
 
 const CLIP = {
@@ -485,7 +494,16 @@ export function Zoomable({ src, width, height, alt, fit, frame = "", imgClassNam
           aria-label={`${t({ fr: "Agrandir l'image", en: "Enlarge the picture" })}${t({ fr: " : ", en: ": " })}${alt}`}
           className={`zoomable relative block w-full cursor-zoom-in overflow-hidden rounded-md border border-line ${PICTURE[fit === "figure" ? "figure" : "capture"]} ${frame}`}
         >
-          <img src={src} alt={alt} width={width} height={height} decoding="async" className={`block ${imgClassName}`} {...imageProps} />
+          <img
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            style={{ aspectRatio: `${width} / ${height}` }}
+            decoding="async"
+            className={`block ${imgClassName}`}
+            {...imageProps}
+          />
           {moving.video}
         </button>
         {moving.control}
@@ -500,7 +518,7 @@ export function Zoomable({ src, width, height, alt, fit, frame = "", imgClassNam
               <FiX aria-hidden="true" />
             </button>
           </div>
-          <div className={`overflow-auto ${fit === "figure" ? "bg-white" : "bg-wash"}`}>
+          <div className={`overflow-auto ${fit === "figure" ? "figure-sheet" : "bg-wash"}`}>
             {clip ? (
               <LargeClip clip={clip} name={name || alt} src={src} width={width} height={height} startAt={startAt} />
             ) : (

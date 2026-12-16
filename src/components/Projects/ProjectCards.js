@@ -110,8 +110,17 @@ export function ProjectPicture({ name, to, imgPath, imgSize, imgFit, clip, image
   return (
     <div className="relative" {...moving.bind}>
       {/* The name of the project already leads to its page: this second link is for the pointer only. */}
-      <PageLink to={to} tabIndex={-1} className={`shot relative block overflow-hidden rounded-md border border-line ${sheet ? "bg-white p-2" : "bg-wash"} ${frame}`}>
-        <img src={picture.src} alt={alt} width={picture.width} height={picture.height} decoding="async" className={`block ${fill}`} {...imageProps} />
+      <PageLink to={to} tabIndex={-1} className={`shot relative block overflow-hidden rounded-md border border-line ${sheet ? "figure-sheet p-2" : "bg-wash"} ${frame}`}>
+        <img
+          src={picture.src}
+          alt={alt}
+          width={picture.width}
+          height={picture.height}
+          style={sheet ? undefined : { aspectRatio: `${picture.width} / ${picture.height}` }}
+          decoding="async"
+          className={`block ${fill}`}
+          {...imageProps}
+        />
         {moving.video}
       </PageLink>
       {moving.control}

@@ -41,10 +41,18 @@ export function Formatted({ text, language, onNavigate }) {
   return text.split("\n").map((line, i) => (
     // eslint-disable-next-line react/no-array-index-key
     <span key={i} className="block">
-      {line.split(/(\*\*[^*]+\*\*|\*[^*\s](?:[^*]*[^*\s])?\*|https?:\/\/[^\s)]+[^\s).,;:]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g).map((part, j) => {
+      {line.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*\s](?:[^*]*[^*\s])?\*|https?:\/\/[^\s)]+[^\s).,;:]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g).map((part, j) => {
         if (part.startsWith("**") && part.endsWith("**")) {
           // eslint-disable-next-line react/no-array-index-key
           return <strong key={j}>{typo(part.slice(2, -2), language)}</strong>;
+        }
+        if (part.length > 2 && part.startsWith("`") && part.endsWith("`")) {
+          return (
+            // eslint-disable-next-line react/no-array-index-key
+            <code key={j} className="rounded bg-paper/70 px-1 py-0.5 font-mono text-[0.875em]">
+              {part.slice(1, -1)}
+            </code>
+          );
         }
         if (part.length > 2 && part.startsWith("*") && part.endsWith("*")) {
           // eslint-disable-next-line react/no-array-index-key
@@ -212,25 +220,20 @@ export default function Chatbot() {
   const suggestions = (SUGGESTIONS[language] || SUGGESTIONS.en).filter((question) => !messages.some((message) => message.text === question));
 
   if (!open) {
-    // A round button of one size on every page and at every scroll position: it never changes
-    // shape over the text being read. It names itself when pointed at or reached with the keyboard.
-    // A phone has no margin to put it in: there the assistant is opened from the menu and the footer.
+    // A discreet pill in the corner on desktop so visitors actually notice the AI assistant;
+    // on phones there is no margin to put it in, so it stays in the menu and the footer.
     return (
       <button
         ref={launcherRef}
         type="button"
         onClick={openPanel}
-        className="group no-print fixed bottom-6 right-6 z-30 hidden h-12 w-12 items-center justify-center rounded-full border border-edge bg-paper text-ink shadow-[0_2px_12px_rgb(var(--shadow)/0.16)] transition-colors duration-150 hover:bg-wash md:inline-flex"
+        className="no-print fixed bottom-6 right-6 z-30 hidden h-11 items-center gap-2.5 rounded-full border border-edge bg-lit px-4 text-[0.9rem] font-medium text-ink shadow-[0_6px_22px_rgb(var(--shadow)/0.22)] transition-[background-color,border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-ink hover:bg-wash md:inline-flex"
         aria-haspopup="dialog"
         aria-label={t(COPY.open)}
       >
-        <FiMessageSquare aria-hidden="true" className="text-[1.15rem]" />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute right-full mr-2.5 whitespace-nowrap rounded-md border border-line bg-paper px-2.5 py-1.5 text-[0.875rem] opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
-        >
-          {t(COPY.open)}
-        </span>
+        <span className="h-2 w-2 rounded-full bg-signal" aria-hidden="true" />
+        <FiMessageSquare aria-hidden="true" className="text-[1rem]" />
+        <span>{t({ fr: "Assistant IA", en: "AI assistant" })}</span>
       </button>
     );
   }

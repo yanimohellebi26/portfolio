@@ -157,6 +157,8 @@ export default function Home() {
               <ProjectCard
                 {...project}
                 id={undefined}
+                repos={project.repos ? project.repos.slice(0, 1) : undefined}
+                moreLinks={project.repos ? undefined : project.moreLinks}
                 to={pageOf(project)}
                 title={t(project.title)}
                 description={t(project.description)}

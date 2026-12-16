@@ -7,10 +7,10 @@
  *   localAnswer()         answer by topic, used when the model cannot be reached.
  */
 import { SITE_URL, education, engagements, experience, links, person, research, skills, spoken } from "./profile";
-import { FEATURED_IDS, pageOf, projects, publicRepoLinks } from "./projects";
+import { FEATURED_IDS, pageOf, projects, publicRepoLinks, studied } from "./projects";
 import { projectText } from "./projectText";
 
-const plain = (text) => text.replace(/\*\*/g, "");
+const plain = (text) => text.replace(/\*\*|`/g, "");
 const featured = FEATURED_IDS.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
 const job = experience.find((entry) => entry.current);
 const internship = experience.find((entry) => entry.id === "le2i");
@@ -26,7 +26,10 @@ function projectLine(project, language) {
 
 export function buildSystemPrompt() {
   const fr = (value) => plain(of(value, "fr"));
-  const others = projects.filter((p) => !p.featured).map((p) => projectText(p, "fr").name);
+  const detailed = studied();
+  const detailedIds = new Set(detailed.map((p) => p.id));
+  const active = projects.filter((p) => !detailedIds.has(p.id) && !p.earlier);
+  const earlier = projects.filter((p) => !detailedIds.has(p.id) && p.earlier).map((p) => projectText(p, "fr").name);
   return [
     `Tu es l'assistant du site de ${person.name} (${SITE_URL}). Tu réponds aux visiteurs, souvent des recruteurs, uniquement à partir des faits ci-dessous.`,
     "",
@@ -57,9 +60,12 @@ export function buildSystemPrompt() {
     `Recherche : ${fr(person.researchLine)}`,
     ...research.map((work) => `- ${fr(work.title)} (${fr(work.kind)}, ${work.when}) : ${fr(work.text)}`),
     "",
-    "Projets mis en avant",
-    ...featured.map((project) => projectLine(project, "fr")),
-    `Autres projets (détails sur ${SITE_URL}/project) : ${others.join(", ")}.`,
+    "Projets principaux (avec page détaillée)",
+    ...detailed.map((project) => projectLine(project, "fr")),
+    "",
+    "Autres projets notables",
+    ...active.map((project) => projectLine(project, "fr")),
+    `Travaux universitaires antérieurs et maquettes (détails sur ${SITE_URL}/project) : ${earlier.join(", ")}.`,
     "",
     "Compétences",
     ...skills.map((group) => `- ${fr(group.title)} : ${fr(group.items)}`),
@@ -69,6 +75,52 @@ export function buildSystemPrompt() {
     ...engagements.map((item) => `- ${fr(item.text)}`),
     "",
     `Contact : ${links.email} ; LinkedIn ${links.linkedin} ; GitHub ${links.github} ; CV en PDF sur ${SITE_URL}/resume`,
+  ].join("\n");
+}
+
+/** Markdown summary for LLM crawlers and agentic browsers (/llms.txt, llmstxt.org). */
+export function buildLlmsTxt() {
+  const en = (value) => plain(of(value, "en"));
+  const detailed = studied();
+  const detailedIds = new Set(detailed.map((p) => p.id));
+  const active = projects.filter((p) => !detailedIds.has(p.id) && !p.earlier);
+  const linkOf = (project) => {
+    const text = projectText(project, "en");
+    const target = pageOf(project) ? `${SITE_URL}${pageOf(project)}` : project.demoLink || publicRepoLinks(project)[0] || `${SITE_URL}/project#p-${project.id}`;
+    return `- [${text.name}](${target}): ${plain(text.summary)}`;
+  };
+  return [
+    `# ${person.name}`,
+    "",
+    `> ${en(person.intro)}`,
+    "",
+    "## Pages",
+    "",
+    `- [Home](${SITE_URL}/): Overview, current role, selected projects and availability.`,
+    `- [Projects](${SITE_URL}/project): ${projects.length} AI, ML, systems and web projects with code and live demos.`,
+    `- [Research](${SITE_URL}/research): Graph learning explainability, multi-agent LLM systems and ML reproductions.`,
+    `- [Background](${SITE_URL}/about): Experience at Siemens DISW and LE2I lab, education and skills.`,
+    `- [Résumé](${SITE_URL}/resume): One-page PDF résumé in English and French.`,
+    `- [Contact](${SITE_URL}/contact): Email (${links.email}), LinkedIn and GitHub.`,
+    "",
+    "## Selected Projects (Detailed Write-ups)",
+    "",
+    ...detailed.map(linkOf),
+    "",
+    "## Other Notable Projects",
+    "",
+    ...active.map(linkOf),
+    "",
+    "## Research",
+    "",
+    ...research.map((work) => `- **${en(work.title)}** (${en(work.kind)}, ${work.when}): ${en(work.text)}`),
+    "",
+    "## Contact",
+    "",
+    `- Email: ${links.email}`,
+    `- [LinkedIn](${links.linkedin})`,
+    `- [GitHub](${links.github})`,
+    "",
   ].join("\n");
 }
 
@@ -129,7 +181,7 @@ const TOPICS = [
   },
   {
     id: "projects",
-    keywords: ["projet", "projets", "project", "projects", "realisation", "demo", "demos", "portfolio", "built", "construit", "hemicycle", "rag"],
+    keywords: ["projet", "projets", "project", "projects", "realisation", "demo", "demos", "portfolio", "built", "construit", "hemicycle", "rag", "aiguilleur", "cassandra", "redis", "shield", "topk", "smoothing"],
     answer: (l) =>
       `${l === "fr" ? "Les projets mis en avant" : "The selected projects"}: ${list(featured.map((p) => projectText(p, l).name), l)}. ${
         l === "fr" ? `Les ${projects.length} projets, avec leurs démos et leur code, sont sur` : `All ${projects.length} projects, with demos and code, are on`

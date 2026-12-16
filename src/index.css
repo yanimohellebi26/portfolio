@@ -338,6 +338,19 @@
   inset: -0.4rem;
 }
 
+/* A figure drawn on white paper: crisp white in light mode, softly toned down on the dark blueprint. */
+.figure-sheet {
+  background: #ffffff;
+}
+@media screen {
+  :root[data-theme="dark"] .figure-sheet {
+    background: rgb(235 241 247);
+  }
+  :root[data-theme="dark"] .figure-sheet img {
+    filter: brightness(0.96) contrast(1.02);
+  }
+}
+
 /* A picture that leads somewhere (a project page, or its own larger view) answers the pointer. */
 .shot img,
 .zoomable img {
@@ -573,7 +586,13 @@
   align-self: end;
   width: var(--portrait);
   height: auto;
-  background: radial-gradient(ellipse 60% 45% at 50% 38%, rgb(var(--glow) / calc(var(--glow-strength) * 2.2)), transparent 75%);
+  background: radial-gradient(ellipse 56% 42% at 50% 34%, rgb(var(--glow) / calc(var(--glow-strength) * 1.4)), transparent 72%);
+}
+@media screen {
+  :root[data-theme="dark"] .hero-portrait {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 96%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 96%);
+  }
 }
 /* Below 360 pixels the buttons need the whole width: the portrait gets a row of its own. */
 @media (max-width: 359.98px) {

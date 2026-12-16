@@ -279,12 +279,12 @@ export const researchThemes = [
   },
   {
     id: "agents",
-    works: ["hemicycle"],
+    works: ["hemicycle", "angry-repro"],
     title: { fr: "Systèmes multi-agents LLM", en: "Multi-agent LLM systems" },
     short: { fr: "Systèmes multi-agents", en: "Multi-agent systems" },
     text: {
-      fr: "Que se passe-t-il quand plusieurs modèles de langage débattent et votent ? Dans Hémicycle 12, je mesure tour par tour si leurs positions convergent ou se polarisent, et qui influence qui.",
-      en: "What happens when several language models debate and vote? In Hémicycle 12 I measure, round by round, whether their positions converge or polarise, and who influences whom.",
+      fr: "Que se passe-t-il quand plusieurs modèles de langage débattent et votent ? Dans Hémicycle 12 et la reproduction de 12 Angry Men, je mesure tour par tour si leurs positions convergent ou se polarisent, et qui influence qui.",
+      en: "What happens when several language models debate and vote? In Hémicycle 12 and the 12 Angry Men reproduction, I measure round by round whether their positions converge or polarise, and who influences whom.",
     },
   },
 ];
@@ -319,6 +319,18 @@ export const research = [
     stack: ["Python", "LiteLLM", "RAG", "FastAPI", "D3.js"],
   },
   {
+    id: "angry-repro",
+    project: "angry-repro",
+    title: { fr: "Reproduction computationnelle de 12 Angry Men", en: "Computational reproduction of 12 Angry Men" },
+    kind: { fr: "Étude expérimentale multi-agents", en: "Multi-agent experimental study" },
+    when: "2026",
+    text: {
+      fr: "Douze jurés LLM dotés des tempéraments du film de 1957 délibèrent sur un procès pour meurtre, sans jamais nommer le film ni dicter les bascules. Sur 10 jurys Gemini 3.5 Flash (12 tours, 1 560 appels), la trajectoire se rapproche du film (DTW 7,6 contre 20,5 pour une référence heuristique, corrélation de Spearman 0,88 sur l'ordre de bascule), mais aucun jury n'atteint l'unanimité.",
+      en: "Twelve LLM jurors given the temperaments of the 1957 film deliberate a murder trial, without naming the film or scripting switches. Across 10 Gemini 3.5 Flash juries (12 rounds, 1,560 calls), the trajectory moves closer to the film (DTW 7.6 versus 20.5 for a heuristic baseline, Spearman 0.88 on switching order), though no jury reaches unanimity.",
+    },
+    stack: ["Python", "LiteLLM", "Vertex AI", "SciPy", "NetworkX"],
+  },
+  {
     id: "xai",
     project: "xai-graph",
     title: { fr: "Peut-on expliquer une prédiction à partir du graphe ?", en: "Can a prediction be explained from the graph itself?" },
@@ -329,6 +341,18 @@ export const research = [
       en: "Link prediction on a Neo4j graph (MovieLens and TMDB), with a transparent path-based model and a black box. Explanations are scored on necessity, sufficiency and stability. Main finding: their quality depends on redundancy. Below about thirty effective paths between user and film, three paths explain almost everything for the transparent model; above, almost nothing.",
     },
     stack: ["Neo4j", "Cypher", "scikit-learn"],
+  },
+  {
+    id: "topk-smoothing",
+    project: "topk-smoothing",
+    title: { fr: "Lissage stochastique de la perte hinge top-K calibrée", en: "Stochastic smoothing of the top-K calibrated hinge loss" },
+    kind: { fr: "Reproduction et ablations (ICML 2022), Master 2 IASD", en: "Reproduction and ablations (ICML 2022), Master 2 IASD" },
+    when: "2026",
+    text: {
+      fr: "Reproduction en PyTorch de Garcin et al. (ICML 2022) sur CIFAR-100 et CIFAR-100-LT (DenseNet-BC 40-40 et ResNet-32), avec quatre expériences et un guide d'étude de 56 pages. Les mesures confirment la parcimonie du gradient et le coût constant en K, mais montrent que deux références absentes de l'article (LDAM-DRW à 68,2 % et Logit Adjustment à 71,0 %) dépassent nettement la méthode en régime déséquilibré.",
+      en: "PyTorch reproduction of Garcin et al. (ICML 2022) on CIFAR-100 and CIFAR-100-LT (DenseNet-BC 40-40 and ResNet-32), with four experiments and a 56-page study guide. Measurements confirm gradient sparsity and flat cost in K, but show that two baselines omitted from the paper (LDAM-DRW at 68.2% and Logit Adjustment at 71.0%) score markedly higher in the imbalanced setting.",
+    },
+    stack: ["PyTorch", "CUDA", "LaTeX"],
   },
   {
     id: "pointclouds",
