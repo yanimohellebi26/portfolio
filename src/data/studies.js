@@ -27,6 +27,8 @@ import ragChat from "../Assets/Projects/real/rag-master1-chat.webp";
 import xaiRedundancy from "../Assets/Projects/real/xai-graph-redundancy.webp";
 import aisCurves from "../Assets/Projects/real/ais-training-curves.webp";
 import lyonMap from "../Assets/Projects/real/lyonbynight-map.webp";
+import aiguilleurOverview from "../Assets/Projects/real/aiguilleur-overview-wide.webp";
+import aiguilleurCharge from "../Assets/Projects/real/aiguilleur-charge.webp";
 
 export const studies = {
   // Source: README of yanimohellebi26/hemicycle-12, "Résultats chiffrés" (recomputed on 2026-12-10).
@@ -377,6 +379,85 @@ export const studies = {
         en: "The Explore page: filters by type, music, price and district, and the venue cards",
       },
       caption: { fr: "La page Explorer et ses filtres.", en: "The Explore page and its filters (in French)." },
+    },
+  },
+
+  // Source: README, docs/partie2.md and resultats/charge_resume.md of yanimohellebi26/aiguilleur (2026-12-13).
+  aiguilleur: {
+    context: {
+      fr: "Projet de bases de données NoSQL (Master 2 IASD, Université Paris Dauphine-PSL), étendu en passerelle HTTP avec traces d'agents.",
+      en: "Master 2 IASD NoSQL database project (Université Paris Dauphine-PSL), extended into an HTTP gateway with agent traces.",
+    },
+    cover: {
+      src: aiguilleurOverview,
+      width: 1400,
+      height: 788,
+      alt: {
+        fr: "Vue d'ensemble d'Aiguilleur : schéma de la passerelle entre applications, Redis, Cassandra et fournisseurs, et trois mesures de charge",
+        en: "Overview of Aiguilleur: architecture diagram linking applications, Redis, Cassandra and providers, with three load metrics",
+      },
+      caption: {
+        fr: "La vue d'ensemble du site de relecture : architecture et mesures principales des essais de charge.",
+        en: "The replay site overview: architecture and headline load-test metrics (in French).",
+      },
+    },
+    question: [
+      {
+        fr: "Quand plusieurs applications et agents d'une entreprise partagent des clés d'API, des quotas, des budgets et des fournisseurs de LLM, comment router, mettre en cache et journaliser chaque appel sans alourdir le chemin critique ?",
+        en: "When several applications and agents in a company share API keys, quotas, budgets and LLM providers, how do you route, cache and log every call without slowing down the hot path?",
+      },
+    ],
+    built: [
+      {
+        fr: "**Séparation des rôles entre Redis et Cassandra.** Redis porte tout ce qui est consulté à chaque appel : profils de clés, quotas, budgets en cours, index multicritères du catalogue de modèles, cache de réponses, sessions, classements et spans d'agents ouverts. Cassandra garde les tables de référence et les journaux en écriture seule (appels par application, par modèle, par session, par équipe et par mois, spans d'agents terminés).",
+        en: "**Split roles between Redis and Cassandra.** Redis serves every per-call lookup: API key profiles, rate limits, running budgets, multi-criteria model catalogue indexes, response cache, sessions, leaderboards and open agent spans. Cassandra holds the reference tables and append-only logs (calls by application, by model, by session, by team and month, and closed agent spans).",
+      },
+      {
+        fr: "**API compatible OpenAI et traces d'agents.** Une API HTTP expose `/v1/chat/completions`, `/v1/models`, les sessions et les traces d'agents (arbre d'étapes, appels de modèle et appels d'outils, vue Gantt). La passerelle choisit le modèle le moins cher autorisé pour la tâche avec repli automatique en cas de panne ; des connecteurs gèrent les protocoles OpenAI et Anthropic Messages, avec des fournisseurs simulés par défaut pour éviter tout appel payant involontaire.",
+        en: "**OpenAI-compatible API and agent traces.** An HTTP API exposes `/v1/chat/completions`, `/v1/models`, sessions and agent traces (tree of steps, model calls and tool calls, Gantt view). The gateway picks the cheapest allowed model for the task with automatic failover on provider errors; connectors handle OpenAI and Anthropic Messages protocols, with simulated providers by default so no paid call can happen by accident.",
+      },
+      {
+        fr: "**Vérification et vitrine.** Le dépôt rassemble 11 scénarios d'intégration (S1 à S11), 6 expériences (E1 à E6), 5 études d'architecture distribuée (D1 à D5), 90 tests pytest, une interface Streamlit et un site statique sur Vercel qui rejoue une exécution locale enregistrée sans serveur ni clé.",
+        en: "**Verification and showcase.** The repository includes 11 integration scenarios (S1 to S11), 6 experiments (E1 to E6), 5 distributed architecture studies (D1 to D5), 90 pytest tests, a Streamlit interface and a static Vercel site that replays a recorded local run with no server and no key.",
+      },
+    ],
+    results: [
+      {
+        fr: "Les essais de charge de l'API (36 configurations, 193 762 requêtes envoyées, 0 refus et 0 erreur, fournisseurs simulés sans attente) mesurent le coût propre de la passerelle et des deux bases.",
+        en: "The API load benchmarks (36 configurations, 193,762 requests sent, 0 refusals and 0 errors, zero-wait simulated providers) measure the overhead of the gateway and both databases alone.",
+      },
+      {
+        fr: "**Débit et latence.** La passerelle atteint **2 037 appels/s** en trafic tout en cache (4 processus uvicorn, 32 clients) et 1 102 appels/s sans réutilisation (4 processus, 8 clients). Avec 1 client sans cache, le temps passé dans la passerelle est de **6,91 ms** (p50), 9,25 ms (p95) et 10,55 ms (p99), contre 4,18 ms en p50 sur un succès de cache (aller-retour HTTP complet à 10,38 ms en p95).",
+        en: "**Throughput and latency.** The gateway reaches **2,037 req/s** on fully cached traffic (4 uvicorn processes, 32 clients) and 1,102 req/s with no cache reuse (4 processes, 8 clients). With 1 client and no cache, time spent inside the gateway is **6.91 ms** (p50), 9.25 ms (p95) and 10.55 ms (p99), versus 4.18 ms at p50 on cache hits (full HTTP round-trip at 10.38 ms p95).",
+      },
+      {
+        fr: "**Cache sur trafic mixte.** Sur 500 questions tirées selon une loi de Zipf avec 70 % de requêtes à température 0, le cache sert 54,3 % des appels avec 1 client et jusqu'à 68,7 % avec 32 clients.",
+        en: "**Cache on mixed traffic.** Over 500 Zipf-distributed questions with 70% of calls at temperature 0, the cache serves 54.3% of requests with 1 client and up to 68.7% with 32 clients.",
+      },
+    ],
+    limits: [
+      {
+        fr: "Les mesures tournent sur un seul portable (16 cœurs logiques) qui héberge à la fois les clients, le serveur API, un nœud Cassandra et un nœud Redis, avec des fournisseurs instantanés. Au-delà de 16 clients, tous se disputent les mêmes cœurs : le débit mesuré est une borne basse.",
+        en: "Benchmarks run on a single laptop (16 logical cores) hosting the clients, API server, a single Cassandra node and a single Redis node, with zero-latency providers. Above 16 clients they compete for cores, so measured throughput is a lower bound.",
+      },
+      {
+        fr: "L'API compatible OpenAI ne prend pas encore en charge les appels d'outils (`tools`) ni `n` supérieur à 1, et le flux SSE envoie la réponse en un seul morceau. Le site en ligne rejoue une exécution enregistrée plutôt que de s'appuyer sur des bases hébergées.",
+        en: "The OpenAI-compatible API does not yet support tool calling (`tools`) or `n` greater than 1, and SSE streaming sends the reply in a single chunk. The online site replays a recorded run rather than querying hosted databases.",
+      },
+    ],
+    figure: {
+      src: aiguilleurCharge,
+      width: 1400,
+      height: 700,
+      fit: "figure",
+      alt: {
+        fr: "Courbes de débit de l'API Aiguilleur en appels par seconde selon le nombre de clients simultanés, avec 1 et 4 processus, avec et sans cache",
+        en: "Throughput curves of the Aiguilleur API in requests per second by concurrent clients, with 1 and 4 processes, cached and uncached",
+      },
+      caption: {
+        fr: "Débit mesuré selon le nombre de clients simultanés, à 1 et 4 processus uvicorn, avec et sans cache.",
+        en: "Measured throughput by concurrent clients, with 1 and 4 uvicorn processes, cached and uncached (in French).",
+      },
     },
   },
 };

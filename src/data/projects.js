@@ -68,6 +68,10 @@ import cheatImg from "../Assets/Projects/real/cheat-pipeline.webp";
 import neutraviewImg from "../Assets/Projects/real/neutraview-demo.webp";
 import ragImg from "../Assets/Projects/real/rag-master1-evaluation.webp";
 import cineAgentImg from "../Assets/Projects/real/cine-agent-demo.webp";
+import aiguilleurImg from "../Assets/Projects/real/aiguilleur-overview.webp";
+import topkSmoothingImg from "../Assets/Projects/real/topk-smoothing-slide.webp";
+import angryReproImg from "../Assets/Projects/real/angry-repro-trajectories.webp";
+import campusConnectImg from "../Assets/Projects/real/campusconnect-dashboard.webp";
 import hemicycleClipMp4 from "../Assets/Projects/real/hemicycle-12-clip.mp4";
 import hemicycleClipWebm from "../Assets/Projects/real/hemicycle-12-clip.webm";
 import ragClipMp4 from "../Assets/Projects/real/rag-master1-clip.mp4";
@@ -161,6 +165,58 @@ export const projects = [
     ],
     // Static replay of a recorded session: no key, no backend.
     demoLink: "https://hemicycle-12.vercel.app",
+    demoLabel: { en: "Demo: Hémicycle 12", fr: "Démo : Hémicycle 12" },
+    moreLinks: [
+      // Static replay of three recorded 12-agent geopolitical debates: no key, no backend.
+      { label: { en: "Demo: 12 Angry Agents (v1)", fr: "Démo : 12 Angry Agents (v1)" }, href: "https://12-angry-agents.vercel.app" },
+    ],
+  },
+  {
+    id: "aiguilleur",
+    imgPath: aiguilleurImg,
+    imgSize: [960, 540],
+    category: "agentic",
+    title: {
+      en: "Aiguilleur — Multi-provider LLM gateway on Cassandra and Redis",
+      fr: "Aiguilleur — Passerelle LLM multi-fournisseurs sur Cassandra et Redis",
+    },
+    summary: {
+      en: "OpenAI-compatible LLM gateway backed by Redis and Cassandra: quotas, team budgets, cache, cheapest-model routing with failover and agent traces. Measured up to 2,037 req/s on cached traffic (9.25 ms p95 without cache).",
+      fr: "Passerelle LLM compatible OpenAI sur Redis et Cassandra : quotas, budgets d'équipe, cache, routage au moins cher avec repli et traces d'agents. Jusqu'à 2 037 appels/s en cache (9,25 ms au 95e centile sans cache).",
+    },
+    description: {
+      en: "Multi-provider LLM gateway built for the Master 2 IASD NoSQL course (Université Paris Dauphine-PSL) and extended with an OpenAI-compatible HTTP API (`/v1/chat/completions`, `/v1/models`, sessions, traces). Redis handles every per-call lookup (key profiles, quotas, running team budgets, model catalogue indexes, response cache, sessions, leaderboards, open agent spans), while Cassandra stores the reference tables and append-only call and trace logs. Includes connectors for OpenAI-compatible and Anthropic Messages APIs (simulated providers by default), a Streamlit interface, 11 integration scenarios, 6 experiments, 5 distributed architecture studies, load benchmarks (193,762 requests, 0 errors, up to 2,037 req/s cached), 90 pytest tests, a 10-page report and a static replay site.\n\n**Tech stack:** Python, FastAPI, Uvicorn, Apache Cassandra, Redis, Docker, Streamlit, OpenAI API, Anthropic API, pytest",
+      fr: "Passerelle LLM multi-fournisseurs réalisée pour le cours de bases de données NoSQL du Master 2 IASD (Université Paris Dauphine-PSL), étendue par une API HTTP compatible OpenAI (`/v1/chat/completions`, `/v1/models`, sessions, traces). Redis porte tout ce qui est consulté à chaque appel (profils de clés, quotas, budgets en cours, index du catalogue, cache de réponses, sessions, classements, spans d'agents ouverts), tandis que Cassandra conserve la référence et les journaux d'appels et de traces. Comprend des connecteurs OpenAI et Anthropic Messages (fournisseurs simulés par défaut), une interface Streamlit, 11 scénarios d'intégration, 6 expériences, 5 études distribuées, des essais de charge (193 762 requêtes, 0 erreur, jusqu'à 2 037 appels/s en cache), 90 tests pytest, un rapport de 10 pages et un site de relecture statique.\n\n**Technologies utilisées :** Python, FastAPI, Uvicorn, Apache Cassandra, Redis, Docker, Streamlit, API OpenAI, API Anthropic, pytest",
+    },
+    ghLink: "https://github.com/yanimohellebi26/aiguilleur",
+    // Static replay of a recorded local run: no server, no database, no API key.
+    demoLink: "https://aiguilleur-indol.vercel.app",
+    moreLinks: [
+      {
+        label: { en: "Report (PDF, 10 pages, in French)", fr: "Rapport (PDF, 10 pages)" },
+        href: "https://github.com/yanimohellebi26/aiguilleur/raw/main/rapport/rapport.pdf",
+      },
+    ],
+  },
+  {
+    id: "angry-repro",
+    imgPath: angryReproImg,
+    imgSize: [1000, 600],
+    imgFit: "figure",
+    category: "agentic",
+    title: {
+      en: "12 Angry Men — Computational jury reproduction",
+      fr: "12 Angry Men — Reproduction computationnelle du jury",
+    },
+    summary: {
+      en: "Twelve LLM jurors deliberate a murder trial and their vote trajectory is measured against the 1957 film (DTW, Spearman). Ten Gemini 3.5 Flash juries over 12 rounds reach 10.4 not-guilty votes on average (Spearman 0.88).",
+      fr: "Douze jurés LLM délibèrent sur un procès pour meurtre et leur trajectoire de votes est mesurée face au film de 1957 (DTW, Spearman). Dix jurys Gemini 3.5 Flash sur 12 tours atteignent 10,4 votes non coupable en moyenne (Spearman 0,88).",
+    },
+    description: {
+      en: "Twelve jurors, each played by an LLM with a temperament from the 1957 film (without naming the film or scripting when anyone switches), deliberate a murder trial under a strict Pydantic JSON contract. Vote trajectories are measured against the film's seven formal votes by DTW distance, Spearman correlation of switching order, dissident holdout and pivotal arguments found. Across 10 recorded `gemini-3.5-flash` juries over 12 rounds (1,560 calls, 0% failed turns), the jury climbs to 10.4 not-guilty votes on average (DTW 7.6 ± 1.6, Spearman 0.88), against 5.03 votes for 200 offline heuristic baseline runs (DTW 20.5 ± 6.3, Spearman 0.75); none of the 10 juries reaches unanimity, and the other spec variants (permuted model mappings, ablation, secret vote) remain to be run. Every run is committed with its raw outputs for deterministic replay; 41 pytest tests, GitHub Actions CI.\n\n**Tech stack:** Python, LiteLLM, Vertex AI (Gemini), Pydantic, NumPy, SciPy, NetworkX, Matplotlib, pytest, GitHub Actions",
+      fr: "Douze jurés, chacun joué par un LLM doté d'un tempérament inspiré du film de 1957 (sans nommer le film ni dicter quand basculer), délibèrent sur un procès pour meurtre sous un contrat JSON Pydantic strict. Les trajectoires de vote sont mesurées face aux sept scrutins du film par distance DTW, corrélation de Spearman sur l'ordre de bascule, résistance du dissident et arguments décisifs retrouvés. Sur 10 jurys enregistrés avec `gemini-3.5-flash` sur 12 tours (1 560 appels, 0 % d'échec), le jury monte à 10,4 votes non coupable en moyenne (DTW 7,6 ± 1,6, Spearman 0,88), contre 5,03 votes pour 200 exécutions de la référence heuristique hors ligne (DTW 20,5 ± 6,3, Spearman 0,75) ; aucun des 10 jurys n'atteint l'unanimité et les autres variantes du protocole (permutations de modèles, ablation, vote secret) restent à lancer. Chaque exécution est versionnée avec ses sorties brutes pour un rejeu déterministe ; 41 tests pytest, CI GitHub Actions.\n\n**Technologies utilisées :** Python, LiteLLM, Vertex AI (Gemini), Pydantic, NumPy, SciPy, NetworkX, Matplotlib, pytest, GitHub Actions",
+    },
+    ghLink: "https://github.com/yanimohellebi26/12_angry_man_reproduction",
   },
   {
     // One card for two repositories: RAG-Master1 (version 1), RAG-M1 (version 2), decision of 2026-12-11.
@@ -370,10 +426,39 @@ export const projects = [
     // On Vercel: GitHub Pages under yanimohellebi26.github.io redirects to this site's domain.
     demoLink: "https://xai-graph-neo4j.vercel.app",
   },
+  {
+    id: "topk-smoothing",
+    imgPath: topkSmoothingImg,
+    imgSize: [1200, 675],
+    imgFit: "figure",
+    category: "ml",
+    title: {
+      en: "Top-K Calibrated Hinge Loss — Reproduction and ablations (ICML 2022)",
+      fr: "Perte hinge top-K lissée — Reproduction et ablations (ICML 2022)",
+    },
+    summary: {
+      en: "PyTorch reproduction and critical ablations of Garcin et al. (ICML 2022) on CIFAR-100 and CIFAR-100-LT: confirms gradient sparsity and flat cost in K, and shows that omitted baselines (LDAM-DRW, Logit Adjustment) outperform the method.",
+      fr: "Reproduction PyTorch et ablations critiques de Garcin et al. (ICML 2022) sur CIFAR-100 et CIFAR-100-LT : confirme la parcimonie et le coût plat en K, et montre que deux références absentes de l'article (LDAM-DRW, Logit Adjustment) font nettement mieux.",
+    },
+    description: {
+      en: "Master 2 reproduction and ablation study of Garcin, Servajean, Joly and Salmon, \"Stochastic smoothing of the top-K calibrated hinge loss for deep imbalanced classification\" (ICML 2022), implemented in PyTorch CUDA (bf16) with DenseNet-BC 40-40 and ResNet-32 on CIFAR-100 and CIFAR-100-LT (imbalance factor 100).\n**Four experiments:** (1) epsilon phase transition and gradient sparsity (fails at 6.4% without noise, climbs to 87.9% top-5 accuracy from epsilon ≥ 0.1 with ≤ 3.8 active coordinates out of 100); (2) flat epoch cost from K = 5 to 50 (28.4 s/epoch vs 49.5 s for Berrada, B = 1 reaches 85.6%); (3) intra-superclass label noise over 120 epochs (cross-entropy overfits while the smoothed loss stays stable, though epsilon depends on the backbone); (4) long-tail CIFAR-100-LT ablations (beats LDAM by 2.5 points and Gumbel matches Gaussian noise, but LDAM-DRW at 68.2% and Logit Adjustment at 71.0%, absent from the paper, score markedly higher). Includes mathematical unit tests for all 9 losses, a 56-page study guide and a summary slide.\n\n**Tech stack:** Python, PyTorch, CUDA, NumPy, Matplotlib, LaTeX, Jupyter Notebook",
+      fr: "Reproduction et ablations de Master 2 de l'article de Garcin, Servajean, Joly et Salmon, « Stochastic smoothing of the top-K calibrated hinge loss for deep imbalanced classification » (ICML 2022), implémentées en PyTorch CUDA (bf16) avec DenseNet-BC 40-40 et ResNet-32 sur CIFAR-100 et CIFAR-100-LT (facteur de déséquilibre 100).\n**Quatre expériences :** (1) transition en ε et parcimonie du gradient (échec à 6,4 % sans bruit, précision top-5 à 87,9 % dès ε ≥ 0,1 avec moins de 3,8 coordonnées actives sur 100) ; (2) coût plat de K = 5 à 50 (28,4 s/époque contre 49,5 s pour Berrada, B = 1 atteint 85,6 %) ; (3) bruit intra-superclasse sur 120 époques (la cross-entropy sur-apprend alors que la perte lissée reste stable, mais ε dépend de l'architecture) ; (4) ablations sur CIFAR-100-LT (dépasse LDAM de 2,5 points et le bruit de Gumbel égale le bruit gaussien, mais LDAM-DRW à 68,2 % et Logit Adjustment à 71,0 %, absents de l'article, font nettement mieux). Comprend des tests mathématiques sur les 9 pertes implémentées, un guide complet de 56 pages et une slide de synthèse.\n\n**Technologies utilisées :** Python, PyTorch, CUDA, NumPy, Matplotlib, LaTeX, Jupyter Notebook",
+    },
+    ghLink: "https://github.com/yanimohellebi26/topk-smoothing",
+    moreLinks: [
+      {
+        label: { en: "Study guide (PDF, 56 pages, in French)", fr: "Guide complet (PDF, 56 pages)" },
+        href: "https://github.com/yanimohellebi26/topk-smoothing/raw/main/Guide%20complet%20-%20Stochastic%20smoothing%20top-K%20hinge%20loss.pdf",
+      },
+      {
+        label: { en: "Summary slide (PDF, in French)", fr: "Slide de synthèse (PDF)" },
+        href: "https://github.com/yanimohellebi26/topk-smoothing/raw/main/slide_experimental_topk.pdf",
+      },
+    ],
+  },
   /* ── 3D vision & computer vision ───────────────── */
   {
-    // One card for three repositories (decision of 2026-12-11). Results, tests and CI are left out
-    // until each project's portfolio-upgrade branch is on GitHub (see their fiches-proposees).
+    // One card for three repositories (decision of 2026-12-11).
     id: "point-cloud-3d",
     imgPath: pointCloudImg,
     imgSize: [960, 600],
@@ -383,8 +468,8 @@ export const projects = [
       size: [960, 600],
       seconds: 11,
       shows: {
-        en: "In the city demo, a zone of the Paris test street turns, ground truth beside the Point Transformer V3 prediction, then its errors in red; in the cube demo, PointNet labels the faces of new random cubes.",
-        fr: "Dans la démo de la ville, une zone de la rue de test de Paris tourne, vérité terrain à côté de la prédiction de Point Transformer V3, puis ses erreurs en rouge ; dans celle des cubes, PointNet étiquette de nouveaux cubes.",
+        en: "In the city demo, a zone of the Paris test street turns, ground truth beside the Point Transformer V3 prediction, then its errors in red; in the cube demo, PointNet labels new random cubes.",
+        fr: "Dans la démo ville, une zone de la rue de test de Paris tourne : vérité terrain, prédiction Point Transformer V3, puis erreurs en rouge ; dans celle des cubes, PointNet étiquette de nouveaux cubes.",
       },
     },
     category: "ml",
@@ -393,12 +478,18 @@ export const projects = [
       fr: "Vision 3D sur nuages de points — Scènes urbaines, maisons, cubes",
     },
     description: {
-      en: "Three per-point semantic segmentation projects, started during a research internship (LE2I, Université de Bourgogne).\n**City:** lidar scans of streets in Paris and Lille (Paris-Lille-3D benchmark), each point labelled into one of 9 classes, ground included. Point Transformer V3, initialised with the pretrained Utonia weights, is fine-tuned on three streets and scored on the fourth, whole street: 91.2% mIoU on Paris after training on Lille only, against 58.1% for the 2025 PointNet++ retrained on the same streets. The online demo spins zones of both test streets: ground truth, both models' predictions and errors.\n**Houses:** PointNet and PointNet++ label the walls, doors, windows and roof of 3D houses generated with Blender's Python API.\n**Cubes:** a synthetic testbed (noise, random rotations) for PointNet with a T-Net and a hand-written KPConv. The first version stayed close to chance, because the faces were labelled before rotation and a cube has 24 symmetries. Labelled after rotation, PointNet reaches 93.9% point accuracy; its online demo runs in the browser with ONNX Runtime Web.\n\n**Tech stack:** Python, PyTorch, Point Transformer V3, PointNet, PointNet++, KPConv, ONNX Runtime Web, Blender (Python API), NumPy, Matplotlib",
-      fr: "Trois projets de segmentation sémantique point par point, commencés pendant un stage de recherche (LE2I, Université de Bourgogne).\n**Ville :** relevés lidar de rues de Paris et de Lille (Paris-Lille-3D, version du benchmark), chaque point rangé dans l'une de 9 classes, sol compris. Point Transformer V3, initialisé avec les poids pré-entraînés Utonia, est affiné sur trois rues et noté sur la quatrième, entière : 91,2 % de mIoU sur Paris après un entraînement sur Lille seulement, contre 58,1 % pour le PointNet++ de 2025 réentraîné sur les mêmes rues. La démo en ligne fait tourner des zones des deux rues de test : vérité terrain, prédictions des deux modèles et erreurs.\n**Maisons :** PointNet et PointNet++ étiquettent murs, portes, fenêtres et toit de maisons 3D générées avec l'API Python de Blender.\n**Cubes :** banc d'essai synthétique (bruit, rotations aléatoires) pour PointNet avec T-Net et un KPConv écrit à la main. La première version restait proche du hasard : les faces étaient étiquetées avant la rotation, et un cube a 24 symétries. Étiqueté après la rotation, PointNet atteint 93,9 % de précision par point ; sa démo en ligne tourne dans le navigateur avec ONNX Runtime Web.\n\n**Technologies utilisées :** Python, PyTorch, Point Transformer V3, PointNet, PointNet++, KPConv, ONNX Runtime Web, Blender (API Python), NumPy, Matplotlib",
+      en: "Three per-point semantic segmentation projects, started during a research internship (LE2I, Université de Bourgogne).\n**City:** lidar scans of streets in Paris and Lille (Paris-Lille-3D benchmark), each point labelled into one of 9 classes, ground included. Point Transformer V3, initialised with the pretrained Utonia weights, is fine-tuned on three streets and scored on the fourth, whole street: 91.2% mIoU on Paris after training on Lille only, against 58.1% for the 2025 PointNet++ retrained on the same streets. The online demo spins zones of both test streets: ground truth, both models' predictions and errors.\n**Houses:** PointNet and PointNet++ label every point of 3D houses generated with Blender's Python API as wall, door, window or roof (100 houses with rectangular, L and U plans, and 185 Italian-style houses); PointNet++ rewritten in pure PyTorch, 24 pytest tests, CI and a Colab notebook that trains and plots predictions with nothing to install.\n**Cubes:** a synthetic testbed (noise, random rotations) for PointNet with a T-Net and a hand-written KPConv. The first version stayed close to chance, because the faces were labelled before rotation and a cube has 24 symmetries. Labelled after rotation, PointNet reaches 93.9% point accuracy; its online demo runs in the browser with ONNX Runtime Web.\n\n**Tech stack:** Python, PyTorch, Point Transformer V3, PointNet, PointNet++, KPConv, ONNX Runtime Web, Blender (Python API), NumPy, Matplotlib, pytest, GitHub Actions",
+      fr: "Trois projets de segmentation sémantique point par point, commencés pendant un stage de recherche (LE2I, Université de Bourgogne).\n**Ville :** relevés lidar de rues de Paris et de Lille (Paris-Lille-3D, version du benchmark), chaque point rangé dans l'une de 9 classes, sol compris. Point Transformer V3, initialisé avec les poids pré-entraînés Utonia, est affiné sur trois rues et noté sur la quatrième, entière : 91,2 % de mIoU sur Paris après un entraînement sur Lille seulement, contre 58,1 % pour le PointNet++ de 2025 réentraîné sur les mêmes rues. La démo en ligne fait tourner des zones des deux rues de test : vérité terrain, prédictions des deux modèles et erreurs.\n**Maisons :** PointNet et PointNet++ étiquettent chaque point de maisons 3D générées avec l'API Python de Blender en mur, porte, fenêtre ou toit (100 maisons à plan rectangulaire, en L ou en U, et 185 maisons « italiennes ») ; PointNet++ réécrit en PyTorch pur, 24 tests pytest, CI et un notebook Colab qui entraîne le modèle et affiche ses prédictions sans rien installer.\n**Cubes :** banc d'essai synthétique (bruit, rotations aléatoires) pour PointNet avec T-Net et un KPConv écrit à la main. La première version restait proche du hasard : les faces étaient étiquetées avant la rotation, et un cube a 24 symétries. Étiqueté après la rotation, PointNet atteint 93,9 % de précision par point ; sa démo en ligne tourne dans le navigateur avec ONNX Runtime Web.\n\n**Technologies utilisées :** Python, PyTorch, Point Transformer V3, PointNet, PointNet++, KPConv, ONNX Runtime Web, Blender (API Python), NumPy, Matplotlib, pytest, GitHub Actions",
     },
     demoLink: "https://segmentation-semantique.vercel.app",
     demoLabel: { en: "Demo: city", fr: "Démo : ville" },
-    moreLinks: [{ label: { en: "Demo: cubes", fr: "Démo : cubes" }, href: "https://segmentation-face-cube.vercel.app" }],
+    moreLinks: [
+      { label: { en: "Demo: cubes", fr: "Démo : cubes" }, href: "https://segmentation-face-cube.vercel.app" },
+      {
+        label: { en: "Houses: Colab notebook", fr: "Maisons : notebook Colab" },
+        href: "https://colab.research.google.com/github/yanimohellebi26/reconnaissance_maison-nuage-de-points/blob/main/notebooks/demo_colab.ipynb",
+      },
+    ],
     repos: [
       { label: { en: "City", fr: "Ville" }, ghLink: "https://github.com/yanimohellebi26/segmentation-semantique" },
       { label: { en: "Houses", fr: "Maisons" }, ghLink: "https://github.com/yanimohellebi26/reconnaissance_maison-nuage-de-points" },
@@ -416,10 +507,11 @@ export const projects = [
       fr: "Aide à la surveillance d'examen — Analyse vidéo",
     },
     description: {
-      en: "FastAPI + React app that analyses an exam video and lists timestamped passages a human proctor should review: candidate out of frame, several faces, face very close to the camera, head turned. Frames sampled at 5 fps go through OpenCV's YuNet face detector (ONNX, CPU); simple rules on faces and landmarks give per-frame signals merged into segments. It never concludes that someone cheated: the proctor jumps to each passage and decides. No face recognition, nothing kept. A synthetic exam video with known ground truth gives a reproducible end-to-end check (4/4 segments, no false alarm), a regression test rather than a real-world score. GDPR / AI Act limits documented; 19 pytest tests, CI.\n\n**Tech stack:** Python, FastAPI, OpenCV (YuNet, ONNX), NumPy, React, Vite, pytest, GitHub Actions",
-      fr: "Application FastAPI + React qui analyse la vidéo d'un examen et liste les passages horodatés à faire vérifier par un surveillant : candidat hors champ, plusieurs visages, visage très proche, tête tournée. Les images, échantillonnées à 5 par seconde, passent par le détecteur de visages YuNet d'OpenCV (ONNX, sur CPU) ; des règles simples sur les visages et leurs repères donnent des signaux regroupés en segments. L'outil ne conclut jamais à une triche : le surveillant saute à chaque passage et décide. Pas de reconnaissance faciale, rien n'est conservé. Une vidéo synthétique à vérité terrain connue sert de contrôle reproductible (4 segments sur 4, aucune fausse alerte), un test de non-régression et non une mesure réelle. Limites RGPD / AI Act documentées ; 19 tests pytest, CI.\n\n**Technologies utilisées :** Python, FastAPI, OpenCV (YuNet, ONNX), NumPy, React, Vite, pytest, GitHub Actions",
+      en: "FastAPI + React app that analyses an exam video and lists timestamped passages a human proctor should review: candidate out of frame, several faces, face very close to the camera, head turned. Frames sampled at 5 fps go through OpenCV's YuNet face detector (ONNX, CPU); simple rules on faces and landmarks give per-frame signals merged into segments. It never concludes that someone cheated: the proctor jumps to each passage and decides. No face recognition, nothing kept. A synthetic exam video with known ground truth gives a reproducible end-to-end check (4/4 segments, no false alarm), a regression test rather than a real-world score. The online demo replays, in the browser, the report the backend actually produced for that video, with a timeline and the detected faces overlaid; no server, no upload. GDPR / AI Act limits documented; 22 pytest + 9 Vitest tests, CI.\n\n**Tech stack:** Python, FastAPI, OpenCV (YuNet, ONNX), NumPy, React, Vite, pytest, Vitest, GitHub Actions, Vercel",
+      fr: "Application FastAPI + React qui analyse la vidéo d'un examen et liste les passages horodatés à faire vérifier par un surveillant : candidat hors champ, plusieurs visages, visage très proche, tête tournée. Les images, échantillonnées à 5 par seconde, passent par le détecteur de visages YuNet d'OpenCV (ONNX, sur CPU) ; des règles simples sur les visages et leurs repères donnent des signaux regroupés en segments. L'outil ne conclut jamais à une triche : le surveillant saute à chaque passage et décide. Pas de reconnaissance faciale, rien n'est conservé. Une vidéo synthétique à vérité terrain connue sert de contrôle reproductible (4 segments sur 4, aucune fausse alerte), un test de non-régression et non une mesure réelle. La démo en ligne rejoue dans le navigateur le rapport que le backend a réellement produit pour cette vidéo, avec une frise et les visages détectés incrustés ; ni serveur ni envoi de vidéo. Limites RGPD / AI Act documentées ; 22 tests pytest et 9 tests Vitest, CI.\n\n**Technologies utilisées :** Python, FastAPI, OpenCV (YuNet, ONNX), NumPy, React, Vite, pytest, Vitest, GitHub Actions, Vercel",
     },
     ghLink: "https://github.com/yanimohellebi26/detection_triche",
+    demoLink: "https://detection-triche.vercel.app",
     collabLink: "https://github.com/yanimohellebi26/detection_triche/issues/new?assignees=&labels=collaboration&template=collaboration_request.md",
   },
   /* ── ML & NLP ──────────────────────────────────── */
@@ -462,8 +554,8 @@ export const projects = [
       fr: "Avis de films sans biais — NeutraView et RAWVIEW",
     },
     description: {
-      en: "Reading or writing reviews without the pull of other people's opinion.\n**NeutraView:** for a film, how reviews split (derived from ratings), the points several reviewers share, the story without spoilers and suggestions from a one-line wish; the OpenAI LLM is optional, with a no-key demo on clearly labelled fictional reviews.\n**RAWVIEW:** rate a work without knowing what it is, then see it revealed with the others' average; the API enforces \"rate first\" and an explainable plain-Python engine reads the tone and social-influence cues.\npytest tests, GitHub Actions CI, Docker Compose.\n\n**Tech stack:** Python, FastAPI, Pydantic, OpenAI, SQLAlchemy, PostgreSQL, React, Vite, SvelteKit, TypeScript, Docker Compose, pytest, GitHub Actions",
-      fr: "Lire ou écrire des avis sans subir l'opinion des autres.\n**NeutraView :** pour un film, la répartition des avis (déduite des notes), les points partagés par plusieurs critiques, l'histoire sans spoiler et des suggestions à partir d'une envie ; LLM OpenAI optionnel, démo sans clé sur des avis fictifs signalés comme tels.\n**RAWVIEW :** on note une œuvre sans savoir laquelle, puis elle est révélée avec la moyenne des autres ; l'API impose de noter d'abord et un moteur Python explicable lit le ton et les signaux d'influence sociale.\nTests pytest, CI GitHub Actions, Docker Compose.\n\n**Technologies utilisées :** Python, FastAPI, Pydantic, OpenAI, SQLAlchemy, PostgreSQL, React, Vite, SvelteKit, TypeScript, Docker Compose, pytest, GitHub Actions",
+      en: "Reading or writing reviews without the pull of other people's opinion.\n**NeutraView:** for a film, how reviews split (derived from ratings), the points several reviewers share, the story without spoilers and suggestions from a one-line wish; the OpenAI LLM is optional, with a no-key demo on clearly labelled fictional reviews.\n**RAWVIEW:** rate a work without knowing what it is, then see it revealed with the others' average; the API enforces \"rate first\" and an explainable plain-Python engine reads the tone and social-influence cues. The online demo runs the same code with no key, on a demo catalogue of 13 works with clearly labelled example reviews.\npytest tests, GitHub Actions CI, Docker Compose.\n\n**Tech stack:** Python, FastAPI, Pydantic, OpenAI, SQLAlchemy, PostgreSQL, React, Vite, SvelteKit, TypeScript, Docker Compose, pytest, GitHub Actions, Vercel",
+      fr: "Lire ou écrire des avis sans subir l'opinion des autres.\n**NeutraView :** pour un film, la répartition des avis (déduite des notes), les points partagés par plusieurs critiques, l'histoire sans spoiler et des suggestions à partir d'une envie ; LLM OpenAI optionnel, démo sans clé sur des avis fictifs signalés comme tels.\n**RAWVIEW :** on note une œuvre sans savoir laquelle, puis elle est révélée avec la moyenne des autres ; l'API impose de noter d'abord et un moteur Python explicable lit le ton et les signaux d'influence sociale. La démo en ligne fait tourner le même code sans clé, sur un catalogue de 13 œuvres aux avis d'exemple signalés comme tels.\nTests pytest, CI GitHub Actions, Docker Compose.\n\n**Technologies utilisées :** Python, FastAPI, Pydantic, OpenAI, SQLAlchemy, PostgreSQL, React, Vite, SvelteKit, TypeScript, Docker Compose, pytest, GitHub Actions, Vercel",
     },
     repos: [
       { label: "NeutraView", ghLink: "https://github.com/yanimohellebi26/NeutraView" },
@@ -471,6 +563,11 @@ export const projects = [
     ],
     // Static replay of the NeutraView backend on three demo films: no key, no backend.
     demoLink: "https://neutraview.vercel.app",
+    demoLabel: { en: "NeutraView demo", fr: "Démo NeutraView" },
+    moreLinks: [
+      // Same code as docker compose: static SvelteKit + FastAPI in a Vercel function, ephemeral SQLite, no key.
+      { label: { en: "RAWVIEW demo", fr: "Démo RAWVIEW" }, href: "https://rawview-kappa.vercel.app" },
+    ],
   },
   {
     id: "subsense",
@@ -492,6 +589,26 @@ export const projects = [
     ghLink: "https://github.com/yanimohellebi26/instagram-video",
   },
   {
+    id: "movie-quotes",
+    category: "ml",
+    title: {
+      en: "Movie Quote Catcher — Chrome extension and quote-capture API",
+      fr: "Movie Quote Catcher — Extension Chrome et API de capture de répliques",
+    },
+    summary: {
+      en: "Press Alt+Shift+Q while a film plays in Chrome: the last 30 s of tab audio are transcribed with Whisper, then identified with Gemini and verified against the transcript. Built and unit-tested; hosted offline demo.",
+      fr: "On appuie sur Alt+Maj+Q pendant un film dans Chrome : les 30 dernières secondes d'audio sont transcrites avec Whisper, identifiées par Gemini et vérifiées sur la transcription. Construit et testé ; démo hors ligne en ligne.",
+    },
+    description: {
+      en: "Phase 1 prototype for saving a film line without leaving the screen (non-DRM content such as YouTube, Vimeo or local files). The Manifest V3 extension keeps a 60 s 16 kHz audio ring buffer (tabCapture, offscreen document, AudioWorklet) and sends the last 30 s as WAV to a Hono/Node API, which transcribes with Whisper, asks Gemini for the line, film, year and character under a JSON schema, and halves confidence if the quote does not appear in the transcript. Quotes are saved in an extension notebook with Markdown export. Upload byte checks, per-client quotas, offline mode, 65 Vitest tests (fake providers, synthetic audio fixtures), CI and a scripted Vercel demo. End-to-end tests on real YouTube clips and accuracy measurement are not run yet.\n\n**Tech stack:** TypeScript, Chrome Extension (Manifest V3, AudioWorklet), Node.js, Hono, OpenAI Whisper, Google Gemini, esbuild, Vitest, GitHub Actions, Vercel",
+      fr: "Prototype de phase 1 pour capturer une réplique de film sans quitter l'écran (contenus sans DRM comme YouTube, Vimeo ou fichiers locaux). L'extension Manifest V3 garde un tampon audio circulaire de 60 s à 16 kHz (tabCapture, document offscreen, AudioWorklet) et envoie les 30 dernières secondes en WAV à une API Hono/Node, qui transcrit avec Whisper, demande à Gemini la réplique, le film, l'année et le personnage selon un schéma JSON, puis divise la confiance par deux si la réplique ne figure pas dans la transcription. Les répliques rejoignent un carnet avec export Markdown. Contrôle des octets envoyés, quotas par client, mode hors ligne, 65 tests Vitest (faux fournisseurs, audio synthétique), CI et démo Vercel scriptée. Les tests de bout en bout sur de vrais extraits YouTube et la mesure de précision restent à faire.\n\n**Technologies utilisées :** TypeScript, extension Chrome (Manifest V3, AudioWorklet), Node.js, Hono, OpenAI Whisper, Google Gemini, esbuild, Vitest, GitHub Actions, Vercel",
+    },
+    privateRepo: true,
+    // Hosted Vercel page + API running in offline mode (scripted answer, no API key).
+    demoLink: "https://movie-quote-catcher.vercel.app",
+    demoLabel: { en: "Offline demo (scripted)", fr: "Démo hors ligne (scriptée)" },
+  },
+  {
     id: "question2",
     category: "ml",
     title: {
@@ -503,19 +620,6 @@ export const projects = [
       fr: "Une régression par moindres carrés ordinaires écrite par mes soins, empaquetée pour pip, exposée par une API REST Flask, servie par Gunicorn et conteneurisée avec Docker pour un déploiement reproductible.\n\n**Technologies utilisées :** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, Matplotlib, pip Packaging",
     },
     ghLink: "https://github.com/yanimohellebi26/question2_project",
-  },
-  {
-    id: "nutrimind",
-    category: "ml",
-    title: {
-      en: "NUTRI-MIND — Nutrition for student lifters",
-      fr: "NUTRI-MIND — Nutrition et musculation pour étudiants",
-    },
-    description: {
-      en: "App for people who lift on a small budget. It computes the daily macros, then builds a weekly meal plan, a shopping list that fits the budget and simple recipes.\n\n**Tech stack:** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
-      fr: "Application pour les pratiquants de musculation à petit budget. Elle calcule les macros du jour, puis compose un menu pour la semaine, une liste de courses qui tient dans le budget et des recettes simples.\n\n**Technologies utilisées :** FastAPI, React, Python, Pydantic, MVC, PostgreSQL, Docker",
-    },
-    ghLink: "https://github.com/yanimohellebi26/muscule_ia",
   },
   /* ── Data & full-stack ─────────────────────────── */
   {
@@ -636,6 +740,43 @@ export const projects = [
     demoLink: "https://www.yanimohellebi.tech",
   },
   {
+    id: "campus-connect",
+    imgPath: campusConnectImg,
+    imgSize: [960, 600],
+    category: "web",
+    title: {
+      en: "Campus Connect — Collaborative platform for CS students",
+      fr: "Campus Connect — Plateforme collaborative pour étudiants en informatique",
+    },
+    summary: {
+      en: "Collaborative hub for computer science students: projects, portfolio generator, course resources, internship reviews and campus events. Complete 18-page React + TypeScript prototype online in visitor mode, with NestJS + Prisma foundations.",
+      fr: "Plateforme collaborative pour étudiants en informatique : projets, générateur de portfolio, ressources, retours de stages et événements. Prototype React + TypeScript complet (18 pages) en mode visiteur en ligne, socle NestJS + Prisma en cours.",
+    },
+    description: {
+      en: "Collaborative platform for computer science students bringing together profiles, team projects, a portfolio generator (six public showcase themes), course resources, internship reviews, opportunities and campus events. Ships an 18-page navigable React + TypeScript prototype running without a backend on a simulated API (Zustand session, visitor mode online) alongside backend foundations: NestJS 11 starter, 17-table Prisma schema migrated on PostgreSQL 16, Docker Compose (PostgreSQL, Redis, Meilisearch, MinIO) and GitHub Actions CI. Business backend modules and real LLM integration (the UI assistant currently matches keywords) remain to be built.\n\n**Tech stack:** TypeScript, React 18, Vite, Tailwind CSS, Zustand, NestJS 11, Prisma, PostgreSQL 16, Docker Compose, Vitest, Jest, GitHub Actions, Vercel",
+      fr: "Plateforme collaborative pour étudiants en informatique réunissant profils, projets d'équipe, générateur de portfolio (six vitrines publiques), ressources de cours, retours de stages, opportunités et événements du campus. Contient un prototype React + TypeScript navigable de 18 pages qui tourne sans serveur sur une API simulée (session Zustand, mode visiteur en ligne) ainsi que les fondations du backend : socle NestJS 11, schéma Prisma de 17 tables migré sur PostgreSQL 16, Docker Compose (PostgreSQL, Redis, Meilisearch, MinIO) et CI GitHub Actions. Les modules métier du backend et l'intégration LLM réelle (l'assistant répond aujourd'hui par mots-clés) restent à écrire.\n\n**Technologies utilisées :** TypeScript, React 18, Vite, Tailwind CSS, Zustand, NestJS 11, Prisma, PostgreSQL 16, Docker Compose, Vitest, Jest, GitHub Actions, Vercel",
+    },
+    ghLink: "https://github.com/yanimohellebi26/CampusConnect",
+    // Front-end prototype running on simulated data (click "Explorer en visiteur"), no backend.
+    demoLink: "https://campusconnect-tawny-six.vercel.app",
+    demoLabel: { en: "Visitor prototype", fr: "Prototype visiteur" },
+  },
+  {
+    id: "nutrimind",
+    category: "web",
+    title: {
+      en: "NUTRI-MIND — React mock-up for student nutrition",
+      fr: "NUTRI-MIND — Maquette React de nutrition étudiante",
+    },
+    description: {
+      en: "Front-end React mock-up of a low-budget nutrition and workout app for student lifters. The published branch contains the landing page and the profile form (goals, budget, allergies, equipment, sessions per week), with Jest tests, GitHub Actions CI and a Vercel deployment; no backend, persistence or AI model is connected yet.\n\n**Tech stack:** React 19, React Router 7, CSS, Jest, GitHub Actions, Vercel",
+      fr: "Maquette front-end React d'une application de nutrition et d'entraînement à petit budget pour étudiants. La branche publiée contient la page d'accueil et le formulaire de profil (objectif, budget, allergies, matériel, séances par semaine), avec tests Jest, CI GitHub Actions et déploiement Vercel ; aucun backend, aucune persistance ni aucun modèle d'IA n'est encore branché.\n\n**Technologies utilisées :** React 19, React Router 7, CSS, Jest, GitHub Actions, Vercel",
+    },
+    ghLink: "https://github.com/yanimohellebi26/muscule_ia",
+    demoLink: "https://muscule-ia.vercel.app",
+    demoLabel: { en: "Online mock-up", fr: "Maquette en ligne" },
+  },
+  {
     id: "ecommerce",
     category: "academic",
     title: {
@@ -700,12 +841,16 @@ export const projects = [
     id: "mind",
     category: "academic",
     title: {
-      en: "The Mind — Card game in Java and C/C++",
-      fr: "The Mind — Jeu de cartes en Java et en C/C++",
+      en: "The Mind — Networked C card game with an XGBoost robot",
+      fr: "The Mind — Jeu de cartes en réseau en C avec robot XGBoost",
+    },
+    summary: {
+      en: "Cooperative card game The Mind in C: multithreaded TCP server, console human client and SDL2 robot player whose wait delay is predicted by an XGBoost model called through embedded Python.",
+      fr: "Jeu de cartes coopératif The Mind en C : serveur TCP multithread, client console humain et joueur robot SDL2 dont le délai d'attente est prédit par un modèle XGBoost appelé via Python embarqué.",
     },
     description: {
-      en: "Dual implementation of The Mind cooperative card game (players silently play numbered cards 1 to 100 in order): a Java web application (WAR/servlet) and a C/C++ native version with a Python scripting layer.\n\n**Tech stack:** Java (Servlet/WAR), C/C++, Python, Makefile",
-      fr: "Double implémentation du jeu coopératif The Mind (jouer en silence des cartes de 1 à 100 dans l'ordre) : application web Java (WAR/servlet) et version native C/C++ avec couche scripting Python.\n\n**Technologies utilisées :** Java (Servlet/WAR), C/C++, Python, Makefile",
+      en: "C implementation of the cooperative card game The Mind (playing cards in ascending order without speaking): a multithreaded TCP server (pthreads, mutexes, condition variables), a console client for human players and an SDL2 graphical robot player. Before playing its lowest card, the robot queries an XGBoost regressor (`XGBRegressor`, trained on 10,000 simulated games) from C via the Python C API to predict how many seconds to wait, while the server generates end-of-session gnuplot charts and LaTeX reports. Because simulated delays were drawn uniformly between 1 and 15 s, the model only learns a mean delay rather than real gap-based pacing.\n\n**Tech stack:** C, TCP Sockets, pthreads, SDL2, Python C API, XGBoost, scikit-learn, pandas, gnuplot, LaTeX, Makefile",
+      fr: "Implémentation en C du jeu coopératif The Mind (poser ses cartes dans l'ordre croissant sans se parler) : serveur TCP multithread (pthreads, mutex, variables de condition), client console pour les humains et joueur robot doté d'une interface graphique SDL2. Avant de jouer sa plus petite carte, le robot interroge un régresseur XGBoost (`XGBRegressor`, entraîné sur 10 000 parties simulées) depuis le C via l'API C de Python pour prédire son temps d'attente, tandis que le serveur produit graphiques gnuplot et rapport LaTeX en fin de session. Comme les délais simulés étaient tirés uniformément entre 1 et 15 s, le modèle n'apprend qu'un délai moyen et non le rythme réel en fonction de l'écart entre cartes.\n\n**Technologies utilisées :** C, sockets TCP, pthreads, SDL2, API C de Python, XGBoost, scikit-learn, pandas, gnuplot, LaTeX, Makefile",
     },
     ghLink: "https://github.com/yanimohellebi26/the_mind",
   },
@@ -792,5 +937,5 @@ export const projects = [
     ghLink: "https://github.com/yanimohellebi26/Legendes_Amazighes",
   },
   /* Removed from the site (decision of 2026-12-11, the projects themselves are kept):
-     12 Angry Men — Reproduction, MovieQuotes, Strike du Destin. date-game: empty repository. */
+     Strike du Destin. date-game: empty repository. */
 ];

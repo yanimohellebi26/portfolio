@@ -185,7 +185,7 @@ export const skills = [
       fr: "LangGraph, LangChain, serveurs MCP, RAG agentique, recherche hybride et re-ranking, évaluation (précision, rappel, juges LLM), Langfuse, Azure OpenAI, LiteLLM",
       en: "LangGraph, LangChain, MCP servers, agentic RAG, hybrid search and re-ranking, evaluation (precision, recall, LLM judges), Langfuse, Azure OpenAI, LiteLLM",
     },
-    proof: ["hemicycle-12", "course-assistant-m1", "lyon"],
+    proof: ["hemicycle-12", "course-assistant-m1", "aiguilleur", "lyon"],
   },
   {
     id: "ml",
@@ -194,16 +194,16 @@ export const skills = [
       fr: "PyTorch, scikit-learn, réseaux de neurones sur graphes (R-GCN, LightGCN), explicabilité, nuages de points 3D (PointNet++)",
       en: "PyTorch, scikit-learn, graph neural networks (R-GCN, LightGCN), explainability, 3D point clouds (PointNet++)",
     },
-    proof: ["xai-graph", "point-cloud-3d", "spam"],
+    proof: ["xai-graph", "topk-smoothing", "point-cloud-3d", "spam"],
   },
   {
     id: "data",
     title: { fr: "Web et données", en: "Web and data" },
     items: {
-      fr: "FastAPI, React, Next.js, PostgreSQL, Supabase, Neo4j (Cypher, GDS), Qdrant, ChromaDB",
-      en: "FastAPI, React, Next.js, PostgreSQL, Supabase, Neo4j (Cypher, GDS), Qdrant, ChromaDB",
+      fr: "FastAPI, React, Next.js, PostgreSQL, Supabase, Cassandra, Redis, Neo4j (Cypher, GDS), Qdrant, ChromaDB",
+      en: "FastAPI, React, Next.js, PostgreSQL, Supabase, Cassandra, Redis, Neo4j (Cypher, GDS), Qdrant, ChromaDB",
     },
-    proof: ["lyon", "ais", "serie"],
+    proof: ["aiguilleur", "lyon", "ais", "serie"],
   },
   {
     id: "eng",
