@@ -113,13 +113,14 @@ export default function Navbar() {
         <Link
           to="/"
           className="relative mr-auto inline-flex items-center rounded-sm py-2 font-display text-[1.5rem] leading-none tracking-[-0.01em]"
-          aria-label={person.name}
+          aria-label={brandShown ? undefined : `YM, ${person.name}`}
         >
-          <span className={`transition-opacity duration-200 ${brandShown ? "opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={!brandShown || undefined}>
+          {/* Only the shown mark is visible text, so the accessible name starts with what is read on screen. */}
+          <span className={`transition-[opacity,visibility] duration-200 ${brandShown ? "visible opacity-100" : "pointer-events-none invisible opacity-0"}`} aria-hidden={!brandShown || undefined}>
             {person.name}
           </span>
           <span
-            className={`absolute left-0 text-soft transition-opacity duration-200 hover:text-ink ${brandShown ? "pointer-events-none opacity-0" : "opacity-100"}`}
+            className={`absolute left-0 text-soft transition-[opacity,visibility] duration-200 hover:text-ink ${brandShown ? "pointer-events-none invisible opacity-0" : "visible opacity-100"}`}
             aria-hidden="true"
           >
             YM

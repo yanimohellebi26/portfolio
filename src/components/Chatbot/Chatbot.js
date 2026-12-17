@@ -229,7 +229,7 @@ export default function Chatbot() {
         onClick={openPanel}
         className="no-print fixed bottom-6 right-6 z-30 hidden h-11 items-center gap-2.5 rounded-full border border-edge bg-lit px-4 text-[0.9rem] font-medium text-ink shadow-[0_6px_22px_rgb(var(--shadow)/0.22)] transition-[background-color,border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-ink hover:bg-wash md:inline-flex"
         aria-haspopup="dialog"
-        aria-label={t(COPY.open)}
+        aria-label={t({ fr: "Assistant IA, poser une question", en: "AI assistant, ask a question" })}
       >
         <span className="h-2 w-2 rounded-full bg-signal" aria-hidden="true" />
         <FiMessageSquare aria-hidden="true" className="text-[1rem]" />
