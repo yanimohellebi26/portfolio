@@ -32,6 +32,8 @@
  *   demoLink    live demo, video or notebook; checked by opening it, not by its HTTP status
  *               (a page can answer 200 while its database is paused)
  *   demoLabel   optional { en, fr } name for demoLink when it is not a live demo
+ *   demoNote    optional { en, fr } sentence saying how the demo differs from the project; the site
+ *               assistant and llms.txt repeat it, the description and the project's page say it too
  *   moreLinks   optional [{ label: { en, fr }, href }], e.g. a report
  *   collabLink  "open an issue" link, only for public repositories
  *
@@ -62,16 +64,24 @@ import boutiqueImg from "../Assets/Projects/real/boutique-fleurs-bouquet.webp";
 import pointCloudClipMp4 from "../Assets/Projects/real/point-cloud-3d-clip.mp4";
 import pointCloudClipWebm from "../Assets/Projects/real/point-cloud-3d-clip.webm";
 import bucketImg from "../Assets/Projects/real/bucket-sort-perf.webp";
-import graphImg from "../Assets/Projects/real/graph-dsatur.webp";
+import graphImg from "../Assets/Projects/real/graph-tons-dsatur.webp";
 import portfolioImg from "../Assets/Projects/real/portfolio-home.webp";
 import cheatImg from "../Assets/Projects/real/cheat-pipeline.webp";
 import neutraviewImg from "../Assets/Projects/real/neutraview-demo.webp";
 import ragImg from "../Assets/Projects/real/rag-master1-evaluation.webp";
 import cineAgentImg from "../Assets/Projects/real/cine-agent-demo.webp";
 import aiguilleurImg from "../Assets/Projects/real/aiguilleur-overview.webp";
-import topkSmoothingImg from "../Assets/Projects/real/topk-smoothing-slide.webp";
+import topkSmoothingImg from "../Assets/Projects/real/topk-longtail-top5.webp";
 import angryReproImg from "../Assets/Projects/real/angry-repro-trajectories.webp";
 import campusConnectImg from "../Assets/Projects/real/campusconnect-dashboard.webp";
+import nutrimindImg from "../Assets/Projects/real/nutrimind-targets.webp";
+import oracleImg from "../Assets/Projects/real/oracle-seuil-index.webp";
+import mindImg from "../Assets/Projects/real/the-mind-robot.webp";
+import linkedinImg from "../Assets/Projects/real/linkedin-chatbot-interface.webp";
+import question2Img from "../Assets/Projects/real/question2-architecture.webp";
+import ecommerceImg from "../Assets/Projects/real/ecommerce-panier.webp";
+import drolImg from "../Assets/Projects/real/drol-solo.webp";
+import poissonImg from "../Assets/Projects/real/poisson-opengl-rendu.webp";
 import hemicycleClipMp4 from "../Assets/Projects/real/hemicycle-12-clip.mp4";
 import hemicycleClipWebm from "../Assets/Projects/real/hemicycle-12-clip.webm";
 import ragClipMp4 from "../Assets/Projects/real/rag-master1-clip.mp4";
@@ -141,8 +151,8 @@ export const projects = [
       size: [960, 640],
       seconds: 9,
       shows: {
-        en: "A recorded session is replayed: round after round, arrows link the twelve commissioners and the measures of the round appear, until the vote is closed.",
-        fr: "Une séance enregistrée est rejouée : tour après tour, des flèches relient les douze commissaires et les mesures du tour s'affichent, jusqu'au scrutin clos.",
+        en: "A recorded session is replayed: round after round, arrows link the twelve commissioners and the measures of the round appear, until the vote is closed. A single model plays all twelve.",
+        fr: "Une séance enregistrée est rejouée : tour après tour, des flèches relient les douze commissaires et les mesures du tour s'affichent, jusqu'au scrutin clos. Un seul modèle joue les douze.",
       },
     },
     category: "agentic",
@@ -152,8 +162,8 @@ export const projects = [
       fr: "Hémicycle 12 — Simulation multi-agents de délibération politique française",
     },
     description: {
-      en: "12 AI commissioners (parties, unions, employers, Constitutional Council, Court of Audit), served by 7 LLM providers and grounded by RAG in institutional reports, debate and vote on the flagship bills of the French presidential race. Live D3 dashboard: convergence, entropy, polarisation, influence (PageRank, Louvain). Master's research thesis in progress: what LLMs really simulate of the electorate (citizens drawn from the INSEE census).\n**First version, 12 Angry Agents:** twelve geopolitical personas on 9 model families, RAG with Qdrant and Cohere rerank; indicative first sweep: one model converges, mixed models then RAG polarise the group.\n\n**Tech stack:** Python, FastAPI, WebSocket, LiteLLM, Pydantic, Qdrant, PostgreSQL, NetworkX, D3.js, Docker, pytest, GitHub Actions",
-      fr: "12 commissaires IA (partis, syndicats, patronat, Conseil constitutionnel, Cour des comptes), servis par 7 fournisseurs de LLM et ancrés par RAG dans des rapports institutionnels, débattent et votent sur les projets de loi phares de la présidentielle. Tableau de bord D3 en direct : convergence, entropie, polarisation, influence (PageRank, Louvain). Mémoire de master recherche en cours : ce que les LLM simulent vraiment de l'électorat (citoyens tirés du recensement INSEE).\n**Première version, 12 Angry Agents :** douze personas géopolitiques sur 9 familles de modèles, RAG Qdrant et rerank Cohere ; première campagne, indicative : un seul modèle converge, des modèles différents puis le RAG polarisent le groupe.\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, LiteLLM, Pydantic, Qdrant, PostgreSQL, NetworkX, D3.js, Docker, pytest, GitHub Actions",
+      en: "12 AI commissioners (parties, unions, employers, Constitutional Council, Court of Audit), served by 7 LLM providers and grounded by RAG in institutional reports, debate and vote on the flagship bills of the French presidential race. Live D3 dashboard: convergence, entropy, polarisation, influence (PageRank, Louvain). Master's research thesis in progress: what LLMs really simulate of the electorate (citizens drawn from the INSEE census). The online demo replays one recorded session in which a single model (Qwen3-235B, hosted by DeepInfra) plays all twelve commissioners, with RAG turned off.\n**First version, 12 Angry Agents:** twelve geopolitical personas on 9 model families, RAG with Qdrant and Cohere rerank; indicative first sweep: one model converges, mixed models then RAG polarise the group.\n\n**Tech stack:** Python, FastAPI, WebSocket, LiteLLM, Pydantic, Qdrant, PostgreSQL, NetworkX, D3.js, Docker, pytest, GitHub Actions",
+      fr: "12 commissaires IA (partis, syndicats, patronat, Conseil constitutionnel, Cour des comptes), servis par 7 fournisseurs de LLM et ancrés par RAG dans des rapports institutionnels, débattent et votent sur les projets de loi phares de la présidentielle. Tableau de bord D3 en direct : convergence, entropie, polarisation, influence (PageRank, Louvain). Mémoire de master recherche en cours : ce que les LLM simulent vraiment de l'électorat (citoyens tirés du recensement INSEE). La démo en ligne rejoue une séance enregistrée où un seul modèle (Qwen3-235B, hébergé par DeepInfra) joue les douze commissaires, RAG désactivé.\n**Première version, 12 Angry Agents :** douze personas géopolitiques sur 9 familles de modèles, RAG Qdrant et rerank Cohere ; première campagne, indicative : un seul modèle converge, des modèles différents puis le RAG polarisent le groupe.\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, LiteLLM, Pydantic, Qdrant, PostgreSQL, NetworkX, D3.js, Docker, pytest, GitHub Actions",
     },
     summary: {
       en: "Twelve AI commissioners, served by seven LLM providers and grounded by RAG, debate and vote on the bills of the French presidential race. First result of my thesis: asked to play citizens, the models guess the vote from the profile more than they simulate a voter.",
@@ -166,6 +176,10 @@ export const projects = [
     // Static replay of a recorded session: no key, no backend.
     demoLink: "https://hemicycle-12.vercel.app",
     demoLabel: { en: "Demo: Hémicycle 12", fr: "Démo : Hémicycle 12" },
+    demoNote: {
+      en: "The online demo replays one recorded session in which a single model (Qwen3-235B, hosted by DeepInfra) plays all twelve commissioners, with RAG turned off.",
+      fr: "La démo en ligne rejoue une séance enregistrée où un seul modèle (Qwen3-235B, hébergé par DeepInfra) joue les douze commissaires, RAG désactivé.",
+    },
     moreLinks: [
       // Static replay of three recorded 12-agent geopolitical debates: no key, no backend.
       { label: { en: "Demo: 12 Angry Agents (v1)", fr: "Démo : 12 Angry Agents (v1)" }, href: "https://12-angry-agents.vercel.app" },
@@ -357,14 +371,20 @@ export const projects = [
   },
   {
     id: "linkedin-chat",
+    imgPath: linkedinImg,
+    imgSize: [1000, 798],
     category: "agentic",
     title: {
       en: "LinkedIn Chatbot — Drafting messages with an LLM",
       fr: "Chatbot LinkedIn — Rédaction de messages avec un LLM",
     },
+    summary: {
+      en: "Writing assistant for LinkedIn: describe the recipient and your goal, choose a type of text, a tone and a language, and an LLM drafts a message that you refine by chatting.",
+      fr: "Assistant de rédaction pour LinkedIn : on décrit le destinataire et l'objectif, on choisit le type de texte, le ton et la langue, et un LLM propose un brouillon que l'on affine en conversant.",
+    },
     description: {
-      en: "Drafts personalised LinkedIn connection requests, follow-up messages and posts with an LLM. The model keeps a professional tone, and the conversation is streamed as it is written.\n\n**Tech stack:** Python, FastAPI, React, Vite, OpenAI API, LLM Prompt Engineering",
-      fr: "Rédige avec un LLM des demandes de connexion, des relances et des publications LinkedIn personnalisées. Le modèle garde un ton professionnel, et la conversation s'affiche en streaming.\n\n**Technologies utilisées :** Python, FastAPI, React, Vite, OpenAI API, Prompt Engineering",
+      en: "Four types of text (connection request, follow-up, reply, post), each with a target length checked by a character counter. The system prompt forbids inventing facts and leaves [placeholders] for missing details; it can be read before any call to the model. The FastAPI backend calls the OpenAI API, or another OpenAI-compatible service set by its base URL. Nothing is automated on LinkedIn: you paste the context and copy the result. 32 pytest tests with a fake LLM, GitHub Actions CI; the quality of the drafts has not been evaluated.\n\n**Tech stack:** Python, FastAPI, Pydantic, OpenAI SDK, React 19, Vite, React-Bootstrap, pytest, ruff, ESLint, GitHub Actions",
+      fr: "Quatre types de texte (demande de connexion, relance, réponse, publication), chacun avec une longueur cible vérifiée par un compteur de caractères. Le prompt système interdit d'inventer des faits et laisse des [espaces réservés] quand une information manque ; on peut le lire avant tout appel au modèle. Le backend FastAPI appelle l'API OpenAI, ou un autre service compatible indiqué par son adresse. Rien n'est automatisé sur LinkedIn : on colle le contexte et on copie le résultat. 32 tests pytest avec un faux LLM, CI GitHub Actions ; la qualité des brouillons n'a pas été évaluée.\n\n**Technologies utilisées :** Python, FastAPI, Pydantic, SDK OpenAI, React 19, Vite, React-Bootstrap, pytest, ruff, ESLint, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/linkedin-ai-chatbot",
   },
@@ -428,8 +448,9 @@ export const projects = [
   },
   {
     id: "topk-smoothing",
+    // Left panel of the repository's exp4_longtail_comparison.png: cross-entropy is on it.
     imgPath: topkSmoothingImg,
-    imgSize: [1200, 675],
+    imgSize: [1200, 796],
     imgFit: "figure",
     category: "ml",
     title: {
@@ -437,22 +458,18 @@ export const projects = [
       fr: "Perte hinge top-K lissée — Reproduction et ablations (ICML 2022)",
     },
     summary: {
-      en: "PyTorch reproduction and critical ablations of Garcin et al. (ICML 2022) on CIFAR-100 and CIFAR-100-LT: confirms gradient sparsity and flat cost in K, and shows that omitted baselines (LDAM-DRW, Logit Adjustment) outperform the method.",
-      fr: "Reproduction PyTorch et ablations critiques de Garcin et al. (ICML 2022) sur CIFAR-100 et CIFAR-100-LT : confirme la parcimonie et le coût plat en K, et montre que deux références absentes de l'article (LDAM-DRW, Logit Adjustment) font nettement mieux.",
+      en: "PyTorch reproduction of Garcin et al. (ICML 2022) on CIFAR-100. The gradient is sparse and the cost flat in K, as the paper says, but the smoothed loss does not beat plain cross-entropy: 65.7% against 66.7% macro top-5 on CIFAR-100-LT (2 seeds).",
+      fr: "Reproduction PyTorch de Garcin et al. (ICML 2022) sur CIFAR-100. Le gradient est parcimonieux et le coût ne dépend pas de K, comme annoncé, mais la perte lissée ne bat pas l'entropie croisée : 65,7 % contre 66,7 % de top-5 macro sur CIFAR-100-LT (2 graines).",
     },
     description: {
-      en: "Master 2 reproduction and ablation study of Garcin, Servajean, Joly and Salmon, \"Stochastic smoothing of the top-K calibrated hinge loss for deep imbalanced classification\" (ICML 2022), implemented in PyTorch CUDA (bf16) with DenseNet-BC 40-40 and ResNet-32 on CIFAR-100 and CIFAR-100-LT (imbalance factor 100).\n**Four experiments:** (1) epsilon phase transition and gradient sparsity (fails at 6.4% without noise, climbs to 87.9% top-5 accuracy from epsilon ≥ 0.1 with ≤ 3.8 active coordinates out of 100); (2) flat epoch cost from K = 5 to 50 (28.4 s/epoch vs 49.5 s for Berrada, B = 1 reaches 85.6%); (3) intra-superclass label noise over 120 epochs (cross-entropy overfits while the smoothed loss stays stable, though epsilon depends on the backbone); (4) long-tail CIFAR-100-LT ablations (beats LDAM by 2.5 points and Gumbel matches Gaussian noise, but LDAM-DRW at 68.2% and Logit Adjustment at 71.0%, absent from the paper, score markedly higher). Includes mathematical unit tests for all 9 losses, a 56-page study guide and a summary slide.\n\n**Tech stack:** Python, PyTorch, CUDA, NumPy, Matplotlib, LaTeX, Jupyter Notebook",
-      fr: "Reproduction et ablations de Master 2 de l'article de Garcin, Servajean, Joly et Salmon, « Stochastic smoothing of the top-K calibrated hinge loss for deep imbalanced classification » (ICML 2022), implémentées en PyTorch CUDA (bf16) avec DenseNet-BC 40-40 et ResNet-32 sur CIFAR-100 et CIFAR-100-LT (facteur de déséquilibre 100).\n**Quatre expériences :** (1) transition en ε et parcimonie du gradient (échec à 6,4 % sans bruit, précision top-5 à 87,9 % dès ε ≥ 0,1 avec moins de 3,8 coordonnées actives sur 100) ; (2) coût plat de K = 5 à 50 (28,4 s/époque contre 49,5 s pour Berrada, B = 1 atteint 85,6 %) ; (3) bruit intra-superclasse sur 120 époques (la cross-entropy sur-apprend alors que la perte lissée reste stable, mais ε dépend de l'architecture) ; (4) ablations sur CIFAR-100-LT (dépasse LDAM de 2,5 points et le bruit de Gumbel égale le bruit gaussien, mais LDAM-DRW à 68,2 % et Logit Adjustment à 71,0 %, absents de l'article, font nettement mieux). Comprend des tests mathématiques sur les 9 pertes implémentées, un guide complet de 56 pages et une slide de synthèse.\n\n**Technologies utilisées :** Python, PyTorch, CUDA, NumPy, Matplotlib, LaTeX, Jupyter Notebook",
+      en: "Master 2 reproduction and ablation study of Garcin, Servajean, Joly and Salmon, \"Stochastic smoothing of the top-K calibrated hinge loss for deep imbalanced classification\" (ICML 2022), in PyTorch CUDA (bf16). Every accuracy here is a test score of a ResNet-32, with one or two seeds, so gaps of a few tenths mean nothing; DenseNet-BC 40-40 is only used to measure gradient sparsity and compute time.\n**Smoothing (CIFAR-100, B = 10, 40 epochs, 1 seed):** top-5 is 6.5% without noise, 82.7% at ε = 0.1 and 87.0% at ε = 1, the best value. On DenseNet with B = 3, at most 3.8 gradient coordinates out of 100 are active, against nearly all of them for cross-entropy.\n**Cost (DenseNet):** about 28.4 s per epoch for every K, while Berrada's loss goes from 34.0 s at K = 5 to 49.5 s at K = 50.\n**Label noise (rate 0.4, 45 epochs, 2 seeds):** 71.7% top-5 at ε = 0.2 and 82.3% at ε = 1, against 82.3% for cross-entropy, which stays ahead in top-1 (53.3% against 46.6%).\n**Long tail (CIFAR-100-LT, imbalance factor 100, 200 epochs, 2 seeds):** 65.7% macro top-5 for the smoothed loss, ahead of LDAM (63.2%) but behind cross-entropy (66.7%) and two baselines absent from the paper, LDAM-DRW (68.2%) and Logit Adjustment (71.0%).\nA 56-page study guide explains the paper and its proofs.\n\n**Tech stack:** Python, PyTorch, CUDA, NumPy, Matplotlib, LaTeX, Jupyter Notebook",
+      fr: "Reproduction et ablations de Master 2 de l'article de Garcin, Servajean, Joly et Salmon, « Stochastic smoothing of the top-K calibrated hinge loss for deep imbalanced classification » (ICML 2022), en PyTorch CUDA (bf16). Chaque précision citée ici est un score de test d'un ResNet-32, avec une ou deux graines : un écart de quelques dixièmes ne veut rien dire. DenseNet-BC 40-40 ne sert qu'à mesurer la parcimonie du gradient et le temps de calcul.\n**Lissage (CIFAR-100, B = 10, 40 époques, 1 graine) :** la précision top-5 est de 6,5 % sans bruit, 82,7 % à ε = 0,1 et 87,0 % à ε = 1, la meilleure valeur. Sur DenseNet avec B = 3, au plus 3,8 coordonnées du gradient sur 100 sont actives, contre presque toutes pour l'entropie croisée.\n**Coût (DenseNet) :** environ 28,4 s par époque quel que soit K, alors que la perte de Berrada passe de 34,0 s à K = 5 à 49,5 s à K = 50.\n**Bruit d'étiquettes (taux 0,4, 45 époques, 2 graines) :** 71,7 % de top-5 à ε = 0,2 et 82,3 % à ε = 1, contre 82,3 % pour l'entropie croisée, qui reste devant en top-1 (53,3 % contre 46,6 %).\n**Classes déséquilibrées (CIFAR-100-LT, facteur 100, 200 époques, 2 graines) :** 65,7 % de top-5 macro pour la perte lissée, devant LDAM (63,2 %) mais derrière l'entropie croisée (66,7 %) et deux références absentes de l'article, LDAM-DRW (68,2 %) et Logit Adjustment (71,0 %).\nUn guide de 56 pages explique l'article et ses preuves.\n\n**Technologies utilisées :** Python, PyTorch, CUDA, NumPy, Matplotlib, LaTeX, Jupyter Notebook",
     },
     ghLink: "https://github.com/yanimohellebi26/topk-smoothing",
     moreLinks: [
       {
         label: { en: "Study guide (PDF, 56 pages, in French)", fr: "Guide complet (PDF, 56 pages)" },
         href: "https://github.com/yanimohellebi26/topk-smoothing/raw/main/Guide%20complet%20-%20Stochastic%20smoothing%20top-K%20hinge%20loss.pdf",
-      },
-      {
-        label: { en: "Summary slide (PDF, in French)", fr: "Slide de synthèse (PDF)" },
-        href: "https://github.com/yanimohellebi26/topk-smoothing/raw/main/slide_experimental_topk.pdf",
       },
     ],
   },
@@ -610,14 +627,21 @@ export const projects = [
   },
   {
     id: "question2",
+    imgPath: question2Img,
+    imgSize: [1200, 644],
+    imgFit: "figure",
     category: "ml",
     title: {
-      en: "ML Package and API — Python pipeline",
-      fr: "Package ML et API — Pipeline Python",
+      en: "ML Package and API — Python packaging, Flask, Docker",
+      fr: "Package ML et API — Packaging Python, Flask, Docker",
+    },
+    summary: {
+      en: "A small scikit-learn pipeline turned into a service: a pip-installable package, a Flask REST API with validated parameters, and a Docker image tested in CI.",
+      fr: "Un petit pipeline scikit-learn transformé en service : un paquet installable avec pip, une API REST Flask aux paramètres validés et une image Docker testée en CI.",
     },
     description: {
-      en: "An ordinary least squares regression of my own, packaged for pip, exposed through a Flask REST API, served with Gunicorn and containerised with Docker so that the deployment can be reproduced.\n\n**Tech stack:** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, Matplotlib, pip Packaging",
-      fr: "Une régression par moindres carrés ordinaires écrite par mes soins, empaquetée pour pip, exposée par une API REST Flask, servie par Gunicorn et conteneurisée avec Docker pour un déploiement reproductible.\n\n**Technologies utilisées :** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, Matplotlib, pip Packaging",
+      en: "A pip-installable package generates synthetic data, computes statistics, trains a linear model (LDA, scikit-learn linear regression, or ordinary least squares written with NumPy) and predicts on new data. A Flask REST API exposes it with bounded, validated query parameters and an optional seed for reproducible answers; a Docker image serves it with Gunicorn as a non-root user. 27 pytest tests, one of which checks that the NumPy regression finds the same coefficients as scikit-learn. GitHub Actions tests Python 3.10 to 3.13, builds the image and calls the API inside the container.\n\n**Tech stack:** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, setuptools, pytest, GitHub Actions",
+      fr: "Un paquet installable avec pip génère des données synthétiques, calcule des statistiques, entraîne un modèle linéaire (LDA, régression linéaire scikit-learn, ou moindres carrés écrits en NumPy) et prédit sur de nouvelles données. Une API REST Flask l'expose avec des paramètres bornés et validés et une graine optionnelle pour des réponses reproductibles ; une image Docker la sert avec Gunicorn sous un utilisateur non root. 27 tests pytest, dont un vérifie que la régression NumPy retrouve les coefficients de scikit-learn. GitHub Actions teste Python 3.10 à 3.13, construit l'image et appelle l'API dans le conteneur.\n\n**Technologies utilisées :** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, setuptools, pytest, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/question2_project",
   },
@@ -702,12 +726,12 @@ export const projects = [
       fr: "MovieCard — Devenir cinéphile, carte après carte",
     },
     description: {
-      en: "A gamified platform for learning world cinema: 341 curated films from 1920 to today, suggestions that steer you toward genres, countries and decades you have not explored, and a unique collectible card for every film watched, generated deterministically with a seeded PRNG (5 rarities, PNG export). Educational content (22 film movements, director profiles) generated once with Gemini 2.5 Flash; cinephile score, streaks and 50 badges. The CineBot assistant retrieves films from the catalogue and the user's history, then streams a reply from Claude Haiku 4.5. Vitest tests, CI.\n\n**Tech stack:** Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion, Recharts, Supabase (Auth, RLS), TMDB API, Gemini, Claude, Vitest, Vercel",
-      fr: "Plateforme ludique pour apprendre le cinéma mondial : 341 films de 1920 à aujourd'hui, des suggestions qui poussent vers les genres, pays et décennies encore inexplorés, et une carte à collectionner unique pour chaque film vu, générée de façon déterministe par un générateur à graine (5 raretés, export PNG). Contenu éducatif (22 mouvements, fiches réalisateurs) généré une fois avec Gemini 2.5 Flash ; score cinéphile, séries et 50 badges. Le chatbot CineBot retrouve des films dans le catalogue et l'historique de l'utilisateur, puis répond en streaming avec Claude Haiku 4.5. Tests Vitest, CI.\n\n**Technologies utilisées :** Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion, Recharts, Supabase (Auth, RLS), API TMDB, Gemini, Claude, Vitest, Vercel",
+      en: "A gamified platform for learning world cinema: 341 curated films from 1920 to 2023, suggestions that steer you toward genres, countries and decades you have not explored, and a unique collectible card for every film watched, generated deterministically with a seeded PRNG (5 rarities, PNG export). Educational content (22 film movements, director profiles) generated once with Gemini 2.5 Flash; cinephile score, streaks and badges. The CineBot assistant looks up films in the catalogue by keyword, adds the user's history, then streams a reply from Gemini 3.5 Flash-Lite on Vertex AI. A read-only visitor account (restrictive RLS policies, 403 on the routes that write user data) lets anyone try it without signing up, and the chat is limited per IP address. Vitest tests, GitHub Actions CI.\n\n**Tech stack:** Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion, Recharts, Supabase (Auth, RLS), TMDB API, Gemini (Vertex AI), Vitest, GitHub Actions, Vercel",
+      fr: "Plateforme ludique pour apprendre le cinéma mondial : 341 films de 1920 à 2023, des suggestions qui poussent vers les genres, pays et décennies encore inexplorés, et une carte à collectionner unique pour chaque film vu, générée de façon déterministe par un générateur à graine (5 raretés, export PNG). Contenu éducatif (22 mouvements, fiches réalisateurs) généré une fois avec Gemini 2.5 Flash ; score cinéphile, séries et badges. Le chatbot CineBot cherche des films par mot-clé dans le catalogue, y ajoute l'historique de l'utilisateur, puis répond en streaming avec Gemini 3.5 Flash-Lite sur Vertex AI. Un compte visiteur en lecture seule (politiques RLS restrictives, 403 sur les routes qui écrivent des données utilisateur) permet de l'essayer sans s'inscrire, et le chat est limité par adresse IP. Tests Vitest, CI GitHub Actions.\n\n**Technologies utilisées :** Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion, Recharts, Supabase (Auth, RLS), API TMDB, Gemini (Vertex AI), Vitest, GitHub Actions, Vercel",
     },
     summary: {
-      en: "A platform for learning world cinema: 341 films from 1920 to today, suggestions that steer you toward genres and countries you have not explored, and a collectible card generated for every film watched.",
-      fr: "Une plateforme pour apprendre le cinéma mondial : 341 films de 1920 à aujourd'hui, des suggestions vers les genres et les pays encore inexplorés, et une carte à collectionner générée pour chaque film vu.",
+      en: "A platform for learning world cinema: 341 films from 1920 to 2023, suggestions that steer you toward genres and countries you have not explored, and a collectible card generated for every film watched.",
+      fr: "Une plateforme pour apprendre le cinéma mondial : 341 films de 1920 à 2023, des suggestions vers les genres et les pays encore inexplorés, et une carte à collectionner générée pour chaque film vu.",
     },
     ghLink: "https://github.com/yanimohellebi26/MovieCard",
     // Signs in as the read-only demo account (visitor mode) and opens its collection.
@@ -763,31 +787,38 @@ export const projects = [
   },
   {
     id: "nutrimind",
+    imgPath: nutrimindImg,
+    imgSize: [1000, 672],
     category: "web",
-    earlier: true,
     title: {
-      en: "NUTRI-MIND — React mock-up for student nutrition",
-      fr: "NUTRI-MIND — Maquette React de nutrition étudiante",
+      en: "NUTRI-MIND — Meal and workout planner on a student budget",
+      fr: "NUTRI-MIND — Repas et séances avec un budget étudiant",
+    },
+    summary: {
+      en: "Web app for students who lift on a tight budget. From a profile, with no account, it computes calorie and macro targets, plans a week of meals, derives the shopping list and proposes a workout programme.",
+      fr: "Application web pour les étudiants qui font de la musculation avec un petit budget. À partir d'un profil, sans compte, elle calcule les cibles de calories et de macros, compose une semaine de repas, en tire la liste de courses et propose des séances.",
     },
     description: {
-      en: "Front-end React mock-up of a low-budget nutrition and workout app for student lifters. The published branch contains the landing page and the profile form (goals, budget, allergies, equipment, sessions per week), with Jest tests, GitHub Actions CI and a Vercel deployment; no backend, persistence or AI model is connected yet.\n\n**Tech stack:** React 19, React Router 7, CSS, Jest, GitHub Actions, Vercel",
-      fr: "Maquette front-end React d'une application de nutrition et d'entraînement à petit budget pour étudiants. La branche publiée contient la page d'accueil et le formulaire de profil (objectif, budget, allergies, matériel, séances par semaine), avec tests Jest, CI GitHub Actions et déploiement Vercel ; aucun backend, aucune persistance ni aucun modèle d'IA n'est encore branché.\n\n**Technologies utilisées :** React 19, React Router 7, CSS, Jest, GitHub Actions, Vercel",
+      en: "The calorie and macro targets follow the Mifflin-St Jeor formula, with every step shown. The meal planner is a deterministic heuristic over 30 recipes, on a base of 55 foods from the Anses Ciqual table. The budget applies to the cost of the quantities eaten, with indicative prices: whole packs cost more at the till. When the planner finds no week that meets every constraint, it shows the best one it found and says which constraint fails. Free-text requests (\"no fish this week\") go through a serverless function that keeps the LLM in check: it may only cite ids from the database and supplies no calories, macros or costs. That function has only been tested with a simulated model; the online demo runs without an API key and applies local rules instead. 298 Jest tests, Playwright journeys, CI.\n\n**Tech stack:** React 19, React Router 7, SVG charts, Vercel Functions, Gemini on Vertex AI (not enabled in the demo), Jest, Playwright, GitHub Actions",
+      fr: "Les cibles de calories et de macros suivent la formule de Mifflin-St Jeor, chaque étape affichée. Le planificateur de repas est une heuristique déterministe sur 30 recettes, avec une base de 55 aliments de la table Ciqual de l'Anses. Le budget porte sur le coût des quantités mangées, avec des prix indicatifs : les paquets entiers coûtent plus cher en caisse. Quand le planificateur ne trouve aucune semaine qui respecte toutes les contraintes, il affiche la meilleure trouvée et dit laquelle n'est pas tenue. Les demandes libres (« pas de poisson cette semaine ») passent par une fonction serveur qui encadre le LLM : il ne peut citer que des identifiants de la base et ne fournit ni calories, ni macros, ni coûts. Cette fonction n'a été testée qu'avec un modèle simulé ; la démo en ligne tourne sans clé d'API et applique des règles locales à la place. 298 tests Jest, parcours Playwright, CI.\n\n**Technologies utilisées :** React 19, React Router 7, graphiques SVG, fonctions Vercel, Gemini sur Vertex AI (non activé dans la démo), Jest, Playwright, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/muscule_ia",
+    // Opens filled with a fictional profile from "Voir un exemple"; /api/coach answers 503 (no key).
     demoLink: "https://muscule-ia.vercel.app",
-    demoLabel: { en: "Online mock-up", fr: "Maquette en ligne" },
   },
   {
     id: "ecommerce",
+    imgPath: ecommerceImg,
+    imgSize: [1000, 625],
     category: "academic",
     earlier: true,
     title: {
-      en: "E-commerce Platform — Three user roles",
-      fr: "Plateforme e-commerce — Trois rôles utilisateur",
+      en: "MaxyPlace — PHP marketplace with three roles",
+      fr: "MaxyPlace — Marketplace PHP à trois rôles",
     },
     description: {
-      en: "Group PHP MVC e-commerce platform with three user roles (customer, vendor, admin), each with dedicated dashboards. Custom MVC in vanilla PHP/MySQL with role-based access, shopping cart, and order tracking.\n\n**Tech stack:** PHP, MySQL, PDO, JavaScript, jQuery, CSS, MVC",
-      fr: "Plateforme e-commerce PHP MVC réalisée en groupe, avec trois rôles (client, vendeur, admin) et tableaux de bord dédiés. Architecture MVC en PHP/MySQL avec contrôle d'accès, panier et suivi des commandes.\n\n**Technologies utilisées :** PHP, MySQL, PDO, JavaScript, jQuery, CSS, MVC",
+      en: "Marketplace built by a team of three at university, in plain PHP with a hand-written MVC structure. Customers browse the catalogue, fill a cart and place orders (simulated payment); vendors manage their products and approve or cancel each order line that concerns them; administrators manage users, products and orders. One Docker Compose command starts the site with demo data. 21 regression tests run on PHP 8.1, 8.3 and 8.4 in GitHub Actions, which then plays a customer journey in Chrome.\n\n**Tech stack:** PHP, MySQL, PDO, JavaScript, HTML/CSS, Docker Compose, GitHub Actions",
+      fr: "Marketplace réalisée à trois à l'université, en PHP natif avec une structure MVC écrite à la main. Les clients parcourent le catalogue, remplissent un panier et commandent (paiement simulé) ; les vendeurs gèrent leurs produits et valident ou annulent chaque ligne de commande qui les concerne ; les administrateurs gèrent utilisateurs, produits et commandes. Une commande Docker Compose lance le site avec des données de démonstration. 21 tests de non-régression tournent sous PHP 8.1, 8.3 et 8.4 dans GitHub Actions, qui joue ensuite un parcours client dans Chrome.\n\n**Technologies utilisées :** PHP, MySQL, PDO, JavaScript, HTML/CSS, Docker Compose, GitHub Actions",
     },
     privateRepo: true,
     demoLink: "https://youtu.be/t0eva3XYQFA",
@@ -806,44 +837,49 @@ export const projects = [
       fr: "Bucket sort distribué — Avec MPI",
     },
     description: {
-      en: "Distributed implementation of Bucket Sort using MPI for parallel processing. Includes benchmarked Top-K extraction and performance comparison across process counts.\n\n**Tech stack:** C, MPI, OpenMPI, Python, Matplotlib, Bash",
-      fr: "Implémentation distribuée du Bucket Sort via MPI. Extraction Top-K benchmarkée et comparaison de performances selon le nombre de processus.\n\n**Technologies utilisées :** C, MPI, OpenMPI, Python, Matplotlib, Bash",
+      en: "Distributed Bucket Sort and Top-K extraction in C with MPI, plus a hybrid MPI + OpenMP variant. On a single machine, the MPI version sorts 10 million integers 7.7 times faster with 16 processes than with one, and extracts the Top-K (K = 1000) 9.8 times faster. Every program checks its output against a sequential sort, and regression tests run in GitHub Actions.\n\n**Tech stack:** C, MPI (OpenMPI), OpenMP, Python, Matplotlib, Bash, GitHub Actions",
+      fr: "Bucket Sort distribué et extraction Top-K en C avec MPI, plus une variante hybride MPI + OpenMP. Sur une seule machine, la version MPI trie 10 millions d'entiers 7,7 fois plus vite avec 16 processus qu'avec un seul, et extrait le Top-K (K = 1000) 9,8 fois plus vite. Chaque programme compare son résultat à un tri séquentiel, et des tests de non-régression tournent dans GitHub Actions.\n\n**Technologies utilisées :** C, MPI (OpenMPI), OpenMP, Python, Matplotlib, Bash, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/Bucket_Sort",
   },
   {
     id: "graph-color",
     imgPath: graphImg,
-    imgSize: [680, 680],
+    imgSize: [800, 800],
     imgFit: "figure",
     category: "academic",
     earlier: true,
     title: {
-      en: "Graph Colouring — Greedy against DSatur",
-      fr: "Coloration de graphes — Greedy contre DSatur",
+      en: "Graph Tone Colouring — Greedy against DSATUR",
+      fr: "Coloration par tons de graphes — Glouton contre DSATUR",
     },
     description: {
-      en: "Comparative study of graph colouring algorithms: Greedy vs DSatur. Empirical benchmarks across different graph types with performance visualisations.\n\n**Tech stack:** Java, Graph Theory, DSatur, Greedy, CSV Benchmarking",
-      fr: "Étude comparative d'algorithmes de coloration : Greedy vs DSatur. Benchmarks empiriques sur différents types de graphes avec visualisations.\n\n**Technologies utilisées :** Java, Théorie des Graphes, DSatur, Greedy, Benchmarks CSV",
+      en: "Two-person university project adapting greedy and DSATUR to tone colouring: each vertex gets b colours, and two vertices at distance d share fewer than d of them. An independent checker validates every colouring, and a seeded benchmark runs all algorithms on the same graphs. On 20 random graphs of 100 vertices (50% density, b = 2), DSATUR uses 38.5 colours on average against 42.35 for greedy. JUnit tests, CI.\n\n**Tech stack:** Java, Maven, JUnit 5, GitHub Actions",
+      fr: "Projet universitaire à deux qui adapte le glouton et DSATUR à la coloration par tons : chaque sommet reçoit b couleurs, et deux sommets à distance d en partagent moins de d. Un contrôleur indépendant valide chaque coloration, et un benchmark à graines fixes lance tous les algorithmes sur les mêmes graphes. Sur 20 graphes aléatoires de 100 sommets (densité 50 %, b = 2), DSATUR utilise en moyenne 38,5 couleurs contre 42,35 pour le glouton. Tests JUnit, CI.\n\n**Technologies utilisées :** Java, Maven, JUnit 5, GitHub Actions",
     },
     privateRepo: true,
   },
   {
     id: "oracle-bd",
+    imgPath: oracleImg,
+    imgSize: [1000, 570],
+    imgFit: "figure",
     category: "academic",
     earlier: true,
     title: {
-      en: "Oracle Execution Plans — Query optimisation",
-      fr: "Plans d'exécution Oracle — Optimisation de requêtes",
+      en: "Oracle Execution Plans — When is an index worth it?",
+      fr: "Plans d'exécution Oracle — Quand un index sert-il ?",
     },
     description: {
-      en: "In-depth study of the Oracle optimiser: index vs full table scan thresholds, B-Tree vs Bitmap, multi-criteria AND/OR predicates. 20+ SQL scripts with cold-read protocol.\n\n**Tech stack:** Oracle Database, PL/SQL, SQL*Plus, AUTOTRACE, DBMS_STATS, DBMS_XPLAN, Bash",
-      fr: "Étude approfondie de l'optimiseur Oracle : seuils index vs full table scan, B-Tree vs Bitmap, prédicats AND/OR multi-critères. 20+ scripts SQL avec protocole cold-read.\n\n**Technologies utilisées :** Oracle Database, PL/SQL, SQL*Plus, AUTOTRACE, DBMS_STATS, DBMS_XPLAN, Bash",
+      en: "Measures when Oracle's cost-based optimiser drops an index for a full table scan. On 10,000 rows with scattered values, the switch comes at 0.66% of the rows when they are short (100-byte comment) and at 9.18% when they are long (2,000 bytes); with values stored in key order it moves to 27–37%. These thresholds come from the optimiser's estimated cost, not from run times. Also compares B-Tree and bitmap index sizes on six columns, and how AND/OR predicates combine indexes. One command recreates the database in Docker and replays every script; GitHub Actions checks the plans and the measurements.\n\n**Tech stack:** Oracle Database, PL/SQL, SQL*Plus, DBMS_XPLAN, AUTOTRACE, Docker, Bash, Python, GitHub Actions",
+      fr: "Mesure le moment où l'optimiseur d'Oracle abandonne un index pour lire toute la table. Sur 10 000 lignes aux valeurs dispersées, la bascule se fait à 0,66 % des lignes si elles sont courtes (commentaire de 100 octets) et à 9,18 % si elles sont longues (2 000 octets) ; avec des valeurs rangées dans l'ordre de la clé, elle recule à 27–37 %. Ces seuils viennent du coût estimé par l'optimiseur, pas d'un temps d'exécution. Compare aussi la taille des index B-Tree et bitmap sur six colonnes, et la combinaison des index par les prédicats AND/OR. Une commande recrée la base dans Docker et rejoue tous les scripts ; GitHub Actions vérifie les plans et les mesures.\n\n**Technologies utilisées :** Oracle Database, PL/SQL, SQL*Plus, DBMS_XPLAN, AUTOTRACE, Docker, Bash, Python, GitHub Actions",
     },
     privateRepo: true,
   },
   {
     id: "mind",
+    imgPath: mindImg,
+    imgSize: [800, 600],
     category: "academic",
     title: {
       en: "The Mind — Networked C card game with an XGBoost robot",
@@ -854,22 +890,24 @@ export const projects = [
       fr: "Jeu de cartes coopératif The Mind en C : serveur TCP multithread, client console humain et joueur robot SDL2 dont le délai d'attente est prédit par un modèle XGBoost appelé via Python embarqué.",
     },
     description: {
-      en: "C implementation of the cooperative card game The Mind (playing cards in ascending order without speaking): a multithreaded TCP server (pthreads, mutexes, condition variables), a console client for human players and an SDL2 graphical robot player. Before playing its lowest card, the robot queries an XGBoost regressor (`XGBRegressor`, trained on 10,000 simulated games) from C via the Python C API to predict how many seconds to wait, while the server generates end-of-session gnuplot charts and LaTeX reports. Because simulated delays were drawn uniformly between 1 and 15 s, the model only learns a mean delay rather than real gap-based pacing.\n\n**Tech stack:** C, TCP Sockets, pthreads, SDL2, Python C API, XGBoost, scikit-learn, pandas, gnuplot, LaTeX, Makefile",
-      fr: "Implémentation en C du jeu coopératif The Mind (poser ses cartes dans l'ordre croissant sans se parler) : serveur TCP multithread (pthreads, mutex, variables de condition), client console pour les humains et joueur robot doté d'une interface graphique SDL2. Avant de jouer sa plus petite carte, le robot interroge un régresseur XGBoost (`XGBRegressor`, entraîné sur 10 000 parties simulées) depuis le C via l'API C de Python pour prédire son temps d'attente, tandis que le serveur produit graphiques gnuplot et rapport LaTeX en fin de session. Comme les délais simulés étaient tirés uniformément entre 1 et 15 s, le modèle n'apprend qu'un délai moyen et non le rythme réel en fonction de l'écart entre cartes.\n\n**Technologies utilisées :** C, sockets TCP, pthreads, SDL2, API C de Python, XGBoost, scikit-learn, pandas, gnuplot, LaTeX, Makefile",
+      en: "C implementation of the cooperative card game The Mind (playing cards in ascending order without speaking): a multithreaded TCP server (pthreads, mutexes, condition variables), a console client for human players and an SDL2 graphical robot player. Before playing its lowest card, the robot queries an XGBoost regressor (`XGBRegressor`, trained on 10,000 simulated games) from C via the Python C API to predict how many seconds to wait, while the server generates end-of-session gnuplot charts and LaTeX reports. Because simulated delays were drawn uniformly between 1 and 15 s, the model only learns a mean delay rather than real gap-based pacing. The tests play full games against the real server; GitHub Actions also plays one against the robot on a virtual display.\n\n**Tech stack:** C, TCP Sockets, pthreads, SDL2, Python C API, XGBoost, scikit-learn, pandas, gnuplot, LaTeX, Makefile, pytest, GitHub Actions",
+      fr: "Implémentation en C du jeu coopératif The Mind (poser ses cartes dans l'ordre croissant sans se parler) : serveur TCP multithread (pthreads, mutex, variables de condition), client console pour les humains et joueur robot doté d'une interface graphique SDL2. Avant de jouer sa plus petite carte, le robot interroge un régresseur XGBoost (`XGBRegressor`, entraîné sur 10 000 parties simulées) depuis le C via l'API C de Python pour prédire son temps d'attente, tandis que le serveur produit graphiques gnuplot et rapport LaTeX en fin de session. Comme les délais simulés étaient tirés uniformément entre 1 et 15 s, le modèle n'apprend qu'un délai moyen et non le rythme réel en fonction de l'écart entre cartes. Les tests jouent des parties complètes contre le vrai serveur ; GitHub Actions en joue aussi une contre le robot sur un écran virtuel.\n\n**Technologies utilisées :** C, sockets TCP, pthreads, SDL2, API C de Python, XGBoost, scikit-learn, pandas, gnuplot, LaTeX, Makefile, pytest, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/the_mind",
   },
   {
     id: "drol",
+    imgPath: drolImg,
+    imgSize: [1000, 566],
     category: "academic",
     earlier: true,
     title: {
-      en: "DROL — Remake of a 90s arcade game",
-      fr: "DROL — Refonte d'un jeu d'arcade des années 90",
+      en: "DROL — Remake of a 1983 arcade game",
+      fr: "DROL — Refonte d'un jeu d'arcade de 1983",
     },
     description: {
-      en: "Pirate-themed remake of the 90s Droll arcade game with a 3-level solo campaign. Partial network multiplayer implementation. Developed in Java on GNU/Linux.\n\n**Tech stack:** Java, Swing, UDP, Linux",
-      fr: "Refonte du jeu d'arcade DROL des années 90 sur le thème des pirates, avec une campagne solo de 3 niveaux. Multijoueur réseau partiellement implémenté. Java sous GNU/Linux.\n\n**Technologies utilisées :** Java, Swing, UDP, Linux",
+      en: "Pirate-themed platform game in plain Java, inspired by Drol (Brøderbund, 1983): cross the floors, fight the crabs and rescue the whole crew. Two solo levels are playable; the UDP network co-op is unfinished. GitHub Actions builds the runnable JAR and tests it, including a full game on a virtual display.\n\n**Tech stack:** Java, Swing, UDP, Ant, JUnit, GitHub Actions",
+      fr: "Jeu de plateforme en Java pur sur le thème des pirates, inspiré de Drol (Brøderbund, 1983) : traverser les étages, combattre les crabes et sauver tout l'équipage. Deux niveaux solo sont jouables ; le coopératif en réseau (UDP) est inachevé. GitHub Actions construit le JAR exécutable et le teste, avec une partie complète sur un écran virtuel.\n\n**Technologies utilisées :** Java, Swing, UDP, Ant, JUnit, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/DROL-GAME",
   },
@@ -891,6 +929,8 @@ export const projects = [
   },
   {
     id: "poisson-gl",
+    imgPath: poissonImg,
+    imgSize: [599, 599],
     category: "academic",
     earlier: true,
     title: {
@@ -898,8 +938,8 @@ export const projects = [
       fr: "Poisson 3D — Rendu OpenGL",
     },
     description: {
-      en: "3D fish model demonstrating OpenGL fundamentals: geometry, texturing, Phong shading, and real-time camera control with transformations.\n\n**Tech stack:** C++, OpenGL, GLUT (freeglut), Texture Mapping, Phong Shading",
-      fr: "Modèle de poisson 3D illustrant les fondamentaux OpenGL : géométrie, textures, éclairage Phong et contrôle caméra temps réel.\n\n**Technologies utilisées :** C++, OpenGL, GLUT (freeglut), Texture Mapping, Phong Shading",
+      en: "Animated 3D fish computed entirely in C++: surface of revolution, ellipsoids, normals and texture coordinates, with two lights and a mouse-driven camera. It uses OpenGL's fixed-function pipeline, without shaders. GitHub Actions tests the geometry and the rendering on a virtual display.\n\n**Tech stack:** C++, OpenGL, GLUT (freeglut), libjpeg, GitHub Actions",
+      fr: "Poisson 3D animé, entièrement calculé en C++ : surface de révolution, ellipsoïdes, normales et coordonnées de texture, avec deux lumières et une caméra à la souris. Il utilise le pipeline fixe d'OpenGL, sans shader. GitHub Actions teste la géométrie et le rendu sur un écran virtuel.\n\n**Technologies utilisées :** C++, OpenGL, GLUT (freeglut), libjpeg, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/poisson-OPENGL",
   },
@@ -936,12 +976,12 @@ export const projects = [
     category: "else",
     earlier: true,
     title: {
-      en: "Légendes Amazighes — AR/VR experience",
-      fr: "Légendes Amazighes — Expérience AR/VR",
+      en: "Légendes Amazighes — Unity narrative game prototype",
+      fr: "Légendes Amazighes — Prototype de jeu narratif Unity",
     },
     description: {
-      en: "Augmented and virtual reality interactive experience about Amazigh legends and mythology built in Unity. Spatial storytelling with immersive 3D environments.\n\n**Tech stack:** Unity, C#, AR/VR, Spatial Design",
-      fr: "Expérience interactive en réalité augmentée et virtuelle sur les légendes et la mythologie amazighes. Narration spatiale dans des environnements 3D immersifs.\n\n**Technologies utilisées :** Unity, C#, AR/VR, Design Spatial",
+      en: "Early prototype of a 3D narrative game about Amazigh myths, in Unity and C#. There is no playable scene yet. The code covers the game states, an isometric player controller and camera, and the hub objects that each open a myth; stories, heroes and dialogues are ScriptableObjects. The game rules do not depend on Unity, so GitHub Actions tests them and compiles the scripts without the editor.\n\n**Tech stack:** Unity 6, C#, URP, ScriptableObject, NUnit, GitHub Actions",
+      fr: "Premier prototype d'un jeu narratif 3D sur les mythes amazighes, avec Unity et C#. Il n'y a pas encore de scène jouable. Le code couvre les états du jeu, le déplacement et la caméra isométriques, et les objets du Hub qui ouvrent chacun un mythe ; histoires, héros et dialogues sont des ScriptableObject. Les règles du jeu ne dépendent pas de Unity : GitHub Actions les teste et compile les scripts sans l'éditeur.\n\n**Technologies utilisées :** Unity 6, C#, URP, ScriptableObject, NUnit, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/Legendes_Amazighes",
   },

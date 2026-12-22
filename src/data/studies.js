@@ -67,8 +67,8 @@ export const studies = {
         en: "The same code base has simulated citizens debate: profiles drawn from the INSEE census, with their household, their network and press articles.",
       },
       {
-        fr: "La démo en ligne rejoue une séance enregistrée, sans clé ni installation.",
-        en: "The online demo replays a recorded session, with no key and nothing to install.",
+        fr: "La démo en ligne rejoue une séance enregistrée, sans clé ni installation. Dans cette séance, un seul modèle (Qwen3-235B, hébergé par DeepInfra) joue les douze commissaires et le RAG est désactivé : elle montre le déroulement d'un débat, pas la configuration à sept fournisseurs.",
+        en: "The online demo replays a recorded session, with no key and nothing to install. In that session a single model (Qwen3-235B, hosted by DeepInfra) plays all twelve commissioners and RAG is turned off: it shows how a debate unfolds, not the seven-provider configuration.",
       },
     ],
     resultsTitle: { fr: "Premiers résultats", en: "First results" },
