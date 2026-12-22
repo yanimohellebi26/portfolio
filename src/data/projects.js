@@ -32,6 +32,8 @@
  *   demoLink    live demo, video or notebook; checked by opening it, not by its HTTP status
  *               (a page can answer 200 while its database is paused)
  *   demoLabel   optional { en, fr } name for demoLink when it is not a live demo
+ *   demoNote    optional { en, fr } sentence saying how the demo differs from the project; the site
+ *               assistant and llms.txt repeat it, the description and the project's page say it too
  *   moreLinks   optional [{ label: { en, fr }, href }], e.g. a report
  *   collabLink  "open an issue" link, only for public repositories
  *
@@ -149,8 +151,8 @@ export const projects = [
       size: [960, 640],
       seconds: 9,
       shows: {
-        en: "A recorded session is replayed: round after round, arrows link the twelve commissioners and the measures of the round appear, until the vote is closed.",
-        fr: "Une séance enregistrée est rejouée : tour après tour, des flèches relient les douze commissaires et les mesures du tour s'affichent, jusqu'au scrutin clos.",
+        en: "A recorded session is replayed: round after round, arrows link the twelve commissioners and the measures of the round appear, until the vote is closed. A single model plays all twelve.",
+        fr: "Une séance enregistrée est rejouée : tour après tour, des flèches relient les douze commissaires et les mesures du tour s'affichent, jusqu'au scrutin clos. Un seul modèle joue les douze.",
       },
     },
     category: "agentic",
@@ -160,8 +162,8 @@ export const projects = [
       fr: "Hémicycle 12 — Simulation multi-agents de délibération politique française",
     },
     description: {
-      en: "12 AI commissioners (parties, unions, employers, Constitutional Council, Court of Audit), served by 7 LLM providers and grounded by RAG in institutional reports, debate and vote on the flagship bills of the French presidential race. Live D3 dashboard: convergence, entropy, polarisation, influence (PageRank, Louvain). Master's research thesis in progress: what LLMs really simulate of the electorate (citizens drawn from the INSEE census).\n**First version, 12 Angry Agents:** twelve geopolitical personas on 9 model families, RAG with Qdrant and Cohere rerank; indicative first sweep: one model converges, mixed models then RAG polarise the group.\n\n**Tech stack:** Python, FastAPI, WebSocket, LiteLLM, Pydantic, Qdrant, PostgreSQL, NetworkX, D3.js, Docker, pytest, GitHub Actions",
-      fr: "12 commissaires IA (partis, syndicats, patronat, Conseil constitutionnel, Cour des comptes), servis par 7 fournisseurs de LLM et ancrés par RAG dans des rapports institutionnels, débattent et votent sur les projets de loi phares de la présidentielle. Tableau de bord D3 en direct : convergence, entropie, polarisation, influence (PageRank, Louvain). Mémoire de master recherche en cours : ce que les LLM simulent vraiment de l'électorat (citoyens tirés du recensement INSEE).\n**Première version, 12 Angry Agents :** douze personas géopolitiques sur 9 familles de modèles, RAG Qdrant et rerank Cohere ; première campagne, indicative : un seul modèle converge, des modèles différents puis le RAG polarisent le groupe.\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, LiteLLM, Pydantic, Qdrant, PostgreSQL, NetworkX, D3.js, Docker, pytest, GitHub Actions",
+      en: "12 AI commissioners (parties, unions, employers, Constitutional Council, Court of Audit), served by 7 LLM providers and grounded by RAG in institutional reports, debate and vote on the flagship bills of the French presidential race. Live D3 dashboard: convergence, entropy, polarisation, influence (PageRank, Louvain). Master's research thesis in progress: what LLMs really simulate of the electorate (citizens drawn from the INSEE census). The online demo replays one recorded session in which a single model (Qwen3-235B, hosted by DeepInfra) plays all twelve commissioners, with RAG turned off.\n**First version, 12 Angry Agents:** twelve geopolitical personas on 9 model families, RAG with Qdrant and Cohere rerank; indicative first sweep: one model converges, mixed models then RAG polarise the group.\n\n**Tech stack:** Python, FastAPI, WebSocket, LiteLLM, Pydantic, Qdrant, PostgreSQL, NetworkX, D3.js, Docker, pytest, GitHub Actions",
+      fr: "12 commissaires IA (partis, syndicats, patronat, Conseil constitutionnel, Cour des comptes), servis par 7 fournisseurs de LLM et ancrés par RAG dans des rapports institutionnels, débattent et votent sur les projets de loi phares de la présidentielle. Tableau de bord D3 en direct : convergence, entropie, polarisation, influence (PageRank, Louvain). Mémoire de master recherche en cours : ce que les LLM simulent vraiment de l'électorat (citoyens tirés du recensement INSEE). La démo en ligne rejoue une séance enregistrée où un seul modèle (Qwen3-235B, hébergé par DeepInfra) joue les douze commissaires, RAG désactivé.\n**Première version, 12 Angry Agents :** douze personas géopolitiques sur 9 familles de modèles, RAG Qdrant et rerank Cohere ; première campagne, indicative : un seul modèle converge, des modèles différents puis le RAG polarisent le groupe.\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, LiteLLM, Pydantic, Qdrant, PostgreSQL, NetworkX, D3.js, Docker, pytest, GitHub Actions",
     },
     summary: {
       en: "Twelve AI commissioners, served by seven LLM providers and grounded by RAG, debate and vote on the bills of the French presidential race. First result of my thesis: asked to play citizens, the models guess the vote from the profile more than they simulate a voter.",
@@ -174,6 +176,10 @@ export const projects = [
     // Static replay of a recorded session: no key, no backend.
     demoLink: "https://hemicycle-12.vercel.app",
     demoLabel: { en: "Demo: Hémicycle 12", fr: "Démo : Hémicycle 12" },
+    demoNote: {
+      en: "The online demo replays one recorded session in which a single model (Qwen3-235B, hosted by DeepInfra) plays all twelve commissioners, with RAG turned off.",
+      fr: "La démo en ligne rejoue une séance enregistrée où un seul modèle (Qwen3-235B, hébergé par DeepInfra) joue les douze commissaires, RAG désactivé.",
+    },
     moreLinks: [
       // Static replay of three recorded 12-agent geopolitical debates: no key, no backend.
       { label: { en: "Demo: 12 Angry Agents (v1)", fr: "Démo : 12 Angry Agents (v1)" }, href: "https://12-angry-agents.vercel.app" },

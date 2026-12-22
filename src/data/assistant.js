@@ -21,7 +21,7 @@ function projectLine(project, language) {
   const where = [project.demoLink, ...publicRepoLinks(project)].filter(Boolean);
   // The project's own page on the site, which the assistant can send the visitor to.
   const page = pageOf(project) ? ` Page détaillée : ${SITE_URL}${pageOf(project)}` : "";
-  return `- ${text.name} (${text.tagline || text.name}) : ${plain(text.summary)}${where.length ? ` Liens : ${where.join(" , ")}` : " Dépôt privé."}${page}`;
+  return `- ${text.name} (${text.tagline || text.name}) : ${plain(text.summary)}${project.demoNote ? ` ${plain(of(project.demoNote, language))}` : ""}${where.length ? ` Liens : ${where.join(" , ")}` : " Dépôt privé."}${page}`;
 }
 
 export function buildSystemPrompt() {
@@ -87,7 +87,7 @@ export function buildLlmsTxt() {
   const linkOf = (project) => {
     const text = projectText(project, "en");
     const target = pageOf(project) ? `${SITE_URL}${pageOf(project)}` : project.demoLink || publicRepoLinks(project)[0] || `${SITE_URL}/project#p-${project.id}`;
-    return `- [${text.name}](${target}): ${plain(text.summary)}`;
+    return `- [${text.name}](${target}): ${plain(text.summary)}${project.demoNote ? ` ${en(project.demoNote)}` : ""}`;
   };
   return [
     `# ${person.name}`,

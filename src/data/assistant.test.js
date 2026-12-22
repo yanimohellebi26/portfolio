@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { SUGGESTIONS, UNKNOWN, buildLlmsTxt, buildSystemPrompt, localAnswer, topicOf } from "./assistant";
 import { experience, links } from "./profile";
+import { projects } from "./projects";
 
 const FILE = path.resolve(__dirname, "../../shared/systemPrompt.js");
 const LLMS_FILE = path.resolve(__dirname, "../../public/llms.txt");
@@ -92,4 +93,15 @@ test("every suggested question has an answer without the model", () => {
 test("a question outside the facts gets an honest answer with the email address", () => {
   expect(localAnswer("Quel est son plat préféré ?", "fr")).toBe(UNKNOWN.fr);
   expect(UNKNOWN.en).toContain(links.email);
+});
+
+test("a demo that differs from its project is described as it is, to the assistant, to crawlers and on the card", () => {
+  const noted = projects.filter((p) => p.demoNote);
+  expect(noted.map((p) => p.id)).toContain("hemicycle-12");
+  for (const project of noted) {
+    expect(project.demoLink).toEqual(expect.any(String));
+    expect(buildSystemPrompt()).toContain(project.demoNote.fr);
+    expect(buildLlmsTxt()).toContain(project.demoNote.en);
+    for (const language of ["fr", "en"]) expect(project.description[language]).toContain(project.demoNote[language]);
+  }
 });
