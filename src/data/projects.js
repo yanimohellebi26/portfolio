@@ -72,6 +72,7 @@ import aiguilleurImg from "../Assets/Projects/real/aiguilleur-overview.webp";
 import topkSmoothingImg from "../Assets/Projects/real/topk-smoothing-slide.webp";
 import angryReproImg from "../Assets/Projects/real/angry-repro-trajectories.webp";
 import campusConnectImg from "../Assets/Projects/real/campusconnect-dashboard.webp";
+import nutrimindImg from "../Assets/Projects/real/nutrimind-targets.webp";
 import hemicycleClipMp4 from "../Assets/Projects/real/hemicycle-12-clip.mp4";
 import hemicycleClipWebm from "../Assets/Projects/real/hemicycle-12-clip.webm";
 import ragClipMp4 from "../Assets/Projects/real/rag-master1-clip.mp4";
@@ -702,12 +703,12 @@ export const projects = [
       fr: "MovieCard — Devenir cinéphile, carte après carte",
     },
     description: {
-      en: "A gamified platform for learning world cinema: 341 curated films from 1920 to today, suggestions that steer you toward genres, countries and decades you have not explored, and a unique collectible card for every film watched, generated deterministically with a seeded PRNG (5 rarities, PNG export). Educational content (22 film movements, director profiles) generated once with Gemini 2.5 Flash; cinephile score, streaks and 50 badges. The CineBot assistant retrieves films from the catalogue and the user's history, then streams a reply from Claude Haiku 4.5. Vitest tests, CI.\n\n**Tech stack:** Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion, Recharts, Supabase (Auth, RLS), TMDB API, Gemini, Claude, Vitest, Vercel",
-      fr: "Plateforme ludique pour apprendre le cinéma mondial : 341 films de 1920 à aujourd'hui, des suggestions qui poussent vers les genres, pays et décennies encore inexplorés, et une carte à collectionner unique pour chaque film vu, générée de façon déterministe par un générateur à graine (5 raretés, export PNG). Contenu éducatif (22 mouvements, fiches réalisateurs) généré une fois avec Gemini 2.5 Flash ; score cinéphile, séries et 50 badges. Le chatbot CineBot retrouve des films dans le catalogue et l'historique de l'utilisateur, puis répond en streaming avec Claude Haiku 4.5. Tests Vitest, CI.\n\n**Technologies utilisées :** Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion, Recharts, Supabase (Auth, RLS), API TMDB, Gemini, Claude, Vitest, Vercel",
+      en: "A gamified platform for learning world cinema: 341 curated films from 1920 to 2023, suggestions that steer you toward genres, countries and decades you have not explored, and a unique collectible card for every film watched, generated deterministically with a seeded PRNG (5 rarities, PNG export). Educational content (22 film movements, director profiles) generated once with Gemini 2.5 Flash; cinephile score, streaks and badges. The CineBot assistant looks up films in the catalogue by keyword, adds the user's history, then streams a reply from Gemini 3.5 Flash-Lite on Vertex AI. A read-only visitor account (restrictive RLS policies, 403 on the routes that write user data) lets anyone try it without signing up, and the chat is limited per IP address. Vitest tests, GitHub Actions CI.\n\n**Tech stack:** Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion, Recharts, Supabase (Auth, RLS), TMDB API, Gemini (Vertex AI), Vitest, GitHub Actions, Vercel",
+      fr: "Plateforme ludique pour apprendre le cinéma mondial : 341 films de 1920 à 2023, des suggestions qui poussent vers les genres, pays et décennies encore inexplorés, et une carte à collectionner unique pour chaque film vu, générée de façon déterministe par un générateur à graine (5 raretés, export PNG). Contenu éducatif (22 mouvements, fiches réalisateurs) généré une fois avec Gemini 2.5 Flash ; score cinéphile, séries et badges. Le chatbot CineBot cherche des films par mot-clé dans le catalogue, y ajoute l'historique de l'utilisateur, puis répond en streaming avec Gemini 3.5 Flash-Lite sur Vertex AI. Un compte visiteur en lecture seule (politiques RLS restrictives, 403 sur les routes qui écrivent des données utilisateur) permet de l'essayer sans s'inscrire, et le chat est limité par adresse IP. Tests Vitest, CI GitHub Actions.\n\n**Technologies utilisées :** Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion, Recharts, Supabase (Auth, RLS), API TMDB, Gemini (Vertex AI), Vitest, GitHub Actions, Vercel",
     },
     summary: {
-      en: "A platform for learning world cinema: 341 films from 1920 to today, suggestions that steer you toward genres and countries you have not explored, and a collectible card generated for every film watched.",
-      fr: "Une plateforme pour apprendre le cinéma mondial : 341 films de 1920 à aujourd'hui, des suggestions vers les genres et les pays encore inexplorés, et une carte à collectionner générée pour chaque film vu.",
+      en: "A platform for learning world cinema: 341 films from 1920 to 2023, suggestions that steer you toward genres and countries you have not explored, and a collectible card generated for every film watched.",
+      fr: "Une plateforme pour apprendre le cinéma mondial : 341 films de 1920 à 2023, des suggestions vers les genres et les pays encore inexplorés, et une carte à collectionner générée pour chaque film vu.",
     },
     ghLink: "https://github.com/yanimohellebi26/MovieCard",
     // Signs in as the read-only demo account (visitor mode) and opens its collection.
@@ -763,19 +764,24 @@ export const projects = [
   },
   {
     id: "nutrimind",
+    imgPath: nutrimindImg,
+    imgSize: [1000, 672],
     category: "web",
-    earlier: true,
     title: {
-      en: "NUTRI-MIND — React mock-up for student nutrition",
-      fr: "NUTRI-MIND — Maquette React de nutrition étudiante",
+      en: "NUTRI-MIND — Meal and workout planner on a student budget",
+      fr: "NUTRI-MIND — Repas et séances avec un budget étudiant",
+    },
+    summary: {
+      en: "Web app for students who lift on a tight budget. From a profile, with no account, it computes calorie and macro targets, plans a week of meals, derives the shopping list and proposes a workout programme.",
+      fr: "Application web pour les étudiants qui font de la musculation avec un petit budget. À partir d'un profil, sans compte, elle calcule les cibles de calories et de macros, compose une semaine de repas, en tire la liste de courses et propose des séances.",
     },
     description: {
-      en: "Front-end React mock-up of a low-budget nutrition and workout app for student lifters. The published branch contains the landing page and the profile form (goals, budget, allergies, equipment, sessions per week), with Jest tests, GitHub Actions CI and a Vercel deployment; no backend, persistence or AI model is connected yet.\n\n**Tech stack:** React 19, React Router 7, CSS, Jest, GitHub Actions, Vercel",
-      fr: "Maquette front-end React d'une application de nutrition et d'entraînement à petit budget pour étudiants. La branche publiée contient la page d'accueil et le formulaire de profil (objectif, budget, allergies, matériel, séances par semaine), avec tests Jest, CI GitHub Actions et déploiement Vercel ; aucun backend, aucune persistance ni aucun modèle d'IA n'est encore branché.\n\n**Technologies utilisées :** React 19, React Router 7, CSS, Jest, GitHub Actions, Vercel",
+      en: "The calorie and macro targets follow the Mifflin-St Jeor formula, with every step shown. The meal planner is a deterministic heuristic over 30 recipes, on a base of 55 foods from the Anses Ciqual table. The budget applies to the cost of the quantities eaten, with indicative prices: whole packs cost more at the till. When the planner finds no week that meets every constraint, it shows the best one it found and says which constraint fails. Free-text requests (\"no fish this week\") go through a serverless function that keeps the LLM in check: it may only cite ids from the database and supplies no calories, macros or costs. That function has only been tested with a simulated model; the online demo runs without an API key and applies local rules instead. 298 Jest tests, Playwright journeys, CI.\n\n**Tech stack:** React 19, React Router 7, SVG charts, Vercel Functions, Gemini on Vertex AI (not enabled in the demo), Jest, Playwright, GitHub Actions",
+      fr: "Les cibles de calories et de macros suivent la formule de Mifflin-St Jeor, chaque étape affichée. Le planificateur de repas est une heuristique déterministe sur 30 recettes, avec une base de 55 aliments de la table Ciqual de l'Anses. Le budget porte sur le coût des quantités mangées, avec des prix indicatifs : les paquets entiers coûtent plus cher en caisse. Quand le planificateur ne trouve aucune semaine qui respecte toutes les contraintes, il affiche la meilleure trouvée et dit laquelle n'est pas tenue. Les demandes libres (« pas de poisson cette semaine ») passent par une fonction serveur qui encadre le LLM : il ne peut citer que des identifiants de la base et ne fournit ni calories, ni macros, ni coûts. Cette fonction n'a été testée qu'avec un modèle simulé ; la démo en ligne tourne sans clé d'API et applique des règles locales à la place. 298 tests Jest, parcours Playwright, CI.\n\n**Technologies utilisées :** React 19, React Router 7, graphiques SVG, fonctions Vercel, Gemini sur Vertex AI (non activé dans la démo), Jest, Playwright, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/muscule_ia",
+    // Opens filled with a fictional profile from "Voir un exemple"; /api/coach answers 503 (no key).
     demoLink: "https://muscule-ia.vercel.app",
-    demoLabel: { en: "Online mock-up", fr: "Maquette en ligne" },
   },
   {
     id: "ecommerce",
