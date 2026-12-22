@@ -73,6 +73,11 @@ import topkSmoothingImg from "../Assets/Projects/real/topk-longtail-top5.webp";
 import angryReproImg from "../Assets/Projects/real/angry-repro-trajectories.webp";
 import campusConnectImg from "../Assets/Projects/real/campusconnect-dashboard.webp";
 import nutrimindImg from "../Assets/Projects/real/nutrimind-targets.webp";
+import linkedinImg from "../Assets/Projects/real/linkedin-chatbot-interface.webp";
+import question2Img from "../Assets/Projects/real/question2-architecture.webp";
+import ecommerceImg from "../Assets/Projects/real/ecommerce-panier.webp";
+import drolImg from "../Assets/Projects/real/drol-solo.webp";
+import poissonImg from "../Assets/Projects/real/poisson-opengl-rendu.webp";
 import hemicycleClipMp4 from "../Assets/Projects/real/hemicycle-12-clip.mp4";
 import hemicycleClipWebm from "../Assets/Projects/real/hemicycle-12-clip.webm";
 import ragClipMp4 from "../Assets/Projects/real/rag-master1-clip.mp4";
@@ -358,14 +363,20 @@ export const projects = [
   },
   {
     id: "linkedin-chat",
+    imgPath: linkedinImg,
+    imgSize: [1000, 798],
     category: "agentic",
     title: {
       en: "LinkedIn Chatbot — Drafting messages with an LLM",
       fr: "Chatbot LinkedIn — Rédaction de messages avec un LLM",
     },
+    summary: {
+      en: "Writing assistant for LinkedIn: describe the recipient and your goal, choose a type of text, a tone and a language, and an LLM drafts a message that you refine by chatting.",
+      fr: "Assistant de rédaction pour LinkedIn : on décrit le destinataire et l'objectif, on choisit le type de texte, le ton et la langue, et un LLM propose un brouillon que l'on affine en conversant.",
+    },
     description: {
-      en: "Drafts personalised LinkedIn connection requests, follow-up messages and posts with an LLM. The model keeps a professional tone, and the conversation is streamed as it is written.\n\n**Tech stack:** Python, FastAPI, React, Vite, OpenAI API, LLM Prompt Engineering",
-      fr: "Rédige avec un LLM des demandes de connexion, des relances et des publications LinkedIn personnalisées. Le modèle garde un ton professionnel, et la conversation s'affiche en streaming.\n\n**Technologies utilisées :** Python, FastAPI, React, Vite, OpenAI API, Prompt Engineering",
+      en: "Four types of text (connection request, follow-up, reply, post), each with a target length checked by a character counter. The system prompt forbids inventing facts and leaves [placeholders] for missing details; it can be read before any call to the model. The FastAPI backend calls the OpenAI API, or another OpenAI-compatible service set by its base URL. Nothing is automated on LinkedIn: you paste the context and copy the result. 32 pytest tests with a fake LLM, GitHub Actions CI; the quality of the drafts has not been evaluated.\n\n**Tech stack:** Python, FastAPI, Pydantic, OpenAI SDK, React 19, Vite, React-Bootstrap, pytest, ruff, ESLint, GitHub Actions",
+      fr: "Quatre types de texte (demande de connexion, relance, réponse, publication), chacun avec une longueur cible vérifiée par un compteur de caractères. Le prompt système interdit d'inventer des faits et laisse des [espaces réservés] quand une information manque ; on peut le lire avant tout appel au modèle. Le backend FastAPI appelle l'API OpenAI, ou un autre service compatible indiqué par son adresse. Rien n'est automatisé sur LinkedIn : on colle le contexte et on copie le résultat. 32 tests pytest avec un faux LLM, CI GitHub Actions ; la qualité des brouillons n'a pas été évaluée.\n\n**Technologies utilisées :** Python, FastAPI, Pydantic, SDK OpenAI, React 19, Vite, React-Bootstrap, pytest, ruff, ESLint, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/linkedin-ai-chatbot",
   },
@@ -608,14 +619,21 @@ export const projects = [
   },
   {
     id: "question2",
+    imgPath: question2Img,
+    imgSize: [1200, 644],
+    imgFit: "figure",
     category: "ml",
     title: {
-      en: "ML Package and API — Python pipeline",
-      fr: "Package ML et API — Pipeline Python",
+      en: "ML Package and API — Python packaging, Flask, Docker",
+      fr: "Package ML et API — Packaging Python, Flask, Docker",
+    },
+    summary: {
+      en: "A small scikit-learn pipeline turned into a service: a pip-installable package, a Flask REST API with validated parameters, and a Docker image tested in CI.",
+      fr: "Un petit pipeline scikit-learn transformé en service : un paquet installable avec pip, une API REST Flask aux paramètres validés et une image Docker testée en CI.",
     },
     description: {
-      en: "An ordinary least squares regression of my own, packaged for pip, exposed through a Flask REST API, served with Gunicorn and containerised with Docker so that the deployment can be reproduced.\n\n**Tech stack:** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, Matplotlib, pip Packaging",
-      fr: "Une régression par moindres carrés ordinaires écrite par mes soins, empaquetée pour pip, exposée par une API REST Flask, servie par Gunicorn et conteneurisée avec Docker pour un déploiement reproductible.\n\n**Technologies utilisées :** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, Matplotlib, pip Packaging",
+      en: "A pip-installable package generates synthetic data, computes statistics, trains a linear model (LDA, scikit-learn linear regression, or ordinary least squares written with NumPy) and predicts on new data. A Flask REST API exposes it with bounded, validated query parameters and an optional seed for reproducible answers; a Docker image serves it with Gunicorn as a non-root user. 27 pytest tests, one of which checks that the NumPy regression finds the same coefficients as scikit-learn. GitHub Actions tests Python 3.10 to 3.13, builds the image and calls the API inside the container.\n\n**Tech stack:** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, setuptools, pytest, GitHub Actions",
+      fr: "Un paquet installable avec pip génère des données synthétiques, calcule des statistiques, entraîne un modèle linéaire (LDA, régression linéaire scikit-learn, ou moindres carrés écrits en NumPy) et prédit sur de nouvelles données. Une API REST Flask l'expose avec des paramètres bornés et validés et une graine optionnelle pour des réponses reproductibles ; une image Docker la sert avec Gunicorn sous un utilisateur non root. 27 tests pytest, dont un vérifie que la régression NumPy retrouve les coefficients de scikit-learn. GitHub Actions teste Python 3.10 à 3.13, construit l'image et appelle l'API dans le conteneur.\n\n**Technologies utilisées :** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, setuptools, pytest, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/question2_project",
   },
@@ -782,15 +800,17 @@ export const projects = [
   },
   {
     id: "ecommerce",
+    imgPath: ecommerceImg,
+    imgSize: [1000, 625],
     category: "academic",
     earlier: true,
     title: {
-      en: "E-commerce Platform — Three user roles",
-      fr: "Plateforme e-commerce — Trois rôles utilisateur",
+      en: "MaxyPlace — PHP marketplace with three roles",
+      fr: "MaxyPlace — Marketplace PHP à trois rôles",
     },
     description: {
-      en: "Group PHP MVC e-commerce platform with three user roles (customer, vendor, admin), each with dedicated dashboards. Custom MVC in vanilla PHP/MySQL with role-based access, shopping cart, and order tracking.\n\n**Tech stack:** PHP, MySQL, PDO, JavaScript, jQuery, CSS, MVC",
-      fr: "Plateforme e-commerce PHP MVC réalisée en groupe, avec trois rôles (client, vendeur, admin) et tableaux de bord dédiés. Architecture MVC en PHP/MySQL avec contrôle d'accès, panier et suivi des commandes.\n\n**Technologies utilisées :** PHP, MySQL, PDO, JavaScript, jQuery, CSS, MVC",
+      en: "Marketplace built by a team of three at university, in plain PHP with a hand-written MVC structure. Customers browse the catalogue, fill a cart and place orders (simulated payment); vendors manage their products and approve or cancel each order line that concerns them; administrators manage users, products and orders. One Docker Compose command starts the site with demo data. 21 regression tests run on PHP 8.1, 8.3 and 8.4 in GitHub Actions, which then plays a customer journey in Chrome.\n\n**Tech stack:** PHP, MySQL, PDO, JavaScript, HTML/CSS, Docker Compose, GitHub Actions",
+      fr: "Marketplace réalisée à trois à l'université, en PHP natif avec une structure MVC écrite à la main. Les clients parcourent le catalogue, remplissent un panier et commandent (paiement simulé) ; les vendeurs gèrent leurs produits et valident ou annulent chaque ligne de commande qui les concerne ; les administrateurs gèrent utilisateurs, produits et commandes. Une commande Docker Compose lance le site avec des données de démonstration. 21 tests de non-régression tournent sous PHP 8.1, 8.3 et 8.4 dans GitHub Actions, qui joue ensuite un parcours client dans Chrome.\n\n**Technologies utilisées :** PHP, MySQL, PDO, JavaScript, HTML/CSS, Docker Compose, GitHub Actions",
     },
     privateRepo: true,
     demoLink: "https://youtu.be/t0eva3XYQFA",
@@ -864,15 +884,17 @@ export const projects = [
   },
   {
     id: "drol",
+    imgPath: drolImg,
+    imgSize: [1000, 566],
     category: "academic",
     earlier: true,
     title: {
-      en: "DROL — Remake of a 90s arcade game",
-      fr: "DROL — Refonte d'un jeu d'arcade des années 90",
+      en: "DROL — Remake of a 1983 arcade game",
+      fr: "DROL — Refonte d'un jeu d'arcade de 1983",
     },
     description: {
-      en: "Pirate-themed remake of the 90s Droll arcade game with a 3-level solo campaign. Partial network multiplayer implementation. Developed in Java on GNU/Linux.\n\n**Tech stack:** Java, Swing, UDP, Linux",
-      fr: "Refonte du jeu d'arcade DROL des années 90 sur le thème des pirates, avec une campagne solo de 3 niveaux. Multijoueur réseau partiellement implémenté. Java sous GNU/Linux.\n\n**Technologies utilisées :** Java, Swing, UDP, Linux",
+      en: "Pirate-themed platform game in plain Java, inspired by Drol (Brøderbund, 1983): cross the floors, fight the crabs and rescue the whole crew. Two solo levels are playable; the UDP network co-op is unfinished. GitHub Actions builds the runnable JAR and tests it, including a full game on a virtual display.\n\n**Tech stack:** Java, Swing, UDP, Ant, JUnit, GitHub Actions",
+      fr: "Jeu de plateforme en Java pur sur le thème des pirates, inspiré de Drol (Brøderbund, 1983) : traverser les étages, combattre les crabes et sauver tout l'équipage. Deux niveaux solo sont jouables ; le coopératif en réseau (UDP) est inachevé. GitHub Actions construit le JAR exécutable et le teste, avec une partie complète sur un écran virtuel.\n\n**Technologies utilisées :** Java, Swing, UDP, Ant, JUnit, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/DROL-GAME",
   },
@@ -894,6 +916,8 @@ export const projects = [
   },
   {
     id: "poisson-gl",
+    imgPath: poissonImg,
+    imgSize: [599, 599],
     category: "academic",
     earlier: true,
     title: {
@@ -901,8 +925,8 @@ export const projects = [
       fr: "Poisson 3D — Rendu OpenGL",
     },
     description: {
-      en: "3D fish model demonstrating OpenGL fundamentals: geometry, texturing, Phong shading, and real-time camera control with transformations.\n\n**Tech stack:** C++, OpenGL, GLUT (freeglut), Texture Mapping, Phong Shading",
-      fr: "Modèle de poisson 3D illustrant les fondamentaux OpenGL : géométrie, textures, éclairage Phong et contrôle caméra temps réel.\n\n**Technologies utilisées :** C++, OpenGL, GLUT (freeglut), Texture Mapping, Phong Shading",
+      en: "Animated 3D fish computed entirely in C++: surface of revolution, ellipsoids, normals and texture coordinates, with two lights and a mouse-driven camera. It uses OpenGL's fixed-function pipeline, without shaders. GitHub Actions tests the geometry and the rendering on a virtual display.\n\n**Tech stack:** C++, OpenGL, GLUT (freeglut), libjpeg, GitHub Actions",
+      fr: "Poisson 3D animé, entièrement calculé en C++ : surface de révolution, ellipsoïdes, normales et coordonnées de texture, avec deux lumières et une caméra à la souris. Il utilise le pipeline fixe d'OpenGL, sans shader. GitHub Actions teste la géométrie et le rendu sur un écran virtuel.\n\n**Technologies utilisées :** C++, OpenGL, GLUT (freeglut), libjpeg, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/poisson-OPENGL",
   },
@@ -939,12 +963,12 @@ export const projects = [
     category: "else",
     earlier: true,
     title: {
-      en: "Légendes Amazighes — AR/VR experience",
-      fr: "Légendes Amazighes — Expérience AR/VR",
+      en: "Légendes Amazighes — Unity narrative game prototype",
+      fr: "Légendes Amazighes — Prototype de jeu narratif Unity",
     },
     description: {
-      en: "Augmented and virtual reality interactive experience about Amazigh legends and mythology built in Unity. Spatial storytelling with immersive 3D environments.\n\n**Tech stack:** Unity, C#, AR/VR, Spatial Design",
-      fr: "Expérience interactive en réalité augmentée et virtuelle sur les légendes et la mythologie amazighes. Narration spatiale dans des environnements 3D immersifs.\n\n**Technologies utilisées :** Unity, C#, AR/VR, Design Spatial",
+      en: "Early prototype of a 3D narrative game about Amazigh myths, in Unity and C#. There is no playable scene yet. The code covers the game states, an isometric player controller and camera, and the hub objects that each open a myth; stories, heroes and dialogues are ScriptableObjects. The game rules do not depend on Unity, so GitHub Actions tests them and compiles the scripts without the editor.\n\n**Tech stack:** Unity 6, C#, URP, ScriptableObject, NUnit, GitHub Actions",
+      fr: "Premier prototype d'un jeu narratif 3D sur les mythes amazighes, avec Unity et C#. Il n'y a pas encore de scène jouable. Le code couvre les états du jeu, le déplacement et la caméra isométriques, et les objets du Hub qui ouvrent chacun un mythe ; histoires, héros et dialogues sont des ScriptableObject. Les règles du jeu ne dépendent pas de Unity : GitHub Actions les teste et compile les scripts sans l'éditeur.\n\n**Technologies utilisées :** Unity 6, C#, URP, ScriptableObject, NUnit, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/Legendes_Amazighes",
   },
