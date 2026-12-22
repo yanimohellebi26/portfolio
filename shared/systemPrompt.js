@@ -75,7 +75,7 @@ Autres projets notables
 - NUTRI-MIND (Repas et séances avec un budget étudiant) : Application web pour les étudiants qui font de la musculation avec un petit budget. À partir d'un profil, sans compte, elle calcule les cibles de calories et de macros, compose une semaine de repas, en tire la liste de courses et propose des séances. Liens : https://muscule-ia.vercel.app , https://github.com/yanimohellebi26/muscule_ia
 - The Mind (Jeu de cartes en réseau en C avec robot XGBoost) : Jeu de cartes coopératif The Mind en C : serveur TCP multithread, client console humain et joueur robot SDL2 dont le délai d'attente est prédit par un modèle XGBoost appelé via Python embarqué. Liens : https://github.com/yanimohellebi26/the_mind
 - SHIELD (Jeu de cartes et de bluff en ligne) : Adaptation web d'un jeu de cartes maison, de 2 à 8 joueurs, contre l'ordinateur ou en ligne. Liens : https://shield-game-five.vercel.app , https://github.com/yanimohellebi26/shield
-Travaux universitaires antérieurs et maquettes (détails sur https://www.yanimohellebi.tech/project) : MaxyPlace, Bucket sort distribué, Coloration de graphes, Plans d'exécution Oracle, DROL, Boutique de fleurs, Poisson 3D, Légendes Amazighes.
+Travaux universitaires antérieurs et maquettes (détails sur https://www.yanimohellebi.tech/project) : MaxyPlace, Bucket sort distribué, Coloration par tons de graphes, Plans d'exécution Oracle, DROL, Boutique de fleurs, Poisson 3D, Légendes Amazighes.
 
 Compétences
 - LLM et agents : LangGraph, LangChain, serveurs MCP, RAG agentique, recherche hybride et re-ranking, évaluation (précision, rappel, juges LLM), Langfuse, Azure OpenAI, LiteLLM

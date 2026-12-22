@@ -62,7 +62,7 @@ import boutiqueImg from "../Assets/Projects/real/boutique-fleurs-bouquet.webp";
 import pointCloudClipMp4 from "../Assets/Projects/real/point-cloud-3d-clip.mp4";
 import pointCloudClipWebm from "../Assets/Projects/real/point-cloud-3d-clip.webm";
 import bucketImg from "../Assets/Projects/real/bucket-sort-perf.webp";
-import graphImg from "../Assets/Projects/real/graph-dsatur.webp";
+import graphImg from "../Assets/Projects/real/graph-tons-dsatur.webp";
 import portfolioImg from "../Assets/Projects/real/portfolio-home.webp";
 import cheatImg from "../Assets/Projects/real/cheat-pipeline.webp";
 import neutraviewImg from "../Assets/Projects/real/neutraview-demo.webp";
@@ -73,6 +73,8 @@ import topkSmoothingImg from "../Assets/Projects/real/topk-longtail-top5.webp";
 import angryReproImg from "../Assets/Projects/real/angry-repro-trajectories.webp";
 import campusConnectImg from "../Assets/Projects/real/campusconnect-dashboard.webp";
 import nutrimindImg from "../Assets/Projects/real/nutrimind-targets.webp";
+import oracleImg from "../Assets/Projects/real/oracle-seuil-index.webp";
+import mindImg from "../Assets/Projects/real/the-mind-robot.webp";
 import linkedinImg from "../Assets/Projects/real/linkedin-chatbot-interface.webp";
 import question2Img from "../Assets/Projects/real/question2-architecture.webp";
 import ecommerceImg from "../Assets/Projects/real/ecommerce-panier.webp";
@@ -829,44 +831,49 @@ export const projects = [
       fr: "Bucket sort distribué — Avec MPI",
     },
     description: {
-      en: "Distributed implementation of Bucket Sort using MPI for parallel processing. Includes benchmarked Top-K extraction and performance comparison across process counts.\n\n**Tech stack:** C, MPI, OpenMPI, Python, Matplotlib, Bash",
-      fr: "Implémentation distribuée du Bucket Sort via MPI. Extraction Top-K benchmarkée et comparaison de performances selon le nombre de processus.\n\n**Technologies utilisées :** C, MPI, OpenMPI, Python, Matplotlib, Bash",
+      en: "Distributed Bucket Sort and Top-K extraction in C with MPI, plus a hybrid MPI + OpenMP variant. On a single machine, the MPI version sorts 10 million integers 7.7 times faster with 16 processes than with one, and extracts the Top-K (K = 1000) 9.8 times faster. Every program checks its output against a sequential sort, and regression tests run in GitHub Actions.\n\n**Tech stack:** C, MPI (OpenMPI), OpenMP, Python, Matplotlib, Bash, GitHub Actions",
+      fr: "Bucket Sort distribué et extraction Top-K en C avec MPI, plus une variante hybride MPI + OpenMP. Sur une seule machine, la version MPI trie 10 millions d'entiers 7,7 fois plus vite avec 16 processus qu'avec un seul, et extrait le Top-K (K = 1000) 9,8 fois plus vite. Chaque programme compare son résultat à un tri séquentiel, et des tests de non-régression tournent dans GitHub Actions.\n\n**Technologies utilisées :** C, MPI (OpenMPI), OpenMP, Python, Matplotlib, Bash, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/Bucket_Sort",
   },
   {
     id: "graph-color",
     imgPath: graphImg,
-    imgSize: [680, 680],
+    imgSize: [800, 800],
     imgFit: "figure",
     category: "academic",
     earlier: true,
     title: {
-      en: "Graph Colouring — Greedy against DSatur",
-      fr: "Coloration de graphes — Greedy contre DSatur",
+      en: "Graph Tone Colouring — Greedy against DSATUR",
+      fr: "Coloration par tons de graphes — Glouton contre DSATUR",
     },
     description: {
-      en: "Comparative study of graph colouring algorithms: Greedy vs DSatur. Empirical benchmarks across different graph types with performance visualisations.\n\n**Tech stack:** Java, Graph Theory, DSatur, Greedy, CSV Benchmarking",
-      fr: "Étude comparative d'algorithmes de coloration : Greedy vs DSatur. Benchmarks empiriques sur différents types de graphes avec visualisations.\n\n**Technologies utilisées :** Java, Théorie des Graphes, DSatur, Greedy, Benchmarks CSV",
+      en: "Two-person university project adapting greedy and DSATUR to tone colouring: each vertex gets b colours, and two vertices at distance d share fewer than d of them. An independent checker validates every colouring, and a seeded benchmark runs all algorithms on the same graphs. On 20 random graphs of 100 vertices (50% density, b = 2), DSATUR uses 38.5 colours on average against 42.35 for greedy. JUnit tests, CI.\n\n**Tech stack:** Java, Maven, JUnit 5, GitHub Actions",
+      fr: "Projet universitaire à deux qui adapte le glouton et DSATUR à la coloration par tons : chaque sommet reçoit b couleurs, et deux sommets à distance d en partagent moins de d. Un contrôleur indépendant valide chaque coloration, et un benchmark à graines fixes lance tous les algorithmes sur les mêmes graphes. Sur 20 graphes aléatoires de 100 sommets (densité 50 %, b = 2), DSATUR utilise en moyenne 38,5 couleurs contre 42,35 pour le glouton. Tests JUnit, CI.\n\n**Technologies utilisées :** Java, Maven, JUnit 5, GitHub Actions",
     },
     privateRepo: true,
   },
   {
     id: "oracle-bd",
+    imgPath: oracleImg,
+    imgSize: [1000, 570],
+    imgFit: "figure",
     category: "academic",
     earlier: true,
     title: {
-      en: "Oracle Execution Plans — Query optimisation",
-      fr: "Plans d'exécution Oracle — Optimisation de requêtes",
+      en: "Oracle Execution Plans — When is an index worth it?",
+      fr: "Plans d'exécution Oracle — Quand un index sert-il ?",
     },
     description: {
-      en: "In-depth study of the Oracle optimiser: index vs full table scan thresholds, B-Tree vs Bitmap, multi-criteria AND/OR predicates. 20+ SQL scripts with cold-read protocol.\n\n**Tech stack:** Oracle Database, PL/SQL, SQL*Plus, AUTOTRACE, DBMS_STATS, DBMS_XPLAN, Bash",
-      fr: "Étude approfondie de l'optimiseur Oracle : seuils index vs full table scan, B-Tree vs Bitmap, prédicats AND/OR multi-critères. 20+ scripts SQL avec protocole cold-read.\n\n**Technologies utilisées :** Oracle Database, PL/SQL, SQL*Plus, AUTOTRACE, DBMS_STATS, DBMS_XPLAN, Bash",
+      en: "Measures when Oracle's cost-based optimiser drops an index for a full table scan. On 10,000 rows with scattered values, the switch comes at 0.66% of the rows when they are short (100-byte comment) and at 9.18% when they are long (2,000 bytes); with values stored in key order it moves to 27–37%. These thresholds come from the optimiser's estimated cost, not from run times. Also compares B-Tree and bitmap index sizes on six columns, and how AND/OR predicates combine indexes. One command recreates the database in Docker and replays every script; GitHub Actions checks the plans and the measurements.\n\n**Tech stack:** Oracle Database, PL/SQL, SQL*Plus, DBMS_XPLAN, AUTOTRACE, Docker, Bash, Python, GitHub Actions",
+      fr: "Mesure le moment où l'optimiseur d'Oracle abandonne un index pour lire toute la table. Sur 10 000 lignes aux valeurs dispersées, la bascule se fait à 0,66 % des lignes si elles sont courtes (commentaire de 100 octets) et à 9,18 % si elles sont longues (2 000 octets) ; avec des valeurs rangées dans l'ordre de la clé, elle recule à 27–37 %. Ces seuils viennent du coût estimé par l'optimiseur, pas d'un temps d'exécution. Compare aussi la taille des index B-Tree et bitmap sur six colonnes, et la combinaison des index par les prédicats AND/OR. Une commande recrée la base dans Docker et rejoue tous les scripts ; GitHub Actions vérifie les plans et les mesures.\n\n**Technologies utilisées :** Oracle Database, PL/SQL, SQL*Plus, DBMS_XPLAN, AUTOTRACE, Docker, Bash, Python, GitHub Actions",
     },
     privateRepo: true,
   },
   {
     id: "mind",
+    imgPath: mindImg,
+    imgSize: [800, 600],
     category: "academic",
     title: {
       en: "The Mind — Networked C card game with an XGBoost robot",
@@ -877,8 +884,8 @@ export const projects = [
       fr: "Jeu de cartes coopératif The Mind en C : serveur TCP multithread, client console humain et joueur robot SDL2 dont le délai d'attente est prédit par un modèle XGBoost appelé via Python embarqué.",
     },
     description: {
-      en: "C implementation of the cooperative card game The Mind (playing cards in ascending order without speaking): a multithreaded TCP server (pthreads, mutexes, condition variables), a console client for human players and an SDL2 graphical robot player. Before playing its lowest card, the robot queries an XGBoost regressor (`XGBRegressor`, trained on 10,000 simulated games) from C via the Python C API to predict how many seconds to wait, while the server generates end-of-session gnuplot charts and LaTeX reports. Because simulated delays were drawn uniformly between 1 and 15 s, the model only learns a mean delay rather than real gap-based pacing.\n\n**Tech stack:** C, TCP Sockets, pthreads, SDL2, Python C API, XGBoost, scikit-learn, pandas, gnuplot, LaTeX, Makefile",
-      fr: "Implémentation en C du jeu coopératif The Mind (poser ses cartes dans l'ordre croissant sans se parler) : serveur TCP multithread (pthreads, mutex, variables de condition), client console pour les humains et joueur robot doté d'une interface graphique SDL2. Avant de jouer sa plus petite carte, le robot interroge un régresseur XGBoost (`XGBRegressor`, entraîné sur 10 000 parties simulées) depuis le C via l'API C de Python pour prédire son temps d'attente, tandis que le serveur produit graphiques gnuplot et rapport LaTeX en fin de session. Comme les délais simulés étaient tirés uniformément entre 1 et 15 s, le modèle n'apprend qu'un délai moyen et non le rythme réel en fonction de l'écart entre cartes.\n\n**Technologies utilisées :** C, sockets TCP, pthreads, SDL2, API C de Python, XGBoost, scikit-learn, pandas, gnuplot, LaTeX, Makefile",
+      en: "C implementation of the cooperative card game The Mind (playing cards in ascending order without speaking): a multithreaded TCP server (pthreads, mutexes, condition variables), a console client for human players and an SDL2 graphical robot player. Before playing its lowest card, the robot queries an XGBoost regressor (`XGBRegressor`, trained on 10,000 simulated games) from C via the Python C API to predict how many seconds to wait, while the server generates end-of-session gnuplot charts and LaTeX reports. Because simulated delays were drawn uniformly between 1 and 15 s, the model only learns a mean delay rather than real gap-based pacing. The tests play full games against the real server; GitHub Actions also plays one against the robot on a virtual display.\n\n**Tech stack:** C, TCP Sockets, pthreads, SDL2, Python C API, XGBoost, scikit-learn, pandas, gnuplot, LaTeX, Makefile, pytest, GitHub Actions",
+      fr: "Implémentation en C du jeu coopératif The Mind (poser ses cartes dans l'ordre croissant sans se parler) : serveur TCP multithread (pthreads, mutex, variables de condition), client console pour les humains et joueur robot doté d'une interface graphique SDL2. Avant de jouer sa plus petite carte, le robot interroge un régresseur XGBoost (`XGBRegressor`, entraîné sur 10 000 parties simulées) depuis le C via l'API C de Python pour prédire son temps d'attente, tandis que le serveur produit graphiques gnuplot et rapport LaTeX en fin de session. Comme les délais simulés étaient tirés uniformément entre 1 et 15 s, le modèle n'apprend qu'un délai moyen et non le rythme réel en fonction de l'écart entre cartes. Les tests jouent des parties complètes contre le vrai serveur ; GitHub Actions en joue aussi une contre le robot sur un écran virtuel.\n\n**Technologies utilisées :** C, sockets TCP, pthreads, SDL2, API C de Python, XGBoost, scikit-learn, pandas, gnuplot, LaTeX, Makefile, pytest, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/the_mind",
   },
