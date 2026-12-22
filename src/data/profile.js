@@ -349,8 +349,8 @@ export const research = [
     kind: { fr: "Reproduction et ablations (ICML 2022), Master 2 IASD", en: "Reproduction and ablations (ICML 2022), Master 2 IASD" },
     when: "2026",
     text: {
-      fr: "Reproduction en PyTorch de Garcin et al. (ICML 2022) sur CIFAR-100 et CIFAR-100-LT (DenseNet-BC 40-40 et ResNet-32), avec quatre expériences et un guide d'étude de 56 pages. Les mesures confirment la parcimonie du gradient et le coût constant en K, mais montrent que deux références absentes de l'article (LDAM-DRW à 68,2 % et Logit Adjustment à 71,0 %) dépassent nettement la méthode en régime déséquilibré.",
-      en: "PyTorch reproduction of Garcin et al. (ICML 2022) on CIFAR-100 and CIFAR-100-LT (DenseNet-BC 40-40 and ResNet-32), with four experiments and a 56-page study guide. Measurements confirm gradient sparsity and flat cost in K, but show that two baselines omitted from the paper (LDAM-DRW at 68.2% and Logit Adjustment at 71.0%) score markedly higher in the imbalanced setting.",
+      fr: "Reproduction en PyTorch de Garcin et al. (ICML 2022), avec quatre expériences et un guide d'étude de 56 pages. Les mesures sur DenseNet-BC 40-40 confirment la parcimonie du gradient et le coût constant en K. En précision, avec un ResNet-32, la perte lissée ne bat pas l'entropie croisée : 65,7 % contre 66,7 % de top-5 macro sur CIFAR-100-LT (test, 2 graines). Deux références absentes de l'article font mieux que les deux : LDAM-DRW (68,2 %) et Logit Adjustment (71,0 %).",
+      en: "PyTorch reproduction of Garcin et al. (ICML 2022), with four experiments and a 56-page study guide. Measurements on DenseNet-BC 40-40 confirm gradient sparsity and flat cost in K. In accuracy, with a ResNet-32, the smoothed loss does not beat cross-entropy: 65.7% against 66.7% macro top-5 on CIFAR-100-LT (test set, 2 seeds). Two baselines absent from the paper do better than both: LDAM-DRW (68.2%) and Logit Adjustment (71.0%).",
     },
     stack: ["PyTorch", "CUDA", "LaTeX"],
   },

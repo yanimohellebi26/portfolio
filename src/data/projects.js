@@ -69,7 +69,7 @@ import neutraviewImg from "../Assets/Projects/real/neutraview-demo.webp";
 import ragImg from "../Assets/Projects/real/rag-master1-evaluation.webp";
 import cineAgentImg from "../Assets/Projects/real/cine-agent-demo.webp";
 import aiguilleurImg from "../Assets/Projects/real/aiguilleur-overview.webp";
-import topkSmoothingImg from "../Assets/Projects/real/topk-smoothing-slide.webp";
+import topkSmoothingImg from "../Assets/Projects/real/topk-longtail-top5.webp";
 import angryReproImg from "../Assets/Projects/real/angry-repro-trajectories.webp";
 import campusConnectImg from "../Assets/Projects/real/campusconnect-dashboard.webp";
 import nutrimindImg from "../Assets/Projects/real/nutrimind-targets.webp";
@@ -429,8 +429,9 @@ export const projects = [
   },
   {
     id: "topk-smoothing",
+    // Left panel of the repository's exp4_longtail_comparison.png: cross-entropy is on it.
     imgPath: topkSmoothingImg,
-    imgSize: [1200, 675],
+    imgSize: [1200, 796],
     imgFit: "figure",
     category: "ml",
     title: {
@@ -438,22 +439,18 @@ export const projects = [
       fr: "Perte hinge top-K lissée — Reproduction et ablations (ICML 2022)",
     },
     summary: {
-      en: "PyTorch reproduction and critical ablations of Garcin et al. (ICML 2022) on CIFAR-100 and CIFAR-100-LT: confirms gradient sparsity and flat cost in K, and shows that omitted baselines (LDAM-DRW, Logit Adjustment) outperform the method.",
-      fr: "Reproduction PyTorch et ablations critiques de Garcin et al. (ICML 2022) sur CIFAR-100 et CIFAR-100-LT : confirme la parcimonie et le coût plat en K, et montre que deux références absentes de l'article (LDAM-DRW, Logit Adjustment) font nettement mieux.",
+      en: "PyTorch reproduction of Garcin et al. (ICML 2022) on CIFAR-100. The gradient is sparse and the cost flat in K, as the paper says, but the smoothed loss does not beat plain cross-entropy: 65.7% against 66.7% macro top-5 on CIFAR-100-LT (2 seeds).",
+      fr: "Reproduction PyTorch de Garcin et al. (ICML 2022) sur CIFAR-100. Le gradient est parcimonieux et le coût ne dépend pas de K, comme annoncé, mais la perte lissée ne bat pas l'entropie croisée : 65,7 % contre 66,7 % de top-5 macro sur CIFAR-100-LT (2 graines).",
     },
     description: {
-      en: "Master 2 reproduction and ablation study of Garcin, Servajean, Joly and Salmon, \"Stochastic smoothing of the top-K calibrated hinge loss for deep imbalanced classification\" (ICML 2022), implemented in PyTorch CUDA (bf16) with DenseNet-BC 40-40 and ResNet-32 on CIFAR-100 and CIFAR-100-LT (imbalance factor 100).\n**Four experiments:** (1) epsilon phase transition and gradient sparsity (fails at 6.4% without noise, climbs to 87.9% top-5 accuracy from epsilon ≥ 0.1 with ≤ 3.8 active coordinates out of 100); (2) flat epoch cost from K = 5 to 50 (28.4 s/epoch vs 49.5 s for Berrada, B = 1 reaches 85.6%); (3) intra-superclass label noise over 120 epochs (cross-entropy overfits while the smoothed loss stays stable, though epsilon depends on the backbone); (4) long-tail CIFAR-100-LT ablations (beats LDAM by 2.5 points and Gumbel matches Gaussian noise, but LDAM-DRW at 68.2% and Logit Adjustment at 71.0%, absent from the paper, score markedly higher). Includes mathematical unit tests for all 9 losses, a 56-page study guide and a summary slide.\n\n**Tech stack:** Python, PyTorch, CUDA, NumPy, Matplotlib, LaTeX, Jupyter Notebook",
-      fr: "Reproduction et ablations de Master 2 de l'article de Garcin, Servajean, Joly et Salmon, « Stochastic smoothing of the top-K calibrated hinge loss for deep imbalanced classification » (ICML 2022), implémentées en PyTorch CUDA (bf16) avec DenseNet-BC 40-40 et ResNet-32 sur CIFAR-100 et CIFAR-100-LT (facteur de déséquilibre 100).\n**Quatre expériences :** (1) transition en ε et parcimonie du gradient (échec à 6,4 % sans bruit, précision top-5 à 87,9 % dès ε ≥ 0,1 avec moins de 3,8 coordonnées actives sur 100) ; (2) coût plat de K = 5 à 50 (28,4 s/époque contre 49,5 s pour Berrada, B = 1 atteint 85,6 %) ; (3) bruit intra-superclasse sur 120 époques (la cross-entropy sur-apprend alors que la perte lissée reste stable, mais ε dépend de l'architecture) ; (4) ablations sur CIFAR-100-LT (dépasse LDAM de 2,5 points et le bruit de Gumbel égale le bruit gaussien, mais LDAM-DRW à 68,2 % et Logit Adjustment à 71,0 %, absents de l'article, font nettement mieux). Comprend des tests mathématiques sur les 9 pertes implémentées, un guide complet de 56 pages et une slide de synthèse.\n\n**Technologies utilisées :** Python, PyTorch, CUDA, NumPy, Matplotlib, LaTeX, Jupyter Notebook",
+      en: "Master 2 reproduction and ablation study of Garcin, Servajean, Joly and Salmon, \"Stochastic smoothing of the top-K calibrated hinge loss for deep imbalanced classification\" (ICML 2022), in PyTorch CUDA (bf16). Every accuracy here is a test score of a ResNet-32, with one or two seeds, so gaps of a few tenths mean nothing; DenseNet-BC 40-40 is only used to measure gradient sparsity and compute time.\n**Smoothing (CIFAR-100, B = 10, 40 epochs, 1 seed):** top-5 is 6.5% without noise, 82.7% at ε = 0.1 and 87.0% at ε = 1, the best value. On DenseNet with B = 3, at most 3.8 gradient coordinates out of 100 are active, against nearly all of them for cross-entropy.\n**Cost (DenseNet):** about 28.4 s per epoch for every K, while Berrada's loss goes from 34.0 s at K = 5 to 49.5 s at K = 50.\n**Label noise (rate 0.4, 45 epochs, 2 seeds):** 71.7% top-5 at ε = 0.2 and 82.3% at ε = 1, against 82.3% for cross-entropy, which stays ahead in top-1 (53.3% against 46.6%).\n**Long tail (CIFAR-100-LT, imbalance factor 100, 200 epochs, 2 seeds):** 65.7% macro top-5 for the smoothed loss, ahead of LDAM (63.2%) but behind cross-entropy (66.7%) and two baselines absent from the paper, LDAM-DRW (68.2%) and Logit Adjustment (71.0%).\nA 56-page study guide explains the paper and its proofs.\n\n**Tech stack:** Python, PyTorch, CUDA, NumPy, Matplotlib, LaTeX, Jupyter Notebook",
+      fr: "Reproduction et ablations de Master 2 de l'article de Garcin, Servajean, Joly et Salmon, « Stochastic smoothing of the top-K calibrated hinge loss for deep imbalanced classification » (ICML 2022), en PyTorch CUDA (bf16). Chaque précision citée ici est un score de test d'un ResNet-32, avec une ou deux graines : un écart de quelques dixièmes ne veut rien dire. DenseNet-BC 40-40 ne sert qu'à mesurer la parcimonie du gradient et le temps de calcul.\n**Lissage (CIFAR-100, B = 10, 40 époques, 1 graine) :** la précision top-5 est de 6,5 % sans bruit, 82,7 % à ε = 0,1 et 87,0 % à ε = 1, la meilleure valeur. Sur DenseNet avec B = 3, au plus 3,8 coordonnées du gradient sur 100 sont actives, contre presque toutes pour l'entropie croisée.\n**Coût (DenseNet) :** environ 28,4 s par époque quel que soit K, alors que la perte de Berrada passe de 34,0 s à K = 5 à 49,5 s à K = 50.\n**Bruit d'étiquettes (taux 0,4, 45 époques, 2 graines) :** 71,7 % de top-5 à ε = 0,2 et 82,3 % à ε = 1, contre 82,3 % pour l'entropie croisée, qui reste devant en top-1 (53,3 % contre 46,6 %).\n**Classes déséquilibrées (CIFAR-100-LT, facteur 100, 200 époques, 2 graines) :** 65,7 % de top-5 macro pour la perte lissée, devant LDAM (63,2 %) mais derrière l'entropie croisée (66,7 %) et deux références absentes de l'article, LDAM-DRW (68,2 %) et Logit Adjustment (71,0 %).\nUn guide de 56 pages explique l'article et ses preuves.\n\n**Technologies utilisées :** Python, PyTorch, CUDA, NumPy, Matplotlib, LaTeX, Jupyter Notebook",
     },
     ghLink: "https://github.com/yanimohellebi26/topk-smoothing",
     moreLinks: [
       {
         label: { en: "Study guide (PDF, 56 pages, in French)", fr: "Guide complet (PDF, 56 pages)" },
         href: "https://github.com/yanimohellebi26/topk-smoothing/raw/main/Guide%20complet%20-%20Stochastic%20smoothing%20top-K%20hinge%20loss.pdf",
-      },
-      {
-        label: { en: "Summary slide (PDF, in French)", fr: "Slide de synthèse (PDF)" },
-        href: "https://github.com/yanimohellebi26/topk-smoothing/raw/main/slide_experimental_topk.pdf",
       },
     ],
   },
