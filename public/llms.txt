@@ -33,7 +33,7 @@
 - [Exam Proctoring Assistant](https://detection-triche.vercel.app): FastAPI + React app that analyses an exam video and lists timestamped passages a human proctor should review: candidate out of frame, several faces, face very close to the camera, head turned.
 - [SMS Spam Detector](https://detecteur-spam.vercel.app): SMS spam classifier served through a Telegram bot.
 - [Unbiased Film Reviews](https://neutraview.vercel.app): Reading or writing reviews without the pull of other people's opinion.
-- [SubSense](https://subsense-six.vercel.app): Give it a short video or an Instagram link: the app transcribes the speech, then an LLM sums up its themes, tone and style.
+- [SubSense](https://subsense-six.vercel.app): Transcribes a short video, places every word on its waveform like a dubbing studio's rythmo band, and notes themes and tone beside the text.
 - [Movie Quote Catcher](https://movie-quote-catcher.vercel.app): Press Alt+Shift+Q while a film plays in Chrome: the last 30 s of tab audio are transcribed with Whisper, then identified with Gemini and verified against the transcript. Built and unit-tested; hosted offline demo.
 - [ML Package and API](https://github.com/yanimohellebi26/question2_project): A small scikit-learn pipeline turned into a service: a pip-installable package, a Flask REST API with validated parameters, and a Docker image tested in CI.
 - [SÉRIE.](https://gym-static-kohl.vercel.app/?visiteur): Phone-first workout log, as a PWA and an Android/iOS app (Capacitor): routines, set logging next to the previous session, rest timer, records and progress charts over 646 exercises.

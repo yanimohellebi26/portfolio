@@ -60,7 +60,9 @@ import xaiGraphImg from "../Assets/Projects/real/xai-graph-demo.webp";
 import serieImg from "../Assets/Projects/real/serie-screens.webp";
 import aisImg from "../Assets/Projects/real/ais-map.webp";
 import pointCloudImg from "../Assets/Projects/real/point-cloud-3d.webp";
-import subsenseImg from "../Assets/Projects/real/subsense-interface.webp";
+import subsenseImg from "../Assets/Projects/real/subsense.webp";
+import subsenseClipMp4 from "../Assets/Projects/real/subsense-clip.mp4";
+import subsenseClipWebm from "../Assets/Projects/real/subsense-clip.webm";
 import boutiqueImg from "../Assets/Projects/real/boutique-fleurs-bouquet.webp";
 import pointCloudClipMp4 from "../Assets/Projects/real/point-cloud-3d-clip.mp4";
 import pointCloudClipWebm from "../Assets/Projects/real/point-cloud-3d-clip.webm";
@@ -649,24 +651,33 @@ export const projects = [
   {
     id: "subsense",
     imgPath: subsenseImg,
-    imgSize: [1000, 585],
+    imgSize: [960, 600],
+    clip: {
+      mp4: subsenseClipMp4,
+      webm: subsenseClipWebm,
+      size: [960, 600],
+      seconds: 9,
+      shows: {
+        en: "A video is dropped on the page. Its waveform and words scroll under a red bar as the voice plays, and the themes and tone appear beside the sentences they come from. The wait for the model is shortened.",
+        fr: "Une vidéo est déposée sur la page. Sa forme d'onde et ses mots défilent sous une barre rouge pendant la lecture, et les thèmes et le ton s'affichent à côté des phrases concernées. L'attente du modèle est raccourcie.",
+      },
+    },
     category: "ml",
     title: {
       en: "SubSense — Speech analysis of short videos",
       fr: "SubSense — Analyse du discours de courtes vidéos",
     },
     summary: {
-      en: "Give it a short video or an Instagram link: the app transcribes the speech, then an LLM sums up its themes, tone and style.",
-      fr: "On donne une courte vidéo ou un lien Instagram : l'application transcrit le discours, puis un LLM en résume les thèmes, le ton et le style.",
+      en: "Transcribes a short video, places every word on its waveform like a dubbing studio's rythmo band, and notes themes and tone beside the text.",
+      fr: "Transcrit une courte vidéo, place chaque mot sur la forme d'onde comme la bande rythmo d'un studio de doublage, et note thèmes et ton en marge du texte.",
     },
     description: {
-      en: "Give it a local video or audio file, or an Instagram link: a FastAPI backend extracts the audio with FFmpeg and transcribes it with faster-whisper on CPU or OpenAI's API, then OpenAI or Gemini returns a summary, themes, tone, communication style, perceived traits and target audience, checked into six fixed fields. A speech filter reduces the text Whisper invents on music or silence. The React page follows each step as the backend streams its progress, and working files are deleted after each run. The online demo replays recorded runs on three rights-free clips, transcription errors included. The README covers Instagram's terms, copyright and GDPR: the perceived traits describe the impression a speech gives, not the speaker. Accuracy not measured yet; 84 backend tests, 22 interface tests and CI.\n\n**Tech stack:** Python, FastAPI, faster-whisper, FFmpeg, yt-dlp, OpenAI API, Gemini (Vertex AI), React, Vite, pytest, Vitest, GitHub Actions",
-      fr: "On donne un fichier vidéo ou audio, ou un lien Instagram : un backend FastAPI extrait le son avec FFmpeg et le transcrit avec faster-whisper sur processeur ou l'API d'OpenAI, puis OpenAI ou Gemini rend un résumé, les thèmes, le ton, le style, les traits perçus et le public visé, vérifiés en six champs fixes. Un filtre de parole réduit le texte que Whisper invente sur de la musique ou du silence. La page React suit chaque étape pendant que le backend diffuse sa progression, et les fichiers de travail sont supprimés après chaque analyse. La démo en ligne rejoue des exécutions enregistrées sur trois extraits libres de droits, erreurs de transcription comprises. Le README traite des conditions d'Instagram, du droit d'auteur et du RGPD : les traits perçus décrivent l'impression que laisse un discours, pas la personne. Précision pas encore mesurée ; 84 tests du backend, 22 de l'interface et une CI.\n\n**Technologies utilisées :** Python, FastAPI, faster-whisper, FFmpeg, yt-dlp, API OpenAI, Gemini (Vertex AI), React, Vite, pytest, Vitest, GitHub Actions",
+      en: "One React interface, two versions. The web version extracts the audio in the browser, so the video never leaves the device, and a Vercel function has Gemini transcribe it, then analyse it. The Silero speech detector runs first: on a music clip without speech, Gemini alone had returned a whole sentence. Gemini's timestamps can be off by about a second, so a dynamic-programming alignment places the sentences on the pauses in the sound; word positions inside a sentence are estimated. The function limits requests per IP address and per day. The installed version uses a FastAPI backend with FFmpeg, transcribes with faster-whisper on CPU or OpenAI's API, analyses with OpenAI or Gemini, and also accepts Instagram links. Transcription accuracy has not been measured. 86 backend tests, 54 interface and function tests, CI. The public demo analyses a file or a microphone recording of up to 2 minutes.\n\n**Tech stack:** React, Vite, Vercel Functions, Gemini (Vertex AI), Silero VAD, ONNX Runtime Web, Python, FastAPI, faster-whisper, FFmpeg, yt-dlp, OpenAI API, pytest, Vitest, GitHub Actions",
+      fr: "Une interface React, deux versions. La version web extrait le son dans le navigateur, donc la vidéo ne quitte pas l'appareil, et une fonction Vercel le fait transcrire puis analyser par Gemini. Le détecteur de parole Silero passe d'abord : sur un extrait musical sans parole, Gemini seul avait rendu une phrase entière. Les horodatages de Gemini s'écartent parfois d'une seconde environ ; un alignement par programmation dynamique cale donc les phrases sur les pauses du son, et la place des mots dans une phrase est estimée. La fonction limite les demandes par adresse IP et par jour. La version à installer s'appuie sur un backend FastAPI avec FFmpeg, transcrit avec faster-whisper sur processeur ou l'API d'OpenAI, analyse avec OpenAI ou Gemini, et accepte aussi les liens Instagram. La précision de la transcription n'a pas été mesurée. 86 tests du backend, 54 de l'interface et de la fonction, CI. La démo publique analyse un fichier ou un enregistrement au micro de 2 minutes au plus.\n\n**Technologies utilisées :** React, Vite, Vercel Functions, Gemini (Vertex AI), Silero VAD, ONNX Runtime Web, Python, FastAPI, faster-whisper, FFmpeg, yt-dlp, API OpenAI, pytest, Vitest, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/instagram-video",
-    // Recorded runs of the pipeline on three rights-free clips: no backend, no key.
     demoLink: "https://subsense-six.vercel.app",
-    demoLabel: { en: "Demo (recorded runs)", fr: "Démo (analyses enregistrées)" },
+    demoLabel: { en: "Live demo", fr: "Démo en direct" },
   },
   {
     id: "movie-quotes",
@@ -942,15 +953,15 @@ export const projects = [
   {
     id: "mind",
     imgPath: mindImg,
-    imgSize: [960, 600],
+    imgSize: [1280, 800],
     clip: {
       mp4: mindClipMp4,
       webm: mindClipWebm,
       size: [960, 600],
-      seconds: 9,
+      seconds: 10,
       shows: {
-        en: "In the Web version, the player and the robot lay the last cards of round 5 and the water climbs to each one. The end screen then plots how long each of them waited.",
-        fr: "Dans la version Web, le joueur et le robot posent les dernières cartes de la manche 5 et l'eau monte jusqu'à chacune. L'écran de fin trace ensuite l'attente de l'un et de l'autre.",
+        en: "The player and the robot lay the last cards of the eighth round in turn. The final card goes down, the night is over and the sun rises behind the window.",
+        fr: "Le joueur et le robot posent à tour de rôle les dernières cartes de la huitième manche. La partie est gagnée, la nuit s'achève et le soleil se lève derrière la fenêtre.",
       },
     },
     category: "academic",
@@ -963,8 +974,8 @@ export const projects = [
       fr: "Jeu de cartes coopératif The Mind en C (serveur TCP multithread, joueur robot SDL2) et dans le navigateur. Un modèle XGBoost estime votre rythme et décide combien de temps le robot attend.",
     },
     description: {
-      en: "The Mind asks players to lay their cards in ascending order without talking: the only signal is how long each one waits. The original version is in C, with a multithreaded TCP server (pthreads, mutexes, condition variables), a console client and an SDL2 robot player that calls its model through the Python C API. The TypeScript version runs the same robot in the browser from an exported decision table. An XGBoost model estimates the partner's pace from the waits it has seen, then waits in proportion to the gap between cards. Against simulated partners of unknown pace (20,000 games), the robot wins 38.0% of games, versus 11.6% for a fixed rule of one second per point and 0.02% for the first model. A plain running average of the observed pace does as well (38.3%), so the gain comes from observing the partner, not from XGBoost. An automated test checks that neither the page nor the sounds give away the robot's delay.\n\n**Tech stack:** C, TCP sockets, pthreads, SDL2, Python C API, XGBoost, TypeScript, Vite, Web Audio, pytest, Vitest, GitHub Actions",
-      fr: "Dans The Mind, on pose ses cartes dans l'ordre croissant sans se parler : le seul signal est le temps que chacun laisse passer. La version d'origine est en C, avec un serveur TCP multithread (pthreads, mutex, variables de condition), un client console et un joueur robot SDL2 qui appelle son modèle par l'API C de Python. La version TypeScript fait tourner le même robot dans le navigateur, à partir d'une table de décisions exportée. Un modèle XGBoost estime le rythme du partenaire d'après ses attentes observées, puis attend en proportion de l'écart entre les cartes. Face à des partenaires simulés au rythme inconnu (20 000 parties), le robot gagne 38,0 % des parties, contre 11,6 % pour une règle fixe d'une seconde par point et 0,02 % pour le premier modèle. Une simple moyenne du rythme observé fait aussi bien (38,3 %) : le gain vient de l'observation du partenaire, pas de XGBoost. Un test automatique vérifie que ni la page ni les sons ne trahissent le délai du robot.\n\n**Technologies utilisées :** C, sockets TCP, pthreads, SDL2, API C de Python, XGBoost, TypeScript, Vite, Web Audio, pytest, Vitest, GitHub Actions",
+      en: "The Mind asks players to lay their cards in ascending order without talking: the only signal is how long each one waits. The original version is in C, with a multithreaded TCP server (pthreads, mutexes, condition variables), a console client and an SDL2 robot player that calls its model through the Python C API. The browser version, in TypeScript and three.js, seats you at a table across from the same robot, with eight rounds, lives and stars; the room, the robot and the cards are built in code. An XGBoost model estimates the partner's pace from the waits it has seen, then waits in proportion to the gap between cards. With the C rules and simulated partners of unknown pace (20,000 games), the robot wins 38.0% of games, versus 11.6% for a fixed rule of one second per point and 0.02% for the first model. A plain running average of the observed pace does as well (38.3%), so the gain comes from observing the partner, not from XGBoost. An automated test checks that neither the page nor the sounds give away the robot's delay.\n\n**Tech stack:** C, TCP sockets, pthreads, SDL2, Python C API, XGBoost, TypeScript, three.js, Vite, Web Audio, pytest, Vitest, GitHub Actions",
+      fr: "Dans The Mind, on pose ses cartes dans l'ordre croissant sans se parler : le seul signal est le temps que chacun laisse passer. La version d'origine est en C, avec un serveur TCP multithread (pthreads, mutex, variables de condition), un client console et un joueur robot SDL2 qui appelle son modèle par l'API C de Python. La version du navigateur, en TypeScript et three.js, vous installe à une table face au même robot, avec huit manches, des vies et des étoiles ; la pièce, le robot et les cartes sont construits par le code. Un modèle XGBoost estime le rythme du partenaire d'après ses attentes observées, puis attend en proportion de l'écart entre les cartes. Avec les règles de la version C et des partenaires simulés au rythme inconnu (20 000 parties), le robot gagne 38,0 % des parties, contre 11,6 % pour une règle fixe d'une seconde par point et 0,02 % pour le premier modèle. Une simple moyenne du rythme observé fait aussi bien (38,3 %) : le gain vient de l'observation du partenaire, pas de XGBoost. Un test automatique vérifie que ni la page ni les sons ne trahissent le délai du robot.\n\n**Technologies utilisées :** C, sockets TCP, pthreads, SDL2, API C de Python, XGBoost, TypeScript, three.js, Vite, Web Audio, pytest, Vitest, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/the_mind",
     demoLink: "https://the-mind-maree.vercel.app",
