@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import App from "./App";
 import { typo } from "./i18n";
-import { SITE_URL, person } from "./data/profile";
+import { SITE_URL, experience, person } from "./data/profile";
 import { FEATURED_IDS, pageOf, projects } from "./data/projects";
 import { projectName } from "./data/projectText";
 import { studies } from "./data/studies";
@@ -47,18 +47,38 @@ test("the selected projects of the home page lead to their own pages", () => {
   });
 });
 
-test("the selected projects show their own pictures, the first one as small as the others", () => {
+test("the selected projects come right after the first screen, the first one with a larger picture", () => {
   render(<App />);
   const band = screen.getByRole("region", { name: "Selected projects" });
   const shown = within(band)
     .getAllByRole("img")
     .map((img) => img.getAttribute("src"));
-  // The thumbnail of each project with a picture, in order: no larger cover for the first one.
-  expect(shown).toEqual(FEATURED_IDS.map((id) => projects.find((p) => p.id === id)).filter((p) => p.imgPath).map((p) => p.imgPath));
-  // And every play button is the small one: the play mark and the length.
+  // The larger file of the first project, then the thumbnail of each of the others.
+  const [first, ...others] = FEATURED_IDS.map((id) => projects.find((p) => p.id === id));
+  expect(shown).toEqual([studies[first.id].cover.src, ...others.map((p) => p.imgPath)]);
+  const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+  expect(headings.slice(0, 2)).toEqual(["Selected projects", "Current role"]);
+  // The thumbnails have the small play button: the play mark and the length.
   within(band)
     .queryAllByRole("button", { name: /^Play the demo/ })
+    .slice(1)
     .forEach((button) => expect(button).toHaveTextContent(/^\d+ s$/));
+});
+
+test("the home page sums up the current role in one paragraph; its points are on the background page", () => {
+  const job = experience.find((entry) => entry.current);
+  const shown = (text) => typo(text.replace(/\*\*/g, ""), "en");
+  const { unmount } = render(<App />);
+  const band = screen.getByRole("region", { name: "Current role" });
+  expect(band).toHaveTextContent(shown(job.brief.en));
+  expect(within(band).queryByRole("list")).toBeNull();
+  expect(within(band).getByRole("link", { name: "Full background" })).toHaveAttribute("href", "/about");
+  // The figures of the short version are the ones of the points.
+  const all = job.points.map((point) => point.en).join(" ");
+  job.brief.en.match(/\d[\d,]*/g).forEach((figure) => expect(all).toContain(figure));
+  unmount();
+  renderAt("/about");
+  job.points.forEach((point) => expect(screen.getByRole("main")).toHaveTextContent(shown(point.en)));
 });
 
 test.each(Object.keys(studies))("the page of %s shows its write-up, its links and a way on", (id) => {

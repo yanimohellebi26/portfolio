@@ -86,12 +86,12 @@ export function ProjectLinks({ name, to, ghLink, privateRepo, repos, demoLink, d
  * `clip` is a recording of the demo, played over the picture when asked (see useClip in ui.js).
  * `image` "high" marks the page's first picture (fetched first), "eager" the next ones above the fold.
  */
-export function ProjectPicture({ name, to, imgPath, imgSize, imgFit, clip, image = "lazy" }) {
+export function ProjectPicture({ name, to, imgPath, imgSize, imgFit, clip, compact = true, image = "lazy" }) {
   const t = useT();
   const [width, height] = imgSize || [800, 500];
   const picture = imgPath ? { src: imgPath, width, height, fit: imgFit } : null;
   // A thumbnail gets the small button: the play mark and the length of the clip.
-  const moving = useClip(to && picture ? clip : null, name, { compact: true });
+  const moving = useClip(to && picture ? clip : null, name, { compact });
   if (!picture) return null;
   const sheet = picture.fit === "figure";
   const frame = sheet ? "aspect-[16/10]" : "";
@@ -144,8 +144,9 @@ export function ProjectPicture({ name, to, imgPath, imgSize, imgFit, clip, image
  *
  * `className` is for the list the entry sits in (its air above and below, see `.row`).
  *
- * Every entry with a picture has it at the same size, beside the text on a wide screen. `clip`
- * and `image` are passed to the picture (see ProjectPicture).
+ * Every entry with a picture has it at the same size, beside the text on a wide screen, except the
+ * one given a `cover` (a larger file of the same picture, see data/studies.js): that one opens its
+ * list, its picture across the whole column and the text under it. `clip` and `image` are passed to the picture (see ProjectPicture).
  */
 export default function ProjectCard({
   id,
@@ -165,6 +166,7 @@ export default function ProjectCard({
   moreLinks,
   status,
   image = "lazy",
+  cover,
   open,
   headingLevel = 3,
   className = "",
@@ -187,7 +189,7 @@ export default function ProjectCard({
       id={id ? `p-${id}` : undefined}
       tabIndex={id ? -1 : undefined}
       className={`card row grid gap-x-10 focus:outline-none ${block.className || ""} ${className} gap-y-4 ${
-        picture ? "md:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_17rem]" : ""
+        picture && !cover ? "md:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_17rem]" : ""
       }`}
     >
       <div className="min-w-0">
@@ -263,8 +265,8 @@ export default function ProjectCard({
 
       {/* After the text in the page's order; shown beside it on wide screens, above it otherwise. */}
       {picture && (
-        <div className="order-first self-start md:order-none md:mt-1.5">
-          <ProjectPicture name={text.name} to={to} imgPath={imgPath} imgSize={imgSize} imgFit={imgFit} clip={clip} image={image} />
+        <div className={cover ? "order-first" : "order-first self-start md:order-none md:mt-1.5"}>
+          <ProjectPicture name={text.name} to={to} imgPath={cover?.src || imgPath} imgSize={cover ? [cover.width, cover.height] : imgSize} imgFit={cover ? cover.fit : imgFit} clip={clip} compact={!cover} image={image} />
         </div>
       )}
     </article>
