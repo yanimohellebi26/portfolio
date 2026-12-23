@@ -103,7 +103,7 @@ src/
   data/assistant.js      What the assistant knows, built from profile.js and projects.js
   components/            One folder per page, plus the navigation, footer, palette, assistant
   components/ui.js       Shared building blocks (page header, section, résumé-like entry)
-public/                  index.html (fonts, meta tags), fonts, icons, sitemap, share image
+public/                  index.html (fonts, meta tags), fonts, icons, sitemap, share image, one gameplay video
 vercel.json              Cache headers for the hashed build files and the fonts
 ```
 

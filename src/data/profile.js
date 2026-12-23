@@ -313,8 +313,8 @@ export const research = [
     kind: { fr: "Mémoire de recherche en cours", en: "Research thesis in progress" },
     when: "2026",
     text: {
-      fr: "12 agents LLM de 7 fournisseurs, ancrés par RAG sur des rapports institutionnels, débattent et votent sur des projets de loi de la présidentielle. Leurs dynamiques d'opinion sont mesurées tour par tour : convergence de DeGroot, entropie de Shannon, polarisation, graphe d'influence. La même base de code fait débattre des citoyens tirés du recensement INSEE, pour voir ce que les LLM simulent vraiment de l'électorat.",
-      en: "12 LLM agents from 7 providers, each grounded by RAG on French institutional reports, debate and vote on presidential bills. Their opinion dynamics are measured round by round: DeGroot convergence, Shannon entropy, polarisation, influence graph. The same code base has citizens drawn from the INSEE census debate, to see what LLMs really simulate of the electorate.",
+      fr: "12 agents LLM de 7 fournisseurs, ancrés par RAG sur des rapports institutionnels, débattent et votent sur des projets de loi de la présidentielle. Leurs dynamiques d'opinion sont mesurées tour par tour : convergence des opinions, entropie de Shannon, polarisation, graphe d'influence. La même base de code fait débattre des citoyens tirés du recensement INSEE, pour voir ce que les LLM simulent vraiment de l'électorat.",
+      en: "12 LLM agents from 7 providers, each grounded by RAG on French institutional reports, debate and vote on presidential bills. Their opinion dynamics are measured round by round: opinion convergence, Shannon entropy, polarisation, influence graph. The same code base has citizens drawn from the INSEE census debate, to see what LLMs really simulate of the electorate.",
     },
     stack: ["Python", "LiteLLM", "RAG", "FastAPI", "D3.js"],
   },

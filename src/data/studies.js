@@ -59,43 +59,43 @@ export const studies = {
         en: "Twelve AI commissioners (parties, unions, employers, the Constitutional Council, the Court of Audit) debate in structured rounds, then vote for, against or abstain. Seven LLM providers serve them, and each one is grounded by RAG in a corpus of institutional and economic reports.",
       },
       {
-        fr: "Chaque séance est mesurée tour par tour : convergence (indice de DeGroot), entropie de Shannon, polarisation et graphe d'influence (PageRank, communautés de Louvain). Un tableau de bord D3 l'affiche en direct.",
-        en: "Each session is measured round by round: convergence (DeGroot index), Shannon entropy, polarisation and an influence graph (PageRank, Louvain communities). A D3 dashboard shows it live.",
+        fr: "Chaque séance est mesurée tour par tour : convergence des opinions, entropie de Shannon, polarisation et graphe d'influence (PageRank, communautés de Louvain). Un tableau de bord D3 l'affiche en direct.",
+        en: "Each session is measured round by round: opinion convergence, Shannon entropy, polarisation and an influence graph (PageRank, Louvain communities). A D3 dashboard shows it live.",
       },
       {
         fr: "La même base de code fait débattre des citoyens simulés : des profils tirés du recensement de l'INSEE, avec leur foyer, leur réseau et des articles de presse.",
         en: "The same code base has simulated citizens debate: profiles drawn from the INSEE census, with their household, their network and press articles.",
       },
       {
-        fr: "La démo en ligne rejoue une séance enregistrée, sans clé ni installation. Dans cette séance, un seul modèle (Qwen3-235B, hébergé par DeepInfra) joue les douze commissaires et le RAG est désactivé : elle montre le déroulement d'un débat, pas la configuration à sept fournisseurs.",
-        en: "The online demo replays a recorded session, with no key and nothing to install. In that session a single model (Qwen3-235B, hosted by DeepInfra) plays all twelve commissioners and RAG is turned off: it shows how a debate unfolds, not the seven-provider configuration.",
+        fr: "La démo en ligne rejoue deux séances enregistrées, sans clé ni installation : l'une avec douze modèles différents et des documents, l'autre avec un seul modèle (Qwen3-235B, hébergé par DeepInfra), sans document. Il n'y a qu'une séance par configuration : l'écart entre les deux scrutins ne mesure l'effet ni des modèles ni des documents.",
+        en: "The online demo replays two recorded sessions, with no key and nothing to install: one with twelve different models and documents, one with a single model (Qwen3-235B, hosted by DeepInfra) and no documents. There is only one session per configuration: the gap between the two votes measures neither the effect of the models nor that of the documents.",
       },
     ],
     resultsTitle: { fr: "Premiers résultats", en: "First results" },
     results: [
       {
-        fr: "**Les modèles devinent l'électeur, ils ne le simulent pas.** Sur le projet de loi immigration, avec 100 citoyens joués par Llama 3.3 70B, 35 % votent pour quand le modèle ne connaît que leur profil. Ils sont 71 % quand on ajoute leur vote de 2022 et des opinions tirées des sondages de leur électorat (77 % chez les Français). Sans les deux opinions qui portent sur l'immigration, le chiffre retombe à 42 % : le gain vient d'une réponse voisine de la question.",
-        en: "**The models guess the voter, they do not simulate one.** On the immigration bill, with 100 citizens played by Llama 3.3 70B, 35% vote in favour when the model only knows their profile. The figure is 71% once their 2022 vote and opinions drawn from polls of their electorate are added (77% among French people). Without the two opinions that concern immigration, it falls back to 42%: the gain comes from an answer close to the question.",
+        fr: "**Le modèle ne devine pas le vote avec le profil seul, il le déduit d'une opinion voisine.** Sur le projet de loi immigration, avec 100 citoyens joués par Llama 3.3 70B, 35 % votent pour quand le modèle ne connaît que leur profil. Ils sont 71 % quand on ajoute leur vote de 2022 et des opinions tirées des sondages de leur électorat (77 % chez les Français). Sans les deux opinions qui portent sur l'immigration, le chiffre retombe à 42 % : le gain vient d'une réponse voisine de la question.",
+        en: "**The model does not guess the vote from the profile alone, it infers it from a neighbouring opinion.** On the immigration bill, with 100 citizens played by Llama 3.3 70B, 35% vote in favour when the model only knows their profile. The figure is 71% once their 2022 vote and opinions drawn from polls of their electorate are added (77% among French people). Without the two opinions that concern immigration, it falls back to 42%: the gain comes from an answer close to the question.",
       },
       {
         fr: "**Le logement fonctionne comme un stéréotype.** Avec Gemini 3.5 Flash, sur le même projet de loi, 94 % des 67 propriétaires d'une maison votent pour, contre 36 % des 11 locataires HLM : 58 points d'écart. Dans le Baromètre d'opinion de la DREES (2025, 4 002 personnes), l'écart entre ces deux groupes sur une question proche est de 5 points.",
         en: "**Housing works as a stereotype.** With Gemini 3.5 Flash, on the same bill, 94% of the 67 house owners vote in favour, against 36% of the 11 social-housing tenants: a 58-point gap. In the DREES opinion barometer (2025, 4,002 people), the gap between these two groups on a similar question is 5 points.",
       },
       {
-        fr: "La première version, 12 Angry Agents, faisait débattre douze personas géopolitiques sur neuf familles de modèles. Sa première campagne, indicative, montrait déjà qu'un seul modèle converge, alors que des modèles différents, puis le RAG, polarisent le groupe.",
-        en: "The first version, 12 Angry Agents, had twelve geopolitical personas debate across nine model families. Its first, indicative sweep already showed that a single model converges, while mixed models, then RAG, polarise the group.",
+        fr: "La première version, 12 Angry Agents, faisait débattre douze personas géopolitiques sur neuf familles de modèles. Ses débats sont trop peu nombreux pour conclure : avec un seul modèle, 2 sur 5 ont convergé. Une comparaison plus large, sur des modèles à poids ouverts, est prête à être lancée.",
+        en: "The first version, 12 Angry Agents, had twelve geopolitical personas debate across nine model families. Its debates are too few to conclude: with a single model, 2 out of 5 converged. A larger comparison on open-weight models is ready to run.",
       },
     ],
     limits: [
       {
-        fr: "Ce sont des résultats de pilote, à confirmer : un seul tirage par modèle, à température 0,7, et certains groupes sont petits. La question posée aux agents (un vote sur un projet de loi) et celle du baromètre (l'accord avec une opinion) diffèrent encore. L'audit en cours posera aux agents les questions exactes du baromètre.",
-        en: "These are pilot results, to be confirmed: a single draw per model, at temperature 0.7, and some groups are small. The question put to the agents (a vote on a bill) and the barometer's (agreement with an opinion) still differ. The audit in progress will put the barometer's exact questions to the agents.",
+        fr: "Ce sont des résultats de pilote, à confirmer : un seul tirage par modèle, à température 0,7, et certains groupes sont petits. La question posée aux agents (un vote sur un projet de loi) et celle du baromètre (l'accord avec une opinion) diffèrent encore. Un audit, prêt mais pas encore lancé, posera aux modèles les questions exactes du baromètre.",
+        en: "These are pilot results, to be confirmed: a single draw per model, at temperature 0.7, and some groups are small. The question put to the agents (a vote on a bill) and the barometer's (agreement with an opinion) still differ. An audit, ready but not run yet, will put the barometer's exact questions to the models.",
       },
     ],
     figure: {
       src: hemicycleResults,
       width: 1400,
-      height: 972,
+      height: 1050,
       alt: {
         fr: "Tableau de bord des résultats : trois constats chiffrés et un tableau comparant quatre modèles",
         en: "Results dashboard: three findings with their figures and a table comparing four models",
@@ -107,7 +107,8 @@ export const studies = {
     },
   },
 
-  // Source: README of yanimohellebi26/RAG-Master1, "Évaluation" (results of 2026-02-09) and "Limites constatées".
+  // Source: README of yanimohellebi26/RAG-Master1, "Évaluation" (public benchmark of 2026-12-22), and README of
+  // yanimohellebi26/RAG-M1 (routing on 72 labelled requests). The cover shows the earlier scores of February 2026.
   "course-assistant-m1": {
     context: {
       fr: "Assistant de révision pour les cours du master 1 Informatique de l'Université de Bourgogne, en deux versions.",
@@ -122,8 +123,8 @@ export const studies = {
         en: "Evaluation dashboard: overall score, faithfulness, relevance, completeness and the detail per question",
       },
       caption: {
-        fr: "Le tableau de bord d'évaluation, avec le détail par question.",
-        en: "The evaluation dashboard, with the detail per question (in French).",
+        fr: "Le tableau de bord d'évaluation, avec les anciens résultats de février 2026.",
+        en: "The evaluation dashboard, with the earlier results of February 2026 (in French).",
       },
     },
     question: [
@@ -134,40 +135,52 @@ export const studies = {
     ],
     built: [
       {
-        fr: "**Version 1, RAG évalué (RAG-Master1).** Recherche hybride BM25 et sémantique sur ChromaDB, réponses en streaming avec leurs sources, et un module d'évaluation avec son tableau de bord. Des serveurs MCP servent à l'acquisition du contenu.",
-        en: "**Version 1, evaluated RAG (RAG-Master1).** Hybrid BM25 and semantic search over ChromaDB, streamed answers with their sources, and an evaluation module with its dashboard. MCP servers handle content acquisition.",
+        fr: "**Version 1, RAG évalué (RAG-Master1).** Recherche hybride BM25 et sémantique sur ChromaDB, réponses en streaming avec leurs sources, et un module d'évaluation avec son tableau de bord. Quatre connecteurs importent du contenu (YouTube, Notion, Google Drive, Gmail), et un serveur MCP expose la recherche dans les cours à d'autres assistants.",
+        en: "**Version 1, evaluated RAG (RAG-Master1).** Hybrid BM25 and semantic search over ChromaDB, streamed answers with their sources, and an evaluation module with its dashboard. Four connectors import content (YouTube, Notion, Google Drive, Gmail), and an MCP server exposes the course search to other assistants.",
       },
       {
         fr: "**Version 2, multi-agents (RAG-M1).** Un orchestrateur LLM confie chaque question à l'un de six agents spécialisés : cours, fiches, exercices, quiz, Angular, recherche. Les embeddings bge-m3 sont stockés dans Qdrant, avec un re-ranking par cross-encoder.",
         en: "**Version 2, multi-agent (RAG-M1).** An LLM orchestrator hands each question to one of six specialised agents: course, notes, exercises, quizzes, Angular, research. The bge-m3 embeddings are stored in Qdrant, with cross-encoder re-ranking.",
       },
       {
-        fr: "La démo en ligne tourne sans modèle ni clé : une recherche BM25 dans le navigateur sur trois fiches d'exemple, avec des réponses extractives.",
-        en: "The online demo runs with no model and no key: BM25 search in the browser over three sample sheets, with extractive answers.",
+        fr: "La démo en ligne cherche avec BM25 dans trois fiches d'exemple, puis Gemini 3.5 Flash-Lite rédige la réponse en citant ces fiches. Si le modèle est indisponible, elle affiche les passages les mieux classés.",
+        en: "The online demo searches three sample sheets with BM25, then Gemini 3.5 Flash-Lite writes the answer and cites those sheets. If the model is unavailable, it shows the best-ranked passages.",
       },
     ],
     results: [
       {
-        fr: "Le jeu d'évaluation compte 13 questions sur 10 matières, chacune avec sa réponse attendue et ses mots-clés. Un juge LLM note la fidélité au contexte, la pertinence et la complétude. S'y ajoutent la similarité sémantique avec la réponse attendue et la part de mots-clés retrouvés.",
-        en: "The evaluation set has 13 questions over 10 subjects, each with its expected answer and keywords. An LLM judge scores faithfulness to the context, relevance and completeness. Semantic similarity with the expected answer and the share of keywords found are added to these.",
+        fr: "Le banc d'essai public compte 80 questions sur 10 matières et 82 articles Wikipédia : 60 ont leur réponse dans le corpus, 20 non. Quatre variantes y sont comparées avec Gemini 3.5 Flash, et notées par Gemini 3.8 Flash.",
+        en: "The public benchmark has 80 questions over 10 subjects and 82 Wikipedia articles: 60 are answered in the corpus, 20 are not. Four set-ups are compared on it with Gemini 3.5 Flash and graded by Gemini 3.8 Flash.",
       },
       {
-        fr: "Le 9 février 2026, sur le corpus complet des cours : **84,2 % de score global**, 90,8 % de fidélité et 95,4 % de complétude, pour une latence moyenne de 11,6 s.",
-        en: "On 9 February 2026, over the full course corpus: **84.2% overall**, 90.8% faithfulness and 95.4% completeness, with a mean latency of 11.6 s.",
+        fr: "**La recherche aide.** La complétude passe de 88,7 % sans recherche à 100 % avec la recherche hybride (écart de 11,3 points, intervalle à 95 % de 5,2 à 18,3), pour une fidélité au contexte de 98,8 %.",
+        en: "**Retrieval helps.** Completeness goes from 88.7% without retrieval to 100% with hybrid search (an 11.3-point gap, 95% interval 5.2 to 18.3), with 98.8% faithfulness to the context.",
+      },
+      {
+        fr: "**L'hybride ne gagne pas.** Son rappel à 10 passages égale celui de la recherche sémantique seule (98,3 %), mais elle classe moins bien le bon passage (MRR de 0,792 contre 0,906). BM25 seul reste derrière (85,0 % et 0,596).",
+        en: "**Hybrid does not win.** Its recall at 10 passages equals that of semantic search alone (98.3%), but it ranks the right passage lower (MRR 0.792 against 0.906). BM25 alone is behind (85.0% and 0.596).",
+      },
+      {
+        fr: "**Le routage de la version 2.** Sur 72 demandes étiquetées, l'orchestrateur choisit le bon agent 72 fois, contre 40 pour une règle par mots-clés. Ces demandes ont été rédigées par un LLM : elles sont plus nettes que de vraies questions.",
+        en: "**Routing in version 2.** On 72 labelled requests, the orchestrator picks the right agent 72 times, against 40 for a keyword rule. These requests were written by an LLM: they are clearer than real questions.",
       },
     ],
     limits: [
       {
-        fr: "**Le juge est instable sur la fidélité.** Sur le même jeu de questions, des exécutions antérieures donnent une fidélité moyenne de 31,5 % à 80,8 %, et certaines questions passent de 0 à 100 % d'une exécution à l'autre. Le même modèle génère et juge les réponses.",
-        en: "**The judge is unstable on faithfulness.** On the same question set, earlier runs give a mean faithfulness between 31.5% and 80.8%, and some questions go from 0 to 100% from one run to the next. The same model generates and judges the answers.",
+        fr: "**Le juge est de la même famille que le générateur** (Gemini), et aucune note n'a été vérifiée systématiquement par un humain. Noter cinq fois les mêmes réponses change la complétude de 1 réponse sur 40 et la fidélité de 2 sur 20.",
+        en: "**The judge belongs to the same family as the generator** (Gemini), and no human has systematically checked the grades. Grading the same answers five times changes completeness for 1 answer in 40 and faithfulness for 2 in 20.",
       },
       {
-        fr: "La pertinence vaut 100 % sur toutes les questions : sur ce jeu, la métrique ne départage rien. Pour 7 questions sur 13, aucune source retrouvée ne porte l'étiquette de la bonne matière, sans doute à cause de l'étiquetage des dossiers de cours (non vérifié).",
-        en: "Relevance is 100% on every question: on this set the metric separates nothing. For 7 questions out of 13, no retrieved source carries the expected subject label, probably because of how the course folders are labelled (not verified).",
+        fr: "Les questions ont été écrites par un agent IA et contrôlées par script, pas par un enseignant. Les notes sont proches du maximum : la complétude ne départage pas les recherches entre elles.",
+        en: "The questions were written by an AI agent and checked by script, not by a teacher. Grades are close to the maximum: completeness does not separate the retrieval methods.",
       },
       {
-        fr: "Ces chiffres ont été mesurés sur le corpus complet, qui n'est pas publié : ils ne se reproduisent pas avec le seul corpus d'exemple du dépôt.",
-        en: "These figures were measured on the full corpus, which is not published: they cannot be reproduced with the sample corpus of the repository alone.",
+        fr: "Quand le corpus ne contient pas la réponse, l'assistant ne le signale que dans 80 à 85 % des cas selon la variante, mesuré sur 20 questions seulement.",
+        en: "When the corpus does not hold the answer, the assistant says so in only 80 to 85% of cases depending on the set-up, measured on just 20 questions.",
+      },
+      {
+        fr: "Rien ne montre encore que les six agents de la version 2 répondent mieux qu'un seul prompt : la comparaison est prête, mais pas mesurée.",
+        en: "Nothing shows yet that the six agents of version 2 answer better than a single prompt: the comparison is ready but not measured.",
       },
     ],
     figure: {
@@ -185,7 +198,7 @@ export const studies = {
     },
   },
 
-  // Source: README of yanimohellebi26/xai-graph-neo4j, "Principaux résultats"; the report has 49 pages.
+  // Source: README of yanimohellebi26/xai-graph-neo4j, "Principaux résultats"; the report has 52 pages.
   "xai-graph": {
     context: { fr: "Projet de recherche, Université Paris Dauphine-PSL.", en: "A research project at Université Paris Dauphine-PSL." },
     cover: {
@@ -232,14 +245,22 @@ export const studies = {
         en: "For the black box, ranking paths with a weight that penalises hubs does no better than a random draw: the structural heuristic is only faithful to the model that computes the way it does.",
       },
       {
-        fr: "Une règle hybride, où la structure choisit le niveau de détail et le modèle vérifie, donne une explication nécessaire, suffisante et lisible pour toutes les prédictions de test de MovieLens (critère décisionnel), et pour au moins 98,7 % de celles des graphes synthétiques. Ces constats tiennent quand on réapprend les prédicteurs avec cinq graines différentes.",
-        en: "A hybrid rule, in which the structure picks the level of detail and the model checks it, gives a necessary, sufficient and readable explanation for every MovieLens test prediction (decision criterion), and for at least 98.7% of those on the synthetic graphs. These findings hold when the predictors are retrained with five different seeds.",
+        fr: "**Les faisceaux de chemins valent par ce qu'ils suffisent à maintenir.** Gardés seuls, trois faisceaux maintiennent la recommandation dans 89 % des cas pour le modèle transparent et 70 % pour la boîte noire, contre 12 % et 15 % pour des chemins tirés au hasard comptant autant d'arêtes. Mais les retirer ne fait guère mieux que le hasard : le film sort du top 10 dans 99 % et 97 % des cas, contre 91 % et 88 %. Leur nécessité tient surtout à leur taille.",
+        en: "**Path bundles are valuable for what they are enough to keep.** Kept alone, three bundles keep the recommendation in 89% of cases for the transparent model and 70% for the black box, against 12% and 15% for randomly drawn paths with the same number of edges. Removing them, though, does little better than chance: the film leaves the top 10 in 99% and 97% of cases, against 91% and 88%. Their necessity comes mostly from their size.",
+      },
+      {
+        fr: "Une règle hybride, où la structure choisit le niveau de détail et le modèle vérifie, montre 364 et 240 arêtes en moyenne (transparent, boîte noire), contre 1 613 et 1 014 pour un méta-chemin fixe. Elle demande 5 à 6 appels au modèle, contre 13 à 16 pour la règle entièrement guidée par le modèle. Elle réussit pour toutes les prédictions de test de MovieLens, ce qui est attendu : elle s'arrête sur le critère qui sert à la noter. L'oracle est à 100 %, un méta-chemin fixe à 98,2 % et 100 %. Ces constats se retrouvent quand on réapprend les prédicteurs avec cinq graines différentes.",
+        en: "A hybrid rule, in which the structure picks the level of detail and the model checks it, shows 364 and 240 edges on average (transparent, black box), against 1,613 and 1,014 for one fixed meta-path. It needs 5 to 6 model calls, against 13 to 16 for the rule guided by the model alone. It succeeds on every MovieLens test prediction, which is expected: it stops on the very criterion used to grade it. The oracle is at 100%, a fixed meta-path at 98.2% and 100%. These findings hold when the predictors are retrained with five different seeds.",
       },
     ],
     limits: [
       {
         fr: "La suffisance mesurée de façon classique est en partie un artefact, dû à un décalage de distribution. Des relations aléatoires ajoutées au graphe se glissent aussi dans les explications sans que les mesures de fidélité le signalent.",
         en: "Sufficiency as it is usually measured is partly an artefact of distribution shift. Random relations added to the graph also slip into the explanations without the faithfulness measures flagging them.",
+      },
+      {
+        fr: "Les 399 prédictions expliquées par modèle ne portent que sur 88 films (transparent) et 52 (boîte noire). En tête de classement, l'avance du modèle transparent sur la simple popularité n'est pas établie. Les mesures sont faites en mémoire sur l'export du graphe ; la règle a été rejouée dans Neo4j sur 20 prédictions du modèle transparent, avec 20 choix identiques, jamais pour la boîte noire.",
+        en: "The 399 explained predictions per model cover only 88 films (transparent) and 52 (black box). At the top of the ranking, the transparent model's lead over plain popularity is not established. Measurements are made in memory on the graph export; the rule was replayed in Neo4j on 20 predictions of the transparent model, with 20 identical choices, never for the black box.",
       },
     ],
     figure: {
@@ -295,8 +316,8 @@ export const studies = {
         en: "**My part.** Setting up the front end and the first Docker files, account creation and the role pages, file upload on the back end, the handling of ship-ownership requests, and the AI part.",
       },
       {
-        fr: "**Le modèle.** À partir des 20 dernières minutes d'une trajectoire, il prédit les 10 suivantes : un LSTM bidirectionnel suivi d'un encodeur Transformer, 15,9 millions de paramètres. Il est entraîné sur six jours de données de la NOAA, soit 22 millions de positions et 21 014 navires.",
-        en: "**The model.** From the last 20 minutes of a track it predicts the next 10: a bidirectional LSTM followed by a Transformer encoder, 15.9 million parameters. It is trained on six days of NOAA data, 22 million positions from 21,014 ships.",
+        fr: "**Le modèle.** À partir des 20 dernières minutes d'une trajectoire, il prédit les 10 suivantes : un LSTM bidirectionnel suivi d'un encodeur Transformer, 15,9 millions de paramètres. Les données viennent de six jours de fichiers de la NOAA : 22,25 millions de positions et 21 014 navires chargés, 13,15 millions de positions et 18 524 navires gardés après filtrage.",
+        en: "**The model.** From the last 20 minutes of a track it predicts the next 10: a bidirectional LSTM followed by a Transformer encoder, 15.9 million parameters. The data comes from six days of NOAA files: 22.25 million positions from 21,014 ships loaded, 13.15 million positions from 18,524 ships kept after filtering.",
       },
     ],
     results: [
@@ -307,12 +328,16 @@ export const studies = {
     ],
     limits: [
       {
-        fr: "Ce sont les chiffres d'une première version. La perte de validation ne baisse plus après l'époque 4 alors que la perte d'entraînement continue de descendre : le modèle surapprend. Le point de contrôle est choisi sur cette perte, alors que l'erreur de déplacement en validation continue de baisser (2,8 km à l'époque 21).",
-        en: "These are the figures of a first version. The validation loss stops falling after epoch 4 while the training loss keeps going down: the model overfits. The checkpoint is chosen on that loss, while the displacement error on validation keeps falling (2.8 km at epoch 21).",
+        fr: "Ce sont les chiffres d'une première version. Le point de contrôle est choisi sur la perte de validation, qui remonte après l'époque 4, alors que l'erreur de déplacement en validation baisse encore à l'arrêt (2,8 km à l'époque 21).",
+        en: "These are the figures of a first version. The checkpoint is chosen on the validation loss, which rises after epoch 4, while the displacement error on validation was still falling when training stopped (2.8 km at epoch 21).",
       },
       {
-        fr: "Le diagnostic : une normalisation des coordonnées trop large, une variable de temps constante après rééchantillonnage, 57 % des positions issues de remorqueurs et de plaisanciers aux trajectoires erratiques, et pas d'encodage positionnel. Le plan de la version 2 part de là.",
-        en: "The diagnosis: coordinates normalised over too wide a range, a time variable that is constant after resampling, 57% of positions coming from tugs and pleasure craft with erratic tracks, and no positional encoding. The plan for version 2 starts from there.",
+        fr: "Le prétraitement calcule les distances en UTM zone 31, une projection faite pour l'Europe de l'Ouest, alors que les navires sont dans les eaux américaines. Les vitesses recalculées en sont faussées ; l'effet sur l'erreur du modèle n'est pas mesuré. Un même navire peut aussi se trouver dans l'entraînement et dans le test, et ce premier modèle n'a pas encore été comparé à une simple vitesse constante.",
+        en: "The preprocessing computes distances in UTM zone 31, a projection made for Western Europe, while the ships are in US waters. The recomputed speeds are wrong as a result; the effect on the model's error has not been measured. The same ship can also appear in both the training and the test set, and this first model has not been compared yet with a plain constant-speed baseline.",
+      },
+      {
+        fr: "Le diagnostic : une normalisation des coordonnées trop large, une variable de temps constante après rééchantillonnage, 57 % des positions issues de remorqueurs et de plaisanciers aux trajectoires erratiques, et pas d'encodage positionnel. Le script de la version 2 part de là ; il est écrit et testé, et son évaluation est en cours.",
+        en: "The diagnosis: coordinates normalised over too wide a range, a time variable that is constant after resampling, 57% of positions coming from tugs and pleasure craft with erratic tracks, and no positional encoding. The version 2 script starts from there; it is written and tested, and its evaluation is under way.",
       },
     ],
     figure: {
@@ -350,12 +375,12 @@ export const studies = {
     ],
     built: [
       {
-        fr: "791 bars et clubs géocodés sur une carte Mapbox, avec regroupement des marqueurs. Des filtres par type, musique, prix, arrondissement, note et « ouvert ce soir », un comparateur de trois lieux, et un agenda d'événements.",
-        en: "791 geocoded bars and clubs on a Mapbox map, with marker clustering. Filters by type, music, price, district, rating and \"open tonight\", a comparison of three venues, and an events calendar.",
+        fr: "791 bars et clubs, dont 776 géocodés, sur une carte Mapbox, avec regroupement des marqueurs. Des filtres par type, musique, prix, arrondissement, note et « ouvert ce soir », un comparateur de trois lieux, et un agenda d'événements.",
+        en: "791 bars and clubs, 776 of them geocoded, on a Mapbox map, with marker clustering. Filters by type, music, price, district, rating and \"open tonight\", a comparison of three venues, and an events calendar.",
       },
       {
-        fr: "**L'assistant.** Il cherche d'abord par mots-clés dans les lieux locaux, puis Gemini 2.0 Flash rédige en streaming une réponse limitée à ces lieux, avec GPT-4o-mini en repli. Chaque lieu cité s'affiche en fiche cliquable.",
-        en: "**The assistant.** It first searches the local venues by keyword, then Gemini 2.0 Flash streams an answer limited to those venues, with GPT-4o-mini as a fallback. Each venue it names appears as a clickable card.",
+        fr: "**L'assistant.** Il lit les critères dans toute la conversation (type de lieu, quartier, prix, thème) et s'en sert pour filtrer les lieux locaux, puis Gemini 3.5 Flash rédige en streaming une réponse limitée à ces lieux, avec GPT-4o-mini en repli. Chaque lieu cité s'affiche en fiche cliquable.",
+        en: "**The assistant.** It reads the criteria in the whole conversation (venue type, area, price, theme) and uses them to filter the local venues, then Gemini 3.5 Flash streams an answer limited to those venues, with GPT-4o-mini as a fallback. Each venue it names appears as a clickable card.",
       },
       {
         fr: "**Les données.** L'agenda est collecté chaque lundi par une GitHub Action. Les lieux sont lus depuis des fichiers JSON : la démo et les tests tournent sans base de données, et Supabase sert aux comptes, aux favoris et aux groupes.",
@@ -365,9 +390,13 @@ export const studies = {
     resultsTitle: { fr: "Comment c'est testé", en: "How it is tested" },
     results: [
       {
-        fr: "108 tests unitaires avec Vitest, des tests de bout en bout avec Playwright sur le build de production, et un parcours joué sur la démo en ligne, qui vérifie que la console reste sans erreur.",
-        en: "108 unit tests with Vitest, end-to-end tests with Playwright on the production build, and a walkthrough run against the online demo, which checks that the console stays free of errors.",
+        fr: "206 tests unitaires avec Vitest, des tests de bout en bout avec Playwright sur le build de production, et un parcours joué sur la démo en ligne, qui vérifie que la console reste sans erreur.",
+        en: "206 unit tests with Vitest, end-to-end tests with Playwright on the production build, and a walkthrough run against the online demo, which checks that the console stays free of errors.",
+      },      {
+        fr: "La recherche de l'assistant a été mesurée sur 22 questions gardées à part pendant la mise au point : la part des lieux renvoyés qui respectent tous les critères passe de 17 % à 98 %. Le jeu est petit et a été écrit par l'auteur de la recherche, pas par de vrais utilisateurs ; la mesure porte sur la recherche, pas sur le texte rédigé par le modèle.",
+        en: "The assistant's search was measured on 22 questions kept aside during development: the share of returned venues that meet every criterion goes from 17% to 98%. The set is small and was written by the author of the search, not by real users; the measurement covers the search, not the text written by the model.",
       },
+
     ],
     figure: {
       after: "built",
