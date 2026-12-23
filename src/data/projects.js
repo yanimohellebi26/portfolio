@@ -40,9 +40,9 @@
  * Texts:
  *   title       "Name — what it is": the list shows the name, then the rest as a subtitle
  *   description free text, then "**Tech stack:** a, b, c" ("**Technologies utilisées :**" in French).
- *               Its first sentence is the line shown in lists (see projectText.js).
- *   summary     optional { en, fr } replacing that first sentence when it reads badly alone.
- *               For a featured project it also says what came out of it, not only what it is.
+ *   summary     { en, fr }, the line shown in lists: what the project is, then one result or checked
+ *               fact, a failure included. Thirty words at most (a test counts them), and every figure
+ *               is one the README of the project gives, as written there.
  *
  * A project with a longer write-up (data/studies.js) has its own page, /project/<id>; the others
  * are reached at /project#p-<id>. Use projectHref() rather than building either address by hand.
@@ -176,13 +176,13 @@ export const projects = [
       en: "Hémicycle 12 — Multi-agent simulation of French political deliberation",
       fr: "Hémicycle 12 — Simulation multi-agents de délibération politique française",
     },
+    summary: {
+      en: "Twelve AI commissioners debate and vote on bills. Pilot result: the model does not guess a citizen's vote from the profile alone, it infers it from a neighbouring opinion.",
+      fr: "Douze commissaires IA débattent et votent des projets de loi. Résultat pilote : le modèle ne devine pas le vote d'après le profil seul, il le déduit d'une opinion voisine.",
+    },
     description: {
       en: "12 AI commissioners (parties, unions, employers, Constitutional Council, Court of Audit), served by 7 LLM providers and grounded by RAG in institutional reports, debate and vote on the flagship bills of the French presidential race. Live D3 dashboard: convergence, entropy, polarisation, influence (PageRank, Louvain). Master's research thesis in progress: what LLMs really simulate of the electorate (citizens drawn from the INSEE census). The online demo replays two recorded sessions: one with twelve models and documents, one with a single model (Qwen3-235B, hosted by DeepInfra) and no documents.\n**First version, 12 Angry Agents:** twelve geopolitical personas on 9 model families, optional RAG with Qdrant over a small corpus of synthetic notes. With a single model, 2 of the 5 recorded debates converged (two different models): too few to conclude on the effect of mixing models or of RAG.\n\n**Tech stack:** Python, FastAPI, WebSocket, LiteLLM, Pydantic, Qdrant, PostgreSQL, NetworkX, D3.js, Docker, pytest, GitHub Actions",
       fr: "12 commissaires IA (partis, syndicats, patronat, Conseil constitutionnel, Cour des comptes), servis par 7 fournisseurs de LLM et ancrés par RAG dans des rapports institutionnels, débattent et votent sur les projets de loi phares de la présidentielle. Tableau de bord D3 en direct : convergence, entropie, polarisation, influence (PageRank, Louvain). Mémoire de master recherche en cours : ce que les LLM simulent vraiment de l'électorat (citoyens tirés du recensement INSEE). La démo en ligne rejoue deux séances enregistrées : l'une avec douze modèles et des documents, l'autre avec un seul modèle (Qwen3-235B, hébergé par DeepInfra), sans document.\n**Première version, 12 Angry Agents :** douze personas géopolitiques sur 9 familles de modèles, RAG Qdrant facultatif sur un petit corpus de notes synthétiques. Avec un seul modèle, 2 des 5 débats enregistrés ont convergé (deux modèles différents) : trop peu pour conclure sur l'effet du mélange de modèles ou du RAG.\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, LiteLLM, Pydantic, Qdrant, PostgreSQL, NetworkX, D3.js, Docker, pytest, GitHub Actions",
-    },
-    summary: {
-      en: "Twelve AI commissioners, served by seven LLM providers, debate and vote on the bills of the French presidential race. First pilot result of my thesis: the model does not guess a citizen's vote from the profile alone, it infers it from a neighbouring opinion.",
-      fr: "Douze commissaires IA, servis par sept fournisseurs de LLM, débattent et votent des projets de loi de la présidentielle. Premier résultat de pilote de mon mémoire : le modèle ne devine pas le vote avec le profil seul, il le déduit d'une opinion voisine.",
     },
     repos: [
       { label: "Hémicycle 12", ghLink: "https://github.com/yanimohellebi26/hemicycle-12" },
@@ -221,8 +221,8 @@ export const projects = [
       fr: "Aiguilleur — Passerelle LLM multi-fournisseurs sur Cassandra et Redis",
     },
     summary: {
-      en: "OpenAI-compatible LLM gateway backed by Redis and Cassandra: quotas, team budgets, cache, cheapest-model routing with failover and agent traces. Measured up to 2,037 req/s on cached traffic (9.25 ms p95 without cache).",
-      fr: "Passerelle LLM compatible OpenAI sur Redis et Cassandra : quotas, budgets d'équipe, cache, routage au moins cher avec repli et traces d'agents. Jusqu'à 2 037 appels/s en cache (9,25 ms au 95e centile sans cache).",
+      en: "OpenAI-compatible gateway on Redis and Cassandra: quotas, budgets, cache, cheapest-model routing with failover, agent traces. Load tests measure the time the gateway itself adds, with simulated providers.",
+      fr: "Passerelle compatible OpenAI sur Redis et Cassandra : quotas, budgets, cache, routage au moins cher avec repli. Des essais de charge mesurent le temps qu'elle ajoute, avec des fournisseurs simulés.",
     },
     description: {
       en: "Multi-provider LLM gateway built for the Master 2 IASD NoSQL course (Université Paris Dauphine-PSL) and extended with an OpenAI-compatible HTTP API (`/v1/chat/completions`, `/v1/models`, sessions, traces). Redis handles every per-call lookup (key profiles, quotas, running team budgets, model catalogue indexes, response cache, sessions, leaderboards, open agent spans), while Cassandra stores the reference tables and append-only call and trace logs. Includes connectors for OpenAI-compatible and Anthropic Messages APIs (simulated providers by default), a Streamlit interface, 11 integration scenarios, 6 experiments, 5 distributed architecture studies, load benchmarks (193,762 requests, 0 errors, up to 2,037 req/s cached), 90 pytest tests, a 10-page report and a static replay site.\n\n**Tech stack:** Python, FastAPI, Uvicorn, Apache Cassandra, Redis, Docker, Streamlit, OpenAI API, Anthropic API, pytest",
@@ -249,8 +249,8 @@ export const projects = [
       fr: "12 Angry Men — Reproduction computationnelle du jury",
     },
     summary: {
-      en: "Twelve LLM jurors deliberate a murder trial and their vote trajectory is measured against the 1957 film (DTW, Spearman). Ten Gemini 3.5 Flash juries over 12 rounds reach 10.4 not-guilty votes on average (Spearman 0.88).",
-      fr: "Douze jurés LLM délibèrent sur un procès pour meurtre et leur trajectoire de votes est mesurée face au film de 1957 (DTW, Spearman). Dix jurys Gemini 3.5 Flash sur 12 tours atteignent 10,4 votes non coupable en moyenne (Spearman 0,88).",
+      en: "Twelve LLM jurors replay the trial of the 1957 film. Over 10 juries, 10.4 not-guilty votes on average, never unanimity.",
+      fr: "Douze jurés LLM rejouent le procès du film de 1957. Sur 10 jurys, 10,4 votes non coupable en moyenne, jamais l'unanimité.",
     },
     description: {
       en: "Twelve jurors, each played by an LLM with a temperament from the 1957 film (without naming the film or scripting when anyone switches), deliberate a murder trial under a strict Pydantic JSON contract. Vote trajectories are measured against the film's seven formal votes by DTW distance, Spearman correlation of switching order, dissident holdout and pivotal arguments found. Across 10 recorded `gemini-3.5-flash` juries over 12 rounds (1,560 calls, 0% failed turns), the jury climbs to 10.4 not-guilty votes on average (DTW 7.6 ± 1.6, Spearman 0.88), against 5.03 votes for 200 offline heuristic baseline runs (DTW 20.5 ± 6.3, Spearman 0.75); none of the 10 juries reaches unanimity, and the other spec variants (permuted model mappings, ablation, secret vote) remain to be run. Every run is committed with its raw outputs for deterministic replay; 41 pytest tests, GitHub Actions CI.\n\n**Tech stack:** Python, LiteLLM, Vertex AI (Gemini), Pydantic, NumPy, SciPy, NetworkX, Matplotlib, pytest, GitHub Actions",
@@ -279,13 +279,13 @@ export const projects = [
       en: "M1 Course Assistant — From evaluated RAG to multi-agent",
       fr: "Assistant de cours M1 — Du RAG évalué au multi-agents",
     },
+    summary: {
+      en: "RAG over Master 1 courses, with cited answers. On 80 public questions, retrieval raises completeness from 88.7% to 100%, but hybrid search does not beat semantic search alone.",
+      fr: "RAG sur les cours du master 1, réponses sourcées. Sur 80 questions publiques, la recherche porte la complétude de 88,7 % à 100 %, mais l'hybride ne bat pas la sémantique seule.",
+    },
     description: {
       en: "A study assistant for the Master 1 Computer Science courses (Université de Bourgogne), in two versions.\n**v1, evaluated RAG (RAG-Master1):** hybrid BM25 + semantic search over ChromaDB, streamed answers with cited sources, a public benchmark of 80 questions comparing four retrieval set-ups, and an MCP server that exposes the course search.\n**v2, multi-agent (RAG-M1):** an LLM orchestrator hands each question to six specialised agents (course, notes, exercises, quizzes, Angular, research); bge-m3 in Qdrant, cross-encoder re-ranking.\n\n**Tech stack:** Python, Flask, FastAPI, LangChain, ChromaDB, Qdrant, Gemini (Vertex AI), BGE-M3, GitHub Copilot SDK, MCP, React, Docker, pytest, GitHub Actions",
       fr: "Assistant de révision pour les cours du Master 1 Informatique (Université de Bourgogne), en deux versions.\n**v1, RAG évalué (RAG-Master1) :** recherche hybride BM25 + sémantique sur ChromaDB, réponses en streaming avec sources citées, banc d'essai public de 80 questions comparant quatre variantes, et serveur MCP qui expose la recherche dans les cours.\n**v2, multi-agents (RAG-M1) :** un orchestrateur LLM confie chaque question à six agents spécialisés (cours, fiches, exercices, quiz, Angular, recherche) ; bge-m3 dans Qdrant, re-ranking par cross-encoder.\n\n**Technologies utilisées :** Python, Flask, FastAPI, LangChain, ChromaDB, Qdrant, Gemini (Vertex AI), BGE-M3, SDK GitHub Copilot, MCP, React, Docker, pytest, GitHub Actions",
-    },
-    summary: {
-      en: "RAG assistant over Master 1 course material, with cited answers. On a public benchmark of 80 questions, retrieval raises answer completeness from 89% to 100%, and semantic search alone ranks passages better than the hybrid. A second version has six specialised agents.",
-      fr: "Assistant RAG sur les cours du master 1, aux réponses sourcées. Sur 80 questions publiques, la recherche porte la complétude des réponses de 89 % à 100 %, et la recherche sémantique seule classe mieux les passages que l'hybride. Une seconde version compte six agents.",
     },
     repos: [
       { label: "RAG-Master1 (v1)", ghLink: "https://github.com/yanimohellebi26/RAG-Master1" },
@@ -314,6 +314,10 @@ export const projects = [
     title: {
       en: "Amazigh Odyssey — Multi-agent RPG with Mistral",
       fr: "Amazigh Odyssey — RPG multi-agents avec Mistral",
+    },
+    summary: {
+      en: "3D role-playing game in a mythologised North Africa, playable online: four chapters, spells in Tifinagh letters, characters voiced by an LLM.",
+      fr: "Jeu de rôle 3D dans une Afrique du Nord mythifiée, jouable en ligne : quatre chapitres, des sorts en tifinagh, des personnages animés par un LLM.",
     },
     description: {
       en: "3D role-playing game prototype set in a mythologised ancient North Africa, built at the Mistral Hackathon 2026. A Godot 4 client sends player actions over WebSocket to a FastAPI backend, where an orchestrator routes them to four Mistral agents (game master, narrator, combat, dialogue) that draw on a 289-entry Kabyle cultural corpus. Combat is resolved in code, then narrated by the AI; spells are cast by combining Tifinagh letters. The Web version, reworked since, runs without that backend: a four-chapter story written in advance, combat resolved in the browser, and Gemini answering the free questions put to the characters, from the same corpus. Also a 286-example fine-tuning dataset with LoRA scripts (TRL, PEFT), W&B Weave evaluations, and 94 pytest tests plus headless Godot tests in GitHub Actions.\n\n**Tech stack:** Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest, GitHub Actions",
@@ -347,13 +351,13 @@ export const projects = [
       en: "CineAgent — Alternate film endings written by agents",
       fr: "CineAgent — Fins alternatives de films écrites par des agents",
     },
+    summary: {
+      en: "Five LangGraph agents write another ending for a film, live. In a blind test on 30 requests, they do no better than a single call.",
+      fr: "Cinq agents LangGraph écrivent une autre fin à un film, en direct. À l'aveugle, sur 30 demandes, ils ne font pas mieux qu'un appel unique.",
+    },
     description: {
       en: "Enter a film, pick a twist (change one moment, swap the genre, or hand the ending to a famous director) and watch five LangGraph agents work live: one looks the film up on Wikipedia, one plans the new ending, one writes it token by token, one scores it on four axes and can send it back once for a rewrite (below 6/10, twist not respected, or a major inconsistency), one assembles the result. FastAPI streams each step as Server-Sent Events; any OpenAI-compatible LLM works, with the key kept server-side behind per-IP quotas. The online demo runs on Gemini (Vertex AI) within those quotas, and three endings recorded earlier are one click away. A blind evaluation on 30 requests, graded by a Gemini model and published in the README, shows that a forced rewrite improves the draft (25 times out of 30), but that the pipeline does no better than a single call to the same model. 87 offline tests (scripted fake LLM, mocked HTTP), CI, Docker images.\n\n**Tech stack:** Python, LangGraph, LangChain, FastAPI, SSE, SQLAlchemy, Wikipedia API, Gemini (Vertex AI), Next.js 16, React 19, Tailwind CSS, pytest, GitHub Actions, Docker, Vercel",
       fr: "On saisit un film, on choisit un twist (changer un moment, changer de genre, ou confier la fin à un grand réalisateur) et on regarde cinq agents LangGraph travailler en direct : l'un cherche le film sur Wikipédia, un autre planifie la nouvelle fin, un troisième l'écrit mot à mot, un critique la note sur quatre axes et peut la renvoyer une fois en réécriture (sous 6/10, twist trahi ou incohérence majeure), le dernier met en forme le résultat. FastAPI diffuse chaque étape en Server-Sent Events ; tout LLM compatible OpenAI convient, la clé restant côté serveur derrière des quotas par IP. La démo en ligne tourne sur Gemini (Vertex AI) dans ces quotas, et trois fins enregistrées plus tôt sont à un clic. Une évaluation à l'aveugle sur 30 demandes, notée par un modèle Gemini et publiée dans le README, montre qu'une réécriture forcée améliore le brouillon (25 fois sur 30), mais que le pipeline ne fait pas mieux qu'un appel unique au même modèle. 87 tests hors ligne (faux LLM scripté, HTTP simulé), CI, images Docker.\n\n**Technologies utilisées :** Python, LangGraph, LangChain, FastAPI, SSE, SQLAlchemy, API Wikipédia, Gemini (Vertex AI), Next.js 16, React 19, Tailwind CSS, pytest, GitHub Actions, Docker, Vercel",
-    },
-    summary: {
-      en: "Enter a film, pick a twist, and five LangGraph agents write another ending live: Wikipedia lookup, plan, writing, scored critique and layout.",
-      fr: "On saisit un film, on choisit un twist, et cinq agents LangGraph écrivent une autre fin en direct : recherche sur Wikipédia, plan, écriture, critique notée et mise en forme.",
     },
     ghLink: "https://github.com/yanimohellebi26/cineAgent",
     // Live run: Wikipedia lookup, LangGraph agents and Gemini, a few generations per hour and per IP.
@@ -379,8 +383,8 @@ export const projects = [
       fr: "Lyon Night Guide — Guide des nuits lyonnaises avec assistant LLM",
     },
     summary: {
-      en: "Online guide to 791 bars and clubs in Lyon on a Mapbox map, with filters, a comparison view and a weekly events calendar. The assistant searches the local venues first, then a model writes an answer limited to them. 206 unit tests and end-to-end tests cover it.",
-      fr: "Guide de 791 bars et clubs lyonnais sur une carte Mapbox, avec filtres, comparateur et agenda hebdomadaire. L'assistant cherche d'abord dans les lieux locaux, puis un modèle rédige une réponse limitée à ces lieux. 206 tests unitaires et des tests de bout en bout.",
+      en: "791 bars and clubs on a map, with filters and an events calendar. On 22 held-out questions, 98% of the venues the assistant returns meet every criterion, up from 17%.",
+      fr: "791 bars et clubs sur une carte, avec filtres et agenda. Sur 22 questions mises de côté, 98 % des lieux renvoyés par l'assistant respectent tous les critères, contre 17 % avant.",
     },
     description: {
       en: "Nightlife guide for Lyon: 791 bars and clubs, 776 of them geocoded, on a clustered Mapbox map, filters (music, price, district, rating, open tonight), a venue comparator and an events calendar scraped every week by a GitHub Action. The AI assistant reads the criteria in the conversation, retrieves matching venues from the local data and streams an answer limited to them (Gemini 3.5 Flash, GPT-4o-mini fallback), with each venue rendered as a clickable card. Bilingual FR/EN, light/dark theme, PWA. 206 Vitest tests and Playwright end-to-end tests.\n\n**Tech stack:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Mapbox GL JS, Vercel AI SDK, Gemini, OpenAI, Supabase, next-intl, Vitest, Playwright",
@@ -398,13 +402,13 @@ export const projects = [
       en: "Pontifex — Solitaire cipher and RAG assistant",
       fr: "Pontifex — Chiffre de Solitaire et assistant RAG",
     },
+    summary: {
+      en: "Bruce Schneier's playing-card cipher, animated step by step, and an assistant that answers from the original paper.",
+      fr: "Le chiffre à jeu de cartes de Bruce Schneier, animé pas à pas, et un assistant qui répond d'après l'article d'origine.",
+    },
     description: {
       en: "Bruce Schneier's Solitaire stream cipher (the “Pontifex” of Cryptonomicon) in a Streamlit app: encryption and decryption, a step-by-step demo animating the five deck operations, and keystream analysis (Schneier's test vectors, χ², entropy, index of coincidence, NIST runs test, avalanche effect, Crowley's bias, key-reuse attack). A RAG assistant (ChromaDB + Gemini) answers from Schneier's paper and Crowley's analysis, with an offline mode when no API key is set. 174 pytest tests, GitHub Actions CI, 16-page report.\n\n**Tech stack:** Python, Streamlit, Google Gemini, ChromaDB, NumPy, SciPy, pandas, Plotly, Pillow, pytest, GitHub Actions",
       fr: "Le chiffrement par flux Solitaire de Bruce Schneier (le « Pontifex » de Cryptonomicon) dans une application Streamlit : chiffrement et déchiffrement, démonstration pas à pas qui anime les cinq opérations sur le paquet, et analyse du flux de clés (vecteurs de test de Schneier, χ², entropie, indice de coïncidence, test des runs NIST, effet avalanche, biais de Crowley, attaque par réutilisation de clé). Un assistant RAG (ChromaDB + Gemini) répond à partir de l'article de Schneier et de l'analyse de Crowley, avec un mode hors ligne sans clé API. 174 tests pytest, CI GitHub Actions, rapport de 16 pages.\n\n**Technologies utilisées :** Python, Streamlit, Google Gemini, ChromaDB, NumPy, SciPy, pandas, Plotly, Pillow, pytest, GitHub Actions",
-    },
-    summary: {
-      en: "Bruce Schneier's Solitaire stream cipher in a Streamlit app: encryption, a step-by-step demo of the deck operations and a statistical analysis of the keystream, with a RAG assistant that answers from Schneier's paper.",
-      fr: "Le chiffrement par flux Solitaire de Bruce Schneier dans une application Streamlit : chiffrement, démonstration pas à pas des opérations sur le paquet et analyse statistique du flux de clés, avec un assistant RAG qui répond à partir de l'article de Schneier.",
     },
     ghLink: "https://github.com/yanimohellebi26/crypto",
     // demoLink "https://crypto-master1.streamlit.app/" left out until the app
@@ -430,8 +434,8 @@ export const projects = [
       fr: "Chatbot LinkedIn — Rédaction de messages avec un LLM",
     },
     summary: {
-      en: "Writing assistant for LinkedIn: describe the recipient and your goal, choose a type of text, a tone and a language, and an LLM drafts a message. Each change you ask for creates a version with the new words highlighted.",
-      fr: "Assistant de rédaction pour LinkedIn : on décrit le destinataire et l'objectif, on choisit le type de texte, le ton et la langue, et un LLM propose un brouillon. Chaque reprise demandée crée une version où les mots changés sont surlignés.",
+      en: "Drafts LinkedIn messages and highlights each revision. On 64 cases, an LLM judge finds invented facts in 12, against 20 with a simple prompt.",
+      fr: "Rédige des messages LinkedIn et surligne chaque reprise. Sur 64 cas, un juge LLM trouve des faits inventés dans 12, contre 20 avec un prompt simple.",
     },
     description: {
       en: "Four types of text (connection request, follow-up, reply, post), each with a target length checked by a character counter. The system prompt asks the model not to invent facts and to leave [placeholders] for missing details; it can be read before any call to the model. The FastAPI backend calls the OpenAI API, or another OpenAI-compatible service set by its base URL. Nothing is automated on LinkedIn: you paste the context and copy the result. On 64 fictional cases (Gemini 3.5 Flash), the app's prompt always returns text that is ready to copy and within the length limit; with a one-line instruction, 0 of 64 answers are ready to copy. It does not stop every invented fact: an LLM judge finds some in 12 of 64 texts against 20, a gap that is not statistically established. The online demo calls Gemini from the server, with hourly and daily limits, and keeps eight recorded examples for when the model is unavailable. 58 pytest tests with a fake LLM, GitHub Actions CI.\n\n**Tech stack:** Python, FastAPI, Pydantic, OpenAI SDK, React 19, Vite, Vitest, pytest, ruff, ESLint, GitHub Actions",
@@ -459,6 +463,10 @@ export const projects = [
     title: {
       en: "BookBot — Book recommendations",
       fr: "BookBot — Recommandation de livres",
+    },
+    summary: {
+      en: "Three books picked from one you loved. Two opposite feelings share 7% of the recommendations, two identical requests 56%.",
+      fr: "Trois livres à partir d'un livre aimé. Deux ressentis opposés partagent 7 % des recommandations, deux demandes identiques 56 %.",
     },
     description: {
       en: "Book recommendations, online. Name a book that stayed with you and say what moved you: BookBot answers with three books from three angles (a popular pick, a deeper literary one, a character match) and why each one matches. Every pick is looked up on Open Library, and flagged when it is not found. The FastAPI backend asks Gemini 3.5 Flash for structured JSON, removes the source book and duplicates in code, and asks once more when a slot is empty. Measured on 50 books: opposite feelings about the same book share 7% of the recommendations, against 56% for two identical requests. That shows the feeling changes the list; no reader has judged whether the books suit better. Rate-limited public demo, pytest suite and CI.\n\n**Tech stack:** Python, FastAPI, Gemini (Vertex AI), Open Library API, React, Vite, pytest, GitHub Actions, Vercel",
@@ -488,13 +496,13 @@ export const projects = [
       en: "XAI on Graphs — Explaining link predictions with Neo4j",
       fr: "XAI sur graphe — Expliquer une prédiction avec Neo4j",
     },
+    summary: {
+      en: "Seven ways of explaining a link prediction on a Neo4j graph of films, against two models. Explanation quality depends first on how many paths link the user to the film.",
+      fr: "Sept façons d'expliquer une prédiction de lien sur un graphe Neo4j de films, face à deux modèles. La qualité d'une explication dépend d'abord du nombre de chemins vers le film.",
+    },
     description: {
       en: "Can a prediction be explained from the graph itself? Research project (Université Paris Dauphine-PSL) on a Neo4j Property Graph (MovieLens + TMDB): a transparent path-scoring model in Cypher and a FastRP black box, seven explanation strategies (paths, neighbours, meta-paths, occlusion, counterfactual…) scored on necessity, sufficiency, stability, size and cost. Main finding: explanation quality is driven by path redundancy; a hybrid rule (the graph picks the level of detail, the model checks it) gives explanations about four times smaller than a fixed meta-path (364 and 240 edges against 1,613 and 1,014) for 5 to 6 model calls. The 399 test predictions per model are evaluated in memory on the graph export; the rule was replayed in Neo4j on 20 predictions of the transparent model, with 20 identical choices. Report, Colab notebook, CI.\n\n**Tech stack:** Neo4j 5.26, Graph Data Science, Cypher, Python, NumPy, pandas, scikit-learn, pytest, Docker Compose, Google Colab, GitHub Actions",
       fr: "Peut-on expliquer une prédiction à partir du graphe ? Projet de recherche (Université Paris Dauphine-PSL) sur un Property Graph Neo4j (MovieLens + TMDB) : un modèle transparent par score de chemins en Cypher et une boîte noire FastRP, sept stratégies d'explication (chemins, voisins, méta-chemins, occlusion, contrefactuel…) mesurées par nécessité, suffisance, stabilité, taille et coût. Résultat principal : la qualité d'une explication dépend d'abord de la redondance des chemins ; une règle hybride (la structure choisit le niveau de détail, le modèle vérifie) donne des explications environ quatre fois plus petites qu'un méta-chemin fixe (364 et 240 arêtes contre 1 613 et 1 014), pour 5 à 6 appels au modèle. Les 399 prédictions de test de chaque modèle sont évaluées en mémoire sur l'export du graphe ; la règle a été rejouée dans Neo4j sur 20 prédictions du modèle transparent, avec 20 choix identiques. Rapport, notebook Colab, CI.\n\n**Technologies utilisées :** Neo4j 5.26, Graph Data Science, Cypher, Python, NumPy, pandas, scikit-learn, pytest, Docker Compose, Google Colab, GitHub Actions",
-    },
-    summary: {
-      en: "On a Neo4j graph of films, I compared seven ways of explaining a link prediction, against a transparent model and a black box. The finding: explanation quality depends first on path redundancy.",
-      fr: "Sur un graphe Neo4j de films, j'ai comparé sept façons d'expliquer une prédiction de lien, face à un modèle transparent et à une boîte noire. Résultat : la qualité d'une explication dépend d'abord de la redondance des chemins.",
     },
     ghLink: "https://github.com/yanimohellebi26/xai-graph-neo4j",
     collabLink: "https://github.com/yanimohellebi26/xai-graph-neo4j/issues/new",
@@ -520,8 +528,8 @@ export const projects = [
       fr: "Perte hinge top-K lissée — Reproduction et ablations (ICML 2022)",
     },
     summary: {
-      en: "PyTorch reproduction of Garcin et al. (ICML 2022) on CIFAR-100. The gradient is sparse and the cost flat in K, as the paper says, but the smoothed loss does not beat plain cross-entropy: 65.7% against 66.7% macro top-5 on CIFAR-100-LT (2 seeds).",
-      fr: "Reproduction PyTorch de Garcin et al. (ICML 2022) sur CIFAR-100. Le gradient est parcimonieux et le coût ne dépend pas de K, comme annoncé, mais la perte lissée ne bat pas l'entropie croisée : 65,7 % contre 66,7 % de top-5 macro sur CIFAR-100-LT (2 graines).",
+      en: "PyTorch reproduction of an ICML 2022 paper. The loss does not beat cross-entropy: 65.7% against 66.7% on unbalanced classes.",
+      fr: "Reproduction PyTorch d'un article d'ICML 2022. La perte ne bat pas l'entropie croisée : 65,7 % contre 66,7 % sur classes déséquilibrées.",
     },
     description: {
       en: "Master 2 reproduction and ablation study of Garcin, Servajean, Joly and Salmon, \"Stochastic smoothing of the top-K calibrated hinge loss for deep imbalanced classification\" (ICML 2022), in PyTorch CUDA (bf16). Every accuracy here is a test score of a ResNet-32, with one or two seeds, so gaps of a few tenths mean nothing; DenseNet-BC 40-40 is only used to measure gradient sparsity and compute time.\n**Smoothing (CIFAR-100, B = 10, 40 epochs, 1 seed):** top-5 is 6.5% without noise, 82.7% at ε = 0.1 and 87.0% at ε = 1, the best value. On DenseNet with B = 3, at most 3.8 gradient coordinates out of 100 are active, against nearly all of them for cross-entropy.\n**Cost (DenseNet):** about 28.4 s per epoch for every K, while Berrada's loss goes from 34.0 s at K = 5 to 49.5 s at K = 50.\n**Label noise (rate 0.4, 45 epochs, 2 seeds):** 71.7% top-5 at ε = 0.2 and 82.3% at ε = 1, against 82.3% for cross-entropy, which stays ahead in top-1 (53.3% against 46.6%).\n**Long tail (CIFAR-100-LT, imbalance factor 100, 200 epochs, 2 seeds):** 65.7% macro top-5 for the smoothed loss, ahead of LDAM (63.2%) but behind cross-entropy (66.7%) and two baselines absent from the paper, LDAM-DRW (68.2%) and Logit Adjustment (71.0%).\nA 56-page study guide explains the paper and its proofs.\n\n**Tech stack:** Python, PyTorch, CUDA, NumPy, Matplotlib, LaTeX, Jupyter Notebook",
@@ -556,6 +564,10 @@ export const projects = [
       en: "3D Vision on Point Clouds — Urban scenes, houses, cubes",
       fr: "Vision 3D sur nuages de points — Scènes urbaines, maisons, cubes",
     },
+    summary: {
+      en: "Gives each point of a lidar survey its class. On Paris, after training on Lille only: 91.2% mIoU for Point Transformer V3, against 58.1% for PointNet++.",
+      fr: "Donne sa classe à chaque point d'un relevé lidar. Sur Paris, après entraînement à Lille seulement : 91,2 % de mIoU pour Point Transformer V3, contre 58,1 % pour PointNet++.",
+    },
     description: {
       en: "Three per-point semantic segmentation projects, started during a research internship (LE2I, Université de Bourgogne).\n**City:** lidar scans of streets in Paris and Lille (Paris-Lille-3D benchmark), each point labelled into one of 9 classes, ground included. Point Transformer V3, initialised with the pretrained Utonia weights, is fine-tuned on three streets and scored on the fourth, whole street: 91.2% mIoU on Paris after training on Lille only, against 58.1% for the 2025 PointNet++ retrained on the same streets. The online demo spins zones of both test streets: ground truth, both models' predictions and errors.\n**Houses:** PointNet and PointNet++ label every point of 3D houses generated with Blender's Python API as wall, door, window or roof (100 houses with rectangular, L and U plans, and 185 Italian-style houses); PointNet++ rewritten in pure PyTorch, 24 pytest tests, CI and a Colab notebook that trains and plots predictions with nothing to install.\n**Cubes:** a synthetic testbed (noise, random rotations) for PointNet with a T-Net and a hand-written KPConv. The first version stayed close to chance, because the faces were labelled before rotation and a cube has 24 symmetries. Labelled after rotation, PointNet reaches 93.9% point accuracy; its online demo runs in the browser with ONNX Runtime Web.\n\n**Tech stack:** Python, PyTorch, Point Transformer V3, PointNet, PointNet++, KPConv, ONNX Runtime Web, Blender (Python API), NumPy, Matplotlib, pytest, GitHub Actions",
       fr: "Trois projets de segmentation sémantique point par point, commencés pendant un stage de recherche (LE2I, Université de Bourgogne).\n**Ville :** relevés lidar de rues de Paris et de Lille (Paris-Lille-3D, version du benchmark), chaque point rangé dans l'une de 9 classes, sol compris. Point Transformer V3, initialisé avec les poids pré-entraînés Utonia, est affiné sur trois rues et noté sur la quatrième, entière : 91,2 % de mIoU sur Paris après un entraînement sur Lille seulement, contre 58,1 % pour le PointNet++ de 2025 réentraîné sur les mêmes rues. La démo en ligne fait tourner des zones des deux rues de test : vérité terrain, prédictions des deux modèles et erreurs.\n**Maisons :** PointNet et PointNet++ étiquettent chaque point de maisons 3D générées avec l'API Python de Blender en mur, porte, fenêtre ou toit (100 maisons à plan rectangulaire, en L ou en U, et 185 maisons « italiennes ») ; PointNet++ réécrit en PyTorch pur, 24 tests pytest, CI et un notebook Colab qui entraîne le modèle et affiche ses prédictions sans rien installer.\n**Cubes :** banc d'essai synthétique (bruit, rotations aléatoires) pour PointNet avec T-Net et un KPConv écrit à la main. La première version restait proche du hasard : les faces étaient étiquetées avant la rotation, et un cube a 24 symétries. Étiqueté après la rotation, PointNet atteint 93,9 % de précision par point ; sa démo en ligne tourne dans le navigateur avec ONNX Runtime Web.\n\n**Technologies utilisées :** Python, PyTorch, Point Transformer V3, PointNet, PointNet++, KPConv, ONNX Runtime Web, Blender (API Python), NumPy, Matplotlib, pytest, GitHub Actions",
@@ -585,6 +597,10 @@ export const projects = [
       en: "Exam Proctoring Assistant — Video analysis",
       fr: "Aide à la surveillance d'examen — Analyse vidéo",
     },
+    summary: {
+      en: "Lists the passages of an exam video to check, without ever concluding. Head turned: recall of 0.96, on laboratory photos.",
+      fr: "Liste les passages d'une vidéo d'examen à vérifier, sans jamais conclure. Tête tournée : rappel de 0,96, sur des photos de laboratoire.",
+    },
     description: {
       en: "FastAPI + React app that analyses an exam video and lists timestamped passages a human proctor should review: candidate out of frame, several faces, face very close to the camera, head turned. Frames sampled at 5 fps go through OpenCV's YuNet face detector (ONNX, CPU); simple rules on faces and landmarks give per-frame signals merged into segments. It never concludes that someone cheated: the proctor jumps to each passage and decides. No face recognition, nothing kept. A synthetic exam video with known ground truth gives a reproducible end-to-end check (4/4 segments, no false alarm), a regression test rather than a real-world score. The head-turned threshold is calibrated on 8 people from the Pointing'04 head pose photos and tested on 7 others (precision 0.96, recall 0.96 from 45°): laboratory photos, not exam footage. The online demo replays, in the browser, the report the backend actually produced for that video, with a timeline and the detected faces overlaid; no server, no upload. GDPR / AI Act limits documented; 39 pytest + 9 Vitest tests, CI.\n\n**Tech stack:** Python, FastAPI, OpenCV (YuNet, ONNX), NumPy, React, Vite, pytest, Vitest, GitHub Actions, Vercel",
       fr: "Application FastAPI + React qui analyse la vidéo d'un examen et liste les passages horodatés à faire vérifier par un surveillant : candidat hors champ, plusieurs visages, visage très proche, tête tournée. Les images, échantillonnées à 5 par seconde, passent par le détecteur de visages YuNet d'OpenCV (ONNX, sur CPU) ; des règles simples sur les visages et leurs repères donnent des signaux regroupés en segments. L'outil ne conclut jamais à une triche : le surveillant saute à chaque passage et décide. Pas de reconnaissance faciale, rien n'est conservé. Une vidéo synthétique à vérité terrain connue sert de contrôle reproductible (4 segments sur 4, aucune fausse alerte), un test de non-régression et non une mesure réelle. Le seuil « tête tournée » est calibré sur 8 personnes de la base de photos Pointing'04 et mesuré sur 7 autres (précision 0,96, rappel 0,96 à partir de 45°) : des photos de laboratoire, pas des images d'examen. La démo en ligne rejoue dans le navigateur le rapport que le backend a réellement produit pour cette vidéo, avec une frise et les visages détectés incrustés ; ni serveur ni envoi de vidéo. Limites RGPD / AI Act documentées ; 39 tests pytest et 9 tests Vitest, CI.\n\n**Technologies utilisées :** Python, FastAPI, OpenCV (YuNet, ONNX), NumPy, React, Vite, pytest, Vitest, GitHub Actions, Vercel",
@@ -603,6 +619,10 @@ export const projects = [
     title: {
       en: "SMS Spam Detector — With a Telegram bot",
       fr: "Détecteur de spam SMS — Avec un bot Telegram",
+    },
+    summary: {
+      en: "Logistic regression on 5,056 text messages. F1 of 0.864 on this 2011 corpus, but a recall of 0.099 on recent English smishing.",
+      fr: "Régression logistique sur 5 056 SMS. F1 de 0,864 sur ce corpus de 2011, mais 0,099 de rappel sur le smishing anglais récent.",
     },
     description: {
       en: "SMS spam classifier served through a Telegram bot. Text cleaning (NLTK stopwords, Snowball stemming), TF-IDF unigrams and bigrams, and a class-balanced logistic regression trained on the SMS Spam Collection (5,056 English SMS once duplicates are removed). On a stratified 20% hold-out set: spam F1 0.86, ROC AUC 0.984; the bot's 0.7 decision threshold, chosen by cross-validation on the training set, trades recall for fewer false alarms (4 false positives out of 896 legitimate messages). It answers \"undetermined\" when it knows too few of the words. Tested outside its 2011 corpus, it catches only 10% of recent English smishing, a limit the README documents. Online demo running the model in the browser, no account needed; pytest tests and GitHub Actions CI.\n\n**Tech stack:** Python, scikit-learn, NLTK, pandas, Matplotlib, python-telegram-bot, JavaScript, pytest, GitHub Actions, Vercel",
@@ -631,6 +651,10 @@ export const projects = [
     title: {
       en: "Unbiased Film Reviews — NeutraView and RAWVIEW",
       fr: "Avis de films sans biais — NeutraView et RAWVIEW",
+    },
+    summary: {
+      en: "Two apps for reading or rating a film away from other people's opinion. The tone model is 92.0% accurate on 20,000 reviews.",
+      fr: "Deux applications pour lire ou noter un film à l'abri de l'opinion des autres. Le modèle de ton est exact à 92,0 % sur 20 000 avis.",
     },
     description: {
       en: "Reading or writing reviews without the pull of other people's opinion.\n**NeutraView:** for a film, how reviews split (derived from ratings), the points at least two reviews praise or criticise, with their quotes, the story without spoilers and suggestions from a one-line wish; the OpenAI LLM is optional, with a no-key demo on clearly labelled fictional reviews.\n**RAWVIEW:** rate a work without knowing what it is, then see it revealed with the others' average; the API enforces \"rate first\" and an explainable plain-Python engine reads the tone and social-influence cues. The tone model reaches 92.0% accuracy on 20,000 public film reviews in French (Allociné, positive or negative only). The online demo runs the same code with no key, on a demo catalogue of 13 works with clearly labelled example reviews.\npytest tests, GitHub Actions CI, Docker Compose.\n\n**Tech stack:** Python, FastAPI, Pydantic, OpenAI, SQLAlchemy, PostgreSQL, React, Vite, SvelteKit, TypeScript, Docker Compose, pytest, GitHub Actions, Vercel",
@@ -668,8 +692,8 @@ export const projects = [
       fr: "SubSense — Analyse du discours de courtes vidéos",
     },
     summary: {
-      en: "Transcribes a short video, places every word on its waveform like a dubbing studio's rythmo band, and notes themes and tone beside the text.",
-      fr: "Transcrit une courte vidéo, place chaque mot sur la forme d'onde comme la bande rythmo d'un studio de doublage, et note thèmes et ton en marge du texte.",
+      en: "Transcribes a short video, places its words on the waveform like a dubbing studio's rythmo band, and notes themes and tone.",
+      fr: "Transcrit une courte vidéo, cale ses mots sur la forme d'onde comme une bande rythmo de doublage, et note thèmes et ton.",
     },
     description: {
       en: "One React interface, two versions. The web version extracts the audio in the browser, so the video never leaves the device, and a Vercel function has Gemini transcribe it, then analyse it. The Silero speech detector runs first: on a music clip without speech, Gemini alone had returned a whole sentence. Gemini's timestamps can be off by about a second, so a dynamic-programming alignment places the sentences on the pauses in the sound; word positions inside a sentence are estimated. The function limits requests per IP address and per day. The installed version uses a FastAPI backend with FFmpeg, transcribes with faster-whisper on CPU or OpenAI's API, analyses with OpenAI or Gemini, and also accepts Instagram links. Transcription accuracy has not been measured. 86 backend tests, 54 interface and function tests, CI. The public demo analyses a file or a microphone recording of up to 2 minutes.\n\n**Tech stack:** React, Vite, Vercel Functions, Gemini (Vertex AI), Silero VAD, ONNX Runtime Web, Python, FastAPI, faster-whisper, FFmpeg, yt-dlp, OpenAI API, pytest, Vitest, GitHub Actions",
@@ -687,8 +711,8 @@ export const projects = [
       fr: "Movie Quote Catcher — Extension Chrome et API de capture de répliques",
     },
     summary: {
-      en: "Press Alt+Shift+Q while a film plays in Chrome: the last 30 s of tab audio are transcribed with Whisper, then identified with Gemini and verified against the transcript. Built and unit-tested; hosted offline demo.",
-      fr: "On appuie sur Alt+Maj+Q pendant un film dans Chrome : les 30 dernières secondes d'audio sont transcrites avec Whisper, identifiées par Gemini et vérifiées sur la transcription. Construit et testé ; démo hors ligne en ligne.",
+      en: "A shortcut captures the last 30 seconds of a film in Chrome, and Gemini finds the line. Accuracy not measured yet.",
+      fr: "Un raccourci capture les 30 dernières secondes d'un film dans Chrome, et Gemini retrouve la réplique. Précision pas encore mesurée.",
     },
     description: {
       en: "Phase 1 prototype for saving a film line without leaving the screen (non-DRM content such as YouTube, Vimeo or local files). The Manifest V3 extension keeps a 60 s 16 kHz audio ring buffer (tabCapture, offscreen document, AudioWorklet) and sends the last 30 s as WAV to a Hono/Node API, which transcribes with Whisper, asks Gemini for the line, film, year and character under a JSON schema, and halves confidence if the quote does not appear in the transcript. Quotes are saved in an extension notebook with Markdown export. Upload byte checks, per-client quotas, offline mode, 65 Vitest tests (fake providers, synthetic audio fixtures), CI and a scripted Vercel demo. End-to-end tests on real YouTube clips and accuracy measurement are not run yet.\n\n**Tech stack:** TypeScript, Chrome Extension (Manifest V3, AudioWorklet), Node.js, Hono, OpenAI Whisper, Google Gemini, esbuild, Vitest, GitHub Actions, Vercel",
@@ -710,8 +734,8 @@ export const projects = [
       fr: "Package ML et API — Packaging Python, Flask, Docker",
     },
     summary: {
-      en: "A small scikit-learn pipeline turned into a service: a pip-installable package, a Flask REST API with validated parameters, and a Docker image tested in CI.",
-      fr: "Un petit pipeline scikit-learn transformé en service : un paquet installable avec pip, une API REST Flask aux paramètres validés et une image Docker testée en CI.",
+      en: "A small scikit-learn pipeline turned into a service: pip package, Flask API, Docker image. 27 tests, and the image checked in CI.",
+      fr: "Un petit pipeline scikit-learn devenu un service : paquet pip, API Flask, image Docker. 27 tests, et l'image vérifiée en CI.",
     },
     description: {
       en: "A pip-installable package generates synthetic data, computes statistics, trains a linear model (LDA, scikit-learn linear regression, or ordinary least squares written with NumPy) and predicts on new data. A Flask REST API exposes it with bounded, validated query parameters and an optional seed for reproducible answers; a Docker image serves it with Gunicorn as a non-root user. 27 pytest tests, one of which checks that the NumPy regression finds the same coefficients as scikit-learn. GitHub Actions tests Python 3.10 to 3.13, builds the image and calls the API inside the container.\n\n**Tech stack:** Python, Flask, Gunicorn, Docker, scikit-learn, NumPy, setuptools, pytest, GitHub Actions",
@@ -738,6 +762,10 @@ export const projects = [
     title: {
       en: "SÉRIE. — Mobile workout log",
       fr: "SÉRIE. — Carnet de musculation mobile",
+    },
+    summary: {
+      en: "646 exercises, routines and records on a phone. Recognises a gym machine from a photo: 91% right on 106 photos, mostly labelled by an AI.",
+      fr: "646 exercices, routines et records sur téléphone. Reconnaît une machine en photo : 91 % de réussite sur 106 photos, étiquetées surtout par une IA.",
     },
     description: {
       en: "Phone-first workout log, as a PWA and an Android/iOS app (Capacitor): routines, set logging next to the previous session, rest timer, records and progress charts over 646 exercises. Each notebook is one Supabase JSONB row behind row-level security, written with a revision number so two devices never silently overwrite each other. A serverless function asks Gemini for schema-constrained JSON to identify a gym machine from a photo. On 106 public photos, Gemini 3.5 Flash names the machine correctly 91% of the time (95% CI 83 to 95) and refuses all 20 unrelated photos; most labels were set by an AI without human review, and the app's default model has not been measured. Visitors can replay six recorded answers. Experimental on-device movement coach (MediaPipe Pose), unreliable on real clips, as the README says. 71 unit tests, 59 Playwright scenarios with axe-core audits, CI.\n\n**Tech stack:** JavaScript, esbuild, Supabase (Auth, PostgreSQL, RLS), Capacitor, MediaPipe, Gemini API, Vercel, Playwright, axe-core, GitHub Actions",
@@ -769,8 +797,8 @@ export const projects = [
       fr: "Sea Sight — Plateforme de trafic maritime AIS",
     },
     summary: {
-      en: "Team platform (nine contributors) that maps NOAA ship traffic data. My part: front-end and Docker setup, accounts, and the model that predicts a ship's next ten minutes. First run: 4.4 km off on average, flaws identified; second version written, evaluation under way.",
-      fr: "Plateforme d'équipe (neuf contributeurs) sur le trafic maritime. Ma part : socle frontend et Docker, comptes, et modèle qui prédit la route d'un navire à dix minutes. Premier entraînement : 4,4 km d'erreur moyenne, défauts identifiés ; version 2 en cours d'évaluation.",
+      en: "Ship traffic platform built by a team of nine. My part: front-end setup, accounts and the route prediction model, 4,420 m off on average in its first version.",
+      fr: "Plateforme de trafic maritime, réalisée à neuf. Ma part : socle frontend, comptes et modèle qui prédit la route d'un navire, avec 4 420 m d'erreur moyenne en première version.",
     },
     description: {
       en: "Team Master's project (9 contributors): a platform that ingests NOAA AIS ship data into PostgreSQL/PostGIS and serves a traffic map, analytics dashboards and an ETL control panel. Python ETL (FastAPI, Celery) driven by YAML, Spring Boot 3 API (JWT), React 19 + MapLibre front end, Docker Compose, CI. My part: front-end and Docker bootstrap, account and role pages, ship-ownership requests, and the AI work: an LSTM + Transformer that predicts the next 10 minutes of a ship's track (15.9M parameters, 13.2M positions kept out of 22.3M loaded); first run at 4.4 km test ADE, with a checkpoint chosen on a loss that did not follow the error in metres; v2 written, evaluation under way.\n\n**Tech stack:** Java 17, Spring Boot 3, React 19, TypeScript, MapLibre, Python, FastAPI, Celery, PostgreSQL 16, PostGIS, PyTorch, Docker Compose, Prometheus, Grafana, GitHub Actions",
@@ -799,13 +827,13 @@ export const projects = [
       en: "MovieCard — Learning world cinema, one card at a time",
       fr: "MovieCard — Devenir cinéphile, carte après carte",
     },
+    summary: {
+      en: "341 films, and a collectible card for each one watched. The assistant's search reaches a recall at 5 of 0.98 on 50 questions.",
+      fr: "341 films, et une carte à collectionner par film vu. La recherche de l'assistant atteint un rappel à 5 de 0,98 sur 50 questions.",
+    },
     description: {
       en: "A gamified platform for learning world cinema: 341 curated films from 1920 to 2023, suggestions that steer you toward genres, countries and decades you have not explored, and a unique collectible card for every film watched, generated deterministically with a seeded PRNG (5 rarities, PNG export). Educational content (22 film movements, director profiles) generated once with Gemini 2.5 Flash; cinephile score, streaks and 50 badges. The CineBot assistant finds films with a hybrid search (keywords, filters and embeddings; recall@5 of 0.98 on 50 test questions, up from 0.19), adds the user's history, then streams a reply from Gemini 3.5 Flash-Lite on Vertex AI. AI-written texts are labelled and were checked against Wikipedia on 39 random films: 2.6% of the 196 verifiable claims were wrong, according to Gemini verdicts reviewed by an AI agent, not by a person. A read-only visitor account (restrictive RLS policies, 403 on the routes that write user data) lets anyone try it without signing up, and the chat is limited per IP address. Vitest tests, GitHub Actions CI.\n\n**Tech stack:** Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion, Recharts, Supabase (Auth, RLS), TMDB API, Gemini (Vertex AI), Vitest, GitHub Actions, Vercel",
       fr: "Plateforme ludique pour apprendre le cinéma mondial : 341 films de 1920 à 2023, des suggestions qui poussent vers les genres, pays et décennies encore inexplorés, et une carte à collectionner unique pour chaque film vu, générée de façon déterministe par un générateur à graine (5 raretés, export PNG). Contenu éducatif (22 mouvements, fiches réalisateurs) généré une fois avec Gemini 2.5 Flash ; score cinéphile, séries et 50 badges. Le chatbot CineBot retrouve les films par une recherche hybride (mots-clés, filtres et embeddings ; rappel@5 de 0,98 sur 50 questions de test, contre 0,19 avant), y ajoute l'historique de l'utilisateur, puis répond en streaming avec Gemini 3.5 Flash-Lite sur Vertex AI. Les textes écrits par IA sont signalés et ont été confrontés à Wikipédia sur 39 films tirés au hasard : 2,6 % des 196 affirmations vérifiables étaient fausses, d'après des verdicts de Gemini relus par un agent IA, pas par une personne. Un compte visiteur en lecture seule (politiques RLS restrictives, 403 sur les routes qui écrivent des données utilisateur) permet de l'essayer sans s'inscrire, et le chat est limité par adresse IP. Tests Vitest, CI GitHub Actions.\n\n**Technologies utilisées :** Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion, Recharts, Supabase (Auth, RLS), API TMDB, Gemini (Vertex AI), Vitest, GitHub Actions, Vercel",
-    },
-    summary: {
-      en: "A platform for learning world cinema: 341 films from 1920 to 2023, suggestions that steer you toward genres and countries you have not explored, and a collectible card generated for every film watched.",
-      fr: "Une plateforme pour apprendre le cinéma mondial : 341 films de 1920 à 2023, des suggestions vers les genres et les pays encore inexplorés, et une carte à collectionner générée pour chaque film vu.",
     },
     ghLink: "https://github.com/yanimohellebi26/MovieCard",
     // Signs in as the read-only demo account (visitor mode) and opens its collection.
@@ -830,6 +858,10 @@ export const projects = [
       en: "Portfolio — This website and its assistant",
       fr: "Portfolio — Ce site et son assistant",
     },
+    summary: {
+      en: "This site. Its pages and its assistant draw on the same data, and a test fails as soon as the assistant falls behind.",
+      fr: "Ce site. Pages et assistant partent des mêmes données, et un test échoue dès que l'assistant prend du retard.",
+    },
     description: {
       en: "The site you are browsing: a bilingual FR/EN React app with light and dark themes, a command palette (Ctrl+K) and a filterable project list. Pages, `llms.txt` and the site assistant share one data layer: the assistant's system prompt is generated from it, and a test fails when it is out of date. The assistant calls Gemini 3.5 Flash on Vertex AI (OpenAI as a fallback) through a Vercel serverless function, with input validation and rate limiting.\n\n**Tech stack:** React, Tailwind CSS, Express, Vercel Functions, Vertex AI (Gemini), OpenAI API, Jest",
       fr: "Le site que vous parcourez : application React bilingue FR/EN, thèmes clair et sombre, palette de commandes (Ctrl+K) et liste de projets filtrable. Les pages, `llms.txt` et l'assistant du site partagent une même source de données : le prompt de l'assistant en est généré, et un test échoue s'il n'est plus à jour. L'assistant appelle Gemini 3.5 Flash sur Vertex AI (OpenAI en repli) par une fonction serverless Vercel, avec validation des entrées et limitation de débit.\n\n**Technologies utilisées :** React, Tailwind CSS, Express, Vercel Functions, Vertex AI (Gemini), API OpenAI, Jest",
@@ -847,8 +879,8 @@ export const projects = [
       fr: "Campus Connect — Plateforme collaborative pour étudiants en informatique",
     },
     summary: {
-      en: "Collaborative hub for computer science students: projects, portfolio generator, course resources, internship reviews and campus events. Complete 18-page React + TypeScript prototype online in visitor mode, with NestJS + Prisma foundations.",
-      fr: "Plateforme collaborative pour étudiants en informatique : projets, générateur de portfolio, ressources, retours de stages et événements. Prototype React + TypeScript complet (18 pages) en mode visiteur en ligne, socle NestJS + Prisma en cours.",
+      en: "Tear off a tab to apply. The assistant only cites notices that exist; 22 end-to-end tests cover the API.",
+      fr: "On arrache une languette pour postuler. L'assistant ne cite que des affiches existantes ; 22 tests de bout en bout couvrent l'API.",
     },
     description: {
       en: "Collaborative platform for computer science students bringing together profiles, team projects, a portfolio generator (five themes, live preview of the data entered), course resources, internship reviews, opportunities and campus events. Ships an 18-page navigable React + TypeScript prototype running without a backend on demo data (Zustand session, visitor mode online, working search and filters) alongside backend foundations: NestJS 11 starter, 17-table Prisma schema migrated on PostgreSQL 16, Docker Compose (PostgreSQL, Redis, Meilisearch, MinIO) and GitHub Actions CI. Business backend modules and real LLM integration (the UI assistant currently matches keywords) remain to be built.\n\n**Tech stack:** TypeScript, React 18, Vite, Tailwind CSS, Zustand, NestJS 11, Prisma, PostgreSQL 16, Docker Compose, Vitest, Jest, GitHub Actions, Vercel",
@@ -869,8 +901,8 @@ export const projects = [
       fr: "NUTRI-MIND — Repas et séances avec un budget étudiant",
     },
     summary: {
-      en: "Web app for students who lift on a tight budget. From a profile, with no account, it computes calorie and macro targets, plans a week of meals, derives the shopping list and proposes a workout programme.",
-      fr: "Application web pour les étudiants qui font de la musculation avec un petit budget. À partir d'un profil, sans compte, elle calcule les cibles de calories et de macros, compose une semaine de repas, en tire la liste de courses et propose des séances.",
+      en: "Meals, shopping and workouts within a budget. In free-text requests, 1 exclusion out of 27 is missed, against 5 for Gemini alone.",
+      fr: "Repas, courses et séances selon un budget. Dans les demandes libres, 1 exclusion sur 27 est manquée, contre 5 pour Gemini seul.",
     },
     description: {
       en: "The calorie and macro targets follow the Mifflin-St Jeor formula, with every step shown. The meal planner is a deterministic heuristic over 30 recipes, on a base of 55 foods from the Anses Ciqual table. The budget applies to the cost of the quantities eaten, with indicative prices; the checkout total in whole packs, often higher, is shown next to it. When the planner finds no week that meets every constraint, it shows the best one it found and says which constraint fails. Free-text requests (\"no fish this week\") go through a serverless function that keeps the LLM in check: it may only cite ids from the database and supplies no calories, macros or costs. Gemini alone still forgets some exclusions, so local rules always add the ones they find: on 50 test requests I wrote myself, 1 exclusion out of 27 is missed, against 5 for Gemini alone and 4 for the rules alone, at the cost of a few foods removed needlessly. 317 Jest tests, Playwright journeys, CI.\n\n**Tech stack:** React 19, React Router 7, SVG charts, Vercel Functions, Gemini (Vertex AI), Jest, Playwright, GitHub Actions",
@@ -889,6 +921,10 @@ export const projects = [
     title: {
       en: "MaxyPlace — PHP marketplace with three roles",
       fr: "MaxyPlace — Marketplace PHP à trois rôles",
+    },
+    summary: {
+      en: "Marketplace in plain PHP, built by three: customers, vendors and administrators. One Docker command starts it, and 33 regression tests run on three PHP versions.",
+      fr: "Marketplace en PHP natif, réalisée à trois : clients, vendeurs, administrateurs. Une commande Docker la lance, et 33 tests de non-régression tournent sous trois versions de PHP.",
     },
     description: {
       en: "Marketplace built by a team of three at university, in plain PHP with a hand-written MVC structure. Customers browse the catalogue, fill a cart and place orders (simulated payment); vendors manage their products and approve or cancel each order line that concerns them; administrators manage users, products and orders. One Docker Compose command starts the site with demo data. A read-only visitor mode opens the catalogue and the cart without an account. 33 regression tests run on PHP 8.1, 8.3 and 8.4 in GitHub Actions, which then plays a customer journey and a visitor journey in Chrome.\n\n**Tech stack:** PHP, MySQL, PDO, JavaScript, HTML/CSS, Docker Compose, GitHub Actions",
@@ -910,6 +946,10 @@ export const projects = [
       en: "Distributed Bucket Sort — With MPI",
       fr: "Bucket sort distribué — Avec MPI",
     },
+    summary: {
+      en: "Distributed sort in C with MPI. On one machine, 10 million integers are sorted 7.73 times faster with 16 processes than with one.",
+      fr: "Tri distribué en C avec MPI. Sur une seule machine, 10 millions d'entiers sont triés 7,73 fois plus vite avec 16 processus qu'avec un seul.",
+    },
     description: {
       en: "Distributed Bucket Sort and Top-K extraction in C with MPI, plus a hybrid MPI + OpenMP variant. On a single machine, the MPI version sorts 10 million integers 7.7 times faster with 16 processes than with one, and extracts the Top-K (K = 1000) 9.8 times faster. Every program checks its output against a sequential sort, and regression tests run in GitHub Actions.\n\n**Tech stack:** C, MPI (OpenMPI), OpenMP, Python, Matplotlib, Bash, GitHub Actions",
       fr: "Bucket Sort distribué et extraction Top-K en C avec MPI, plus une variante hybride MPI + OpenMP. Sur une seule machine, la version MPI trie 10 millions d'entiers 7,7 fois plus vite avec 16 processus qu'avec un seul, et extrait le Top-K (K = 1000) 9,8 fois plus vite. Chaque programme compare son résultat à un tri séquentiel, et des tests de non-régression tournent dans GitHub Actions.\n\n**Technologies utilisées :** C, MPI (OpenMPI), OpenMP, Python, Matplotlib, Bash, GitHub Actions",
@@ -927,6 +967,10 @@ export const projects = [
       en: "Graph Tone Colouring — Greedy against DSATUR",
       fr: "Coloration par tons de graphes — Glouton contre DSATUR",
     },
+    summary: {
+      en: "Two algorithms adapted to colouring by tones, where each vertex gets several colours. On 20 random graphs, DSATUR uses 38.50 colours on average, against 42.35 for greedy.",
+      fr: "Deux algorithmes adaptés à la coloration par tons, où chaque sommet reçoit plusieurs couleurs. Sur 20 graphes aléatoires, DSATUR en utilise 38,50 en moyenne, contre 42,35 pour le glouton.",
+    },
     description: {
       en: "Two-person university project adapting greedy and DSATUR to tone colouring: each vertex gets b colours, and two vertices at distance d share fewer than d of them. An independent checker validates every colouring, and a seeded benchmark runs all algorithms on the same graphs. On 20 random graphs of 100 vertices (50% density, b = 2), DSATUR uses 38.5 colours on average against 42.35 for greedy. JUnit tests, CI.\n\n**Tech stack:** Java, Maven, JUnit 5, GitHub Actions",
       fr: "Projet universitaire à deux qui adapte le glouton et DSATUR à la coloration par tons : chaque sommet reçoit b couleurs, et deux sommets à distance d en partagent moins de d. Un contrôleur indépendant valide chaque coloration, et un benchmark à graines fixes lance tous les algorithmes sur les mêmes graphes. Sur 20 graphes aléatoires de 100 sommets (densité 50 %, b = 2), DSATUR utilise en moyenne 38,5 couleurs contre 42,35 pour le glouton. Tests JUnit, CI.\n\n**Technologies utilisées :** Java, Maven, JUnit 5, GitHub Actions",
@@ -943,6 +987,10 @@ export const projects = [
     title: {
       en: "Oracle Execution Plans — When is an index worth it?",
       fr: "Plans d'exécution Oracle — Quand un index sert-il ?",
+    },
+    summary: {
+      en: "Measures when Oracle drops an index and reads the whole table. With scattered values, the switch comes at 0.66% of short rows and 9.18% of long ones.",
+      fr: "Mesure quand Oracle abandonne un index pour lire toute la table. Valeurs dispersées : la bascule vient à 0,66 % des lignes courtes et à 9,18 % des longues.",
     },
     description: {
       en: "Measures when Oracle's cost-based optimiser drops an index for a full table scan. On 10,000 rows with scattered values, the switch comes at 0.66% of the rows when they are short (100-byte comment) and at 9.18% when they are long (2,000 bytes); with values stored in key order it moves to 27–37%. These thresholds come from the optimiser's estimated cost, not from run times. Also compares B-Tree and bitmap index sizes on six columns, and how AND/OR predicates combine indexes. One command recreates the database in Docker and replays every script; GitHub Actions checks the plans and the measurements.\n\n**Tech stack:** Oracle Database, PL/SQL, SQL*Plus, DBMS_XPLAN, AUTOTRACE, Docker, Bash, Python, GitHub Actions",
@@ -970,8 +1018,8 @@ export const projects = [
       fr: "The Mind — Jeu de cartes avec un robot qui apprend votre rythme",
     },
     summary: {
-      en: "Cooperative card game The Mind in C (multithreaded TCP server, SDL2 robot player) and in the browser. An XGBoost model estimates how fast you play and decides how long the robot waits.",
-      fr: "Jeu de cartes coopératif The Mind en C (serveur TCP multithread, joueur robot SDL2) et dans le navigateur. Un modèle XGBoost estime votre rythme et décide combien de temps le robot attend.",
+      en: "The robot wins 38.0% of simulated games, against 11.6% with a fixed rule. A plain average of your pace does as well.",
+      fr: "Le robot gagne 38,0 % des parties simulées, contre 11,6 % avec une règle fixe. Une simple moyenne de votre rythme fait aussi bien.",
     },
     description: {
       en: "The Mind asks players to lay their cards in ascending order without talking: the only signal is how long each one waits. The original version is in C, with a multithreaded TCP server (pthreads, mutexes, condition variables), a console client and an SDL2 robot player that calls its model through the Python C API. The browser version, in TypeScript and three.js, seats you at a table across from the same robot, with eight rounds, lives and stars; the room, the robot and the cards are built in code. An XGBoost model estimates the partner's pace from the waits it has seen, then waits in proportion to the gap between cards. With the C rules and simulated partners of unknown pace (20,000 games), the robot wins 38.0% of games, versus 11.6% for a fixed rule of one second per point and 0.02% for the first model. A plain running average of the observed pace does as well (38.3%), so the gain comes from observing the partner, not from XGBoost. An automated test checks that neither the page nor the sounds give away the robot's delay.\n\n**Tech stack:** C, TCP sockets, pthreads, SDL2, Python C API, XGBoost, TypeScript, three.js, Vite, Web Audio, pytest, Vitest, GitHub Actions",
@@ -1000,6 +1048,10 @@ export const projects = [
       en: "DROL — Remake of a 1983 arcade game",
       fr: "DROL — Refonte d'un jeu d'arcade de 1983",
     },
+    summary: {
+      en: "Team project: a pirate platform game in Java, after an arcade game from 1983, brought to the browser. In CI, a script finishes both levels with real key presses.",
+      fr: "Projet d'équipe : un jeu de plateforme pirate en Java, d'après un jeu d'arcade de 1983, porté dans le navigateur. En CI, un script finit les deux niveaux.",
+    },
     description: {
       en: "Team project: a pirate platform game in plain Java, inspired by Drol (Brøderbund, 1983), with a web port of its solo mode. Work your way down a galleon shown in cross-section, fight the crabs and bring the crew back to the rowboat. In CI, a script finishes both levels in a real browser. UDP network co-op is unfinished. Art by Pixel Frog, sound effects from Kaarin Gaming's tutorial.\n\n**Tech stack:** Java, Swing, UDP, JUnit, TypeScript, Canvas, Vite, Playwright, GitHub Actions",
       fr: "Projet d'équipe : un jeu de plateforme en Java pur sur le thème des pirates, inspiré de Drol (Brøderbund, 1983), et le portage web de son mode solo. Il faut descendre les ponts d'un galion vu en coupe, combattre les crabes et ramener l'équipage au canot. Dans la CI, un script finit les deux niveaux dans un vrai navigateur. Le coopératif en réseau (UDP) est inachevé. Dessins de Pixel Frog, effets sonores du tutoriel de Kaarin Gaming.\n\n**Technologies utilisées :** Java, Swing, UDP, JUnit, TypeScript, Canvas, Vite, Playwright, GitHub Actions",
@@ -1017,6 +1069,10 @@ export const projects = [
       en: "Flower Shop — Desktop shop in Java",
       fr: "Boutique de fleurs — Boutique de bureau en Java",
     },
+    summary: {
+      en: "Florist's desktop shop built by four: account, bouquet to compose, cart. 168 tests; the florist's side is still a mock-up.",
+      fr: "Boutique de fleuriste pour le bureau, réalisée à quatre : compte, bouquet à composer, panier. 168 tests ; le côté fleuriste n'est encore qu'une maquette.",
+    },
     description: {
       en: "Team project (4 people) for a software engineering course: a desktop shop for a florist in Java Swing, built around the MVC, DAO and Observer patterns. Customers create an account (SQLite through a JDBC DAO layer), compose a bouquet (flowers, wrapping, vase) and manage their cart, whose views an Observer keeps in step. 168 JUnit 5 and Mockito tests, coverage with JaCoCo, CI. The florist's side is still mock-ups.\n\n**Tech stack:** Java 21, Swing, SQLite (JDBC), Maven, JUnit 5, Mockito, JaCoCo, GitHub Actions",
       fr: "Projet d'équipe (4 personnes) en génie logiciel : une boutique de fleuriste pour le bureau, en Java Swing, construite autour des patrons MVC, DAO et Observateur. Le client crée un compte (SQLite derrière une couche DAO en JDBC), compose un bouquet (fleurs, papier, vase) et gère son panier, dont un Observateur garde les vues à jour. 168 tests JUnit 5 et Mockito, couverture avec JaCoCo, CI. Le côté fleuriste n'est encore qu'une maquette.\n\n**Technologies utilisées :** Java 21, Swing, SQLite (JDBC), Maven, JUnit 5, Mockito, JaCoCo, GitHub Actions",
@@ -1032,6 +1088,10 @@ export const projects = [
     title: {
       en: "3D Fish — OpenGL rendering",
       fr: "Poisson 3D — Rendu OpenGL",
+    },
+    summary: {
+      en: "An animated fish computed entirely in C++, without a 3D model or shader: surface of revolution, normals and texture. Its geometry and rendering are tested in CI.",
+      fr: "Un poisson animé, entièrement calculé en C++, sans modèle 3D ni shader : surface de révolution, normales et texture. Sa géométrie et son rendu sont testés en CI.",
     },
     description: {
       en: "Animated 3D fish computed entirely in C++: surface of revolution, ellipsoids, normals and texture coordinates, with two lights and a mouse-driven camera. It uses OpenGL's fixed-function pipeline, without shaders. GitHub Actions tests the geometry and the rendering on a virtual display.\n\n**Tech stack:** C++, OpenGL, GLUT (freeglut), libjpeg, GitHub Actions",
@@ -1059,6 +1119,10 @@ export const projects = [
       en: "SHIELD — Online card and bluff game",
       fr: "SHIELD — Jeu de cartes et de bluff en ligne",
     },
+    summary: {
+      en: "2 to 8 players, online or against the computer. The server decides: each player receives only what they may see.",
+      fr: "De 2 à 8 joueurs, en ligne ou contre l'ordinateur. Le serveur arbitre : chacun ne reçoit que ce qu'il a le droit de voir.",
+    },
     description: {
       en: "Web adaptation of a house card game for 2 to 8 players, against the computer or online. A deterministic TypeScript rules engine runs in the browser and on an authoritative Colyseus server: each player only receives what they may see. Online tables with 5-letter codes, bots for empty seats and absent players, 3D table in React Three Fiber, phone layout, FR/EN. Every game with a human player is recorded and checked by replay, as a dataset for later reinforcement learning. Vitest and Playwright tests.\n\n**Tech stack:** TypeScript, React, Vite, React Three Fiber (Three.js), Zustand, GSAP, Colyseus, Node.js, Express, Vitest, fast-check, Playwright, Vercel, Render",
       fr: "Adaptation web d'un jeu de cartes maison, de 2 à 8 joueurs, contre l'ordinateur ou en ligne. Un moteur de règles déterministe en TypeScript tourne dans le navigateur et sur un serveur Colyseus qui fait autorité : chaque joueur ne reçoit que ce qu'il a le droit de voir. Tables en ligne avec code à 5 lettres, bots sur les places libres et à la place des absents, table 3D en React Three Fiber, version téléphone, FR/EN. Chaque partie avec un humain est enregistrée et vérifiée par rejeu, comme jeu de données pour de l'apprentissage par renforcement. Tests Vitest et Playwright.\n\n**Technologies utilisées :** TypeScript, React, Vite, React Three Fiber (Three.js), Zustand, GSAP, Colyseus, Node.js, Express, Vitest, fast-check, Playwright, Vercel, Render",
@@ -1074,6 +1138,10 @@ export const projects = [
     title: {
       en: "Légendes Amazighes — Unity narrative game prototype",
       fr: "Légendes Amazighes — Prototype de jeu narratif Unity",
+    },
+    summary: {
+      en: "The groundwork of a narrative game about Amazigh myths: game states, camera, hub and data. No scene is playable yet; the rules are tested without Unity.",
+      fr: "Le socle d'un jeu narratif sur les mythes amazighes : états du jeu, caméra, Hub et données. Aucune scène n'est encore jouable ; les règles sont testées sans Unity.",
     },
     description: {
       en: "Early prototype of a 3D narrative game about Amazigh myths, in Unity and C#. There is no playable scene yet. The code covers the game states, an isometric player controller and camera, and the hub objects that each open a myth; stories, heroes and dialogues are ScriptableObjects. The game rules do not depend on Unity, so GitHub Actions tests them and compiles the scripts without the editor.\n\n**Tech stack:** Unity 6, C#, URP, ScriptableObject, NUnit, GitHub Actions",

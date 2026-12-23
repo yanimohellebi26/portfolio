@@ -1,7 +1,7 @@
 import React from "react";
 import { useT } from "../../i18n";
 import { Band, Entry, Ext, PageLink, Rich, lift } from "../ui";
-import ProjectCard from "../Projects/ProjectCards";
+import ProjectCard, { mainLinks } from "../Projects/ProjectCards";
 import { experience, links, person, research, researchThemes } from "../../data/profile";
 import { FEATURED_IDS, pageOf, projectHref, projects } from "../../data/projects";
 import { projectName } from "../../data/projectText";
@@ -141,8 +141,7 @@ export default function Home() {
               <ProjectCard
                 {...project}
                 id={undefined}
-                repos={project.repos ? project.repos.slice(0, 1) : undefined}
-                moreLinks={project.repos ? undefined : project.moreLinks}
+                {...mainLinks(project)}
                 to={pageOf(project)}
                 cover={index === 0 ? studyOf(project.id)?.cover : undefined}
                 title={t(project.title)}

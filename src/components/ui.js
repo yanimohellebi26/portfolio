@@ -68,6 +68,12 @@ function openBlock(event) {
     else main.click();
     return;
   }
+  // A line of a parts list folds from its button; the text it has unfolded is there to be read.
+  const fold = block.querySelector("button[data-fold]");
+  if (fold) {
+    if (!event.target.closest(`#${fold.getAttribute("aria-controls")}`)) fold.click();
+    return;
+  }
   const details = block.querySelector("details");
   if (details) details.open = !details.open;
 }
@@ -174,6 +180,8 @@ const CLIP = {
   silent: { fr: "Vidéo muette de {n} secondes.", en: "Silent video, {n} seconds long." },
   // The recording in the larger view of the picture, where it has the browser's own controls.
   large: { fr: "Démo", en: "Demo" },
+  // Said of a picture whose larger view plays the recording.
+  thumb: { fr: "La vue agrandie lit la démo.", en: "The larger view plays the demo." },
   drawn: { fr: "Animation muette de {n} secondes.", en: "Silent animation, {n} seconds long." },
 };
 
@@ -453,14 +461,21 @@ function LargeClip({ clip, name, src, width, height, startAt = 0 }) {
  * `fit` "figure" is for a chart on white; `frame` adds classes to the picture's frame (its ratio
  * in a list); `clip` is a recording played over the picture (see useClip), `name` what it shows and
  * `compact` its small button, for a thumbnail; `loading` and `fetchpriority` are passed to the image.
- * With a clip, the larger view plays the recording in its own size (see LargeClip).
+ * With a clip, the larger view plays the recording in its own size (see LargeClip). `thumb` is for
+ * a picture too small to hold a button: a play mark says that the larger view moves, and a mouse
+ * resting on it still previews the clip.
  */
-export function Zoomable({ src, width, height, alt, fit, frame = "", imgClassName = "h-auto w-full", clip, name, compact, children, ...imageProps }) {
+export function Zoomable({ src, width, height, alt, fit, frame = "", imgClassName = "h-auto w-full", clip, name, compact, thumb = false, children, ...imageProps }) {
   const t = useT();
   const [open, setOpen] = useState(false);
   const [startAt, setStartAt] = useState(0);
   const dialogRef = useRef(null);
   const moving = useClip(clip, name || alt, { compact });
+  const describedBy = useRef(null);
+  if (!describedBy.current) {
+    clipCount += 1;
+    describedBy.current = `clip-${clipCount}`;
+  }
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -492,21 +507,35 @@ export function Zoomable({ src, width, height, alt, fit, frame = "", imgClassNam
           }}
           aria-haspopup="dialog"
           aria-label={`${t({ fr: "Agrandir l'image", en: "Enlarge the picture" })}${t({ fr: " : ", en: ": " })}${alt}`}
-          className={`zoomable relative block w-full cursor-zoom-in overflow-hidden rounded-md border border-line ${PICTURE[fit === "figure" ? "figure" : "capture"]} ${frame}`}
+          aria-describedby={thumb && moving.control ? describedBy.current : undefined}
+          className={`zoomable relative block w-full cursor-zoom-in overflow-hidden border border-line ${
+            thumb ? `rounded ${fit === "figure" ? "figure-sheet p-0.5" : "bg-wash"}` : `rounded-md ${PICTURE[fit === "figure" ? "figure" : "capture"]}`
+          } ${frame}`}
         >
           <img
             src={src}
             alt={alt}
             width={width}
             height={height}
-            style={{ aspectRatio: `${width} / ${height}` }}
+            style={thumb ? undefined : { aspectRatio: `${width} / ${height}` }}
             decoding="async"
             className={`block ${imgClassName}`}
             {...imageProps}
           />
           {moving.video}
+          {thumb && moving.control && (
+            <span className="thumb-mark" aria-hidden="true">
+              <FiPlay />
+            </span>
+          )}
         </button>
-        {moving.control}
+        {thumb && moving.control ? (
+          <span id={describedBy.current} hidden>
+            {t(CLIP.thumb)} {t(clip.shows)}
+          </span>
+        ) : (
+          moving.control
+        )}
       </div>
       {open && (
         // A click on the backdrop lands on the dialog itself: it closes, a click on the picture does not.

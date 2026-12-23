@@ -7,7 +7,7 @@ const NARROW_NBSP = " ";
 /**
  * Typographic touches applied when a text is displayed, so the sources can be typed plainly:
  * curly apostrophes in both languages and, in French, the non-breaking spaces that keep
- * « : ; ! ? » and % from starting a line.
+ * « : ; ! ? », % and a unit from starting a line, and a long number from being cut.
  */
 export function typo(text, language) {
   if (typeof text !== "string") return text;
@@ -18,6 +18,9 @@ export function typo(text, language) {
       .replace(/ :/g, `${NBSP}:`)
       .replace(/« /g, `«${NBSP}`)
       .replace(/ »/g, `${NBSP}»`)
+      // "5 056" and "88 s" stay in one piece.
+      .replace(/(\d) (?=\d{3}(?!\d))/g, `$1${NARROW_NBSP}`)
+      .replace(/(\d) (?=(?:s|ms|m|km|Go)(?![\p{L}\d]))/gu, `$1${NBSP}`)
       .replace(/(\d) %/g, `$1${NARROW_NBSP}%`);
   }
   return out;

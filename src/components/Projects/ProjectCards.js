@@ -128,6 +128,9 @@ export function ProjectPicture({ name, to, imgPath, imgSize, imgFit, clip, compa
   );
 }
 
+/** In a list, the entry of a project that has a page links its main repository only: the page gives the others and the reports. */
+export const mainLinks = (project) => (project.repos ? { repos: project.repos.slice(0, 1), moreLinks: undefined } : { moreLinks: undefined });
+
 /**
  * One project, as a résumé-like entry: name, one line, technologies, where to check it, and
  * beside the text a capture or a figure when the project has one.
@@ -216,10 +219,10 @@ export default function ProjectCard({
         </div>
         {text.tagline && <p className="text-soft">{t(text.tagline)}</p>}
 
-        <p className="mt-3 max-w-measure">
+        <p className={`max-w-measure ${to && !cover ? "mt-2 text-[0.975rem] leading-[1.5] sm:mt-3 sm:text-[1em] sm:leading-[inherit]" : "mt-3"}`}>
           <Rich>{text.summary}</Rich>
         </p>
-        <Stack items={stack} more={text.stack.length - stack.length} className="mt-2 max-w-measure" />
+        <Stack items={stack} more={text.stack.length - stack.length} className={`mt-2 max-w-measure ${to ? "hidden sm:block" : ""}`} />
 
         <ProjectLinks
           className="mt-3"

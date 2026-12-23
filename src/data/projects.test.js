@@ -93,6 +93,17 @@ test.each(projects.flatMap((p) => ["en", "fr"].map((language) => [p.id, language
   },
 );
 
+test.each(projects.map((p) => [p.id, p]))("%s has its own summary, of thirty words at most in each language", (_, p) => {
+  for (const language of ["en", "fr"]) {
+    // French puts a space before : ; ? ! and %, which are not words.
+    const words = p.summary[language].split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word));
+    expect(words.length).toBeGreaterThan(5);
+    expect(words.length).toBeLessThanOrEqual(30);
+  }
+  const figures = (text) => (text.match(/\d+/g) || []).join(" ");
+  expect(figures(p.summary.fr)).toBe(figures(p.summary.en));
+});
+
 test("project names are unique in each language (they are headings and search results)", () => {
   for (const language of ["en", "fr"]) {
     const names = projects.map((p) => projectName(p, language));

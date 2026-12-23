@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
-import ProjectCard from "./ProjectCards";
+import ProjectCard, { mainLinks } from "./ProjectCards";
+import ProjectRow, { RowsHead } from "./ProjectRow";
 import { Onward, PageHeader } from "../ui";
 import { useT } from "../../i18n";
 import { CATEGORIES, pageOf, projects } from "../../data/projects";
@@ -8,10 +9,13 @@ import { research } from "../../data/profile";
 
 const countIn = (category) => (category === "all" ? projects.length : projects.filter((p) => p.category === category).length);
 const withDemo = projects.filter((p) => p.demoLink).length;
+/* The parts list: the projects without a page, the earlier ones last. A project's number is its place here, whatever the filter. */
+const parts = [...projects.filter((p) => !pageOf(p) && !p.earlier), ...projects.filter((p) => !pageOf(p) && p.earlier)];
+const numberOf = (project) => parts.indexOf(project) + 1;
 
 /**
- * Every project as a list of entries (data in src/data/projects.js): the ones that have their own
- * page first, then the others, AI work first in both groups.
+ * Every project (data in src/data/projects.js): the ones that have their own page as large entries,
+ * then the others as a parts list, one line each that unfolds, AI work first in both groups.
  * Filters live in the address (?cat=ml&demo=1) so a filtered list can be shared and survives a
  * reload; /project#p-<id> opens on one entry, marked and with its details unfolded.
  */
@@ -40,8 +44,8 @@ export default function Projects() {
 
   const listed = projects.filter((p) => (category === "all" || p.category === category) && (!demoOnly || p.demoLink));
   const foldEarlier = category === "all" && !demoOnly && !target;
-  const visibleOthers = foldEarlier ? listed.filter((p) => !pageOf(p) && !p.earlier) : listed.filter((p) => !pageOf(p));
-  const earlierItems = foldEarlier ? listed.filter((p) => !pageOf(p) && p.earlier) : [];
+  const visibleOthers = foldEarlier ? parts.filter((p) => listed.includes(p) && !p.earlier) : parts.filter((p) => listed.includes(p));
+  const earlierItems = foldEarlier ? parts.filter((p) => listed.includes(p) && p.earlier) : [];
   const groups = [
     { id: "pages", title: { fr: "Avec une page détaillée", en: "With a detailed page" }, items: listed.filter((p) => pageOf(p)) },
     { id: "others", title: { fr: "Les autres projets", en: "The other projects" }, items: visibleOthers },
@@ -122,7 +126,7 @@ export default function Projects() {
             <h2 className="sr-only" id="project-list-title">
               {t({ fr: "Liste des projets", en: "Project list" })}
             </h2>
-            <p className="note tabular-nums lg:sr-only" role="status">
+            <p className="sr-only" role="status">
               {countText}
             </p>
 
@@ -135,20 +139,30 @@ export default function Projects() {
               </div>
             ) : (
               groups.map((group, groupIndex) => (
-                <section key={group.id} aria-labelledby={`group-${group.id}`} className={groupIndex > 0 ? "mt-4 border-t border-edge pt-8" : "mt-5 lg:mt-0"}>
+                <section key={group.id} aria-labelledby={`group-${group.id}`} className={groupIndex > 0 ? "mt-2 border-t border-edge pt-6 sm:mt-4 sm:pt-8" : "lg:mt-0"}>
                   {/* With one group on screen there is nothing to tell apart: its name is kept for screen readers. */}
                   <h3 id={`group-${group.id}`} className={groups.length > 1 ? "text-soft" : "sr-only"}>
                     {t(group.title)}
                   </h3>
-                  <ul className="divide-y divide-line [--row-bottom:2rem] [--row-top:2rem]">
+                  {group.id === "others" && <div className="mt-1 lg:mt-5"><RowsHead /></div>}
+                  <ul className={`divide-y divide-line ${group.id === "others" ? "" : "[--row-bottom:1.1rem] [--row-top:1.25rem] sm:[--row-bottom:1.75rem] sm:[--row-top:1.75rem]"}`}>
                     {group.items.map((project) => {
                       const index = position;
                       position += 1;
                       const current = project.id === target;
+                      if (group.id === "others") {
+                        return (
+                          <li key={project.id} className={current ? "entry-current" : undefined}>
+                            {/* Asked for by a link: shown again, unfolded, each time. */}
+                            <ProjectRow key={current ? key : "row"} project={project} number={numberOf(project)} open={current} />
+                          </li>
+                        );
+                      }
                       return (
                         <li key={project.id} className={current ? "entry-current" : undefined}>
                           <ProjectCard
                             {...project}
+                            {...mainLinks(project)}
                             to={pageOf(project)}
                             title={t(project.title)}
                             description={t(project.description)}
@@ -176,19 +190,10 @@ export default function Projects() {
                     en: `Earlier university work and mock-ups (${earlierItems.length})`,
                   })}
                 </summary>
-                <ul className="mt-2 divide-y divide-line [--row-bottom:2rem] [--row-top:2rem]">
+                <ul className="mt-2 divide-y divide-line">
                   {earlierItems.map((project) => (
                     <li key={project.id}>
-                      <ProjectCard
-                        {...project}
-                        to={pageOf(project)}
-                        title={t(project.title)}
-                        description={t(project.description)}
-                        summary={project.summary ? t(project.summary) : undefined}
-                        image="lazy"
-                        open={false}
-                        headingLevel={4}
-                      />
+                      <ProjectRow project={project} number={numberOf(project)} />
                     </li>
                   ))}
                 </ul>
