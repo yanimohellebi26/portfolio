@@ -12,21 +12,22 @@ const renderPage = (address = "/project") =>
     </MemoryRouter>,
   );
 
-const cardOf = (name) => screen.getAllByRole("article").find((card) => within(card).queryByRole("heading", { name }));
+// The entry a name stands in. Reading every role of a page of 35 entries is slow, so it is found by its text.
+// eslint-disable-next-line testing-library/no-node-access
+const cardOf = (name) => screen.getByText(name, { selector: "h3 .marker, h4 .marker" }).closest("article");
 // On the page, the groups are level 3 headings and the project names level 4.
 const names = () => screen.getAllByRole("heading", { level: 4 }).map((h) => h.textContent);
 const nameOf = (project) => projectName(project, "en");
-// The page's order: the projects that have their own page first, then the active projects,
-// and when unfiltered, earlier undergraduate work and mock-ups folded at the end.
-const inPageOrder = (list, folded = false) =>
-  folded
-    ? [...list.filter((p) => pageOf(p)), ...list.filter((p) => !pageOf(p) && !p.earlier), ...list.filter((p) => !pageOf(p) && p.earlier)]
-    : [...list.filter((p) => pageOf(p)), ...list.filter((p) => !pageOf(p))];
+// The page's order: the projects that have their own page first, then the active projects, then
+// the earlier undergraduate work and mock-ups (folded when the list is complete).
+const inPageOrder = (list) => [...list.filter((p) => pageOf(p)), ...list.filter((p) => !pageOf(p) && !p.earlier), ...list.filter((p) => !pageOf(p) && p.earlier)];
 const withDetails = projects.find((p) => !pageOf(p) && !p.earlier && projectText(p, "en").details.length > 0);
+// A line of the parts list: its name is the button that unfolds the description under it.
+const foldOf = (project) => within(cardOf(nameOf(project))).getByRole("button", { name: nameOf(project) });
 
 test("lists every project by name, the ones with a page first, AI work first in each group", () => {
   renderPage();
-  expect(names()).toEqual(inPageOrder(projects, true).map(nameOf));
+  expect(names()).toEqual(inPageOrder(projects).map(nameOf));
   expect(screen.getByRole("status")).toHaveTextContent(`${projects.length} projects`);
   expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["With a detailed page", "The other projects"]);
   const earlierCount = projects.filter((p) => !pageOf(p) && p.earlier).length;
@@ -44,7 +45,40 @@ test("a project that has its own page leads to it by its name, its picture and a
       .filter((a) => a.getAttribute("href") === `/project/${p.id}`);
     expect(toPage.map((a) => a.textContent)).toEqual(expect.arrayContaining([nameOf(p), `The project in detail, ${nameOf(p)}`]));
     expect(within(card).queryByRole("group")).toBeNull();
+    expect(within(card).queryByRole("button", { expanded: false })).toBeNull();
   }
+});
+
+test("a project without a page is a numbered line: what it is, its result, and its description folded", () => {
+  renderPage();
+  const lines = inPageOrder(projects).filter((p) => !pageOf(p));
+  lines.forEach((p, index) => {
+    const line = cardOf(nameOf(p));
+    const text = projectText(p, "en");
+    const fold = foldOf(p);
+    expect(within(line).getByText(String(index + 1))).toBeInTheDocument();
+    expect(within(line).getByText(text.tagline)).toBeInTheDocument();
+    expect(fold).toHaveAttribute("aria-expanded", "false");
+    // The button names the block it unfolds, and that block holds the complete list of technologies.
+    const details = within(line).getByText(`Technologies: ${text.stack.join(", ")}`);
+    expect(details).not.toBeVisible();
+    fireEvent.click(fold);
+    expect(fold).toHaveAttribute("aria-expanded", "true");
+    // eslint-disable-next-line testing-library/no-node-access
+    expect(document.getElementById(fold.getAttribute("aria-controls"))).toContainElement(details);
+    fireEvent.click(fold);
+  });
+});
+
+test("a line keeps its number when the list is filtered", () => {
+  const { unmount } = renderPage();
+  const p = inPageOrder(projects).filter((x) => !pageOf(x) && x.category === "web")[0];
+  // eslint-disable-next-line testing-library/no-node-access
+  const mark = () => cardOf(nameOf(p)).querySelector(".part-mark").textContent;
+  const before = mark();
+  unmount();
+  renderPage("/project?cat=web");
+  expect(mark()).toBe(before);
 });
 
 test("a long list of technologies is cut in the list and complete in the details", () => {
@@ -82,13 +116,14 @@ test("an entry grouping several repositories links each public one and names the
   expect(within(card).getByText("Private repositories: Version 2, Version 3")).toBeInTheDocument();
 });
 
-test("every grouped entry of the site shows all its repositories", () => {
+test("every grouped entry of the site shows all its repositories, or the main one when its page gives the others", () => {
   renderPage();
   for (const p of projects.filter((x) => x.repos)) {
     const card = cardOf(nameOf(p));
-    const publicCount = p.repos.filter((r) => r.ghLink).length;
+    const repos = pageOf(p) ? p.repos.slice(0, 1) : p.repos;
+    const publicCount = repos.filter((r) => r.ghLink).length;
     expect(within(card).queryAllByRole("link", { name: /^Code: / })).toHaveLength(publicCount);
-    for (const repo of p.repos.filter((r) => r.privateRepo)) {
+    for (const repo of repos.filter((r) => r.privateRepo)) {
       const label = typeof repo.label === "string" ? repo.label : repo.label.en;
       expect(within(card).getByText(new RegExp(`^Private repositor.*${label.replace(/[()]/g, "\\$&")}`))).toBeInTheDocument();
     }
@@ -174,23 +209,22 @@ test("an unknown field in the address shows everything", () => {
 test("a link to one entry shows the whole list with that entry marked and unfolded", () => {
   renderPage(`/project?cat=web#p-${withDetails.id}`);
   expect(names()).toHaveLength(projects.length);
-  expect(within(cardOf(nameOf(withDetails))).getByRole("group")).toHaveAttribute("open");
+  expect(foldOf(withDetails)).toHaveAttribute("aria-expanded", "true");
   // One entry of the list carries the mark, and it is the one the link names.
   const marked = screen.getAllByRole("listitem").filter((item) => item.classList.contains("entry-current"));
   expect(marked).toHaveLength(1);
   expect(within(marked[0]).getByRole("heading", { name: nameOf(withDetails) })).toBeInTheDocument();
   const other = projects.find((p) => p !== withDetails && !pageOf(p) && projectText(p, "en").details.length > 0);
-  expect(within(cardOf(nameOf(other))).getByRole("group")).not.toHaveAttribute("open");
+  expect(foldOf(other)).toHaveAttribute("aria-expanded", "false");
 });
 
 test("details unfolded by the visitor are still open when the list is shown again", () => {
   const { unmount } = renderPage();
-  const disclosure = within(cardOf(nameOf(withDetails))).getByRole("group");
-  disclosure.open = true;
-  fireEvent(disclosure, new Event("toggle"));
+  fireEvent.click(foldOf(withDetails));
   unmount();
   renderPage();
-  expect(within(cardOf(nameOf(withDetails))).getByRole("group")).toHaveAttribute("open");
+  expect(foldOf(withDetails)).toHaveAttribute("aria-expanded", "true");
+  fireEvent.click(foldOf(withDetails));
 });
 
 test("a picture without a page of its own opens larger, and closes again", () => {
@@ -207,7 +241,9 @@ test("a picture without a page of its own opens larger, and closes again", () =>
 test("enlarging a card's picture plays its recording larger, from its picture", () => {
   renderPage();
   const p = projects.find((x) => x.clip && !x.clip.live && !pageOf(x));
-  fireEvent.click(within(cardOf(nameOf(p))).getByRole("button", { name: `Enlarge the picture: ${nameOf(p)}, preview` }));
+  const enlarge = within(cardOf(nameOf(p))).getByRole("button", { name: `Enlarge the picture: ${nameOf(p)}, preview` });
+  expect(enlarge).toHaveAccessibleDescription(`The larger view plays the demo. ${p.clip.shows.en}`);
+  fireEvent.click(enlarge);
   const video = within(screen.getByRole("dialog")).getByLabelText(`Demo: ${nameOf(p)}`);
   expect(video).toHaveAttribute("poster", p.imgPath);
   expect(video).toHaveAttribute("controls");
@@ -434,15 +470,13 @@ describe("under a mouse, a whole entry is the target of what it opens", () => {
 
   test("an entry without a page folds and unfolds its details, and a click in the unfolded text leaves them open", () => {
     renderList();
-    const disclosure = within(cardOf(nameOf(withDetails))).getByRole("group");
-    const before = disclosure.open;
+    expect(foldOf(withDetails)).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(beside(withDetails));
-    expect(disclosure.open).toBe(!before);
+    expect(foldOf(withDetails)).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(within(cardOf(nameOf(withDetails))).getByText(/^Technologies: /));
+    expect(foldOf(withDetails)).toHaveAttribute("aria-expanded", "true");
     fireEvent.click(beside(withDetails));
-    expect(disclosure.open).toBe(before);
-    if (!disclosure.open) fireEvent.click(beside(withDetails));
-    fireEvent.click(disclosure);
-    expect(disclosure.open).toBe(true);
+    expect(foldOf(withDetails)).toHaveAttribute("aria-expanded", "false");
     expect(address()).toBe("/project");
   });
 
@@ -483,9 +517,10 @@ describe("under a mouse, a whole entry is the target of what it opens", () => {
       const follows = within(card)
         .queryAllByRole("link")
         .filter((link) => link.hasAttribute("data-main"));
-      const opens = follows.length > 0 || Boolean(within(card).queryByRole("group"));
-      expect(follows.length).toBeLessThanOrEqual(1);
-      expect(card.classList.contains("lift")).toBe(opens);
+      const folds = within(card).queryAllByRole("button", { expanded: false });
+      expect(follows.length + folds.length).toBe(1);
+      // A line of the parts list gives way like a row, an entry with a page like a sheet.
+      expect(card).toHaveClass(follows.length ? "lift" : "lift-row");
     });
     expect(within(cardOf(nameOf(paged))).getByRole("link", { name: nameOf(paged) })).toHaveAttribute("data-main");
   });

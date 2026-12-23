@@ -116,6 +116,11 @@ export const experience = [
     org: "Siemens Digital Industries Software",
     place: { fr: "Lyon", en: "Lyon, France" },
     when: { fr: "oct. 2025 – sept. 2027", en: "Oct 2025 – Sep 2027" },
+    // The home page's short version: words taken from the points below, nothing they do not say.
+    brief: {
+      fr: "Développeur principal de la chaîne de revue d'**AI GitLab Reviewer**, qui relit les merge requests de **14 équipes de développement**. Seul développeur de **Team Agent** (RAG agentique). Développement d'un **bot de support** et d'un **serveur MCP Microsoft 365**.",
+      en: "Lead developer of the review pipeline in **AI GitLab Reviewer**, the merge-request reviewer used by **14 development teams**. Sole developer of **Team Agent** (agentic RAG). Built a **support bot** and a **Microsoft 365 MCP server**.",
+    },
     points: siemensPoints,
     stack: ["TypeScript", "Python", "LangGraph", "MCP", "Azure OpenAI", "Codex CLI", "FastAPI", "Docker", "GitLab CI"],
   },

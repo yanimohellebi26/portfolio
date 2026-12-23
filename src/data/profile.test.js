@@ -96,6 +96,7 @@ test("research works and subjects are complete enough to be listed", () => {
 test("French punctuation gets its non-breaking spaces and both languages their apostrophes", () => {
   expect(typo("Cours : l'IA, vraiment ?", "fr")).toBe("Cours : l’IA, vraiment ?");
   expect(typo("« à 89 % »", "fr")).toBe("« à 89 % »");
+  expect(typo("5 056 SMS en 88 s, 9 sorties", "fr")).toBe("5\u202f056 SMS en 88\u00a0s, 9 sorties");
   expect(typo("the team's tool: yes", "en")).toBe("the team’s tool: yes");
   // Addresses and code-like strings are left alone.
   expect(typo("https://example.org/a?b=1", "fr")).toBe("https://example.org/a?b=1");

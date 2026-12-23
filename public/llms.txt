@@ -13,36 +13,36 @@
 
 ## Selected Projects (Detailed Write-ups)
 
-- [Hémicycle 12](https://www.yanimohellebi.tech/project/hemicycle-12): Twelve AI commissioners, served by seven LLM providers, debate and vote on the bills of the French presidential race. First pilot result of my thesis: the model does not guess a citizen's vote from the profile alone, it infers it from a neighbouring opinion. The online demo replays two recorded sessions: one with twelve models and documents, one with a single model (Qwen3-235B, hosted by DeepInfra) and no documents.
-- [Aiguilleur](https://www.yanimohellebi.tech/project/aiguilleur): OpenAI-compatible LLM gateway backed by Redis and Cassandra: quotas, team budgets, cache, cheapest-model routing with failover and agent traces. Measured up to 2,037 req/s on cached traffic (9.25 ms p95 without cache).
-- [M1 Course Assistant](https://www.yanimohellebi.tech/project/course-assistant-m1): RAG assistant over Master 1 course material, with cited answers. On a public benchmark of 80 questions, retrieval raises answer completeness from 89% to 100%, and semantic search alone ranks passages better than the hybrid. A second version has six specialised agents.
-- [XAI on Graphs](https://www.yanimohellebi.tech/project/xai-graph): On a Neo4j graph of films, I compared seven ways of explaining a link prediction, against a transparent model and a black box. The finding: explanation quality depends first on path redundancy.
-- [Sea Sight](https://www.yanimohellebi.tech/project/ais): Team platform (nine contributors) that maps NOAA ship traffic data. My part: front-end and Docker setup, accounts, and the model that predicts a ship's next ten minutes. First run: 4.4 km off on average, flaws identified; second version written, evaluation under way.
-- [Lyon Night Guide](https://www.yanimohellebi.tech/project/lyon): Online guide to 791 bars and clubs in Lyon on a Mapbox map, with filters, a comparison view and a weekly events calendar. The assistant searches the local venues first, then a model writes an answer limited to them. 206 unit tests and end-to-end tests cover it.
+- [Hémicycle 12](https://www.yanimohellebi.tech/project/hemicycle-12): Twelve AI commissioners debate and vote on bills. Pilot result: the model does not guess a citizen's vote from the profile alone, it infers it from a neighbouring opinion. The online demo replays two recorded sessions: one with twelve models and documents, one with a single model (Qwen3-235B, hosted by DeepInfra) and no documents.
+- [Aiguilleur](https://www.yanimohellebi.tech/project/aiguilleur): OpenAI-compatible gateway on Redis and Cassandra: quotas, budgets, cache, cheapest-model routing with failover, agent traces. Load tests measure the time the gateway itself adds, with simulated providers.
+- [M1 Course Assistant](https://www.yanimohellebi.tech/project/course-assistant-m1): RAG over Master 1 courses, with cited answers. On 80 public questions, retrieval raises completeness from 88.7% to 100%, but hybrid search does not beat semantic search alone.
+- [XAI on Graphs](https://www.yanimohellebi.tech/project/xai-graph): Seven ways of explaining a link prediction on a Neo4j graph of films, against two models. Explanation quality depends first on how many paths link the user to the film.
+- [Sea Sight](https://www.yanimohellebi.tech/project/ais): Ship traffic platform built by a team of nine. My part: front-end setup, accounts and the route prediction model, 4,420 m off on average in its first version.
+- [Lyon Night Guide](https://www.yanimohellebi.tech/project/lyon): 791 bars and clubs on a map, with filters and an events calendar. On 22 held-out questions, 98% of the venues the assistant returns meet every criterion, up from 17%.
 
 ## Other Notable Projects
 
-- [12 Angry Men](https://github.com/yanimohellebi26/12_angry_man_reproduction): Twelve LLM jurors deliberate a murder trial and their vote trajectory is measured against the 1957 film (DTW, Spearman). Ten Gemini 3.5 Flash juries over 12 rounds reach 10.4 not-guilty votes on average (Spearman 0.88).
-- [Amazigh Odyssey](https://amazigh-odyssey.vercel.app): 3D role-playing game prototype set in a mythologised ancient North Africa, built at the Mistral Hackathon 2026.
-- [CineAgent](https://cineagent-sigma.vercel.app): Enter a film, pick a twist, and five LangGraph agents write another ending live: Wikipedia lookup, plan, writing, scored critique and layout.
-- [Pontifex](https://github.com/yanimohellebi26/crypto): Bruce Schneier's Solitaire stream cipher in a Streamlit app: encryption, a step-by-step demo of the deck operations and a statistical analysis of the keystream, with a RAG assistant that answers from Schneier's paper.
-- [LinkedIn Chatbot](https://linkedin-ai-chatbot-zeta.vercel.app): Writing assistant for LinkedIn: describe the recipient and your goal, choose a type of text, a tone and a language, and an LLM drafts a message. Each change you ask for creates a version with the new words highlighted.
-- [BookBot](https://recommendation-livre.vercel.app/): Book recommendations, online.
-- [Top-K Calibrated Hinge Loss](https://github.com/yanimohellebi26/topk-smoothing): PyTorch reproduction of Garcin et al. (ICML 2022) on CIFAR-100. The gradient is sparse and the cost flat in K, as the paper says, but the smoothed loss does not beat plain cross-entropy: 65.7% against 66.7% macro top-5 on CIFAR-100-LT (2 seeds).
-- [3D Vision on Point Clouds](https://segmentation-semantique.vercel.app): Three per-point semantic segmentation projects, started during a research internship (LE2I, Université de Bourgogne).
-- [Exam Proctoring Assistant](https://detection-triche.vercel.app): FastAPI + React app that analyses an exam video and lists timestamped passages a human proctor should review: candidate out of frame, several faces, face very close to the camera, head turned.
-- [SMS Spam Detector](https://detecteur-spam.vercel.app): SMS spam classifier served through a Telegram bot.
-- [Unbiased Film Reviews](https://neutraview.vercel.app): Reading or writing reviews without the pull of other people's opinion.
-- [SubSense](https://subsense-six.vercel.app): Transcribes a short video, places every word on its waveform like a dubbing studio's rythmo band, and notes themes and tone beside the text.
-- [Movie Quote Catcher](https://movie-quote-catcher.vercel.app): Press Alt+Shift+Q while a film plays in Chrome: the last 30 s of tab audio are transcribed with Whisper, then identified with Gemini and verified against the transcript. Built and unit-tested; hosted offline demo.
-- [ML Package and API](https://github.com/yanimohellebi26/question2_project): A small scikit-learn pipeline turned into a service: a pip-installable package, a Flask REST API with validated parameters, and a Docker image tested in CI.
-- [SÉRIE.](https://gym-static-kohl.vercel.app/?visiteur): Phone-first workout log, as a PWA and an Android/iOS app (Capacitor): routines, set logging next to the previous session, rest timer, records and progress charts over 646 exercises.
-- [MovieCard](https://moviecard-seven.vercel.app/visiteur): A platform for learning world cinema: 341 films from 1920 to 2023, suggestions that steer you toward genres and countries you have not explored, and a collectible card generated for every film watched.
-- [Portfolio](https://www.yanimohellebi.tech): The site you are browsing: a bilingual FR/EN React app with light and dark themes, a command palette (Ctrl+K) and a filterable project list.
-- [Campus Connect](https://campusconnect-tawny-six.vercel.app): Collaborative hub for computer science students: projects, portfolio generator, course resources, internship reviews and campus events. Complete 18-page React + TypeScript prototype online in visitor mode, with NestJS + Prisma foundations.
-- [NUTRI-MIND](https://muscule-ia.vercel.app): Web app for students who lift on a tight budget. From a profile, with no account, it computes calorie and macro targets, plans a week of meals, derives the shopping list and proposes a workout programme.
-- [The Mind](https://the-mind-maree.vercel.app): Cooperative card game The Mind in C (multithreaded TCP server, SDL2 robot player) and in the browser. An XGBoost model estimates how fast you play and decides how long the robot waits.
-- [SHIELD](https://shield-game-five.vercel.app): Web adaptation of a house card game for 2 to 8 players, against the computer or online.
+- [12 Angry Men](https://github.com/yanimohellebi26/12_angry_man_reproduction): Twelve LLM jurors replay the trial of the 1957 film. Over 10 juries, 10.4 not-guilty votes on average, never unanimity.
+- [Amazigh Odyssey](https://amazigh-odyssey.vercel.app): 3D role-playing game in a mythologised North Africa, playable online: four chapters, spells in Tifinagh letters, characters voiced by an LLM.
+- [CineAgent](https://cineagent-sigma.vercel.app): Five LangGraph agents write another ending for a film, live. In a blind test on 30 requests, they do no better than a single call.
+- [Pontifex](https://github.com/yanimohellebi26/crypto): Bruce Schneier's playing-card cipher, animated step by step, and an assistant that answers from the original paper.
+- [LinkedIn Chatbot](https://linkedin-ai-chatbot-zeta.vercel.app): Drafts LinkedIn messages and highlights each revision. On 64 cases, an LLM judge finds invented facts in 12, against 20 with a simple prompt.
+- [BookBot](https://recommendation-livre.vercel.app/): Three books picked from one you loved. Two opposite feelings share 7% of the recommendations, two identical requests 56%.
+- [Top-K Calibrated Hinge Loss](https://github.com/yanimohellebi26/topk-smoothing): PyTorch reproduction of an ICML 2022 paper. The loss does not beat cross-entropy: 65.7% against 66.7% on unbalanced classes.
+- [3D Vision on Point Clouds](https://segmentation-semantique.vercel.app): Gives each point of a lidar survey its class. On Paris, after training on Lille only: 91.2% mIoU for Point Transformer V3, against 58.1% for PointNet++.
+- [Exam Proctoring Assistant](https://detection-triche.vercel.app): Lists the passages of an exam video to check, without ever concluding. Head turned: recall of 0.96, on laboratory photos.
+- [SMS Spam Detector](https://detecteur-spam.vercel.app): Logistic regression on 5,056 text messages. F1 of 0.864 on this 2011 corpus, but a recall of 0.099 on recent English smishing.
+- [Unbiased Film Reviews](https://neutraview.vercel.app): Two apps for reading or rating a film away from other people's opinion. The tone model is 92.0% accurate on 20,000 reviews.
+- [SubSense](https://subsense-six.vercel.app): Transcribes a short video, places its words on the waveform like a dubbing studio's rythmo band, and notes themes and tone.
+- [Movie Quote Catcher](https://movie-quote-catcher.vercel.app): A shortcut captures the last 30 seconds of a film in Chrome, and Gemini finds the line. Accuracy not measured yet.
+- [ML Package and API](https://github.com/yanimohellebi26/question2_project): A small scikit-learn pipeline turned into a service: pip package, Flask API, Docker image. 27 tests, and the image checked in CI.
+- [SÉRIE.](https://gym-static-kohl.vercel.app/?visiteur): 646 exercises, routines and records on a phone. Recognises a gym machine from a photo: 91% right on 106 photos, mostly labelled by an AI.
+- [MovieCard](https://moviecard-seven.vercel.app/visiteur): 341 films, and a collectible card for each one watched. The assistant's search reaches a recall at 5 of 0.98 on 50 questions.
+- [Portfolio](https://www.yanimohellebi.tech): This site. Its pages and its assistant draw on the same data, and a test fails as soon as the assistant falls behind.
+- [Campus Connect](https://campusconnect-tawny-six.vercel.app): Tear off a tab to apply. The assistant only cites notices that exist; 22 end-to-end tests cover the API.
+- [NUTRI-MIND](https://muscule-ia.vercel.app): Meals, shopping and workouts within a budget. In free-text requests, 1 exclusion out of 27 is missed, against 5 for Gemini alone.
+- [The Mind](https://the-mind-maree.vercel.app): The robot wins 38.0% of simulated games, against 11.6% with a fixed rule. A plain average of your pace does as well.
+- [SHIELD](https://shield-game-five.vercel.app): 2 to 8 players, online or against the computer. The server decides: each player receives only what they may see.
 
 ## Research
 

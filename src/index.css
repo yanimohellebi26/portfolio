@@ -289,6 +289,91 @@
     @apply shrink-0 text-[0.9375rem] tabular-nums text-soft;
   }
 
+  /*
+   * A line of the parts list (see ProjectRow.js), like the one in the corner of a plan: item, what
+   * it is, result, links, and a small picture at the right. On a phone the name and the picture
+   * share the first line, and the result and the links take the whole width under them.
+   */
+  .part {
+    display: grid;
+    align-items: start;
+    column-gap: 0.5rem;
+    row-gap: 0.25rem;
+    padding-block: 0.65rem 0.45rem;
+    grid-template-columns: 1.4rem minmax(0, 1fr) 4.5rem;
+    grid-template-areas: "mark name picture" "result result result" "links links links" "details details details";
+  }
+  .part-head {
+    display: none;
+  }
+  .part-mark {
+    grid-area: mark;
+    @apply pt-[0.2rem] text-[0.9375rem] tabular-nums text-soft;
+  }
+  .part-name {
+    grid-area: name;
+    min-width: 0;
+  }
+  .part-tagline {
+    @apply text-[0.875rem] leading-[1.4] text-soft sm:text-[0.9375rem] sm:leading-[1.5];
+  }
+  .part-toggle {
+    @apply -my-1 inline cursor-pointer rounded-sm py-1 text-left;
+  }
+  .part-chevron {
+    @apply ml-1.5 inline-block h-[0.8em] w-[0.8em] align-baseline text-soft transition-transform duration-150;
+  }
+  .part-toggle[aria-expanded="true"] .part-chevron {
+    transform: rotate(180deg);
+  }
+  .part-result {
+    grid-area: result;
+    @apply text-[0.9375rem] leading-[1.45] tabular-nums;
+  }
+  .part-links {
+    grid-area: links;
+    @apply text-[0.9375rem] leading-[1.45];
+  }
+  .part-picture {
+    grid-area: picture;
+    @apply pt-1;
+  }
+  .part-details {
+    grid-area: details;
+    @apply max-w-measure space-y-2 pb-1 pt-1.5 text-[0.975rem] leading-[1.6];
+  }
+  .part-details[hidden] {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .part {
+      column-gap: 1.1rem;
+      row-gap: 0.4rem;
+      padding-block: 0.85rem;
+      grid-template-columns: 1.4rem minmax(0, 1fr) 6.5rem;
+      grid-template-areas: "mark name picture" ". result picture" ". links picture" ". details details";
+    }
+  }
+  @media (min-width: 1024px) {
+    .part {
+      grid-template-columns: 1.4rem 11rem minmax(0, 1fr) 7.25rem 5.25rem;
+      grid-template-areas: "mark name result links picture" ". details details details details";
+    }
+    .part-head {
+      @apply grid items-baseline border-b border-edge pb-1.5 pt-0;
+      grid-template-areas: none;
+    }
+  }
+  /* The play mark of a thumbnail: what it opens moves. */
+  .thumb-mark {
+    @apply absolute bottom-1 left-1 grid h-5 w-5 place-items-center rounded-full bg-plate text-onplate;
+  }
+  .thumb-mark svg {
+    width: 0.625rem;
+    height: 0.625rem;
+    fill: currentColor;
+  }
+
   .bullets {
     @apply list-disc space-y-2 pl-5 marker:text-edge;
   }

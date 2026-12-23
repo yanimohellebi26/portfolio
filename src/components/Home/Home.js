@@ -1,10 +1,11 @@
 import React from "react";
 import { useT } from "../../i18n";
-import { Band, Entry, Ext, PageLink, Rich, Stack, lift } from "../ui";
-import ProjectCard from "../Projects/ProjectCards";
+import { Band, Entry, Ext, PageLink, Rich, lift } from "../ui";
+import ProjectCard, { mainLinks } from "../Projects/ProjectCards";
 import { experience, links, person, research, researchThemes } from "../../data/profile";
 import { FEATURED_IDS, pageOf, projectHref, projects } from "../../data/projects";
 import { projectName } from "../../data/projectText";
+import { studyOf } from "../../data/studies";
 import portrait288 from "../../Assets/portrait-288.webp";
 import portrait384 from "../../Assets/portrait-384.webp";
 import portrait576 from "../../Assets/portrait-576.webp";
@@ -130,36 +131,19 @@ export default function Home() {
       <Hero />
 
       <Band
-        id="role"
-        title={t({ fr: "Poste actuel", en: "Current role" })}
-        aside={<PageLink to="/about">{t({ fr: "Tout le parcours", en: "Full background" })}</PageLink>}
-      >
-        <Entry title={job.title} org={job.org} place={job.place} when={job.when}>
-          <ul className="bullets">
-            {job.points.map((point) => (
-              <li key={point.en}>
-                <Rich>{point}</Rich>
-              </li>
-            ))}
-          </ul>
-          <Stack items={job.stack} className="mt-4" />
-        </Entry>
-      </Band>
-
-      <Band
         id="projects"
         title={t({ fr: "Projets choisis", en: "Selected projects" })}
         aside={<PageLink to="/project">{t({ fr: `Les ${projects.length} projets`, en: `All ${projects.length} projects` })}</PageLink>}
       >
         <ul className="cards divide-y divide-line [--row-bottom:2.5rem] [--row-top:2.5rem]">
-          {featured.map((project) => (
+          {featured.map((project, index) => (
             <li key={project.id} className="first:[--row-top:0rem] last:[--row-bottom:0rem]">
               <ProjectCard
                 {...project}
                 id={undefined}
-                repos={project.repos ? project.repos.slice(0, 1) : undefined}
-                moreLinks={project.repos ? undefined : project.moreLinks}
+                {...mainLinks(project)}
                 to={pageOf(project)}
+                cover={index === 0 ? studyOf(project.id)?.cover : undefined}
                 title={t(project.title)}
                 description={t(project.description)}
                 summary={project.summary ? t(project.summary) : undefined}
@@ -167,6 +151,18 @@ export default function Home() {
             </li>
           ))}
         </ul>
+      </Band>
+
+      <Band
+        id="role"
+        title={t({ fr: "Poste actuel", en: "Current role" })}
+        aside={<PageLink to="/about">{t({ fr: "Tout le parcours", en: "Full background" })}</PageLink>}
+      >
+        <Entry title={job.title} org={job.org} place={job.place} when={job.when}>
+          <p>
+            <Rich>{job.brief}</Rich>
+          </p>
+        </Entry>
       </Band>
 
       <Band
