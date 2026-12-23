@@ -1,0 +1,117 @@
+[
+  {
+    "path": "/project",
+    "url": "https://www.yanimohellebi.tech/project",
+    "type": "website",
+    "title": "Projets | Yani Mohellebi",
+    "description": "35 projets : agents LLM, RAG, machine learning, applications web, avec démos et code.",
+    "image": "https://www.yanimohellebi.tech/portfolio-preview.png",
+    "imageAlt": "Yani Mohellebi, ingénieur IA : agents LLM, RAG, évaluation. Disponible en septembre 2027."
+  },
+  {
+    "path": "/research",
+    "url": "https://www.yanimohellebi.tech/research",
+    "type": "website",
+    "title": "Recherche | Yani Mohellebi",
+    "description": "Je travaille sur deux sujets : l'explicabilité de l'apprentissage sur graphes et les systèmes multi-agents LLM. Je cherche aussi une thèse, CIFRE comprise, à partir de septembre 2027.",
+    "image": "https://www.yanimohellebi.tech/portfolio-preview.png",
+    "imageAlt": "Yani Mohellebi, ingénieur IA : agents LLM, RAG, évaluation. Disponible en septembre 2027."
+  },
+  {
+    "path": "/about",
+    "url": "https://www.yanimohellebi.tech/about",
+    "type": "website",
+    "title": "Parcours | Yani Mohellebi",
+    "description": "Expérience chez Siemens et au laboratoire LE2I, formation, compétences et engagements.",
+    "image": "https://www.yanimohellebi.tech/portfolio-preview.png",
+    "imageAlt": "Yani Mohellebi, ingénieur IA : agents LLM, RAG, évaluation. Disponible en septembre 2027."
+  },
+  {
+    "path": "/resume",
+    "url": "https://www.yanimohellebi.tech/resume",
+    "type": "website",
+    "title": "CV | Yani Mohellebi",
+    "description": "CV d'une page de Yani Mohellebi, ingénieur IA, en PDF, en français et en anglais.",
+    "image": "https://www.yanimohellebi.tech/portfolio-preview.png",
+    "imageAlt": "Yani Mohellebi, ingénieur IA : agents LLM, RAG, évaluation. Disponible en septembre 2027."
+  },
+  {
+    "path": "/contact",
+    "url": "https://www.yanimohellebi.tech/contact",
+    "type": "website",
+    "title": "Contact | Yani Mohellebi",
+    "description": "Pour un poste, une thèse ou une question sur un projet, écrivez-moi. Je réponds en français ou en anglais.",
+    "image": "https://www.yanimohellebi.tech/portfolio-preview.png",
+    "imageAlt": "Yani Mohellebi, ingénieur IA : agents LLM, RAG, évaluation. Disponible en septembre 2027."
+  },
+  {
+    "path": "/project/hemicycle-12",
+    "url": "https://www.yanimohellebi.tech/project/hemicycle-12",
+    "type": "article",
+    "title": "Hémicycle 12 | Yani Mohellebi",
+    "description": "Douze commissaires IA débattent et votent des projets de loi. Résultat pilote : le modèle ne devine pas le vote d'après le profil seul, il le déduit d'une opinion voisine.",
+    "image": "https://www.yanimohellebi.tech/share/hemicycle-12.jpg",
+    "imageAlt": "Séance de la commission : graphe des douze commissaires colorés selon leur vote, métriques du débat et compte-rendu",
+    "cover": "hemicycle-session.webp"
+  },
+  {
+    "path": "/project/aiguilleur",
+    "url": "https://www.yanimohellebi.tech/project/aiguilleur",
+    "type": "article",
+    "title": "Aiguilleur | Yani Mohellebi",
+    "description": "Passerelle compatible OpenAI sur Redis et Cassandra : quotas, budgets, cache, routage au moins cher avec repli. Des essais de charge mesurent le temps qu'elle ajoute, avec des fournisseurs simulés.",
+    "image": "https://www.yanimohellebi.tech/share/aiguilleur.jpg",
+    "imageAlt": "Vue d'ensemble d'Aiguilleur : schéma de la passerelle entre applications, Redis, Cassandra et fournisseurs, et trois mesures de charge",
+    "cover": "aiguilleur-overview-wide.webp"
+  },
+  {
+    "path": "/project/course-assistant-m1",
+    "url": "https://www.yanimohellebi.tech/project/course-assistant-m1",
+    "type": "article",
+    "title": "Assistant de cours M1 | Yani Mohellebi",
+    "description": "RAG sur les cours du master 1, réponses sourcées. Sur 80 questions publiques, la recherche porte la complétude de 88,7 % à 100 %, mais l'hybride ne bat pas la sémantique seule.",
+    "image": "https://www.yanimohellebi.tech/share/course-assistant-m1.jpg",
+    "imageAlt": "Tableau de bord d'évaluation : score global, fidélité, pertinence, complétude et détail par question",
+    "cover": "rag-master1-evaluation-wide.webp"
+  },
+  {
+    "path": "/project/lyon",
+    "url": "https://www.yanimohellebi.tech/project/lyon",
+    "type": "article",
+    "title": "Lyon Night Guide | Yani Mohellebi",
+    "description": "791 bars et clubs sur une carte, avec filtres et agenda. Sur 22 questions mises de côté, 98 % des lieux renvoyés par l'assistant respectent tous les critères, contre 17 % avant.",
+    "image": "https://www.yanimohellebi.tech/share/lyon.jpg",
+    "imageAlt": "Carte de Lyon avec les lieux regroupés par zone et la liste des lieux",
+    "cover": "lyonbynight-map.webp"
+  },
+  {
+    "path": "/project/xai-graph",
+    "url": "https://www.yanimohellebi.tech/project/xai-graph",
+    "type": "article",
+    "title": "XAI sur graphe | Yani Mohellebi",
+    "description": "Sept façons d'expliquer une prédiction de lien sur un graphe Neo4j de films, face à deux modèles. La qualité d'une explication dépend d'abord du nombre de chemins vers le film.",
+    "image": "https://www.yanimohellebi.tech/share/xai-graph.jpg",
+    "imageAlt": "Explorateur de la démo : les chemins qui relient une personne au film American Beauty ; trois faisceaux en rose, gardés seuls, laissent le film à la 7e place",
+    "cover": "xai-graph-demo.webp"
+  },
+  {
+    "path": "/project/point-cloud-3d",
+    "url": "https://www.yanimohellebi.tech/project/point-cloud-3d",
+    "type": "article",
+    "title": "Vision 3D sur nuages de points | Yani Mohellebi",
+    "description": "Donne sa classe à chaque point d'un relevé lidar. Sur Paris, après entraînement à Lille seulement : 91,2 % de mIoU pour Point Transformer V3, contre 58,1 % pour PointNet++.",
+    "image": "https://www.yanimohellebi.tech/share/point-cloud-3d.jpg",
+    "imageAlt": "Deux vues d'une même zone de Paris en points colorés par classe : l'annotation à gauche, la prédiction de Point Transformer V3 à droite, presque identiques",
+    "cover": "point-cloud-3d.webp"
+  },
+  {
+    "path": "/project/ais",
+    "url": "https://www.yanimohellebi.tech/project/ais",
+    "type": "article",
+    "title": "Sea Sight | Yani Mohellebi",
+    "description": "Plateforme de trafic maritime, réalisée à neuf. Ma part : socle frontend, comptes et modèle qui prédit la route d'un navire, avec 4 420 m d'erreur moyenne en première version.",
+    "image": "https://www.yanimohellebi.tech/share/ais.jpg",
+    "imageAlt": "Carte marine de l'entrée d'un port : la route estimée d'un cargo en pointillés, sa route réelle en trait plein, et l'erreur à 10, 20 et 30 minutes",
+    "cover": "ais-map.webp"
+  }
+]

@@ -11,6 +11,7 @@
  *   results   what was measured or checked (`resultsTitle` renames the section)
  *   limits    what does not hold yet; leave it out when the source states none
  *   cover     the picture under the title: the list's capture, in a larger file
+ *   table     scores to compare, in percent, shown after the results: { caption, columns, groups: [{ title, rows }] }
  *   figure    one more capture or figure, shown after the results (`after: "built"` moves it)
  *
  * Paragraphs are { fr, en } pairs and may mark a passage with **bold**. A picture is
@@ -19,8 +20,8 @@
  */
 import hemicycleSession from "../Assets/Projects/real/hemicycle-session.webp";
 import ragEvaluation from "../Assets/Projects/real/rag-master1-evaluation-wide.webp";
-import xaiDemo from "../Assets/Projects/real/xai-graph-demo-wide.webp";
-import aisMap from "../Assets/Projects/real/ais-map-wide.webp";
+import xaiDemo from "../Assets/Projects/real/xai-graph-demo.webp";
+import aisMap from "../Assets/Projects/real/ais-map.webp";
 import lyonExplorer from "../Assets/Projects/real/lyonbynight-explorer.webp";
 import hemicycleResults from "../Assets/Projects/real/hemicycle-results.webp";
 import ragChat from "../Assets/Projects/real/rag-master1-chat.webp";
@@ -29,6 +30,8 @@ import aisCurves from "../Assets/Projects/real/ais-training-curves.webp";
 import lyonMap from "../Assets/Projects/real/lyonbynight-map.webp";
 import aiguilleurOverview from "../Assets/Projects/real/aiguilleur-overview-wide.webp";
 import aiguilleurCharge from "../Assets/Projects/real/aiguilleur-charge.webp";
+import pointCloudDemo from "../Assets/Projects/real/point-cloud-3d.webp";
+import pointCloudIou from "../Assets/Projects/real/point-cloud-iou.webp";
 
 export const studies = {
   // Source: README of yanimohellebi26/hemicycle-12, "Résultats chiffrés" (recomputed on 2026-12-10).
@@ -203,15 +206,15 @@ export const studies = {
     context: { fr: "Projet de recherche, Université Paris Dauphine-PSL.", en: "A research project at Université Paris Dauphine-PSL." },
     cover: {
       src: xaiDemo,
-      width: 1200,
-      height: 750,
+      width: 960,
+      height: 600,
       alt: {
-        fr: "Page de démonstration : des dizaines de chemins relient une personne à un film, les trois meilleurs sont en rose, et les retirer ne coûte que 8 % de l'effet des chemins",
-        en: "Demo page: dozens of paths link a person to a film, the three best are in pink, and removing them costs only 8% of the paths' effect",
+        fr: "Explorateur de la démo : les chemins qui relient une personne au film American Beauty ; trois faisceaux en rose, gardés seuls, laissent le film à la 7e place",
+        en: "The demo's explorer: the paths that link a person to the film American Beauty; three bundles in pink, kept alone, leave the film in 7th place",
       },
       caption: {
-        fr: "Entre 100 et 300 chemins effectifs, retirer les trois meilleurs ne coûte plus que 8 % de l'effet des chemins au modèle transparent.",
-        en: "With 100 to 300 effective paths, removing the three best costs the transparent model only 8% of the paths' effect (in French).",
+        fr: "Une vraie recommandation et ses 1 122 chemins : trois faisceaux gardés seuls suffisent à laisser le film dans le top 10.",
+        en: "A real recommendation and its 1,122 paths: three bundles kept alone are enough to leave the film in the top 10 (in French).",
       },
     },
     question: [
@@ -286,15 +289,15 @@ export const studies = {
     },
     cover: {
       src: aisMap,
-      width: 1400,
-      height: 875,
+      width: 1200,
+      height: 750,
       alt: {
-        fr: "Carte interactive du trafic maritime, les navires regroupés par zone autour de l'Amérique du Nord",
-        en: "Interactive map of ship traffic, with ships clustered by area around North America",
+        fr: "Carte marine de l'entrée d'un port : la route estimée d'un cargo en pointillés, sa route réelle en trait plein, et l'erreur à 10, 20 et 30 minutes",
+        en: "Nautical chart of a port entrance: a cargo ship's estimated route as a dashed line, its actual route as a solid line, and the error after 10, 20 and 30 minutes",
       },
       caption: {
-        fr: "La carte du trafic, avec les navires regroupés par zone (interface en anglais).",
-        en: "The traffic map, with ships clustered by area.",
+        fr: "La démo compare la route d'un cargo à une estimation à vitesse et cap constants, sans le modèle (interface en anglais).",
+        en: "The demo compares a cargo ship's route with an estimate at constant speed and course, without the model.",
       },
     },
     questionTitle: { fr: "Le problème", en: "The problem" },
@@ -485,6 +488,119 @@ export const studies = {
       caption: {
         fr: "Débit mesuré selon le nombre de clients simultanés, à 1 et 4 processus uvicorn, avec et sans cache.",
         en: "Measured throughput by concurrent clients, with 1 and 4 uvicorn processes, cached and uncached (in French).",
+      },
+    },
+  },
+
+  // Source: README of yanimohellebi26/segmentation-semantique, "Résultats" and "Lecture honnête"; figures read
+  // in its reports/2026/*.json. The clouds may not be redistributed (CC BY-NC-ND): rendered views only.
+  "point-cloud-3d": {
+    context: {
+      fr: "Commencé pendant mon stage de recherche au LE2I (Université de Bourgogne), repris en décembre 2026.",
+      en: "Started during my research internship at LE2I (Université de Bourgogne), taken up again in December 2026.",
+    },
+    cover: {
+      src: pointCloudDemo,
+      width: 1200,
+      height: 750,
+      alt: {
+        fr: "Deux vues d'une même zone de Paris en points colorés par classe : l'annotation à gauche, la prédiction de Point Transformer V3 à droite, presque identiques",
+        en: "Two views of the same zone of Paris as points coloured by class: the annotation on the left, the Point Transformer V3 prediction on the right, almost identical",
+      },
+      caption: {
+        fr: "Une zone de la rue de test de Paris dans la démo : l'annotation à gauche, la prédiction à droite.",
+        en: "A zone of the Paris test street in the demo: the annotation on the left, the prediction on the right (in French).",
+      },
+    },
+    question: [
+      {
+        fr: "Un véhicule équipé d'un lidar relève une ville sous la forme de dizaines de millions de points sans étiquette. Peut-on dire de chacun s'il appartient au sol, à une façade, à un piéton ou à un potelet, y compris dans une ville que le modèle n'a jamais vue ?",
+        en: "A vehicle fitted with a lidar records a city as tens of millions of unlabelled points. Can each one be told apart as ground, facade, pedestrian or bollard, even in a city the model has never seen?",
+      },
+    ],
+    built: [
+      {
+        fr: "**Le modèle.** Point Transformer V3, initialisé avec les poids pré-entraînés Utonia, puis affiné sur trois des quatre rues annotées de Paris-Lille-3D. Il lit des zones de 20 m de rayon, en cellules de 5 cm, et range chaque point dans l'une de 9 classes.",
+        en: "**The model.** Point Transformer V3, initialised with the pretrained Utonia weights, then fine-tuned on three of the four annotated streets of Paris-Lille-3D. It reads zones of 20 m radius, in cells of 5 cm, and puts each point in one of 9 classes.",
+      },
+      {
+        fr: "**La référence.** Le PointNet++ de mon stage, réentraîné sur les mêmes rues avec la même perte et la même évaluation, mais sur des zones plus petites : 10 m de rayon et 8 192 points.",
+        en: "**The baseline.** The PointNet++ from my internship, retrained on the same streets with the same loss and the same evaluation, but on smaller zones: 10 m radius and 8,192 points.",
+      },
+      {
+        fr: "**L'évaluation.** La quatrième rue est notée en entier : chaque point reçoit une prédiction, et aucune rue de test n'a servi à régler quoi que ce soit. La démo en ligne montre des vues rendues de ces rues, sans distribuer les nuages, dont la licence l'interdit.",
+        en: "**The evaluation.** The fourth street is scored whole: every point gets a prediction, and no test street was used to tune anything. The online demo shows rendered views of these streets without distributing the clouds, which their licence forbids.",
+      },
+      {
+        fr: "Deux bancs d'essai synthétiques l'accompagnent : des maisons générées avec Blender, dont le modèle étiquette murs, toits, portes et fenêtres, et des cubes que PointNet étiquette directement dans le navigateur.",
+        en: "Two synthetic testbeds go with it: houses generated with Blender, whose walls, roofs, doors and windows the model labels, and cubes that PointNet labels directly in the browser.",
+      },
+    ],
+    results: [
+      {
+        fr: "**Paris est le test le plus dur** : le modèle n'y a appris que sur des rues de Lille. Point Transformer V3 y garde 91,2 % de mIoU, alors que PointNet++ tombe de 72,5 % à Lille à 58,1 % à Paris.",
+        en: "**Paris is the harder test**: the model has only learnt from streets in Lille. Point Transformer V3 keeps 91.2% mIoU there, while PointNet++ falls from 72.5% in Lille to 58.1% in Paris.",
+      },
+      {
+        fr: "L'écart se creuse sur les petits objets. À Paris, l'IoU des piétons est de 94,8 % contre 7,5 %, et celle des poubelles de 54,9 % contre 11,3 % : c'est aussi la classe la plus faible du meilleur modèle.",
+        en: "The gap widens on small objects. In Paris, pedestrian IoU is 94.8% against 7.5%, and bin IoU 54.9% against 11.3%: bins are also the best model's weakest class.",
+      },
+    ],
+    table: {
+      caption: { fr: "Scores des deux modèles sur chaque ville de test, en entier.", en: "Scores of both models on each test city, scored whole." },
+      columns: [
+        { fr: "Modèle", en: "Model" },
+        { fr: "mIoU", en: "mIoU" },
+        { fr: "Précision globale", en: "Overall accuracy" },
+        { fr: "Moyenne par classe", en: "Mean class accuracy" },
+      ],
+      groups: [
+        {
+          title: { fr: "Paris, 38 332 543 points, appris sur trois rues de Lille", en: "Paris, 38,332,543 points, trained on three streets in Lille" },
+          rows: [
+            { name: "Point Transformer V3", values: [91.2, 99.0, 92.8] },
+            { name: "PointNet++", values: [58.1, 94.9, 62.3] },
+          ],
+        },
+        {
+          title: { fr: "Lille, 21 402 421 points, appris sur deux rues de Lille et Paris", en: "Lille, 21,402,421 points, trained on two streets in Lille and Paris" },
+          rows: [
+            { name: "Point Transformer V3", values: [91.0, 99.1, 95.3] },
+            { name: "PointNet++", values: [72.5, 97.6, 80.2] },
+          ],
+        },
+      ],
+    },
+    limits: [
+      {
+        fr: "**L'écart ne vient pas de la seule architecture.** Il mêle l'architecture, les poids pré-entraînés et la taille des zones. L'apport propre des poids Utonia n'est pas encore mesuré : il faudrait entraîner le même modèle sans eux, à budget égal.",
+        en: "**The gap does not come from the architecture alone.** It mixes the architecture, the pretrained weights and the size of the zones. What the Utonia weights bring on their own has not been measured yet: the same model would have to be trained without them, on the same budget.",
+      },
+      {
+        fr: "Il n'y a qu'un entraînement par découpage : l'écart d'une graine à l'autre n'est pas mesuré, et la référence PointNet++ n'a pas été réglée.",
+        en: "There is only one training run per split: the spread from one seed to another has not been measured, and the PointNet++ baseline has not been tuned.",
+      },
+      {
+        fr: "La précision globale flatte les deux modèles, car le sol et les bâtiments font 72,5 % des points notés à Paris et 90,6 % à Lille. Le mIoU, qui pèse autant un potelet qu'une façade, est le chiffre à retenir.",
+        en: "Overall accuracy flatters both models, because ground and buildings make up 72.5% of the scored points in Paris and 90.6% in Lille. The mIoU, which gives a bollard as much weight as a facade, is the figure to keep.",
+      },
+      {
+        fr: "Ces scores ne se comparent pas au classement officiel, calculé sur des rues d'Ajaccio et de Dijon dont les étiquettes ne sont pas publiques. Les poids affinés ne sont pas publiés : ils dérivent de poids réservés à un usage non commercial.",
+        en: "These scores do not compare with the official ranking, computed on streets in Ajaccio and Dijon whose labels are not public. The fine-tuned weights are not published: they derive from weights restricted to non-commercial use.",
+      },
+    ],
+    figure: {
+      src: pointCloudIou,
+      width: 1080,
+      height: 744,
+      fit: "figure",
+      alt: {
+        fr: "Barres de l'IoU par classe des deux modèles, sur Lille puis sur Paris : l'écart est faible pour le sol et les bâtiments, grand pour les piétons, les potelets et les poubelles de Paris",
+        en: "Bars of per-class IoU for both models, on Lille then on Paris: the gap is small for ground and buildings, large for the pedestrians, bollards and bins of Paris",
+      },
+      caption: {
+        fr: "IoU par classe sur chaque ville de test : Point Transformer V3 en bleu, PointNet++ en gris.",
+        en: "Per-class IoU on each test city: Point Transformer V3 in blue, PointNet++ in grey (in French).",
       },
     },
   },
