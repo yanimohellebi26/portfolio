@@ -26,7 +26,7 @@
 - [Amazigh Odyssey](https://amazigh-odyssey.vercel.app): 3D role-playing game prototype set in a mythologised ancient North Africa, built at the Mistral Hackathon 2026.
 - [CineAgent](https://cineagent-sigma.vercel.app): Enter a film, pick a twist, and five LangGraph agents write another ending live: Wikipedia lookup, plan, writing, scored critique and layout.
 - [Pontifex](https://github.com/yanimohellebi26/crypto): Bruce Schneier's Solitaire stream cipher in a Streamlit app: encryption, a step-by-step demo of the deck operations and a statistical analysis of the keystream, with a RAG assistant that answers from Schneier's paper.
-- [LinkedIn Chatbot](https://linkedin-ai-chatbot-zeta.vercel.app): Writing assistant for LinkedIn: describe the recipient and your goal, choose a type of text, a tone and a language, and an LLM drafts a message that you refine by chatting.
+- [LinkedIn Chatbot](https://linkedin-ai-chatbot-zeta.vercel.app): Writing assistant for LinkedIn: describe the recipient and your goal, choose a type of text, a tone and a language, and an LLM drafts a message. Each change you ask for creates a version with the new words highlighted.
 - [BookBot](https://recommendation-livre.vercel.app/): Book recommendations, online.
 - [Top-K Calibrated Hinge Loss](https://github.com/yanimohellebi26/topk-smoothing): PyTorch reproduction of Garcin et al. (ICML 2022) on CIFAR-100. The gradient is sparse and the cost flat in K, as the paper says, but the smoothed loss does not beat plain cross-entropy: 65.7% against 66.7% macro top-5 on CIFAR-100-LT (2 seeds).
 - [3D Vision on Point Clouds](https://segmentation-semantique.vercel.app): Three per-point semantic segmentation projects, started during a research internship (LE2I, Université de Bourgogne).

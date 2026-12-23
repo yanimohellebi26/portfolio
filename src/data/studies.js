@@ -19,7 +19,7 @@
  */
 import hemicycleSession from "../Assets/Projects/real/hemicycle-session.webp";
 import ragEvaluation from "../Assets/Projects/real/rag-master1-evaluation-wide.webp";
-import xaiExplanation from "../Assets/Projects/real/xai-graph-explication-wide.webp";
+import xaiDemo from "../Assets/Projects/real/xai-graph-demo-wide.webp";
 import aisMap from "../Assets/Projects/real/ais-map-wide.webp";
 import lyonExplorer from "../Assets/Projects/real/lyonbynight-explorer.webp";
 import hemicycleResults from "../Assets/Projects/real/hemicycle-results.webp";
@@ -202,17 +202,16 @@ export const studies = {
   "xai-graph": {
     context: { fr: "Projet de recherche, Université Paris Dauphine-PSL.", en: "A research project at Université Paris Dauphine-PSL." },
     cover: {
-      src: xaiExplanation,
-      width: 1400,
-      height: 507,
-      fit: "figure",
+      src: xaiDemo,
+      width: 1200,
+      height: 750,
       alt: {
-        fr: "Explication d'une recommandation : les trois chemins les mieux notés entre un utilisateur et le film Two Weeks Notice",
-        en: "Explanation of a recommendation: the three best-scored paths between a user and the film Two Weeks Notice",
+        fr: "Page de démonstration : des dizaines de chemins relient une personne à un film, les trois meilleurs sont en rose, et les retirer ne coûte que 8 % de l'effet des chemins",
+        en: "Demo page: dozens of paths link a person to a film, the three best are in pink, and removing them costs only 8% of the paths' effect",
       },
       caption: {
-        fr: "Une explication : les trois chemins les mieux notés entre un utilisateur et le film recommandé.",
-        en: "One explanation: the three best-scored paths between a user and the recommended film (in French).",
+        fr: "Entre 100 et 300 chemins effectifs, retirer les trois meilleurs ne coûte plus que 8 % de l'effet des chemins au modèle transparent.",
+        en: "With 100 to 300 effective paths, removing the three best costs the transparent model only 8% of the paths' effect (in French).",
       },
     },
     question: [

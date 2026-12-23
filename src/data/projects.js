@@ -56,7 +56,7 @@ import moviecardImg from "../Assets/Projects/real/moviecard-demo.webp";
 import pontifexImg from "../Assets/Projects/real/pontifex-demo.webp";
 import shieldImg from "../Assets/Projects/real/shield-table.webp";
 import hemicycleImg from "../Assets/Projects/real/hemicycle-12.webp";
-import xaiGraphImg from "../Assets/Projects/real/xai-graph-explication.webp";
+import xaiGraphImg from "../Assets/Projects/real/xai-graph-demo.webp";
 import serieImg from "../Assets/Projects/real/serie-screens.webp";
 import aisImg from "../Assets/Projects/real/ais-map.webp";
 import pointCloudImg from "../Assets/Projects/real/point-cloud-3d.webp";
@@ -99,6 +99,12 @@ import aisClipMp4 from "../Assets/Projects/real/ais-clip.mp4";
 import aisClipWebm from "../Assets/Projects/real/ais-clip.webm";
 import moviecardClipMp4 from "../Assets/Projects/real/moviecard-clip.mp4";
 import moviecardClipWebm from "../Assets/Projects/real/moviecard-clip.webm";
+import aiguilleurClipMp4 from "../Assets/Projects/real/aiguilleur-clip.mp4";
+import aiguilleurClipWebm from "../Assets/Projects/real/aiguilleur-clip.webm";
+import linkedinClipMp4 from "../Assets/Projects/real/linkedin-chat-clip.mp4";
+import linkedinClipWebm from "../Assets/Projects/real/linkedin-chat-clip.webm";
+import xaiGraphClipMp4 from "../Assets/Projects/real/xai-graph-clip.mp4";
+import xaiGraphClipWebm from "../Assets/Projects/real/xai-graph-clip.webm";
 import shieldClipMp4 from "../Assets/Projects/real/shield-clip.mp4";
 import shieldClipWebm from "../Assets/Projects/real/shield-clip.webm";
 import neutraviewClipMp4 from "../Assets/Projects/real/neutraview-clip.mp4";
@@ -192,6 +198,16 @@ export const projects = [
     id: "aiguilleur",
     imgPath: aiguilleurImg,
     imgSize: [960, 540],
+    clip: {
+      mp4: aiguilleurClipMp4,
+      webm: aiguilleurClipWebm,
+      size: [960, 540],
+      seconds: 9,
+      shows: {
+        en: "Three recorded calls cross the gateway step by step: one served by a provider, the same one answered from the cache, then one rerouted during an outage. The live traffic view follows.",
+        fr: "Trois appels enregistrés traversent la passerelle étape par étape : un appel servi par un fournisseur, le même repris du cache, puis un appel dévié pendant une panne. Vient ensuite la vue du trafic.",
+      },
+    },
     category: "agentic",
     featured: true,
     title: {
@@ -391,24 +407,33 @@ export const projects = [
   {
     id: "linkedin-chat",
     imgPath: linkedinImg,
-    imgSize: [1280, 900],
+    imgSize: [1280, 800],
+    clip: {
+      mp4: linkedinClipMp4,
+      webm: linkedinClipWebm,
+      size: [960, 600],
+      seconds: 10,
+      shows: {
+        en: "The model writes a follow-up message, then shortens it on request. The changed words are highlighted and a missing first name is filled in.",
+        fr: "Le modèle écrit un message de relance, puis le raccourcit à la demande. Les mots changés sont surlignés et un prénom manquant est complété.",
+      },
+    },
     category: "agentic",
     title: {
       en: "LinkedIn Chatbot — Drafting messages with an LLM",
       fr: "Chatbot LinkedIn — Rédaction de messages avec un LLM",
     },
     summary: {
-      en: "Writing assistant for LinkedIn: describe the recipient and your goal, choose a type of text, a tone and a language, and an LLM drafts a message that you refine by chatting.",
-      fr: "Assistant de rédaction pour LinkedIn : on décrit le destinataire et l'objectif, on choisit le type de texte, le ton et la langue, et un LLM propose un brouillon que l'on affine en conversant.",
+      en: "Writing assistant for LinkedIn: describe the recipient and your goal, choose a type of text, a tone and a language, and an LLM drafts a message. Each change you ask for creates a version with the new words highlighted.",
+      fr: "Assistant de rédaction pour LinkedIn : on décrit le destinataire et l'objectif, on choisit le type de texte, le ton et la langue, et un LLM propose un brouillon. Chaque reprise demandée crée une version où les mots changés sont surlignés.",
     },
     description: {
-      en: "Four types of text (connection request, follow-up, reply, post), each with a target length checked by a character counter. The system prompt asks the model not to invent facts and to leave [placeholders] for missing details; it can be read before any call to the model. The FastAPI backend calls the OpenAI API, or another OpenAI-compatible service set by its base URL. Nothing is automated on LinkedIn: you paste the context and copy the result. On 64 fictional cases (Gemini 3.5 Flash), the app's prompt always returns text that is ready to copy and within the length limit; with a one-line instruction, 0 of 64 answers are ready to copy. It does not stop every invented fact: an LLM judge finds some in 12 of 64 texts against 20, a gap that is not statistically established. The online demo replays eight scenarios with recorded answers and calls no model. 54 pytest tests with a fake LLM, GitHub Actions CI.\n\n**Tech stack:** Python, FastAPI, Pydantic, OpenAI SDK, React 19, Vite, React-Bootstrap, pytest, ruff, ESLint, GitHub Actions",
-      fr: "Quatre types de texte (demande de connexion, relance, réponse, publication), chacun avec une longueur cible vérifiée par un compteur de caractères. Le prompt système demande de ne rien inventer et de laisser des [espaces réservés] quand une information manque ; on peut le lire avant tout appel au modèle. Le backend FastAPI appelle l'API OpenAI, ou un autre service compatible indiqué par son adresse. Rien n'est automatisé sur LinkedIn : on colle le contexte et on copie le résultat. Sur 64 cas fictifs (Gemini 3.5 Flash), le prompt de l'application rend toujours un texte prêt à copier et dans la longueur demandée ; avec une consigne d'une ligne, 0 réponse sur 64 est prête à copier. Il n'empêche pas toutes les inventions : un juge LLM en relève dans 12 textes sur 64, contre 20, un écart non établi statistiquement. La démo en ligne rejoue huit scénarios avec des réponses enregistrées, sans appel à un modèle. 54 tests pytest avec un faux LLM, CI GitHub Actions.\n\n**Technologies utilisées :** Python, FastAPI, Pydantic, SDK OpenAI, React 19, Vite, React-Bootstrap, pytest, ruff, ESLint, GitHub Actions",
+      en: "Four types of text (connection request, follow-up, reply, post), each with a target length checked by a character counter. The system prompt asks the model not to invent facts and to leave [placeholders] for missing details; it can be read before any call to the model. The FastAPI backend calls the OpenAI API, or another OpenAI-compatible service set by its base URL. Nothing is automated on LinkedIn: you paste the context and copy the result. On 64 fictional cases (Gemini 3.5 Flash), the app's prompt always returns text that is ready to copy and within the length limit; with a one-line instruction, 0 of 64 answers are ready to copy. It does not stop every invented fact: an LLM judge finds some in 12 of 64 texts against 20, a gap that is not statistically established. The online demo calls Gemini from the server, with hourly and daily limits, and keeps eight recorded examples for when the model is unavailable. 58 pytest tests with a fake LLM, GitHub Actions CI.\n\n**Tech stack:** Python, FastAPI, Pydantic, OpenAI SDK, React 19, Vite, Vitest, pytest, ruff, ESLint, GitHub Actions",
+      fr: "Quatre types de texte (demande de connexion, relance, réponse, publication), chacun avec une longueur cible vérifiée par un compteur de caractères. Le prompt système demande de ne rien inventer et de laisser des [espaces réservés] quand une information manque ; on peut le lire avant tout appel au modèle. Le backend FastAPI appelle l'API OpenAI, ou un autre service compatible indiqué par son adresse. Rien n'est automatisé sur LinkedIn : on colle le contexte et on copie le résultat. Sur 64 cas fictifs (Gemini 3.5 Flash), le prompt de l'application rend toujours un texte prêt à copier et dans la longueur demandée ; avec une consigne d'une ligne, 0 réponse sur 64 est prête à copier. Il n'empêche pas toutes les inventions : un juge LLM en relève dans 12 textes sur 64, contre 20, un écart non établi statistiquement. La démo en ligne appelle Gemini depuis le serveur, avec des limites par heure et par jour, et garde huit exemples enregistrés quand le modèle ne répond pas. 58 tests pytest avec un faux LLM, CI GitHub Actions.\n\n**Technologies utilisées :** Python, FastAPI, Pydantic, SDK OpenAI, React 19, Vite, Vitest, pytest, ruff, ESLint, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/linkedin-ai-chatbot",
-    // Eight fictional scenarios with recorded answers: no key, no call to a model.
+    // Live answers from Gemini, key on the server; recorded examples as a fallback.
     demoLink: "https://linkedin-ai-chatbot-zeta.vercel.app",
-    demoLabel: { en: "Demo (recorded answers)", fr: "Démo (réponses enregistrées)" },
   },
   {
     id: "book-rec",
@@ -440,8 +465,17 @@ export const projects = [
   {
     id: "xai-graph",
     imgPath: xaiGraphImg,
-    imgSize: [1000, 392],
-    imgFit: "figure",
+    imgSize: [960, 600],
+    clip: {
+      mp4: xaiGraphClipMp4,
+      webm: xaiGraphClipWebm,
+      size: [960, 600],
+      seconds: 9,
+      shows: {
+        en: "A slider adds paths between a user and a film. With few paths, removing the three best ones removes 94% of their effect in the transparent model; with more than 1,000, only 3%.",
+        fr: "Un curseur ajoute des chemins entre une personne et un film. Avec peu de chemins, retirer les trois meilleurs fait perdre 94 % de leur effet au modèle transparent ; au-delà de 1 000, 3 % seulement.",
+      },
+    },
     category: "ml",
     featured: true,
     title: {
