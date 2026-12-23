@@ -298,15 +298,15 @@ export const projects = [
   {
     id: "hackathon",
     imgPath: hackathonImg,
-    imgSize: [960, 540],
+    imgSize: [960, 600],
     clip: {
       mp4: hackathonClipMp4,
       webm: hackathonClipWebm,
-      size: [960, 540],
-      seconds: 8,
+      size: [960, 600],
+      seconds: 9,
       shows: {
-        en: "In the Web version, the Amazigh warrior walks across the main square of Cirta towards the fountain, then the camera turns around him. The Web demo runs offline: no AI answers here.",
-        fr: "Dans la version Web, le guerrier amazigh avance sur la grand-place de Cirta vers la fontaine, puis la caméra tourne autour de lui. La démo Web tourne hors ligne : aucune IA ne répond ici.",
+        en: "The hero walks down into Cirta, traces the letter ⴰ on a stone, sets a djinn on fire with ⵔ, then gives a cave painting its letter back. Edited from the Web version.",
+        fr: "Le héros descend dans Cirta, trace la lettre ⴰ sur une pierre, enflamme un djinn avec ⵔ, puis rend sa lettre à une peinture rupestre. Montage tiré de la version Web.",
       },
     },
     category: "agentic",
@@ -316,16 +316,16 @@ export const projects = [
       fr: "Amazigh Odyssey — RPG multi-agents avec Mistral",
     },
     description: {
-      en: "3D role-playing game prototype set in a mythologised ancient North Africa, built at the Mistral Hackathon 2026. A Godot 4 client sends player actions over WebSocket to a FastAPI backend, where an orchestrator routes them to four Mistral agents (game master, narrator, combat, dialogue) that draw on a 289-entry Kabyle cultural corpus. Combat is resolved in code, then narrated by the AI; spells are cast by combining Tifinagh letters. The Web version runs without the backend: an offline game master plays lines written in advance and resolves combat in the browser. Also a 286-example fine-tuning dataset with LoRA scripts (TRL, PEFT), W&B Weave evaluations, and 74 pytest tests plus headless Godot tests in GitHub Actions.\n\n**Tech stack:** Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest, GitHub Actions",
-      fr: "Prototype de jeu de rôle 3D dans une Afrique du Nord antique mythifiée, réalisé au Mistral Hackathon 2026. Un client Godot 4 envoie les actions du joueur par WebSocket à un backend FastAPI, où un orchestrateur les confie à quatre agents Mistral (maître du jeu, narrateur, combat, dialogue) qui puisent dans un corpus culturel kabyle de 289 entrées. Le combat est résolu par le code, puis raconté par l'IA ; les sorts se lancent en combinant des lettres tifinagh. La version Web tourne sans backend : un maître du jeu hors ligne joue des répliques écrites à l'avance et résout le combat dans le navigateur. Comprend aussi un jeu de données de fine-tuning de 286 exemples avec des scripts LoRA (TRL, PEFT), des évaluations W&B Weave, ainsi que 74 tests pytest et des tests Godot sans écran dans GitHub Actions.\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest, GitHub Actions",
+      en: "3D role-playing game prototype set in a mythologised ancient North Africa, built at the Mistral Hackathon 2026. A Godot 4 client sends player actions over WebSocket to a FastAPI backend, where an orchestrator routes them to four Mistral agents (game master, narrator, combat, dialogue) that draw on a 289-entry Kabyle cultural corpus. Combat is resolved in code, then narrated by the AI; spells are cast by combining Tifinagh letters. The Web version, reworked since, runs without that backend: a four-chapter story written in advance, combat resolved in the browser, and Gemini answering the free questions put to the characters, from the same corpus. Also a 286-example fine-tuning dataset with LoRA scripts (TRL, PEFT), W&B Weave evaluations, and 94 pytest tests plus headless Godot tests in GitHub Actions.\n\n**Tech stack:** Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest, GitHub Actions",
+      fr: "Prototype de jeu de rôle 3D dans une Afrique du Nord antique mythifiée, réalisé au Mistral Hackathon 2026. Un client Godot 4 envoie les actions du joueur par WebSocket à un backend FastAPI, où un orchestrateur les confie à quatre agents Mistral (maître du jeu, narrateur, combat, dialogue) qui puisent dans un corpus culturel kabyle de 289 entrées. Le combat est résolu par le code, puis raconté par l'IA ; les sorts se lancent en combinant des lettres tifinagh. La version Web, retravaillée depuis, se passe de ce backend : une histoire en quatre chapitres écrite à l'avance, un combat résolu dans le navigateur, et Gemini qui répond aux questions libres posées aux personnages, d'après le même corpus. Comprend aussi un jeu de données de fine-tuning de 286 exemples avec des scripts LoRA (TRL, PEFT), des évaluations W&B Weave, ainsi que 94 tests pytest et des tests Godot sans écran dans GitHub Actions.\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest, GitHub Actions",
     },
     privateRepo: true,
-    // Offline Web export: the NPCs follow lines written in advance, no backend and no key.
+    // Web export: story and combat are scripted, free questions go to Gemini through /api/npc.
     demoLink: "https://amazigh-odyssey.vercel.app",
-    demoLabel: { en: "Playable demo (scripted, no AI)", fr: "Démo jouable (scriptée, sans IA)" },
+    demoLabel: { en: "Playable demo", fr: "Démo jouable" },
     moreLinks: [
-      // One take on the online demo, silent; "offline, no AI" is written on the picture throughout.
-      { label: { en: "Gameplay video (67 s, no AI)", fr: "Vidéo de jeu (67 s, sans IA)" }, href: "https://www.yanimohellebi.tech/videos/amazigh-odyssey-gameplay.mp4" },
+      // Eleven sequences edited together, silent; no AI answer in them.
+      { label: { en: "Gameplay video (88 s)", fr: "Vidéo de jeu (88 s)" }, href: "https://www.yanimohellebi.tech/videos/amazigh-odyssey-gameplay.mp4" },
     ],
   },
   {
