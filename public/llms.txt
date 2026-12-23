@@ -41,7 +41,7 @@
 - [Portfolio](https://www.yanimohellebi.tech): The site you are browsing: a bilingual FR/EN React app with light and dark themes, a command palette (Ctrl+K) and a filterable project list.
 - [Campus Connect](https://campusconnect-tawny-six.vercel.app): Collaborative hub for computer science students: projects, portfolio generator, course resources, internship reviews and campus events. Complete 18-page React + TypeScript prototype online in visitor mode, with NestJS + Prisma foundations.
 - [NUTRI-MIND](https://muscule-ia.vercel.app): Web app for students who lift on a tight budget. From a profile, with no account, it computes calorie and macro targets, plans a week of meals, derives the shopping list and proposes a workout programme.
-- [The Mind](https://github.com/yanimohellebi26/the_mind): Cooperative card game The Mind in C: multithreaded TCP server, console human client and SDL2 robot player whose wait delay is predicted by an XGBoost model called through embedded Python.
+- [The Mind](https://the-mind-maree.vercel.app): Cooperative card game The Mind in C (multithreaded TCP server, SDL2 robot player) and in the browser. An XGBoost model estimates how fast you play and decides how long the robot waits.
 - [SHIELD](https://shield-game-five.vercel.app): Web adaptation of a house card game for 2 to 8 players, against the computer or online.
 
 ## Research
