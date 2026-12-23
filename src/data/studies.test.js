@@ -68,6 +68,22 @@ test.each(entries)("the pictures of %s have a size, a description and a caption"
   expect([undefined, ...SECTIONS]).toContain(study.figure?.after);
 });
 
+test("a table of scores is complete: a value per column, in percent, titles in both languages with the same figures", () => {
+  const tables = entries.map(([, study]) => study.table).filter(Boolean);
+  expect(tables.length).toBeGreaterThan(0);
+  const digits = (value) => (value.match(/\d+/g) || []).join("");
+  tables.forEach(({ caption, columns, groups }) => {
+    [caption, ...columns, ...groups.map((group) => group.title)].forEach((text) => expect(text).toEqual({ fr: expect.any(String), en: expect.any(String) }));
+    groups.forEach(({ title, rows }) => {
+      expect(digits(title.fr)).toBe(digits(title.en));
+      rows.forEach((row) => {
+        expect(row.values).toHaveLength(columns.length - 1);
+        expect(row.values.filter((value) => !(value >= 0 && value <= 100))).toEqual([]);
+      });
+    });
+  });
+});
+
 test("the pictures of the write-ups are captures or figures kept in Assets/Projects/real", () => {
   // eslint-disable-next-line global-require
   const source = require("fs").readFileSync(require("path").join(__dirname, "studies.js"), "utf8");

@@ -374,6 +374,34 @@
     fill: currentColor;
   }
 
+  /* A table of scores (see ScoreTable in ProjectPage.js): figures aligned on the right, a rule per test set. */
+  .scores {
+    @apply w-full max-w-measure border-collapse text-[0.9375rem] tabular-nums sm:text-[1rem];
+  }
+  .scores caption {
+    @apply pb-2.5 text-left;
+  }
+  .scores th {
+    @apply text-left font-normal;
+  }
+  .scores thead th {
+    @apply border-b border-edge pb-1.5 align-bottom text-[0.875rem] leading-[1.35] text-soft;
+  }
+  .scores th + th,
+  .scores td {
+    @apply pl-3 text-right;
+  }
+  .scores tbody th,
+  .scores td {
+    @apply py-1.5 align-baseline;
+  }
+  .scores .scores-group {
+    @apply pb-1 pt-3.5 text-soft;
+  }
+  .scores tbody tr:last-child > * {
+    @apply border-b border-line pb-3;
+  }
+
   .bullets {
     @apply list-disc space-y-2 pl-5 marker:text-edge;
   }

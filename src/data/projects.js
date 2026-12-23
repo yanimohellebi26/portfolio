@@ -486,8 +486,8 @@ export const projects = [
       size: [960, 600],
       seconds: 9,
       shows: {
-        en: "A slider adds paths between a user and a film. With few paths, removing the three best ones removes 94% of their effect in the transparent model; with more than 1,000, only 3%.",
-        fr: "Un curseur ajoute des chemins entre une personne et un film. Avec peu de chemins, retirer les trois meilleurs fait perdre 94 % de leur effet au modèle transparent ; au-delà de 1 000, 3 % seulement.",
+        en: "One real recommendation, 1,122 paths. Without its three best paths the film stays in the top 10. Without its three best path bundles it drops to 244th; with those bundles alone, it is 7th.",
+        fr: "Une vraie recommandation, 1 122 chemins. Sans ses trois meilleurs chemins, le film reste dans le top 10. Sans ses trois meilleurs faisceaux, il recule à la 244e place ; avec eux seuls, il est 7e.",
       },
     },
     category: "ml",
@@ -548,7 +548,7 @@ export const projects = [
     // One card for three repositories (decision of 2026-12-11).
     id: "point-cloud-3d",
     imgPath: pointCloudImg,
-    imgSize: [960, 600],
+    imgSize: [1200, 750],
     clip: {
       mp4: pointCloudClipMp4,
       webm: pointCloudClipWebm,
@@ -779,15 +779,15 @@ export const projects = [
   {
     id: "ais",
     imgPath: aisImg,
-    imgSize: [900, 562],
+    imgSize: [1200, 750],
     clip: {
       mp4: aisClipMp4,
       webm: aisClipWebm,
       size: [960, 600],
-      seconds: 10,
+      seconds: 9,
       shows: {
-        en: "In visitor mode, the globe of ship positions is zoomed in on Florida until single vessels show; a click opens one ship's AIS record: speed, course, heading and status.",
-        fr: "En mode visiteur, le globe des positions est zoomé sur la Floride jusqu'aux navires isolés ; un clic ouvre la fiche AIS d'un navire : vitesse, route, cap et statut.",
+        en: "On a nautical chart of the US coasts, the ships of January 4, 2023 move; a click on a cargo ship draws where constant speed and course would take it in 30 minutes, next to the route it really sailed.",
+        fr: "Sur une carte marine des côtes américaines, les navires du 4 janvier 2023 avancent ; un clic sur un cargo trace sa position dans 30 minutes à vitesse et cap constants, à côté de sa route réelle.",
       },
     },
     category: "academic",
@@ -801,8 +801,8 @@ export const projects = [
       fr: "Plateforme de trafic maritime, réalisée à neuf. Ma part : socle frontend, comptes et modèle qui prédit la route d'un navire, avec 4 420 m d'erreur moyenne en première version.",
     },
     description: {
-      en: "Team Master's project (9 contributors): a platform that ingests NOAA AIS ship data into PostgreSQL/PostGIS and serves a traffic map, analytics dashboards and an ETL control panel. Python ETL (FastAPI, Celery) driven by YAML, Spring Boot 3 API (JWT), React 19 + MapLibre front end, Docker Compose, CI. My part: front-end and Docker bootstrap, account and role pages, ship-ownership requests, and the AI work: an LSTM + Transformer that predicts the next 10 minutes of a ship's track (15.9M parameters, 13.2M positions kept out of 22.3M loaded); first run at 4.4 km test ADE, with a checkpoint chosen on a loss that did not follow the error in metres; v2 written, evaluation under way.\n\n**Tech stack:** Java 17, Spring Boot 3, React 19, TypeScript, MapLibre, Python, FastAPI, Celery, PostgreSQL 16, PostGIS, PyTorch, Docker Compose, Prometheus, Grafana, GitHub Actions",
-      fr: "Projet d'équipe de Master (neuf contributeurs) : une plateforme qui charge les données AIS de la NOAA dans PostgreSQL/PostGIS et les restitue en carte du trafic, tableaux de bord et console de pilotage de l'ETL. ETL Python (FastAPI, Celery) piloté par YAML, API Spring Boot 3 (JWT), frontend React 19 + MapLibre, Docker Compose, CI. Ma part : initialisation du frontend et de Docker, pages de compte et par rôle, demandes de propriété de navire, et le volet IA : un LSTM + Transformer qui prédit les 10 minutes suivantes de la route d'un navire (15,9 M de paramètres, 13,2 M de positions gardées sur 22,3 M chargées) ; premier entraînement à 4,4 km d'ADE sur le test, avec un point de contrôle choisi sur une perte qui ne suivait pas l'erreur en mètres ; v2 écrite, évaluation en cours.\n\n**Technologies utilisées :** Java 17, Spring Boot 3, React 19, TypeScript, MapLibre, Python, FastAPI, Celery, PostgreSQL 16, PostGIS, PyTorch, Docker Compose, Prometheus, Grafana, GitHub Actions",
+      en: "Team Master's project (9 contributors): a platform that ingests NOAA AIS ship data into PostgreSQL/PostGIS and serves a traffic map, analytics dashboards and an ETL control panel. Python ETL (FastAPI, Celery) driven by YAML, Spring Boot 3 API (JWT), React 19 + MapLibre front end, Docker Compose, CI. My part: front-end and Docker bootstrap, account and role pages, ship-ownership requests, and the AI work: an LSTM + Transformer that predicts the next 10 minutes of a ship's track (15.9M parameters, 13.2M positions kept out of 22.3M loaded); first run at 4.4 km test ADE, with a checkpoint chosen on a loss that did not follow the error in metres; v2 written, evaluation under way. The public demo replays one real day of 1,998 ships in the browser and compares a constant-speed estimate, without the model, with the route actually sailed (median error 238 m after 10 minutes, 1,478 m after 30).\n\n**Tech stack:** Java 17, Spring Boot 3, React 19, TypeScript, MapLibre, Python, FastAPI, Celery, PostgreSQL 16, PostGIS, PyTorch, Docker Compose, Prometheus, Grafana, GitHub Actions",
+      fr: "Projet d'équipe de Master (neuf contributeurs) : une plateforme qui charge les données AIS de la NOAA dans PostgreSQL/PostGIS et les restitue en carte du trafic, tableaux de bord et console de pilotage de l'ETL. ETL Python (FastAPI, Celery) piloté par YAML, API Spring Boot 3 (JWT), frontend React 19 + MapLibre, Docker Compose, CI. Ma part : initialisation du frontend et de Docker, pages de compte et par rôle, demandes de propriété de navire, et le volet IA : un LSTM + Transformer qui prédit les 10 minutes suivantes de la route d'un navire (15,9 M de paramètres, 13,2 M de positions gardées sur 22,3 M chargées) ; premier entraînement à 4,4 km d'ADE sur le test, avec un point de contrôle choisi sur une perte qui ne suivait pas l'erreur en mètres ; v2 écrite, évaluation en cours. La démo publique rejoue dans le navigateur une journée réelle de 1 998 navires et compare une estimation à vitesse constante, sans le modèle, à la route suivie (erreur médiane de 238 m à 10 minutes, 1 478 m à 30).\n\n**Technologies utilisées :** Java 17, Spring Boot 3, React 19, TypeScript, MapLibre, Python, FastAPI, Celery, PostgreSQL 16, PostGIS, PyTorch, Docker Compose, Prometheus, Grafana, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/ais",
     // Visitor mode: the dashboard on a real NOAA sample, read-only, no account.
@@ -875,21 +875,21 @@ export const projects = [
     imgSize: [960, 600],
     category: "web",
     title: {
-      en: "Campus Connect — Collaborative platform for CS students",
-      fr: "Campus Connect — Plateforme collaborative pour étudiants en informatique",
+      en: "Campus Connect — A university notice board, online",
+      fr: "Campus Connect — Le panneau d'affichage d'une fac, en ligne",
     },
     summary: {
       en: "Tear off a tab to apply. The assistant only cites notices that exist; 22 end-to-end tests cover the API.",
       fr: "On arrache une languette pour postuler. L'assistant ne cite que des affiches existantes ; 22 tests de bout en bout couvrent l'API.",
     },
     description: {
-      en: "Collaborative platform for computer science students bringing together profiles, team projects, a portfolio generator (five themes, live preview of the data entered), course resources, internship reviews, opportunities and campus events. Ships an 18-page navigable React + TypeScript prototype running without a backend on demo data (Zustand session, visitor mode online, working search and filters) alongside backend foundations: NestJS 11 starter, 17-table Prisma schema migrated on PostgreSQL 16, Docker Compose (PostgreSQL, Redis, Meilisearch, MinIO) and GitHub Actions CI. Business backend modules and real LLM integration (the UI assistant currently matches keywords) remain to be built.\n\n**Tech stack:** TypeScript, React 18, Vite, Tailwind CSS, Zustand, NestJS 11, Prisma, PostgreSQL 16, Docker Compose, Vitest, Jest, GitHub Actions, Vercel",
-      fr: "Plateforme collaborative pour étudiants en informatique réunissant profils, projets d'équipe, générateur de portfolio (cinq thèmes, aperçu des données saisies), ressources de cours, retours de stages, opportunités et événements du campus. Contient un prototype React + TypeScript navigable de 18 pages qui tourne sans serveur sur des données de démonstration (session Zustand, mode visiteur en ligne, recherche et filtres utilisables) ainsi que les fondations du backend : socle NestJS 11, schéma Prisma de 17 tables migré sur PostgreSQL 16, Docker Compose (PostgreSQL, Redis, Meilisearch, MinIO) et CI GitHub Actions. Les modules métier du backend et l'intégration LLM réelle (l'assistant répond aujourd'hui par mots-clés) restent à écrire.\n\n**Technologies utilisées :** TypeScript, React 18, Vite, Tailwind CSS, Zustand, NestJS 11, Prisma, PostgreSQL 16, Docker Compose, Vitest, Jest, GitHub Actions, Vercel",
+      en: "Student projects, events, internships and course sheets pinned as notices with tear-off tabs, one per free place: tearing one off applies to a project or registers for an event. Visitors can try everything without an account, and their changes stay in the browser; people, companies and projects are invented. Members go through a NestJS API on PostgreSQL for accounts, projects and applications, events and chat rooms; accounts are not open on the online demo yet. Its 22 end-to-end tests run on a real PostgreSQL and check, among other things, that the last place is never given twice. Visitors can describe what they are looking for in their own words: the server drops any notice its searches did not return, and online the search works by words for now.\n\n**Tech stack:** TypeScript, React 18, Vite, TanStack Query, NestJS 11, Prisma 6, PostgreSQL 16, Supertest, Vitest, GitHub Actions, Vercel",
+      fr: "Projets étudiants, événements, stages et fiches de cours, affichés avec des languettes à détacher, une par place restante : en arracher une, c'est postuler à un projet ou s'inscrire à un événement. Un visiteur essaie tout sans compte, et ses changements restent dans son navigateur ; personnes, entreprises et projets sont inventés. Les membres passent par une API NestJS sur PostgreSQL pour les comptes, les projets et candidatures, les événements et les salons ; les comptes ne sont pas encore ouverts sur la démo en ligne. Ses 22 tests de bout en bout tournent sur un vrai PostgreSQL et vérifient entre autres que la dernière place n'est jamais donnée deux fois. On peut décrire ce qu'on cherche avec ses mots : le serveur écarte toute affiche que ses recherches n'ont pas renvoyée, et en ligne la recherche se fait par mots pour l'instant.\n\n**Technologies utilisées :** TypeScript, React 18, Vite, TanStack Query, NestJS 11, Prisma 6, PostgreSQL 16, Supertest, Vitest, GitHub Actions, Vercel",
     },
     ghLink: "https://github.com/yanimohellebi26/CampusConnect",
-    // Front-end prototype running on simulated data (click "Explorer en visiteur"), no backend.
+    // Visitor mode, on invented data; accounts wait for a database.
     demoLink: "https://campusconnect-tawny-six.vercel.app",
-    demoLabel: { en: "Visitor prototype", fr: "Prototype visiteur" },
+    demoLabel: { en: "Visitor demo", fr: "Démo visiteur" },
   },
   {
     id: "nutrimind",

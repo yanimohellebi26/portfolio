@@ -16,6 +16,48 @@ const SECTIONS = [
   ["limits", { fr: "Limites", en: "Limits" }],
 ];
 
+/** Scores to compare, in percent: a block per test set, a line per model (see `table` in data/studies.js). */
+function ScoreTable({ table }) {
+  const t = useT();
+  const percent = (value) => t({ fr: `${value.toFixed(1).replace(".", ",")} %`, en: `${value.toFixed(1)}%` });
+  return (
+    <table className="scores mt-8">
+      <caption className="note">{t(table.caption)}</caption>
+      <thead>
+        <tr>
+          {table.columns.map((column) => (
+            <th key={column.en} scope="col">
+              {t(column)}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      {table.groups.map((group) => {
+        const best = table.columns.slice(1).map((_, index) => Math.max(...group.rows.map((row) => row.values[index])));
+        return (
+          <tbody key={group.title.en}>
+            <tr>
+              <th scope="rowgroup" colSpan={table.columns.length} className="scores-group">
+                {t(group.title)}
+              </th>
+            </tr>
+            {group.rows.map((row) => (
+              <tr key={row.name}>
+                <th scope="row">{row.name}</th>
+                {row.values.map((value, index) => (
+                  <td key={table.columns[index + 1].en} className={value === best[index] ? "font-medium" : "text-soft"}>
+                    {percent(value)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        );
+      })}
+    </table>
+  );
+}
+
 /**
  * The page of one project (/project/<id>), for the projects that have a write-up in
  * data/studies.js: what it is, a large capture, then the question, what was built, what was
@@ -74,6 +116,7 @@ export default function ProjectPage() {
               </p>
             ))}
           </div>
+          {study.table && key === "results" && <ScoreTable table={study.table} />}
           {study.figure && figureAfter === key && <Figure picture={study.figure} className="mt-8" />}
         </Band>
       ))}
