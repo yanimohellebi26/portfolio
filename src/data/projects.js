@@ -77,11 +77,15 @@ import angryReproImg from "../Assets/Projects/real/angry-repro-trajectories.webp
 import campusConnectImg from "../Assets/Projects/real/campusconnect-dashboard.webp";
 import nutrimindImg from "../Assets/Projects/real/nutrimind-targets.webp";
 import oracleImg from "../Assets/Projects/real/oracle-seuil-index.webp";
-import mindImg from "../Assets/Projects/real/the-mind-robot.webp";
+import mindImg from "../Assets/Projects/real/the-mind.webp";
+import mindClipMp4 from "../Assets/Projects/real/the-mind-clip.mp4";
+import mindClipWebm from "../Assets/Projects/real/the-mind-clip.webm";
 import linkedinImg from "../Assets/Projects/real/linkedin-chatbot-interface.webp";
 import question2Img from "../Assets/Projects/real/question2-architecture.webp";
 import ecommerceImg from "../Assets/Projects/real/ecommerce-panier.webp";
-import drolImg from "../Assets/Projects/real/drol-solo.webp";
+import drolImg from "../Assets/Projects/real/drol.webp";
+import drolClipMp4 from "../Assets/Projects/real/drol-clip.mp4";
+import drolClipWebm from "../Assets/Projects/real/drol-clip.webm";
 import poissonImg from "../Assets/Projects/real/poisson-opengl-rendu.webp";
 import hemicycleClipMp4 from "../Assets/Projects/real/hemicycle-12-clip.mp4";
 import hemicycleClipWebm from "../Assets/Projects/real/hemicycle-12-clip.webm";
@@ -938,26 +942,47 @@ export const projects = [
   {
     id: "mind",
     imgPath: mindImg,
-    imgSize: [800, 600],
+    imgSize: [960, 600],
+    clip: {
+      mp4: mindClipMp4,
+      webm: mindClipWebm,
+      size: [960, 600],
+      seconds: 9,
+      shows: {
+        en: "In the Web version, the player and the robot lay the last cards of round 5 and the water climbs to each one. The end screen then plots how long each of them waited.",
+        fr: "Dans la version Web, le joueur et le robot posent les dernières cartes de la manche 5 et l'eau monte jusqu'à chacune. L'écran de fin trace ensuite l'attente de l'un et de l'autre.",
+      },
+    },
     category: "academic",
     title: {
-      en: "The Mind — Networked C card game with an XGBoost robot",
-      fr: "The Mind — Jeu de cartes en réseau en C avec robot XGBoost",
+      en: "The Mind — Card game with a robot that learns your pace",
+      fr: "The Mind — Jeu de cartes avec un robot qui apprend votre rythme",
     },
     summary: {
-      en: "Cooperative card game The Mind in C: multithreaded TCP server, console human client and SDL2 robot player whose wait delay is predicted by an XGBoost model called through embedded Python.",
-      fr: "Jeu de cartes coopératif The Mind en C : serveur TCP multithread, client console humain et joueur robot SDL2 dont le délai d'attente est prédit par un modèle XGBoost appelé via Python embarqué.",
+      en: "Cooperative card game The Mind in C (multithreaded TCP server, SDL2 robot player) and in the browser. An XGBoost model estimates how fast you play and decides how long the robot waits.",
+      fr: "Jeu de cartes coopératif The Mind en C (serveur TCP multithread, joueur robot SDL2) et dans le navigateur. Un modèle XGBoost estime votre rythme et décide combien de temps le robot attend.",
     },
     description: {
-      en: "C implementation of the cooperative card game The Mind (playing cards in ascending order without speaking): a multithreaded TCP server (pthreads, mutexes, condition variables), a console client for human players and an SDL2 graphical robot player. Before playing its lowest card, the robot queries an XGBoost regressor (`XGBRegressor`, trained on 10,000 simulated games) from C via the Python C API to predict how many seconds to wait, while the server generates end-of-session gnuplot charts and LaTeX reports. Because simulated delays were drawn uniformly between 1 and 15 s, the model only learns a mean delay rather than real gap-based pacing. The tests play full games against the real server; GitHub Actions also plays one against the robot on a virtual display.\n\n**Tech stack:** C, TCP Sockets, pthreads, SDL2, Python C API, XGBoost, scikit-learn, pandas, gnuplot, LaTeX, Makefile, pytest, GitHub Actions",
-      fr: "Implémentation en C du jeu coopératif The Mind (poser ses cartes dans l'ordre croissant sans se parler) : serveur TCP multithread (pthreads, mutex, variables de condition), client console pour les humains et joueur robot doté d'une interface graphique SDL2. Avant de jouer sa plus petite carte, le robot interroge un régresseur XGBoost (`XGBRegressor`, entraîné sur 10 000 parties simulées) depuis le C via l'API C de Python pour prédire son temps d'attente, tandis que le serveur produit graphiques gnuplot et rapport LaTeX en fin de session. Comme les délais simulés étaient tirés uniformément entre 1 et 15 s, le modèle n'apprend qu'un délai moyen et non le rythme réel en fonction de l'écart entre cartes. Les tests jouent des parties complètes contre le vrai serveur ; GitHub Actions en joue aussi une contre le robot sur un écran virtuel.\n\n**Technologies utilisées :** C, sockets TCP, pthreads, SDL2, API C de Python, XGBoost, scikit-learn, pandas, gnuplot, LaTeX, Makefile, pytest, GitHub Actions",
+      en: "The Mind asks players to lay their cards in ascending order without talking: the only signal is how long each one waits. The original version is in C, with a multithreaded TCP server (pthreads, mutexes, condition variables), a console client and an SDL2 robot player that calls its model through the Python C API. The TypeScript version runs the same robot in the browser from an exported decision table. An XGBoost model estimates the partner's pace from the waits it has seen, then waits in proportion to the gap between cards. Against simulated partners of unknown pace (20,000 games), the robot wins 38.0% of games, versus 11.6% for a fixed rule of one second per point and 0.02% for the first model. A plain running average of the observed pace does as well (38.3%), so the gain comes from observing the partner, not from XGBoost. An automated test checks that neither the page nor the sounds give away the robot's delay.\n\n**Tech stack:** C, TCP sockets, pthreads, SDL2, Python C API, XGBoost, TypeScript, Vite, Web Audio, pytest, Vitest, GitHub Actions",
+      fr: "Dans The Mind, on pose ses cartes dans l'ordre croissant sans se parler : le seul signal est le temps que chacun laisse passer. La version d'origine est en C, avec un serveur TCP multithread (pthreads, mutex, variables de condition), un client console et un joueur robot SDL2 qui appelle son modèle par l'API C de Python. La version TypeScript fait tourner le même robot dans le navigateur, à partir d'une table de décisions exportée. Un modèle XGBoost estime le rythme du partenaire d'après ses attentes observées, puis attend en proportion de l'écart entre les cartes. Face à des partenaires simulés au rythme inconnu (20 000 parties), le robot gagne 38,0 % des parties, contre 11,6 % pour une règle fixe d'une seconde par point et 0,02 % pour le premier modèle. Une simple moyenne du rythme observé fait aussi bien (38,3 %) : le gain vient de l'observation du partenaire, pas de XGBoost. Un test automatique vérifie que ni la page ni les sons ne trahissent le délai du robot.\n\n**Technologies utilisées :** C, sockets TCP, pthreads, SDL2, API C de Python, XGBoost, TypeScript, Vite, Web Audio, pytest, Vitest, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/the_mind",
+    demoLink: "https://the-mind-maree.vercel.app",
   },
   {
     id: "drol",
     imgPath: drolImg,
-    imgSize: [1000, 566],
+    imgSize: [1280, 800],
+    clip: {
+      mp4: drolClipMp4,
+      webm: drolClipWebm,
+      size: [960, 600],
+      seconds: 9,
+      shows: {
+        en: "A script plays with real key presses: the pirate drops down a deck of the galleon, beats two crabs and sends two sailors back to the rowboat.",
+        fr: "Un script joue avec de vraies touches : le pirate descend d'un pont du galion, bat deux crabes et renvoie deux marins au canot.",
+      },
+    },
     category: "academic",
     earlier: true,
     title: {
@@ -965,10 +990,11 @@ export const projects = [
       fr: "DROL — Refonte d'un jeu d'arcade de 1983",
     },
     description: {
-      en: "Pirate-themed platform game in plain Java, inspired by Drol (Brøderbund, 1983): cross the floors, fight the crabs and rescue the whole crew. Two solo levels are playable; the UDP network co-op is unfinished. GitHub Actions builds the runnable JAR and tests it, including a full game on a virtual display.\n\n**Tech stack:** Java, Swing, UDP, Ant, JUnit, GitHub Actions",
-      fr: "Jeu de plateforme en Java pur sur le thème des pirates, inspiré de Drol (Brøderbund, 1983) : traverser les étages, combattre les crabes et sauver tout l'équipage. Deux niveaux solo sont jouables ; le coopératif en réseau (UDP) est inachevé. GitHub Actions construit le JAR exécutable et le teste, avec une partie complète sur un écran virtuel.\n\n**Technologies utilisées :** Java, Swing, UDP, Ant, JUnit, GitHub Actions",
+      en: "Team project: a pirate platform game in plain Java, inspired by Drol (Brøderbund, 1983), with a web port of its solo mode. Work your way down a galleon shown in cross-section, fight the crabs and bring the crew back to the rowboat. In CI, a script finishes both levels in a real browser. UDP network co-op is unfinished. Art by Pixel Frog, sound effects from Kaarin Gaming's tutorial.\n\n**Tech stack:** Java, Swing, UDP, JUnit, TypeScript, Canvas, Vite, Playwright, GitHub Actions",
+      fr: "Projet d'équipe : un jeu de plateforme en Java pur sur le thème des pirates, inspiré de Drol (Brøderbund, 1983), et le portage web de son mode solo. Il faut descendre les ponts d'un galion vu en coupe, combattre les crabes et ramener l'équipage au canot. Dans la CI, un script finit les deux niveaux dans un vrai navigateur. Le coopératif en réseau (UDP) est inachevé. Dessins de Pixel Frog, effets sonores du tutoriel de Kaarin Gaming.\n\n**Technologies utilisées :** Java, Swing, UDP, JUnit, TypeScript, Canvas, Vite, Playwright, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/DROL-GAME",
+    demoLink: "https://drol-game.vercel.app/",
   },
   {
     id: "boutique-fleurs",
