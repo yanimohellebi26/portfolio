@@ -1,0 +1,6 @@
+.env
+.env.*
+node_modules
+build
+fiches-proposees
+PLAN_PORTFOLIO.md
