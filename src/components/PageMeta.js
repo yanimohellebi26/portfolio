@@ -2,51 +2,10 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 import { SITE_URL, person } from "../data/profile";
-import { projects } from "../data/projects";
-import { projectText } from "../data/projectText";
-import { studies } from "../data/studies";
+import { META, shareImage } from "../data/pageMeta";
 
 const SITE = SITE_URL;
 const NAME = person.name;
-
-/* [tab title, description] per page and language. */
-const META = {
-  "/": {
-    fr: [`${NAME} | Ingénieur IA`, person.intro.fr],
-    en: [`${NAME} | AI engineer`, person.intro.en],
-  },
-  "/project": {
-    fr: [`Projets | ${NAME}`, `${projects.length} projets : agents LLM, RAG, machine learning, applications web, avec démos et code.`],
-    en: [`Projects | ${NAME}`, `${projects.length} projects: LLM agents, RAG, machine learning and web apps, with demos and code.`],
-  },
-  "/research": {
-    fr: [`Recherche | ${NAME}`, person.researchLine.fr],
-    en: [`Research | ${NAME}`, person.researchLine.en],
-  },
-  "/about": {
-    fr: [`Parcours | ${NAME}`, "Expérience chez Siemens et au laboratoire LE2I, formation, compétences et engagements."],
-    en: [`Background | ${NAME}`, "Experience at Siemens and the LE2I lab, education, skills and activities."],
-  },
-  "/resume": {
-    fr: [`CV | ${NAME}`, `CV d'une page de ${NAME}, ingénieur IA, en PDF, en français et en anglais.`],
-    en: [`Résumé | ${NAME}`, `One-page résumé of ${NAME}, AI engineer, as a PDF in English and French.`],
-  },
-  "/contact": {
-    fr: [`Contact | ${NAME}`, person.contactLine.fr],
-    en: [`Contact | ${NAME}`, person.contactLine.en],
-  },
-};
-
-/* A project page is named after its project and described by the line shown in lists. */
-projects
-  .filter((project) => studies[project.id])
-  .forEach((project) => {
-    const entry = (language) => {
-      const text = projectText(project, language);
-      return [`${text.name} | ${NAME}`, text.summary.replace(/\*\*/g, "")];
-    };
-    META[`/project/${project.id}`] = { fr: entry("fr"), en: entry("en") };
-  });
 
 function setMeta(selector, attr, value) {
   const el = document.head.querySelector(selector);
@@ -82,6 +41,7 @@ export default function PageMeta() {
     setMeta('meta[property="og:url"]', "content", url);
     setMeta('meta[property="og:title"]', "content", title);
     setMeta('meta[property="og:description"]', "content", description);
+    setMeta('meta[property="og:image"]', "content", shareImage(pathname).image);
     setMeta('meta[name="twitter:title"]', "content", title);
     setMeta('meta[name="twitter:description"]', "content", description);
   }, [pathname, language]);

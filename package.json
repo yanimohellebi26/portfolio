@@ -19,10 +19,10 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "build": "react-scripts build && node scripts/pages.js",
     "test": "react-scripts test",
-    "lint": "eslint src api server shared --max-warnings=0",
-    "prompt": "UPDATE_PROMPT=1 CI=true react-scripts test --watchAll=false src/data/assistant.test.js",
+    "lint": "eslint src api server shared scripts --max-warnings=0",
+    "prompt": "UPDATE_PROMPT=1 CI=true react-scripts test --watchAll=false src/data/assistant.test.js src/data/pageMeta.test.js",
     "eject": "react-scripts eject",
     "server": "node server/index.js"
   },
@@ -37,7 +37,8 @@
         "files": [
           "api/**/*.js",
           "server/**/*.js",
-          "shared/**/*.js"
+          "shared/**/*.js",
+          "scripts/**/*.js"
         ],
         "env": {
           "node": true
