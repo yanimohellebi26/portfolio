@@ -111,7 +111,7 @@ export const studies = {
   },
 
   // Source: README of yanimohellebi26/RAG-Master1, "Évaluation" (public benchmark of 2026-12-22), and README of
-  // yanimohellebi26/RAG-M1 (routing on 72 labelled requests). The cover shows the earlier scores of February 2026.
+  // yanimohellebi26/RAG-M1 (routing and answers on 72 labelled requests). The cover shows the earlier scores of February 2026.
   "course-assistant-m1": {
     context: {
       fr: "Assistant de révision pour les cours du master 1 Informatique de l'Université de Bourgogne, en deux versions.",
@@ -167,11 +167,19 @@ export const studies = {
         fr: "**Le routage de la version 2.** Sur 72 demandes étiquetées, l'orchestrateur choisit le bon agent 72 fois, contre 40 pour une règle par mots-clés. Ces demandes ont été rédigées par un LLM : elles sont plus nettes que de vraies questions.",
         en: "**Routing in version 2.** On 72 labelled requests, the orchestrator picks the right agent 72 times, against 40 for a keyword rule. These requests were written by an LLM: they are clearer than real questions.",
       },
+      {
+        fr: "**Six agents ne battent pas un seul prompt.** Sur ces 72 demandes, un juge LLM à l'aveugle préfère le multi-agents 29 fois, le prompt unique 31 fois, avec 12 égalités. Le multi-agents l'emporte sur les fiches et la recherche documentaire, perd sur les questions de cours, et fait 3,7 fois plus d'appels.",
+        en: "**Six agents do not beat a single prompt.** On these 72 requests, a blind LLM judge prefers the multi-agent system 29 times and the single prompt 31 times, with 12 ties. The agents win on revision notes and literature search, lose on course questions, and make 3.7 times as many calls.",
+      },
     ],
     limits: [
       {
         fr: "**Le juge est de la même famille que le générateur** (Gemini), et aucune note n'a été vérifiée systématiquement par un humain. Noter cinq fois les mêmes réponses change la complétude de 1 réponse sur 40 et la fidélité de 2 sur 20.",
         en: "**The judge belongs to the same family as the generator** (Gemini), and no human has systematically checked the grades. Grading the same answers five times changes completeness for 1 answer in 40 and faithfulness for 2 in 20.",
+      },
+      {
+        fr: "**Un défaut pénalise la version 2.** Son routeur limite souvent la recherche à un type de document (27 demandes sur 72), ce qui cache la plupart des articles du corpus. Il est décrit dans le dépôt, mais pas encore corrigé.",
+        en: "**A flaw holds version 2 back.** Its router often restricts the search to one document type (27 requests out of 72), which hides most of the articles in the corpus. The repository describes it; it is not fixed yet.",
       },
       {
         fr: "Les questions ont été écrites par un agent IA et contrôlées par script, pas par un enseignant. Les notes sont proches du maximum : la complétude ne départage pas les recherches entre elles.",
@@ -540,8 +548,8 @@ export const studies = {
         en: "**The evaluation.** The fourth street is scored whole: every point gets a prediction, and no test street was used to tune anything. The online demo shows rendered views of these streets without distributing the clouds, which their licence forbids.",
       },
       {
-        fr: "Deux bancs d'essai synthétiques l'accompagnent : des maisons générées avec Blender, dont le modèle étiquette murs, toits, portes et fenêtres, et des cubes que PointNet étiquette directement dans le navigateur.",
-        en: "Two synthetic testbeds go with it: houses generated with Blender, whose walls, roofs, doors and windows the model labels, and cubes that PointNet labels directly in the browser.",
+        fr: "Deux bancs d'essai synthétiques l'accompagnent : des maisons générées avec Blender, dont PointNet++ étiquette murs, toits, portes et fenêtres (88,3 % des points justes sur 29 maisons de test, contre 68,2 % pour PointNet), et des cubes que PointNet étiquette directement dans le navigateur.",
+        en: "Two synthetic testbeds go with it: houses generated with Blender, whose walls, roofs, doors and windows PointNet++ labels (88.3% of points right on 29 test houses, against 68.2% for PointNet), and cubes that PointNet labels directly in the browser.",
       },
     ],
     results: [

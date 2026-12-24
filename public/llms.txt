@@ -29,7 +29,7 @@
 - [Pontifex](https://github.com/yanimohellebi26/crypto): Bruce Schneier's playing-card cipher, animated step by step, and an assistant that answers from the original paper.
 - [LinkedIn Chatbot](https://linkedin-ai-chatbot-zeta.vercel.app): Drafts LinkedIn messages and highlights each revision. On 64 cases, an LLM judge finds invented facts in 12, against 20 with a simple prompt.
 - [BookBot](https://recommendation-livre.vercel.app/): Three books picked from one you loved. Two opposite feelings share 7% of the recommendations, two identical requests 56%.
-- [Top-K Calibrated Hinge Loss](https://github.com/yanimohellebi26/topk-smoothing): PyTorch reproduction of an ICML 2022 paper. The loss does not beat cross-entropy: 65.7% against 66.7% on unbalanced classes.
+- [Top-K Calibrated Hinge Loss](https://topk-smoothing.vercel.app): PyTorch reproduction of an ICML 2022 paper. The loss does not beat cross-entropy: 65.7% against 66.7% on unbalanced classes.
 - [Exam Proctoring Assistant](https://detection-triche.vercel.app): Lists the passages of an exam video to check, without ever concluding. Head turned: recall of 0.96, on laboratory photos.
 - [SMS Spam Detector](https://detecteur-spam.vercel.app): Logistic regression on 5,056 text messages. F1 of 0.864 on this 2011 corpus, but a recall of 0.099 on recent English smishing.
 - [Unbiased Film Reviews](https://neutraview.vercel.app): Two apps for reading or rating a film away from other people's opinion. The tone model is 92.0% accurate on 20,000 reviews.
