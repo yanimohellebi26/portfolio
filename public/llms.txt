@@ -17,14 +17,14 @@
 - [Aiguilleur](https://www.yanimohellebi.tech/project/aiguilleur): OpenAI-compatible gateway on Redis and Cassandra: quotas, budgets, cache, cheapest-model routing with failover, agent traces. Load tests measure the time the gateway itself adds, with simulated providers.
 - [M1 Course Assistant](https://www.yanimohellebi.tech/project/course-assistant-m1): RAG over Master 1 courses, with cited answers. On 80 public questions, retrieval raises completeness from 88.7% to 100%, but hybrid search does not beat semantic search alone.
 - [XAI on Graphs](https://www.yanimohellebi.tech/project/xai-graph): Seven ways of explaining a link prediction on a Neo4j graph of films, against two models. Explanation quality depends first on how many paths link the user to the film.
-- [Sea Sight](https://www.yanimohellebi.tech/project/ais): Ship traffic platform built by a team of nine. My part: front-end setup, accounts and the route prediction model, 4,420 m off on average in its first version.
+- [Sea Sight](https://www.yanimohellebi.tech/project/ais): Ship traffic platform, team of nine. My part: front-end setup, accounts and a route prediction model, 4.2 km off after an hour against 5.3 at constant speed and course.
 - [Lyon Night Guide](https://www.yanimohellebi.tech/project/lyon): 791 bars and clubs on a map, with filters and an events calendar. On 22 held-out questions, 98% of the venues the assistant returns meet every criterion, up from 17%.
 - [3D Vision on Point Clouds](https://www.yanimohellebi.tech/project/point-cloud-3d): Gives each point of a lidar survey its class. On Paris, after training on Lille only: 91.2% mIoU for Point Transformer V3, against 58.1% for PointNet++.
 
 ## Other Notable Projects
 
-- [12 Angry Men](https://github.com/yanimohellebi26/12_angry_man_reproduction): Twelve LLM jurors replay the trial of the 1957 film. Over 10 juries, 10.4 not-guilty votes on average, never unanimity.
-- [Amazigh Odyssey](https://amazigh-odyssey.vercel.app): 3D role-playing game in a mythologised North Africa, playable online: four chapters, spells in Tifinagh letters, characters voiced by an LLM.
+- [12 Angry Men](https://twelve-ai-jurors.vercel.app): Twelve LLM jurors replay the trial of the 1957 film. Over 10 juries, 10.4 not-guilty votes on average, never unanimity.
+- [Amazigh Odyssey](https://amazigh-odyssey.vercel.app): 3D story game set in Kabylia in April 1980, playable online: Tilelli looks for her missing brother. History by day, folk tale by night. Four chapters so far.
 - [CineAgent](https://cineagent-sigma.vercel.app): Five LangGraph agents write another ending for a film, live. In a blind test on 30 requests, they do no better than a single call.
 - [Pontifex](https://github.com/yanimohellebi26/crypto): Bruce Schneier's playing-card cipher, animated step by step, and an assistant that answers from the original paper.
 - [LinkedIn Chatbot](https://linkedin-ai-chatbot-zeta.vercel.app): Drafts LinkedIn messages and highlights each revision. On 64 cases, an LLM judge finds invented facts in 12, against 20 with a simple prompt.

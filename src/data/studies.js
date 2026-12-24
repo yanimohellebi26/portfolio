@@ -318,28 +318,36 @@ export const studies = {
         en: "**My part.** Setting up the front end and the first Docker files, account creation and the role pages, file upload on the back end, the handling of ship-ownership requests, and the AI part.",
       },
       {
-        fr: "**Le modèle.** À partir des 20 dernières minutes d'une trajectoire, il prédit les 10 suivantes : un LSTM bidirectionnel suivi d'un encodeur Transformer, 15,9 millions de paramètres. Les données viennent de six jours de fichiers de la NOAA : 22,25 millions de positions et 21 014 navires chargés, 13,15 millions de positions et 18 524 navires gardés après filtrage.",
-        en: "**The model.** From the last 20 minutes of a track it predicts the next 10: a bidirectional LSTM followed by a Transformer encoder, 15.9 million parameters. The data comes from six days of NOAA files: 22.25 million positions from 21,014 ships loaded, 13.15 million positions from 18,524 ships kept after filtering.",
+        fr: "**Le modèle.** À partir des 20 dernières minutes d'une trajectoire, la première version prédit les 10 suivantes, avec un LSTM bidirectionnel suivi d'un encodeur Transformer. La seconde prédit les 60 suivantes, avec un encodeur Transformer seul. Les données viennent de six jours de fichiers de la NOAA : 22,25 millions de positions et 21 014 navires chargés, la première version en gardait 13,15 millions après filtrage.",
+        en: "**The model.** From the last 20 minutes of a track, the first version predicts the next 10, with a bidirectional LSTM followed by a Transformer encoder. The second predicts the next 60, with a Transformer encoder alone. The data comes from six days of NOAA files: 22.25 million positions from 21,014 ships loaded, the first version kept 13.15 million of them after filtering.",
       },
     ],
     results: [
       {
-        fr: "Sur le jeu de test, le meilleur point de contrôle du premier entraînement (époque 4, choisi sur la perte de validation) donne une erreur moyenne de déplacement de **4,4 km**, et de 4,8 km à dix minutes.",
-        en: "On the test set, the best checkpoint of the first training run (epoch 4, chosen on the validation loss) gives a mean displacement error of **4.4 km**, and 4.8 km at ten minutes.",
+        fr: "**La première version a échoué.** Son erreur moyenne est de 4,4 km sur dix minutes, contre 1,2 km pour un navire supposé immobile et 0,4 km à vitesse constante.",
+        en: "**The first version failed.** Its mean error is 4.4 km over ten minutes, against 1.2 km for a ship assumed not to move and 0.4 km at constant speed.",
+      },
+      {
+        fr: "**La seconde bat les références simples, de peu.** Sur 37 084 fenêtres de 626 navires absents de l'entraînement, elle finit à 359 m après 10 minutes, 1 734 m après 30 et 4 245 m après 60. En gardant la dernière vitesse et le dernier cap reçus, on finit à 407, 2 042 et 5 258 m.",
+        en: "**The second beats the simple baselines, by a little.** On 37,084 windows from 626 ships absent from training, it ends 359 m off after 10 minutes, 1,734 m after 30 and 4,245 m after 60. Keeping the last speed and course received ends 407, 2,042 and 5,258 m off.",
+      },
+      {
+        fr: "Ce qui a changé : des positions relatives au dernier point reçu, des distances calculées localement, l'écart à la vitesse constante comme cible, et un découpage par navire. Le modèle est passé de 15,9 à 3,3 millions de paramètres.",
+        en: "What changed: positions relative to the last point received, distances computed locally, the gap to constant speed as the target, and a split by ship. The model went from 15.9 to 3.3 million parameters.",
       },
     ],
     limits: [
       {
-        fr: "Ce sont les chiffres d'une première version. Le point de contrôle est choisi sur la perte de validation, qui remonte après l'époque 4, alors que l'erreur de déplacement en validation baisse encore à l'arrêt (2,8 km à l'époque 21).",
-        en: "These are the figures of a first version. The checkpoint is chosen on the validation loss, which rises after epoch 4, while the displacement error on validation was still falling when training stopped (2.8 km at epoch 21).",
+        fr: "Une seule graine, un seul jour de test (6 janvier 2024) et six jours de janvier dans les eaux américaines : rien ne dit que l'écart tient en été ou ailleurs.",
+        en: "One seed, one test day (January 6, 2024) and six January days in US waters: nothing says the gap holds in summer or elsewhere.",
       },
       {
-        fr: "Le prétraitement calcule les distances en UTM zone 31, une projection faite pour l'Europe de l'Ouest, alors que les navires sont dans les eaux américaines. Les vitesses recalculées en sont faussées ; l'effet sur l'erreur du modèle n'est pas mesuré. Un même navire peut aussi se trouver dans l'entraînement et dans le test, et ce premier modèle n'a pas encore été comparé à une simple vitesse constante.",
-        en: "The preprocessing computes distances in UTM zone 31, a projection made for Western Europe, while the ships are in US waters. The recomputed speeds are wrong as a result; the effect on the model's error has not been measured. The same ship can also appear in both the training and the test set, and this first model has not been compared yet with a plain constant-speed baseline.",
+        fr: "Le gain vient surtout des navires à passagers (7,8 km après une heure contre 11,9). Pour un cargo, il est faible : 4,2 km contre 4,6.",
+        en: "Most of the gain comes from passenger ships (7.8 km after an hour against 11.9). For a cargo ship it is small: 4.2 km against 4.6.",
       },
       {
-        fr: "Le diagnostic : une normalisation des coordonnées trop large, une variable de temps constante après rééchantillonnage, 57 % des positions issues de remorqueurs et de plaisanciers aux trajectoires erratiques, et pas d'encodage positionnel. Le script de la version 2 part de là ; il est écrit et testé, et son évaluation est en cours.",
-        en: "The diagnosis: coordinates normalised over too wide a range, a time variable that is constant after resampling, 57% of positions coming from tugs and pleasure craft with erratic tracks, and no positional encoding. The version 2 script starts from there; it is written and tested, and its evaluation is under way.",
+        fr: "La première version avait des défauts que la seconde corrige : distances calculées dans une projection faite pour l'Europe de l'Ouest, mêmes navires possibles dans l'entraînement et dans le test, et point de contrôle choisi sur une perte qui ne suivait pas l'erreur en mètres.",
+        en: "The first version had flaws that the second fixes: distances computed in a projection made for Western Europe, the same ships possibly in both training and test, and a checkpoint chosen on a loss that did not follow the error in metres.",
       },
     ],
     figure: {
