@@ -109,7 +109,7 @@
     "url": "https://www.yanimohellebi.tech/project/ais",
     "type": "article",
     "title": "Sea Sight | Yani Mohellebi",
-    "description": "Plateforme de trafic maritime, réalisée à neuf. Ma part : socle frontend, comptes et modèle qui prédit la route d'un navire, avec 4 420 m d'erreur moyenne en première version.",
+    "description": "Plateforme de trafic maritime, réalisée à neuf. Ma part : frontend, comptes et prédiction de route, 4,2 km d'erreur après une heure contre 5,3 à vitesse constante.",
     "image": "https://www.yanimohellebi.tech/share/ais.jpg",
     "imageAlt": "Carte marine de l'entrée d'un port : la route estimée d'un cargo en pointillés, sa route réelle en trait plein, et l'erreur à 10, 20 et 30 minutes",
     "cover": "ais-map.webp"

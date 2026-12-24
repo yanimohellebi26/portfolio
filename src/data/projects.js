@@ -67,7 +67,7 @@ import boutiqueImg from "../Assets/Projects/real/boutique-fleurs-bouquet.webp";
 import pointCloudClipMp4 from "../Assets/Projects/real/point-cloud-3d-clip.mp4";
 import pointCloudClipWebm from "../Assets/Projects/real/point-cloud-3d-clip.webm";
 import bucketImg from "../Assets/Projects/real/bucket-sort-perf.webp";
-import graphImg from "../Assets/Projects/real/graph-tons-dsatur.webp";
+import graphImg from "../Assets/Projects/real/coloration-tons-graph.webp";
 import portfolioImg from "../Assets/Projects/real/portfolio-home.webp";
 import cheatImg from "../Assets/Projects/real/cheat-pipeline.webp";
 import neutraviewImg from "../Assets/Projects/real/neutraview-demo.webp";
@@ -75,9 +75,9 @@ import ragImg from "../Assets/Projects/real/rag-master1-evaluation.webp";
 import cineAgentImg from "../Assets/Projects/real/cine-agent-demo.webp";
 import aiguilleurImg from "../Assets/Projects/real/aiguilleur-overview.webp";
 import topkSmoothingImg from "../Assets/Projects/real/topk-longtail-top5.webp";
-import angryReproImg from "../Assets/Projects/real/angry-repro-trajectories.webp";
+import angryReproImg from "../Assets/Projects/real/angry-repro-demo.webp";
 import campusConnectImg from "../Assets/Projects/real/campusconnect-dashboard.webp";
-import nutrimindImg from "../Assets/Projects/real/nutrimind-targets.webp";
+import nutrimindImg from "../Assets/Projects/real/nutrimind-coach.webp";
 import oracleImg from "../Assets/Projects/real/oracle-seuil-index.webp";
 import mindImg from "../Assets/Projects/real/the-mind.webp";
 import mindClipMp4 from "../Assets/Projects/real/the-mind-clip.mp4";
@@ -88,13 +88,11 @@ import ecommerceImg from "../Assets/Projects/real/ecommerce-panier.webp";
 import drolImg from "../Assets/Projects/real/drol.webp";
 import drolClipMp4 from "../Assets/Projects/real/drol-clip.mp4";
 import drolClipWebm from "../Assets/Projects/real/drol-clip.webm";
-import poissonImg from "../Assets/Projects/real/poisson-opengl-rendu.webp";
+import poissonImg from "../Assets/Projects/real/poisson-web.webp";
 import hemicycleClipMp4 from "../Assets/Projects/real/hemicycle-12-clip.mp4";
 import hemicycleClipWebm from "../Assets/Projects/real/hemicycle-12-clip.webm";
 import ragClipMp4 from "../Assets/Projects/real/rag-master1-clip.mp4";
 import ragClipWebm from "../Assets/Projects/real/rag-master1-clip.webm";
-import hackathonClipMp4 from "../Assets/Projects/real/amazigh-odyssey-clip.mp4";
-import hackathonClipWebm from "../Assets/Projects/real/amazigh-odyssey-clip.webm";
 import lyonClipMp4 from "../Assets/Projects/real/lyonbynight-clip.mp4";
 import lyonClipWebm from "../Assets/Projects/real/lyonbynight-clip.webm";
 import bookbotClipMp4 from "../Assets/Projects/real/bookbot-clip.mp4";
@@ -115,6 +113,14 @@ import shieldClipMp4 from "../Assets/Projects/real/shield-clip.mp4";
 import shieldClipWebm from "../Assets/Projects/real/shield-clip.webm";
 import neutraviewClipMp4 from "../Assets/Projects/real/neutraview-clip.mp4";
 import neutraviewClipWebm from "../Assets/Projects/real/neutraview-clip.webm";
+import angryReproClipMp4 from "../Assets/Projects/real/angry-repro-clip.mp4";
+import angryReproClipWebm from "../Assets/Projects/real/angry-repro-clip.webm";
+import graphClipMp4 from "../Assets/Projects/real/coloration-tons-graph-clip.mp4";
+import graphClipWebm from "../Assets/Projects/real/coloration-tons-graph-clip.webm";
+import nutrimindClipMp4 from "../Assets/Projects/real/nutrimind-clip.mp4";
+import nutrimindClipWebm from "../Assets/Projects/real/nutrimind-clip.webm";
+import poissonClipMp4 from "../Assets/Projects/real/poisson-clip.mp4";
+import poissonClipWebm from "../Assets/Projects/real/poisson-clip.webm";
 import cineAgentClipMp4 from "../Assets/Projects/real/cine-agent-clip.mp4";
 import cineAgentClipWebm from "../Assets/Projects/real/cine-agent-clip.webm";
 import portfolioClipMp4 from "../Assets/Projects/real/portfolio-clip.mp4";
@@ -241,8 +247,17 @@ export const projects = [
   {
     id: "angry-repro",
     imgPath: angryReproImg,
-    imgSize: [1000, 600],
-    imgFit: "figure",
+    imgSize: [960, 600],
+    clip: {
+      mp4: angryReproClipMp4,
+      webm: angryReproClipWebm,
+      size: [960, 600],
+      seconds: 9,
+      shows: {
+        en: "One recorded jury, from the fourth vote to the last. Ballots turn blue as jurors change to not guilty and the light goes down; it ends 11 to 1, without unanimity.",
+        fr: "Un jury enregistré, du quatrième vote au dernier. Les bulletins passent au bleu quand un juré choisit non coupable et la lumière baisse ; il finit à 11 contre 1, sans unanimité.",
+      },
+    },
     category: "agentic",
     title: {
       en: "12 Angry Men — Computational jury reproduction",
@@ -253,10 +268,11 @@ export const projects = [
       fr: "Douze jurés LLM rejouent le procès du film de 1957. Sur 10 jurys, 10,4 votes non coupable en moyenne, jamais l'unanimité.",
     },
     description: {
-      en: "Twelve jurors, each played by an LLM with a temperament from the 1957 film (without naming the film or scripting when anyone switches), deliberate a murder trial under a strict Pydantic JSON contract. Vote trajectories are measured against the film's seven formal votes by DTW distance, Spearman correlation of switching order, dissident holdout and pivotal arguments found. Across 10 recorded `gemini-3.5-flash` juries over 12 rounds (1,560 calls, 0% failed turns), the jury climbs to 10.4 not-guilty votes on average (DTW 7.6 ± 1.6, Spearman 0.88), against 5.03 votes for 200 offline heuristic baseline runs (DTW 20.5 ± 6.3, Spearman 0.75); none of the 10 juries reaches unanimity, and the other spec variants (permuted model mappings, ablation, secret vote) remain to be run. Every run is committed with its raw outputs for deterministic replay; 41 pytest tests, GitHub Actions CI.\n\n**Tech stack:** Python, LiteLLM, Vertex AI (Gemini), Pydantic, NumPy, SciPy, NetworkX, Matplotlib, pytest, GitHub Actions",
-      fr: "Douze jurés, chacun joué par un LLM doté d'un tempérament inspiré du film de 1957 (sans nommer le film ni dicter quand basculer), délibèrent sur un procès pour meurtre sous un contrat JSON Pydantic strict. Les trajectoires de vote sont mesurées face aux sept scrutins du film par distance DTW, corrélation de Spearman sur l'ordre de bascule, résistance du dissident et arguments décisifs retrouvés. Sur 10 jurys enregistrés avec `gemini-3.5-flash` sur 12 tours (1 560 appels, 0 % d'échec), le jury monte à 10,4 votes non coupable en moyenne (DTW 7,6 ± 1,6, Spearman 0,88), contre 5,03 votes pour 200 exécutions de la référence heuristique hors ligne (DTW 20,5 ± 6,3, Spearman 0,75) ; aucun des 10 jurys n'atteint l'unanimité et les autres variantes du protocole (permutations de modèles, ablation, vote secret) restent à lancer. Chaque exécution est versionnée avec ses sorties brutes pour un rejeu déterministe ; 41 tests pytest, CI GitHub Actions.\n\n**Technologies utilisées :** Python, LiteLLM, Vertex AI (Gemini), Pydantic, NumPy, SciPy, NetworkX, Matplotlib, pytest, GitHub Actions",
+      en: "Twelve jurors, each played by an LLM with a temperament from the 1957 film (without naming the film or scripting when anyone switches), deliberate a murder trial under a strict Pydantic JSON contract. Vote trajectories are measured against the film's seven formal votes by DTW distance, Spearman correlation of switching order, dissident holdout and pivotal arguments found. Across 10 recorded `gemini-3.5-flash` juries over 12 rounds (1,560 calls, 0% failed turns), the jury climbs to 10.4 not-guilty votes on average (DTW 7.6 ± 1.6, Spearman 0.88), against 5.03 votes for 200 offline heuristic baseline runs (DTW 20.5 ± 6.3, Spearman 0.75); none of the 10 juries reaches unanimity, and the other spec variants (permuted model mappings, ablation, secret vote) remain to be run. Every run is committed with its raw outputs for deterministic replay; 53 pytest tests, GitHub Actions CI. A static page replays the ten recorded juries vote by vote against the film's curve.\n\n**Tech stack:** Python, LiteLLM, Vertex AI (Gemini), Pydantic, NumPy, SciPy, NetworkX, Matplotlib, pytest, GitHub Actions",
+      fr: "Douze jurés, chacun joué par un LLM doté d'un tempérament inspiré du film de 1957 (sans nommer le film ni dicter quand basculer), délibèrent sur un procès pour meurtre sous un contrat JSON Pydantic strict. Les trajectoires de vote sont mesurées face aux sept scrutins du film par distance DTW, corrélation de Spearman sur l'ordre de bascule, résistance du dissident et arguments décisifs retrouvés. Sur 10 jurys enregistrés avec `gemini-3.5-flash` sur 12 tours (1 560 appels, 0 % d'échec), le jury monte à 10,4 votes non coupable en moyenne (DTW 7,6 ± 1,6, Spearman 0,88), contre 5,03 votes pour 200 exécutions de la référence heuristique hors ligne (DTW 20,5 ± 6,3, Spearman 0,75) ; aucun des 10 jurys n'atteint l'unanimité et les autres variantes du protocole (permutations de modèles, ablation, vote secret) restent à lancer. Chaque exécution est versionnée avec ses sorties brutes pour un rejeu déterministe ; 53 tests pytest, CI GitHub Actions. Une page statique rejoue les dix jurys enregistrés, vote par vote, face à la courbe du film.\n\n**Technologies utilisées :** Python, LiteLLM, Vertex AI (Gemini), Pydantic, NumPy, SciPy, NetworkX, Matplotlib, pytest, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/12_angry_man_reproduction",
+    demoLink: "https://twelve-ai-jurors.vercel.app",
   },
   {
     // One card for two repositories: RAG-Master1 (version 1), RAG-M1 (version 2), decision of 2026-12-11.
@@ -299,37 +315,27 @@ export const projects = [
     id: "hackathon",
     imgPath: hackathonImg,
     imgSize: [960, 600],
-    clip: {
-      mp4: hackathonClipMp4,
-      webm: hackathonClipWebm,
-      size: [960, 600],
-      seconds: 9,
-      shows: {
-        en: "The hero walks down into Cirta, traces the letter ⴰ on a stone, sets a djinn on fire with ⵔ, then gives a cave painting its letter back. Edited from the Web version.",
-        fr: "Le héros descend dans Cirta, trace la lettre ⴰ sur une pierre, enflamme un djinn avec ⵔ, puis rend sa lettre à une peinture rupestre. Montage tiré de la version Web.",
-      },
-    },
     category: "agentic",
     // Not featured: a gameplay video exists since 2026-12-22, the choice is Yani's (task V11).
     title: {
-      en: "Amazigh Odyssey — Multi-agent RPG with Mistral",
-      fr: "Amazigh Odyssey — RPG multi-agents avec Mistral",
+      en: "Amazigh Odyssey — From a Mistral hackathon to a story game",
+      fr: "Amazigh Odyssey — D'un hackathon Mistral à un jeu narratif",
     },
     summary: {
-      en: "3D role-playing game in a mythologised North Africa, playable online: four chapters, spells in Tifinagh letters, characters voiced by an LLM.",
-      fr: "Jeu de rôle 3D dans une Afrique du Nord mythifiée, jouable en ligne : quatre chapitres, des sorts en tifinagh, des personnages animés par un LLM.",
+      en: "3D story game set in Kabylia in April 1980, playable online: Tilelli looks for her missing brother. History by day, folk tale by night. Four chapters so far.",
+      fr: "Jeu narratif 3D dans la Kabylie d'avril 1980, jouable en ligne : Tilelli cherche son frère disparu. L'histoire le jour, le conte la nuit. Quatre chapitres pour l'instant.",
     },
     description: {
-      en: "3D role-playing game prototype set in a mythologised ancient North Africa, built at the Mistral Hackathon 2026. A Godot 4 client sends player actions over WebSocket to a FastAPI backend, where an orchestrator routes them to four Mistral agents (game master, narrator, combat, dialogue) that draw on a 289-entry Kabyle cultural corpus. Combat is resolved in code, then narrated by the AI; spells are cast by combining Tifinagh letters. The Web version, reworked since, runs without that backend: a four-chapter story written in advance, combat resolved in the browser, and Gemini answering the free questions put to the characters, from the same corpus. Also a 286-example fine-tuning dataset with LoRA scripts (TRL, PEFT), W&B Weave evaluations, and 94 pytest tests plus headless Godot tests in GitHub Actions.\n\n**Tech stack:** Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest, GitHub Actions",
-      fr: "Prototype de jeu de rôle 3D dans une Afrique du Nord antique mythifiée, réalisé au Mistral Hackathon 2026. Un client Godot 4 envoie les actions du joueur par WebSocket à un backend FastAPI, où un orchestrateur les confie à quatre agents Mistral (maître du jeu, narrateur, combat, dialogue) qui puisent dans un corpus culturel kabyle de 289 entrées. Le combat est résolu par le code, puis raconté par l'IA ; les sorts se lancent en combinant des lettres tifinagh. La version Web, retravaillée depuis, se passe de ce backend : une histoire en quatre chapitres écrite à l'avance, un combat résolu dans le navigateur, et Gemini qui répond aux questions libres posées aux personnages, d'après le même corpus. Comprend aussi un jeu de données de fine-tuning de 286 exemples avec des scripts LoRA (TRL, PEFT), des évaluations W&B Weave, ainsi que 94 tests pytest et des tests Godot sans écran dans GitHub Actions.\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest, GitHub Actions",
+      en: "3D role-playing game prototype set in a mythologised ancient North Africa, built at the Mistral Hackathon 2026. A Godot 4 client sends player actions over WebSocket to a FastAPI backend, where an orchestrator routes them to four Mistral agents (game master, narrator, combat, dialogue) that draw on a 289-entry Kabyle cultural corpus. Combat is resolved in code, then narrated by the AI; spells are cast by combining Tifinagh letters. The game now online is a new story that calls no model: four chapters around the Berber Spring of 1980, with timed turn-based fights, parries and dodges. A visitor in a hurry can let each chapter play itself. The rest of the story is not built yet. The video shows the earlier version. Also a 286-example fine-tuning dataset with LoRA scripts (TRL, PEFT), W&B Weave evaluations, and 94 pytest tests plus headless Godot tests in GitHub Actions.\n\n**Tech stack:** Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest, GitHub Actions",
+      fr: "Prototype de jeu de rôle 3D dans une Afrique du Nord antique mythifiée, réalisé au Mistral Hackathon 2026. Un client Godot 4 envoie les actions du joueur par WebSocket à un backend FastAPI, où un orchestrateur les confie à quatre agents Mistral (maître du jeu, narrateur, combat, dialogue) qui puisent dans un corpus culturel kabyle de 289 entrées. Le combat est résolu par le code, puis raconté par l'IA ; les sorts se lancent en combinant des lettres tifinagh. Le jeu maintenant en ligne est une nouvelle histoire, sans appel à un modèle : quatre chapitres autour du Printemps berbère de 1980, avec des combats au tour par tour où l'on frappe en rythme, pare et esquive. Un visiteur pressé peut laisser chaque chapitre se jouer seul. La suite de l'histoire n'est pas construite. La vidéo montre la version précédente. Comprend aussi un jeu de données de fine-tuning de 286 exemples avec des scripts LoRA (TRL, PEFT), des évaluations W&B Weave, ainsi que 94 tests pytest et des tests Godot sans écran dans GitHub Actions.\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest, GitHub Actions",
     },
     privateRepo: true,
-    // Web export: story and combat are scripted, free questions go to Gemini through /api/npc.
+    // Web export of Face B: no model call.
     demoLink: "https://amazigh-odyssey.vercel.app",
     demoLabel: { en: "Playable demo", fr: "Démo jouable" },
     moreLinks: [
       // Eleven sequences edited together, silent; no AI answer in them.
-      { label: { en: "Gameplay video (88 s)", fr: "Vidéo de jeu (88 s)" }, href: "https://www.yanimohellebi.tech/videos/amazigh-odyssey-gameplay.mp4" },
+      { label: { en: "Earlier version, video (88 s)", fr: "Version précédente, vidéo (88 s)" }, href: "https://www.yanimohellebi.tech/videos/amazigh-odyssey-gameplay.mp4" },
     ],
   },
   {
@@ -636,15 +642,15 @@ export const projects = [
     // One card for two repositories: NeutraView and RAWVIEW (decision of 2026-12-11).
     id: "unbiased-reviews",
     imgPath: neutraviewImg,
-    imgSize: [960, 524],
+    imgSize: [1280, 800],
     clip: {
       mp4: neutraviewClipMp4,
       webm: neutraviewClipWebm,
-      size: [960, 524],
-      seconds: 10,
+      size: [960, 600],
+      seconds: 9,
       shows: {
-        en: "In the NeutraView demo, a search for Inception shows how its fictional reviews split and the points several of them praise or criticise, then the quotes behind one point unfold.",
-        fr: "Dans la démo de NeutraView, une recherche sur Inception montre la répartition de ses avis fictifs et les points loués ou critiqués par plusieurs d'entre eux, puis les citations d'un point se déplient.",
+        en: "The Matrix is typed into NeutraView. Named critics line up on either side of an axis, against or for, then a stroke opens the sentence behind a judgement. The wait for the model is not shown.",
+        fr: "On tape The Matrix dans NeutraView. Des critiques nommés se rangent de part et d'autre d'un axe, contre ou pour, puis un trait s'ouvre sur la phrase d'où vient le jugement. L'attente du modèle n'est pas montrée.",
       },
     },
     category: "ml",
@@ -657,14 +663,14 @@ export const projects = [
       fr: "Deux applications pour lire ou noter un film à l'abri de l'opinion des autres. Le modèle de ton est exact à 92,0 % sur 20 000 avis.",
     },
     description: {
-      en: "Reading or writing reviews without the pull of other people's opinion.\n**NeutraView:** for a film, how reviews split (derived from ratings), the points at least two reviews praise or criticise, with their quotes, the story without spoilers and suggestions from a one-line wish; the OpenAI LLM is optional, with a no-key demo on clearly labelled fictional reviews.\n**RAWVIEW:** rate a work without knowing what it is, then see it revealed with the others' average; the API enforces \"rate first\" and an explainable plain-Python engine reads the tone and social-influence cues. The tone model reaches 92.0% accuracy on 20,000 public film reviews in French (Allociné, positive or negative only). The online demo runs the same code with no key, on a demo catalogue of 13 works with clearly labelled example reviews.\npytest tests, GitHub Actions CI, Docker Compose.\n\n**Tech stack:** Python, FastAPI, Pydantic, OpenAI, SQLAlchemy, PostgreSQL, React, Vite, SvelteKit, TypeScript, Docker Compose, pytest, GitHub Actions, Vercel",
-      fr: "Lire ou écrire des avis sans subir l'opinion des autres.\n**NeutraView :** pour un film, la répartition des avis (déduite des notes), les points loués ou critiqués par au moins deux avis, avec leurs citations, l'histoire sans spoiler et des suggestions à partir d'une envie ; LLM OpenAI optionnel, démo sans clé sur des avis fictifs signalés comme tels.\n**RAWVIEW :** on note une œuvre sans savoir laquelle, puis elle est révélée avec la moyenne des autres ; l'API impose de noter d'abord et un moteur Python explicable lit le ton et les signaux d'influence sociale. Le modèle de ton atteint 92,0 % d'exactitude sur 20 000 avis de films publics (Allociné, positifs ou négatifs seulement). La démo en ligne fait tourner le même code sans clé, sur un catalogue de 13 œuvres aux avis d'exemple signalés comme tels.\nTests pytest, CI GitHub Actions, Docker Compose.\n\n**Technologies utilisées :** Python, FastAPI, Pydantic, OpenAI, SQLAlchemy, PostgreSQL, React, Vite, SvelteKit, TypeScript, Docker Compose, pytest, GitHub Actions, Vercel",
+      en: "Reading or writing reviews without the pull of other people's opinion.\n**NeutraView:** type a film title and see what named critics said about it, aspect by aspect, for or against. Gemini extracts the judgements from the film's Wikipedia article; the server rejects any quote that is not in the source word for word, and a point counts as shared only when two different critics make it. On ten films, 1 quote out of 162 was rejected, and 4 judgements out of 158 were wrong when reread by the AI assistant that wrote the method.\n**RAWVIEW:** rate a work without knowing what it is, then see it revealed with the others' average; the API enforces \"rate first\" and an explainable plain-Python engine reads the tone and social-influence cues. The tone model reaches 92.0% accuracy on 20,000 public film reviews in French (Allociné, positive or negative only). The online demo runs the same code with no key, on a demo catalogue of 13 works with clearly labelled example reviews.\npytest tests, GitHub Actions CI, Docker Compose.\n\n**Tech stack:** Python, FastAPI, Pydantic, Gemini (Vertex AI), SQLAlchemy, PostgreSQL, React, Vite, SvelteKit, TypeScript, Docker Compose, pytest, GitHub Actions, Vercel",
+      fr: "Lire ou écrire des avis sans subir l'opinion des autres.\n**NeutraView :** on tape un titre de film et on voit ce que des critiques nommés en ont dit, aspect par aspect, pour ou contre. Gemini extrait les jugements de l'article de Wikipédia ; le serveur rejette toute citation absente mot pour mot de la source, et un point n'est partagé que si deux critiques différents le font. Sur dix films, 1 citation sur 162 a été rejetée, et 4 jugements sur 158 étaient faux à la relecture, faite par l'assistant IA qui a écrit la méthode.\n**RAWVIEW :** on note une œuvre sans savoir laquelle, puis elle est révélée avec la moyenne des autres ; l'API impose de noter d'abord et un moteur Python explicable lit le ton et les signaux d'influence sociale. Le modèle de ton atteint 92,0 % d'exactitude sur 20 000 avis de films publics (Allociné, positifs ou négatifs seulement). La démo en ligne fait tourner le même code sans clé, sur un catalogue de 13 œuvres aux avis d'exemple signalés comme tels.\nTests pytest, CI GitHub Actions, Docker Compose.\n\n**Technologies utilisées :** Python, FastAPI, Pydantic, Gemini (Vertex AI), SQLAlchemy, PostgreSQL, React, Vite, SvelteKit, TypeScript, Docker Compose, pytest, GitHub Actions, Vercel",
     },
     repos: [
       { label: "NeutraView", ghLink: "https://github.com/yanimohellebi26/NeutraView" },
       { label: "RAWVIEW", ghLink: "https://github.com/yanimohellebi26/review" },
     ],
-    // Static replay of the NeutraView backend on three demo films: no key, no backend.
+    // Same origin: React page + FastAPI in a Vercel function, Gemini key server-side, per-IP and daily limits.
     demoLink: "https://neutraview.vercel.app",
     demoLabel: { en: "NeutraView demo", fr: "Démo NeutraView" },
     moreLinks: [
@@ -797,12 +803,12 @@ export const projects = [
       fr: "Sea Sight — Plateforme de trafic maritime AIS",
     },
     summary: {
-      en: "Ship traffic platform built by a team of nine. My part: front-end setup, accounts and the route prediction model, 4,420 m off on average in its first version.",
-      fr: "Plateforme de trafic maritime, réalisée à neuf. Ma part : socle frontend, comptes et modèle qui prédit la route d'un navire, avec 4 420 m d'erreur moyenne en première version.",
+      en: "Ship traffic platform, team of nine. My part: front-end setup, accounts and a route prediction model, 4.2 km off after an hour against 5.3 at constant speed and course.",
+      fr: "Plateforme de trafic maritime, réalisée à neuf. Ma part : frontend, comptes et prédiction de route, 4,2 km d'erreur après une heure contre 5,3 à vitesse constante.",
     },
     description: {
-      en: "Team Master's project (9 contributors): a platform that ingests NOAA AIS ship data into PostgreSQL/PostGIS and serves a traffic map, analytics dashboards and an ETL control panel. Python ETL (FastAPI, Celery) driven by YAML, Spring Boot 3 API (JWT), React 19 + MapLibre front end, Docker Compose, CI. My part: front-end and Docker bootstrap, account and role pages, ship-ownership requests, and the AI work: an LSTM + Transformer that predicts the next 10 minutes of a ship's track (15.9M parameters, 13.2M positions kept out of 22.3M loaded); first run at 4.4 km test ADE, with a checkpoint chosen on a loss that did not follow the error in metres; v2 written, evaluation under way. The public demo replays one real day of 1,998 ships in the browser and compares a constant-speed estimate, without the model, with the route actually sailed (median error 238 m after 10 minutes, 1,478 m after 30).\n\n**Tech stack:** Java 17, Spring Boot 3, React 19, TypeScript, MapLibre, Python, FastAPI, Celery, PostgreSQL 16, PostGIS, PyTorch, Docker Compose, Prometheus, Grafana, GitHub Actions",
-      fr: "Projet d'équipe de Master (neuf contributeurs) : une plateforme qui charge les données AIS de la NOAA dans PostgreSQL/PostGIS et les restitue en carte du trafic, tableaux de bord et console de pilotage de l'ETL. ETL Python (FastAPI, Celery) piloté par YAML, API Spring Boot 3 (JWT), frontend React 19 + MapLibre, Docker Compose, CI. Ma part : initialisation du frontend et de Docker, pages de compte et par rôle, demandes de propriété de navire, et le volet IA : un LSTM + Transformer qui prédit les 10 minutes suivantes de la route d'un navire (15,9 M de paramètres, 13,2 M de positions gardées sur 22,3 M chargées) ; premier entraînement à 4,4 km d'ADE sur le test, avec un point de contrôle choisi sur une perte qui ne suivait pas l'erreur en mètres ; v2 écrite, évaluation en cours. La démo publique rejoue dans le navigateur une journée réelle de 1 998 navires et compare une estimation à vitesse constante, sans le modèle, à la route suivie (erreur médiane de 238 m à 10 minutes, 1 478 m à 30).\n\n**Technologies utilisées :** Java 17, Spring Boot 3, React 19, TypeScript, MapLibre, Python, FastAPI, Celery, PostgreSQL 16, PostGIS, PyTorch, Docker Compose, Prometheus, Grafana, GitHub Actions",
+      en: "Team Master's project (9 contributors): a platform that ingests NOAA AIS ship data into PostgreSQL/PostGIS and serves a traffic map, analytics dashboards and an ETL control panel. Python ETL (FastAPI, Celery) driven by YAML, Spring Boot 3 API (JWT), React 19 + MapLibre front end, Docker Compose, CI. My part: front-end and Docker bootstrap, account and role pages, ship-ownership requests, and the AI work: a model that predicts a ship's route. The first version, an LSTM + Transformer, did worse than assuming the ship does not move (4.4 km mean error against 1.2 km). The second, a smaller Transformer (3.3M parameters), tested on 626 ships it had never seen, ends 1,734 m off after 30 minutes and 4,245 m after an hour, against 2,042 and 5,258 m when the last speed and course are kept. The public demo replays one real day of 1,998 ships in the browser and compares a constant-speed estimate, without the model, with the route actually sailed (median error 238 m after 10 minutes, 1,478 m after 30).\n\n**Tech stack:** Java 17, Spring Boot 3, React 19, TypeScript, MapLibre, Python, FastAPI, Celery, PostgreSQL 16, PostGIS, PyTorch, Docker Compose, Prometheus, Grafana, GitHub Actions",
+      fr: "Projet d'équipe de Master (neuf contributeurs) : une plateforme qui charge les données AIS de la NOAA dans PostgreSQL/PostGIS et les restitue en carte du trafic, tableaux de bord et console de pilotage de l'ETL. ETL Python (FastAPI, Celery) piloté par YAML, API Spring Boot 3 (JWT), frontend React 19 + MapLibre, Docker Compose, CI. Ma part : initialisation du frontend et de Docker, pages de compte et par rôle, demandes de propriété de navire, et le volet IA : un modèle qui prédit la route d'un navire. La première version, LSTM + Transformer, faisait moins bien qu'un navire supposé immobile (4,4 km d'erreur moyenne contre 1,2 km). La seconde, un Transformer plus petit (3,3 M de paramètres), testé sur 626 navires jamais vus, finit à 1 734 m après 30 minutes et 4 245 m après une heure, contre 2 042 et 5 258 m en gardant la dernière vitesse et le dernier cap. La démo publique rejoue dans le navigateur une journée réelle de 1 998 navires et compare une estimation à vitesse constante, sans le modèle, à la route suivie (erreur médiane de 238 m à 10 minutes, 1 478 m à 30).\n\n**Technologies utilisées :** Java 17, Spring Boot 3, React 19, TypeScript, MapLibre, Python, FastAPI, Celery, PostgreSQL 16, PostGIS, PyTorch, Docker Compose, Prometheus, Grafana, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/ais",
     // Visitor mode: the dashboard on a real NOAA sample, read-only, no account.
@@ -894,7 +900,17 @@ export const projects = [
   {
     id: "nutrimind",
     imgPath: nutrimindImg,
-    imgSize: [1000, 672],
+    imgSize: [1440, 900],
+    clip: {
+      mp4: nutrimindClipMp4,
+      webm: nutrimindClipWebm,
+      size: [960, 600],
+      seconds: 9,
+      shows: {
+        en: "Someone types \"no fish this week\" in French. Gemini turns it into exclusions, the code recomputes the week without fish, and the new checkout total is €3.17 over budget.",
+        fr: "Une personne écrit « pas de poisson cette semaine ». Gemini en tire des exclusions, le code recalcule la semaine sans poisson, et le nouveau total en caisse dépasse le budget de 3,17 €.",
+      },
+    },
     category: "web",
     title: {
       en: "NUTRI-MIND — Meal and workout planner on a student budget",
@@ -905,8 +921,8 @@ export const projects = [
       fr: "Repas, courses et séances selon un budget. Dans les demandes libres, 1 exclusion sur 27 est manquée, contre 5 pour Gemini seul.",
     },
     description: {
-      en: "The calorie and macro targets follow the Mifflin-St Jeor formula, with every step shown. The meal planner is a deterministic heuristic over 30 recipes, on a base of 55 foods from the Anses Ciqual table. The budget applies to the cost of the quantities eaten, with indicative prices; the checkout total in whole packs, often higher, is shown next to it. When the planner finds no week that meets every constraint, it shows the best one it found and says which constraint fails. Free-text requests (\"no fish this week\") go through a serverless function that keeps the LLM in check: it may only cite ids from the database and supplies no calories, macros or costs. Gemini alone still forgets some exclusions, so local rules always add the ones they find: on 50 test requests I wrote myself, 1 exclusion out of 27 is missed, against 5 for Gemini alone and 4 for the rules alone, at the cost of a few foods removed needlessly. 317 Jest tests, Playwright journeys, CI.\n\n**Tech stack:** React 19, React Router 7, SVG charts, Vercel Functions, Gemini (Vertex AI), Jest, Playwright, GitHub Actions",
-      fr: "Les cibles de calories et de macros suivent la formule de Mifflin-St Jeor, chaque étape affichée. Le planificateur de repas est une heuristique déterministe sur 30 recettes, avec une base de 55 aliments de la table Ciqual de l'Anses. Le budget porte sur le coût des quantités mangées, avec des prix indicatifs ; le ticket en paquets entiers, souvent plus élevé, est affiché à côté. Quand le planificateur ne trouve aucune semaine qui respecte toutes les contraintes, il affiche la meilleure trouvée et dit laquelle n'est pas tenue. Les demandes libres (« pas de poisson cette semaine ») passent par une fonction serveur qui encadre le LLM : il ne peut citer que des identifiants de la base et ne fournit ni calories, ni macros, ni coûts. Gemini seul oublie encore des exclusions ; des règles locales ajoutent donc toujours celles qu'elles trouvent : sur 50 demandes de test que j'ai écrites, 1 exclusion sur 27 est manquée, contre 5 pour Gemini seul et 4 pour les règles seules, au prix de quelques aliments retirés à tort. 317 tests Jest, parcours Playwright, CI.\n\n**Technologies utilisées :** React 19, React Router 7, graphiques SVG, fonctions Vercel, Gemini (Vertex AI), Jest, Playwright, GitHub Actions",
+      en: "The calorie and macro targets follow the Mifflin-St Jeor formula, with every step shown. The meal planner is a deterministic heuristic over 30 recipes, on a base of 55 foods from the Anses Ciqual table. The budget applies to the cost of the quantities eaten, with indicative prices; the checkout total in whole packs, often higher, is shown next to it. When the planner finds no week that meets every constraint, it shows the best one it found and says which constraint fails. Free-text requests (\"no fish this week\") go through a serverless function that keeps the LLM in check: it may only cite ids from the database and supplies no calories, macros or costs. Gemini alone still forgets some exclusions, so local rules always add the ones they find: on 50 test requests I wrote myself, 1 exclusion out of 27 is missed, against 5 for Gemini alone and 4 for the rules alone, at the cost of a few foods removed needlessly. 318 Jest tests, Playwright journeys, CI.\n\n**Tech stack:** React 19, React Router 7, SVG charts, Vercel Functions, Gemini (Vertex AI), Jest, Playwright, GitHub Actions",
+      fr: "Les cibles de calories et de macros suivent la formule de Mifflin-St Jeor, chaque étape affichée. Le planificateur de repas est une heuristique déterministe sur 30 recettes, avec une base de 55 aliments de la table Ciqual de l'Anses. Le budget porte sur le coût des quantités mangées, avec des prix indicatifs ; le ticket en paquets entiers, souvent plus élevé, est affiché à côté. Quand le planificateur ne trouve aucune semaine qui respecte toutes les contraintes, il affiche la meilleure trouvée et dit laquelle n'est pas tenue. Les demandes libres (« pas de poisson cette semaine ») passent par une fonction serveur qui encadre le LLM : il ne peut citer que des identifiants de la base et ne fournit ni calories, ni macros, ni coûts. Gemini seul oublie encore des exclusions ; des règles locales ajoutent donc toujours celles qu'elles trouvent : sur 50 demandes de test que j'ai écrites, 1 exclusion sur 27 est manquée, contre 5 pour Gemini seul et 4 pour les règles seules, au prix de quelques aliments retirés à tort. 318 tests Jest, parcours Playwright, CI.\n\n**Technologies utilisées :** React 19, React Router 7, graphiques SVG, fonctions Vercel, Gemini (Vertex AI), Jest, Playwright, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/muscule_ia",
     // Opens filled with a fictional profile from "Voir un exemple"; /api/coach runs on Gemini 3.5 Flash-Lite.
@@ -959,8 +975,17 @@ export const projects = [
   {
     id: "graph-color",
     imgPath: graphImg,
-    imgSize: [800, 800],
-    imgFit: "figure",
+    imgSize: [960, 600],
+    clip: {
+      mp4: graphClipMp4,
+      webm: graphClipWebm,
+      size: [960, 600],
+      seconds: 9,
+      shows: {
+        en: "A vertex is added to a graph, then greedy and DSATUR colour it side by side, two colours per vertex. Each step shows the numbers refused. Greedy ends on 8 colours, DSATUR on 6.",
+        fr: "On ajoute un sommet au graphe, puis le glouton et DSATUR le colorent côte à côte, avec deux couleurs par sommet. Chaque étape montre les numéros refusés. Le glouton finit à 8 couleurs, DSATUR à 6.",
+      },
+    },
     category: "academic",
     earlier: true,
     title: {
@@ -975,6 +1000,7 @@ export const projects = [
       en: "Two-person university project adapting greedy and DSATUR to tone colouring: each vertex gets b colours, and two vertices at distance d share fewer than d of them. An independent checker validates every colouring, and a seeded benchmark runs all algorithms on the same graphs. On 20 random graphs of 100 vertices (50% density, b = 2), DSATUR uses 38.5 colours on average against 42.35 for greedy. JUnit tests, CI.\n\n**Tech stack:** Java, Maven, JUnit 5, GitHub Actions",
       fr: "Projet universitaire à deux qui adapte le glouton et DSATUR à la coloration par tons : chaque sommet reçoit b couleurs, et deux sommets à distance d en partagent moins de d. Un contrôleur indépendant valide chaque coloration, et un benchmark à graines fixes lance tous les algorithmes sur les mêmes graphes. Sur 20 graphes aléatoires de 100 sommets (densité 50 %, b = 2), DSATUR utilise en moyenne 38,5 couleurs contre 42,35 pour le glouton. Tests JUnit, CI.\n\n**Technologies utilisées :** Java, Maven, JUnit 5, GitHub Actions",
     },
+    demoLink: "https://coloration-tons.vercel.app",
     privateRepo: true,
   },
   {
@@ -1082,22 +1108,33 @@ export const projects = [
   {
     id: "poisson-gl",
     imgPath: poissonImg,
-    imgSize: [599, 599],
+    imgSize: [1280, 800],
+    clip: {
+      mp4: poissonClipMp4,
+      webm: poissonClipWebm,
+      size: [960, 600],
+      seconds: 8,
+      shows: {
+        en: "In the browser version, the fish turns, its belly grows, then the wireframe shows the facets, whose number changes live.",
+        fr: "Dans la version navigateur, le poisson tourne, son ventre grossit, puis le fil de fer montre les facettes, dont le nombre change en direct.",
+      },
+    },
     category: "academic",
     earlier: true,
     title: {
-      en: "3D Fish — OpenGL rendering",
-      fr: "Poisson 3D — Rendu OpenGL",
+      en: "3D Fish — From OpenGL to the browser",
+      fr: "Poisson 3D — D'OpenGL au navigateur",
     },
     summary: {
-      en: "An animated fish computed entirely in C++, without a 3D model or shader: surface of revolution, normals and texture. Its geometry and rendering are tested in CI.",
-      fr: "Un poisson animé, entièrement calculé en C++, sans modèle 3D ni shader : surface de révolution, normales et texture. Sa géométrie et son rendu sont testés en CI.",
+      en: "An animated fish computed entirely in code, without a 3D model. First a C++ lab, then ported to WebGL 2, with a test that compares the two geometries.",
+      fr: "Un poisson animé, entièrement calculé dans le code, sans modèle 3D. D'abord un TP en C++, puis un portage en WebGL 2, avec un test qui compare les deux géométries.",
     },
     description: {
-      en: "Animated 3D fish computed entirely in C++: surface of revolution, ellipsoids, normals and texture coordinates, with two lights and a mouse-driven camera. It uses OpenGL's fixed-function pipeline, without shaders. GitHub Actions tests the geometry and the rendering on a virtual display.\n\n**Tech stack:** C++, OpenGL, GLUT (freeglut), libjpeg, GitHub Actions",
-      fr: "Poisson 3D animé, entièrement calculé en C++ : surface de révolution, ellipsoïdes, normales et coordonnées de texture, avec deux lumières et une caméra à la souris. Il utilise le pipeline fixe d'OpenGL, sans shader. GitHub Actions teste la géométrie et le rendu sur un écran virtuel.\n\n**Technologies utilisées :** C++, OpenGL, GLUT (freeglut), libjpeg, GitHub Actions",
+      en: "A 3D fish computed entirely in code: surface of revolution, ellipsoids, normals and texture coordinates. It began as a C++ lab on OpenGL's fixed-function pipeline. I then ported its geometry to TypeScript and WebGL 2, with per-pixel lighting and live controls over the facet count and body profile. A test checks the port's vertices and normals against the C++ code.\n\n**Tech stack:** C++, OpenGL, GLUT (freeglut), TypeScript, WebGL 2, GitHub Actions",
+      fr: "Un poisson 3D entièrement calculé dans le code : surface de révolution, ellipsoïdes, normales et coordonnées de texture. C'était d'abord un TP en C++ sur le pipeline fixe d'OpenGL. J'ai ensuite porté sa géométrie en TypeScript et WebGL 2, avec un éclairage par pixel, un nombre de facettes et un profil réglables en direct. Un test compare les sommets et les normales du portage à ceux du C++.\n\n**Technologies utilisées :** C++, OpenGL, GLUT (freeglut), TypeScript, WebGL 2, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/poisson-OPENGL",
+    demoLink: "https://poisson-3d.vercel.app",
   },
   /* ── Games & creative ──────────────────────────── */
   {
