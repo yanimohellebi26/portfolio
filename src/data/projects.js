@@ -51,6 +51,8 @@ import { studies } from "./studies";
 import spamEvalImg from "../Assets/Projects/real/spam-eval.webp";
 import bookbotImg from "../Assets/Projects/real/bookbot-demo.webp";
 import hackathonImg from "../Assets/Projects/real/amazigh-odyssey.webp";
+import hackathonClipMp4 from "../Assets/Projects/real/amazigh-odyssey-clip.mp4";
+import hackathonClipWebm from "../Assets/Projects/real/amazigh-odyssey-clip.webm";
 import lyonImg from "../Assets/Projects/real/lyonbynight-carte.webp";
 import moviecardImg from "../Assets/Projects/real/moviecard-demo.webp";
 import pontifexImg from "../Assets/Projects/real/pontifex-demo.webp";
@@ -317,6 +319,16 @@ export const projects = [
     id: "hackathon",
     imgPath: hackathonImg,
     imgSize: [960, 600],
+    clip: {
+      mp4: hackathonClipMp4,
+      webm: hackathonClipWebm,
+      size: [960, 600],
+      seconds: 9,
+      shows: {
+        en: "The truck crosses the desert. At night, three figures each hold a word and one of them is missing from the poem: Tilelli finds it, then parries the hand that comes to take it back.",
+        fr: "Le camion traverse le désert. La nuit, trois silhouettes tiennent chacune un mot, et l'un d'eux manque au poème : Tilelli le retrouve, puis pare la main qui vient le reprendre.",
+      },
+    },
     category: "agentic",
     // Not featured: a gameplay video exists since 2026-12-22, the choice is Yani's (task V11).
     title: {
@@ -324,12 +336,12 @@ export const projects = [
       fr: "Amazigh Odyssey — D'un hackathon Mistral à un jeu narratif",
     },
     summary: {
-      en: "3D story game set in Kabylia in April 1980, playable online: Tilelli looks for her missing brother. History by day, folk tale by night. Four chapters so far.",
-      fr: "Jeu narratif 3D dans la Kabylie d'avril 1980, jouable en ligne : Tilelli cherche son frère disparu. L'histoire le jour, le conte la nuit. Quatre chapitres pour l'instant.",
+      en: "3D story game set in Kabylia in April 1980, playable online: Tilelli looks for her missing brother. History by day, folk tale by night. Seven chapters so far.",
+      fr: "Jeu narratif 3D dans la Kabylie d'avril 1980, jouable en ligne : Tilelli cherche son frère disparu. L'histoire le jour, le conte la nuit. Sept chapitres pour l'instant.",
     },
     description: {
-      en: "3D role-playing game prototype set in a mythologised ancient North Africa, built at the Mistral Hackathon 2026. A Godot 4 client sends player actions over WebSocket to a FastAPI backend, where an orchestrator routes them to four Mistral agents (game master, narrator, combat, dialogue) that draw on a 289-entry Kabyle cultural corpus. Combat is resolved in code, then narrated by the AI; spells are cast by combining Tifinagh letters. The game now online is a new story that calls no model: four chapters around the Berber Spring of 1980, with timed turn-based fights, parries and dodges. A visitor in a hurry can let each chapter play itself. The rest of the story is not built yet. The video shows the earlier version. Also a 286-example fine-tuning dataset with LoRA scripts (TRL, PEFT), W&B Weave evaluations, and 94 pytest tests plus headless Godot tests in GitHub Actions.\n\n**Tech stack:** Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest, GitHub Actions",
-      fr: "Prototype de jeu de rôle 3D dans une Afrique du Nord antique mythifiée, réalisé au Mistral Hackathon 2026. Un client Godot 4 envoie les actions du joueur par WebSocket à un backend FastAPI, où un orchestrateur les confie à quatre agents Mistral (maître du jeu, narrateur, combat, dialogue) qui puisent dans un corpus culturel kabyle de 289 entrées. Le combat est résolu par le code, puis raconté par l'IA ; les sorts se lancent en combinant des lettres tifinagh. Le jeu maintenant en ligne est une nouvelle histoire, sans appel à un modèle : quatre chapitres autour du Printemps berbère de 1980, avec des combats au tour par tour où l'on frappe en rythme, pare et esquive. Un visiteur pressé peut laisser chaque chapitre se jouer seul. La suite de l'histoire n'est pas construite. La vidéo montre la version précédente. Comprend aussi un jeu de données de fine-tuning de 286 exemples avec des scripts LoRA (TRL, PEFT), des évaluations W&B Weave, ainsi que 94 tests pytest et des tests Godot sans écran dans GitHub Actions.\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest, GitHub Actions",
+      en: "3D role-playing game prototype set in a mythologised ancient North Africa, built at the Mistral Hackathon 2026. A Godot 4 client sends player actions over WebSocket to a FastAPI backend, where an orchestrator routes them to four Mistral agents (game master, narrator, combat, dialogue) that draw on a 219-entry Kabyle cultural corpus. Combat is resolved in code, then narrated by the AI; spells are cast by combining Tifinagh letters. The game now online is a new story that calls no model: seven chapters around the Berber Spring of 1980, with timed turn-based fights, parries and dodges. A visitor in a hurry can let each chapter play itself. The end of the story is not built yet. The video shows the earlier version. Also a 286-example fine-tuning dataset with LoRA scripts (TRL, PEFT), W&B Weave evaluations, and 96 pytest tests plus headless Godot tests in GitHub Actions.\n\n**Tech stack:** Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest, GitHub Actions",
+      fr: "Prototype de jeu de rôle 3D dans une Afrique du Nord antique mythifiée, réalisé au Mistral Hackathon 2026. Un client Godot 4 envoie les actions du joueur par WebSocket à un backend FastAPI, où un orchestrateur les confie à quatre agents Mistral (maître du jeu, narrateur, combat, dialogue) qui puisent dans un corpus culturel kabyle de 219 entrées. Le combat est résolu par le code, puis raconté par l'IA ; les sorts se lancent en combinant des lettres tifinagh. Le jeu maintenant en ligne est une nouvelle histoire, sans appel à un modèle : sept chapitres autour du Printemps berbère de 1980, avec des combats au tour par tour où l'on frappe en rythme, pare et esquive. Un visiteur pressé peut laisser chaque chapitre se jouer seul. La fin de l'histoire n'est pas construite. La vidéo montre la version précédente. Comprend aussi un jeu de données de fine-tuning de 286 exemples avec des scripts LoRA (TRL, PEFT), des évaluations W&B Weave, ainsi que 96 tests pytest et des tests Godot sans écran dans GitHub Actions.\n\n**Technologies utilisées :** Python, FastAPI, WebSocket, Mistral Agents API, Godot 4 (GDScript), Hugging Face TRL/PEFT, W&B Weave, ElevenLabs, pytest, GitHub Actions",
     },
     privateRepo: true,
     // Web export of Face B: no model call.

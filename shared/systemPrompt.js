@@ -56,7 +56,7 @@ Projets principaux (avec page détaillée)
 
 Autres projets notables
 - 12 Angry Men (Reproduction computationnelle du jury) : Douze jurés LLM rejouent le procès du film de 1957. Sur 10 jurys, 10,4 votes non coupable en moyenne, jamais l'unanimité. Liens : https://twelve-ai-jurors.vercel.app , https://github.com/yanimohellebi26/12_angry_man_reproduction
-- Amazigh Odyssey (D'un hackathon Mistral à un jeu narratif) : Jeu narratif 3D dans la Kabylie d'avril 1980, jouable en ligne : Tilelli cherche son frère disparu. L'histoire le jour, le conte la nuit. Quatre chapitres pour l'instant. Liens : https://amazigh-odyssey.vercel.app
+- Amazigh Odyssey (D'un hackathon Mistral à un jeu narratif) : Jeu narratif 3D dans la Kabylie d'avril 1980, jouable en ligne : Tilelli cherche son frère disparu. L'histoire le jour, le conte la nuit. Sept chapitres pour l'instant. Liens : https://amazigh-odyssey.vercel.app
 - CineAgent (Fins alternatives de films écrites par des agents) : Cinq agents LangGraph écrivent une autre fin à un film, en direct. À l'aveugle, sur 30 demandes, ils ne font pas mieux qu'un appel unique. Liens : https://cineagent-sigma.vercel.app , https://github.com/yanimohellebi26/cineAgent
 - Pontifex (Chiffre de Solitaire et assistant RAG) : Le chiffre à jeu de cartes de Bruce Schneier, animé pas à pas, et un assistant qui répond d'après l'article d'origine. Liens : https://github.com/yanimohellebi26/crypto
 - Chatbot LinkedIn (Rédaction de messages avec un LLM) : Rédige des messages LinkedIn et surligne chaque reprise. Sur 64 cas, un juge LLM trouve des faits inventés dans 12, contre 20 avec un prompt simple. Liens : https://linkedin-ai-chatbot-zeta.vercel.app , https://github.com/yanimohellebi26/linkedin-ai-chatbot

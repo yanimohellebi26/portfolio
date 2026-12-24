@@ -24,7 +24,7 @@
 ## Other Notable Projects
 
 - [12 Angry Men](https://twelve-ai-jurors.vercel.app): Twelve LLM jurors replay the trial of the 1957 film. Over 10 juries, 10.4 not-guilty votes on average, never unanimity.
-- [Amazigh Odyssey](https://amazigh-odyssey.vercel.app): 3D story game set in Kabylia in April 1980, playable online: Tilelli looks for her missing brother. History by day, folk tale by night. Four chapters so far.
+- [Amazigh Odyssey](https://amazigh-odyssey.vercel.app): 3D story game set in Kabylia in April 1980, playable online: Tilelli looks for her missing brother. History by day, folk tale by night. Seven chapters so far.
 - [CineAgent](https://cineagent-sigma.vercel.app): Five LangGraph agents write another ending for a film, live. In a blind test on 30 requests, they do no better than a single call.
 - [Pontifex](https://github.com/yanimohellebi26/crypto): Bruce Schneier's playing-card cipher, animated step by step, and an assistant that answers from the original paper.
 - [LinkedIn Chatbot](https://linkedin-ai-chatbot-zeta.vercel.app): Drafts LinkedIn messages and highlights each revision. On 64 cases, an LLM judge finds invented facts in 12, against 20 with a simple prompt.
