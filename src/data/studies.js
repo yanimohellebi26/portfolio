@@ -18,8 +18,8 @@
  * { src, width, height, alt, caption } with `fit: "figure"` for a chart drawn on white; its
  * caption says what it shows, and "(in French)" when the reader's language is not the picture's.
  */
-import hemicycleSession from "../Assets/Projects/real/hemicycle-session.webp";
-import ragEvaluation from "../Assets/Projects/real/rag-master1-evaluation-wide.webp";
+import hemicycleSession from "../Assets/Projects/real/hemicycle-12.webp";
+import ragEvaluation from "../Assets/Projects/real/rag-master1-evaluation.webp";
 import xaiDemo from "../Assets/Projects/real/xai-graph-demo.webp";
 import aisMap from "../Assets/Projects/real/ais-map.webp";
 import lyonExplorer from "../Assets/Projects/real/lyonbynight-explorer.webp";
@@ -40,15 +40,15 @@ export const studies = {
     context: { fr: "Sujet de mon mémoire de master, en cours.", en: "The subject of my master's thesis, in progress." },
     cover: {
       src: hemicycleSession,
-      width: 1200,
-      height: 750,
+      width: 1440,
+      height: 900,
       alt: {
-        fr: "Séance de la commission : graphe des douze commissaires colorés selon leur vote, métriques du débat et compte-rendu",
-        en: "A session of the commission: graph of the twelve commissioners coloured by vote, debate metrics and minutes",
+        fr: "Séance enregistrée : les douze commissaires en hémicycle, colorés selon leur vote, le décompte du tour et le début d'une intervention",
+        en: "A recorded session: the twelve commissioners in a half circle, coloured by vote, the count of the round and the start of a speech",
       },
       caption: {
-        fr: "Une séance sur le projet de loi retraites : les douze commissaires, leur vote et les métriques du débat.",
-        en: "A session on the pensions bill: the twelve commissioners, their vote and the debate metrics (in French).",
+        fr: "Une séance enregistrée sur la retraite à 60 ans : qui répond à qui, et le vote à chaque tour.",
+        en: "A recorded session on retirement at 60: who answers whom, and the vote at each round (in French).",
       },
     },
     question: [
@@ -112,7 +112,7 @@ export const studies = {
   },
 
   // Source: README of yanimohellebi26/RAG-Master1, "Évaluation" (public benchmark of 2026-12-22), and README of
-  // yanimohellebi26/RAG-M1 (routing and answers on 72 labelled requests). The cover shows the earlier scores of February 2026.
+  // yanimohellebi26/RAG-M1 (routing and answers on 72 labelled requests).
   "course-assistant-m1": {
     context: {
       fr: "Assistant de révision pour les cours du master 1 Informatique de l'Université de Bourgogne, en deux versions.",
@@ -120,15 +120,15 @@ export const studies = {
     },
     cover: {
       src: ragEvaluation,
-      width: 1400,
-      height: 875,
+      width: 1440,
+      height: 900,
       alt: {
-        fr: "Tableau de bord d'évaluation : score global, fidélité, pertinence, complétude et détail par question",
-        en: "Evaluation dashboard: overall score, faithfulness, relevance, completeness and the detail per question",
+        fr: "Une question de cours, la réponse avec sa citation, et le passage source surligné à côté",
+        en: "A course question, the answer with its citation, and the source passage highlighted beside it",
       },
       caption: {
-        fr: "Le tableau de bord d'évaluation, avec les anciens résultats de février 2026.",
-        en: "The evaluation dashboard, with the earlier results of February 2026 (in French).",
+        fr: "Chaque réponse renvoie au passage du cours dont elle vient.",
+        en: "Each answer points to the course passage it comes from (in French).",
       },
     },
     question: [
@@ -502,15 +502,15 @@ export const studies = {
     },
     cover: {
       src: aiguilleurOverview,
-      width: 1261,
-      height: 788,
+      width: 1440,
+      height: 900,
       alt: {
-        fr: "Vue d'ensemble d'Aiguilleur : schéma de la passerelle entre applications, Redis, Cassandra et fournisseurs, et trois mesures de charge",
-        en: "Overview of Aiguilleur: architecture diagram linking applications, Redis, Cassandra and providers, with three load metrics",
+        fr: "Vue d'ensemble d'Aiguilleur : schéma de la passerelle entre applications, Redis, Cassandra et fournisseurs, et chiffres du trafic rejoué",
+        en: "Overview of Aiguilleur: diagram of the gateway between applications, Redis, Cassandra and providers, and figures of the replayed traffic",
       },
       caption: {
-        fr: "La vue d'ensemble du site de relecture : architecture et mesures principales des essais de charge.",
-        en: "The replay site overview: architecture and headline load-test metrics (in French).",
+        fr: "La vue d'ensemble du site de relecture : l'architecture et le trafic rejoué.",
+        en: "The replay site overview: the architecture and the replayed traffic (in French).",
       },
     },
     question: [

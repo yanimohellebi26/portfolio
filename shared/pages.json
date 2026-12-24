@@ -51,8 +51,8 @@
     "title": "Hémicycle 12 | Yani Mohellebi",
     "description": "Douze commissaires IA débattent et votent des projets de loi. Résultat pilote : le modèle ne devine pas le vote d'après le profil seul, il le déduit d'une opinion voisine.",
     "image": "https://www.yanimohellebi.tech/share/hemicycle-12.jpg",
-    "imageAlt": "Séance de la commission : graphe des douze commissaires colorés selon leur vote, métriques du débat et compte-rendu",
-    "cover": "hemicycle-session.webp"
+    "imageAlt": "Séance enregistrée : les douze commissaires en hémicycle, colorés selon leur vote, le décompte du tour et le début d'une intervention",
+    "cover": "hemicycle-12.webp"
   },
   {
     "path": "/project/course-assistant-m1",
@@ -61,8 +61,8 @@
     "title": "Assistant de cours M1 | Yani Mohellebi",
     "description": "RAG sur les cours du master 1, réponses sourcées. Sur 80 questions publiques, la recherche porte la complétude de 88,7 % à 100 %, mais l'hybride ne bat pas la sémantique seule.",
     "image": "https://www.yanimohellebi.tech/share/course-assistant-m1.jpg",
-    "imageAlt": "Tableau de bord d'évaluation : score global, fidélité, pertinence, complétude et détail par question",
-    "cover": "rag-master1-evaluation-wide.webp"
+    "imageAlt": "Une question de cours, la réponse avec sa citation, et le passage source surligné à côté",
+    "cover": "rag-master1-evaluation.webp"
   },
   {
     "path": "/project/aiguilleur",
@@ -71,7 +71,7 @@
     "title": "Aiguilleur | Yani Mohellebi",
     "description": "Passerelle compatible OpenAI sur Redis et Cassandra : quotas, budgets, cache, routage au moins cher avec repli. Des essais de charge mesurent le temps qu'elle ajoute, avec des fournisseurs simulés.",
     "image": "https://www.yanimohellebi.tech/share/aiguilleur.jpg",
-    "imageAlt": "Vue d'ensemble d'Aiguilleur : schéma de la passerelle entre applications, Redis, Cassandra et fournisseurs, et trois mesures de charge",
+    "imageAlt": "Vue d'ensemble d'Aiguilleur : schéma de la passerelle entre applications, Redis, Cassandra et fournisseurs, et chiffres du trafic rejoué",
     "cover": "aiguilleur-overview-wide.webp"
   },
   {

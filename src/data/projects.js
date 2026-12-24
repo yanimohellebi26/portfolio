@@ -288,7 +288,7 @@ export const projects = [
   {
     id: "aiguilleur",
     imgPath: aiguilleurImg,
-    imgSize: [1296, 810],
+    imgSize: [1440, 900],
     clip: {
       mp4: aiguilleurClipMp4,
       webm: aiguilleurClipWebm,
@@ -1048,15 +1048,15 @@ export const projects = [
   {
     id: "portfolio",
     imgPath: portfolioImg,
-    imgSize: [800, 500],
+    imgSize: [1280, 800],
     clip: {
       mp4: portfolioClipMp4,
       webm: portfolioClipWebm,
-      size: [960, 600],
-      seconds: 8,
+      size: [1280, 800],
+      seconds: 15,
       shows: {
-        en: "On the home page, the site assistant is asked what Yani's research covers, and Gemini answers from the facts of the CV and the projects.",
-        fr: "Sur la page d'accueil, on demande à l'assistant du site sur quoi porte la recherche de Yani, et Gemini répond à partir des faits du CV et des projets.",
+        en: "The home page moves down to the selected projects. In the list, the recording of the Lyon guide plays in its card, a filter keeps the 10 agent projects, then CypherTune's page opens.",
+        fr: "L'accueil descend jusqu'aux projets choisis. Dans la liste, la démo du guide de Lyon se lit dans sa fiche, un filtre garde les 10 projets d'agents, puis la page de CypherTune s'ouvre.",
       },
     },
     category: "web",
