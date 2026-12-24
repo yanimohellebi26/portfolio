@@ -4,7 +4,7 @@
     "url": "https://www.yanimohellebi.tech/project",
     "type": "website",
     "title": "Projets | Yani Mohellebi",
-    "description": "35 projets : agents LLM, RAG, machine learning, applications web, avec démos et code.",
+    "description": "40 projets : agents LLM, RAG, machine learning, applications web, avec démos et code.",
     "image": "https://www.yanimohellebi.tech/portfolio-preview.png",
     "imageAlt": "Yani Mohellebi, ingénieur IA : agents LLM, RAG, évaluation. Disponible en septembre 2027."
   },
@@ -55,16 +55,6 @@
     "cover": "hemicycle-session.webp"
   },
   {
-    "path": "/project/aiguilleur",
-    "url": "https://www.yanimohellebi.tech/project/aiguilleur",
-    "type": "article",
-    "title": "Aiguilleur | Yani Mohellebi",
-    "description": "Passerelle compatible OpenAI sur Redis et Cassandra : quotas, budgets, cache, routage au moins cher avec repli. Des essais de charge mesurent le temps qu'elle ajoute, avec des fournisseurs simulés.",
-    "image": "https://www.yanimohellebi.tech/share/aiguilleur.jpg",
-    "imageAlt": "Vue d'ensemble d'Aiguilleur : schéma de la passerelle entre applications, Redis, Cassandra et fournisseurs, et trois mesures de charge",
-    "cover": "aiguilleur-overview-wide.webp"
-  },
-  {
     "path": "/project/course-assistant-m1",
     "url": "https://www.yanimohellebi.tech/project/course-assistant-m1",
     "type": "article",
@@ -75,24 +65,24 @@
     "cover": "rag-master1-evaluation-wide.webp"
   },
   {
-    "path": "/project/lyon",
-    "url": "https://www.yanimohellebi.tech/project/lyon",
+    "path": "/project/aiguilleur",
+    "url": "https://www.yanimohellebi.tech/project/aiguilleur",
     "type": "article",
-    "title": "Lyon Night Guide | Yani Mohellebi",
-    "description": "791 bars et clubs sur une carte, avec filtres et agenda. Sur 22 questions mises de côté, 98 % des lieux renvoyés par l'assistant respectent tous les critères, contre 17 % avant.",
-    "image": "https://www.yanimohellebi.tech/share/lyon.jpg",
-    "imageAlt": "Carte de Lyon avec les lieux regroupés par zone et la liste des lieux",
-    "cover": "lyonbynight-map.webp"
+    "title": "Aiguilleur | Yani Mohellebi",
+    "description": "Passerelle compatible OpenAI sur Redis et Cassandra : quotas, budgets, cache, routage au moins cher avec repli. Des essais de charge mesurent le temps qu'elle ajoute, avec des fournisseurs simulés.",
+    "image": "https://www.yanimohellebi.tech/share/aiguilleur.jpg",
+    "imageAlt": "Vue d'ensemble d'Aiguilleur : schéma de la passerelle entre applications, Redis, Cassandra et fournisseurs, et trois mesures de charge",
+    "cover": "aiguilleur-overview-wide.webp"
   },
   {
-    "path": "/project/xai-graph",
-    "url": "https://www.yanimohellebi.tech/project/xai-graph",
+    "path": "/project/verified-cypher",
+    "url": "https://www.yanimohellebi.tech/project/verified-cypher",
     "type": "article",
-    "title": "XAI sur graphe | Yani Mohellebi",
-    "description": "Sept façons d'expliquer une prédiction de lien sur un graphe Neo4j de films, face à deux modèles. La qualité d'une explication dépend d'abord du nombre de chemins vers le film.",
-    "image": "https://www.yanimohellebi.tech/share/xai-graph.jpg",
-    "imageAlt": "Explorateur de la démo : les chemins qui relient une personne au film American Beauty ; trois faisceaux en rose, gardés seuls, laissent le film à la 7e place",
-    "cover": "xai-graph-demo.webp"
+    "title": "CypherTune | Yani Mohellebi",
+    "description": "Un modèle de langage réécrit des requêtes Cypher lentes ; un vérificateur cherche un petit graphe qui prouve l'erreur. Il a repéré les 18 réécritures fausses réservées au test.",
+    "image": "https://www.yanimohellebi.tech/share/verified-cypher.jpg",
+    "imageAlt": "Démo de CypherTune : deux requêtes Cypher côte à côte et le petit graphe sur lequel elles ne rendent pas les mêmes lignes",
+    "cover": "verified-cypher.webp"
   },
   {
     "path": "/project/point-cloud-3d",
@@ -105,6 +95,16 @@
     "cover": "point-cloud-3d.webp"
   },
   {
+    "path": "/project/xai-graph",
+    "url": "https://www.yanimohellebi.tech/project/xai-graph",
+    "type": "article",
+    "title": "XAI sur graphe | Yani Mohellebi",
+    "description": "Sept façons d'expliquer une prédiction de lien sur un graphe Neo4j de films, face à deux modèles. La qualité d'une explication dépend d'abord du nombre de chemins vers le film.",
+    "image": "https://www.yanimohellebi.tech/share/xai-graph.jpg",
+    "imageAlt": "Explorateur de la démo : les chemins qui relient une personne au film American Beauty ; trois faisceaux en rose, gardés seuls, laissent le film à la 7e place",
+    "cover": "xai-graph-demo.webp"
+  },
+  {
     "path": "/project/ais",
     "url": "https://www.yanimohellebi.tech/project/ais",
     "type": "article",
@@ -113,5 +113,15 @@
     "image": "https://www.yanimohellebi.tech/share/ais.jpg",
     "imageAlt": "Carte marine de l'entrée d'un port : la route estimée d'un cargo en pointillés, sa route réelle en trait plein, et l'erreur à 10, 20 et 30 minutes",
     "cover": "ais-map.webp"
+  },
+  {
+    "path": "/project/lyon",
+    "url": "https://www.yanimohellebi.tech/project/lyon",
+    "type": "article",
+    "title": "Lyon Night Guide | Yani Mohellebi",
+    "description": "3 269 adresses à Lyon, une carte, un agenda et un assistant : sur 31 questions mises de côté, 94 % des lieux renvoyés respectent tous les critères.",
+    "image": "https://www.yanimohellebi.tech/share/lyon.jpg",
+    "imageAlt": "Plan des rues de Lyon avec les lignes de métro, le nombre d'adresses par quartier et la liste des lieux",
+    "cover": "lyonbynight-map.webp"
   }
 ]

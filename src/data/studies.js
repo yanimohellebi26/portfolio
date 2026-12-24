@@ -27,6 +27,7 @@ import hemicycleResults from "../Assets/Projects/real/hemicycle-results.webp";
 import ragChat from "../Assets/Projects/real/rag-master1-chat.webp";
 import xaiRedundancy from "../Assets/Projects/real/xai-graph-redundancy.webp";
 import aisCurves from "../Assets/Projects/real/ais-training-curves.webp";
+import cypherCover from "../Assets/Projects/real/verified-cypher.webp";
 import lyonMap from "../Assets/Projects/real/lyonbynight-map.webp";
 import aiguilleurOverview from "../Assets/Projects/real/aiguilleur-overview-wide.webp";
 import aiguilleurCharge from "../Assets/Projects/real/aiguilleur-charge.webp";
@@ -40,7 +41,7 @@ export const studies = {
     cover: {
       src: hemicycleSession,
       width: 1200,
-      height: 800,
+      height: 750,
       alt: {
         fr: "Séance de la commission : graphe des douze commissaires colorés selon leur vote, métriques du débat et compte-rendu",
         en: "A session of the commission: graph of the twelve commissioners coloured by vote, debate metrics and minutes",
@@ -209,13 +210,77 @@ export const studies = {
     },
   },
 
+  /* Source: README, pilot/FINDINGS.md, FINDINGS_V.md and FINDINGS_V3.md of verified-cypher-rewriting. */
+  "verified-cypher": {
+    context: {
+      fr: "Projet personnel de recherche sur les requêtes de graphes : un outil en ligne de commande, trois pilotes et une démo.",
+      en: "Personal research project on graph queries: a command-line tool, three pilots and a demo.",
+    },
+    cover: {
+      src: cypherCover,
+      width: 1440,
+      height: 900,
+      alt: {
+        fr: "Démo de CypherTune : deux requêtes Cypher côte à côte et le petit graphe sur lequel elles ne rendent pas les mêmes lignes",
+        en: "CypherTune demo: two Cypher queries side by side and the small graph on which they do not return the same rows",
+      },
+      caption: {
+        fr: "Une des 24 paires de la démo : la requête d'origine, sa réécriture, et le graphe qui les sépare.",
+        en: "One of the 24 pairs in the demo: the original query, its rewrite, and the graph that separates them.",
+      },
+    },
+    question: [
+      {
+        fr: "Un modèle de langage sait réécrire une requête de base de données lente en une version bien plus rapide. Comment savoir que la nouvelle requête rend toujours le même résultat, y compris sur des données que la base ne contient pas encore ?",
+        en: "A language model can rewrite a slow database query into a much faster one. How do you know that the new query always returns the same result, including on data the database does not hold yet?",
+      },
+    ],
+    built: [
+      {
+        fr: "**Une boucle de réécriture.** CypherTune prend une requête Cypher en lecture seule, demande des formulations plus rapides à un modèle, puis ne garde une réécriture que si elle rend les mêmes lignes sur la base cible, résiste à la recherche de contre-exemples et se mesure plus rapide. Il s'utilise en ligne de commande ou comme serveur MCP.",
+        en: "**A rewriting loop.** CypherTune takes a read-only Cypher query, asks a model for faster formulations, then keeps a rewrite only if it returns the same rows on the target database, resists the search for counterexamples and is measurably faster. It runs from the command line or as an MCP server.",
+      },
+      {
+        fr: "**Trois recherches de contre-exemples.** De petits graphes conformes au schéma sont tirés au hasard, construits à partir des motifs des deux requêtes, ou proposés par un modèle de langage. Un graphe proposé ne compte que si Neo4j, en exécutant les deux requêtes dessus, rend des lignes différentes : le modèle suggère, l'exécution tranche.",
+        en: "**Three searches for counterexamples.** Small graphs that follow the schema are drawn at random, built from the patterns of both queries, or proposed by a language model. A proposed graph counts only if Neo4j, running both queries on it, returns different rows: the model suggests, execution decides.",
+      },
+      {
+        fr: "**Des critères écrits avant les résultats.** Les cas du troisième pilote ont été figés avant que les détecteurs n'existent, et leur empreinte est dans le dépôt. L'intégration continue rejoue les 24 cas de la démo dans Neo4j.",
+        en: "**Criteria written before the results.** The cases of the third pilot were frozen before the detectors existed, and their hash is in the repository. Continuous integration replays the 24 cases of the demo in Neo4j.",
+      },
+    ],
+    results: [
+      {
+        fr: "**La vitesse est là.** Sur le banc d'essai LDBC SNB BI, 4 des 5 requêtes correctes mais lentes ont reçu une réécriture au moins 2 fois plus rapide, à résultats égaux.",
+        en: "**The speed is there.** On the LDBC SNB BI benchmark, 4 of the 5 correct but slow queries received a rewrite at least 2 times faster, with equal results.",
+      },
+      {
+        fr: "**Des résultats égaux ne suffisent pas.** Comparer les lignes sur la base entière laissait passer 55 % des réécritures fausses dans le deuxième pilote, et 44 % dans le troisième. L'une d'elles venait du premier pilote, où elle avait été acceptée : elle se trompe dès qu'une personne a deux villes.",
+        en: "**Equal results are not enough.** Comparing the rows on the full database let through 55% of the wrong rewrites in the second pilot, and 44% in the third. One of them came from the first pilot, where it had been accepted: it goes wrong as soon as a person has two cities.",
+      },
+      {
+        fr: "**Le modèle trouve ce que le hasard manque.** Sur les 18 réécritures fausses du troisième pilote, les graphes au hasard en repèrent 56 %, et 72 % avec les graphes construits à partir des requêtes. Les graphes proposés par Gemini 3.8 Flash les repèrent toutes, ceux de gpt-oss-120b aussi, sans fausse alerte sur les 6 réécritures correctes.",
+        en: "**The model finds what chance misses.** Of the 18 wrong rewrites of the third pilot, random graphs catch 56%, and 72% together with the graphs built from the queries. The graphs proposed by Gemini 3.8 Flash catch them all, and so do those of gpt-oss-120b, with no false alarm on the 6 correct rewrites.",
+      },
+    ],
+    limits: [
+      {
+        fr: "Ne pas trouver de contre-exemple n'est pas une preuve d'équivalence. L'outil parle de requête « testée », jamais de requête prouvée.",
+        en: "Finding no counterexample is not a proof of equivalence. The tool says a query was \"tested\", never that it was proved.",
+      },
+      {
+        fr: "L'échantillon est petit, et chaque réécriture fausse est une retouche légère de l'original, ce qui aide le modèle à voir où chercher. Un essai plus large, sur des réécritures produites par des modèles, est en cours ; ses résultats ne sont pas encore publiés.",
+        en: "The sample is small, and each wrong rewrite is a slight edit of the original, which helps the model see where to look. A larger test, on rewrites produced by models, is running; its results are not published yet.",
+      },
+    ],
+  },
   // Source: README of yanimohellebi26/xai-graph-neo4j, "Principaux résultats"; the report has 52 pages.
   "xai-graph": {
     context: { fr: "Projet de recherche, Université Paris Dauphine-PSL.", en: "A research project at Université Paris Dauphine-PSL." },
     cover: {
       src: xaiDemo,
-      width: 960,
-      height: 600,
+      width: 1440,
+      height: 900,
       alt: {
         fr: "Explorateur de la démo : les chemins qui relient une personne au film American Beauty ; trois faisceaux en rose, gardés seuls, laissent le film à la 7e place",
         en: "The demo's explorer: the paths that link a person to the film American Beauty; three bundles in pink, kept alone, leave the film in 7th place",
@@ -379,51 +444,51 @@ export const studies = {
     context: { fr: "Application web bilingue, en ligne.", en: "A bilingual web application, online." },
     cover: {
       src: lyonMap,
-      width: 1400,
-      height: 812,
-      alt: { fr: "Carte de Lyon avec les lieux regroupés par zone et la liste des lieux", en: "Map of Lyon with the venues clustered by area and the list of venues" },
-      caption: { fr: "La carte, avec le regroupement des lieux par zone.", en: "The map, with venues clustered by area (in French)." },
+      width: 1440,
+      height: 900,
+      alt: { fr: "Plan des rues de Lyon avec les lignes de métro, le nombre d'adresses par quartier et la liste des lieux", en: "Street map of Lyon with the metro lines, the number of places in each area and the list of places" },
+      caption: { fr: "Le plan des rues, avec le nombre d'adresses par quartier.", en: "The street map, with the number of places in each area (in French)." },
     },
     questionTitle: { fr: "L'idée", en: "The idea" },
     question: [
       {
-        fr: "Où sortir ce soir à Lyon ? Le guide répond avec une carte, des filtres et un assistant qui s'appuie sur les lieux de ses propres données.",
-        en: "Where to go out tonight in Lyon? The guide answers with a map, filters and an assistant that works from the venues in its own data.",
+        fr: "Que faire à Lyon ce soir, ou samedi avec des amis ? Le guide répond avec une carte, des filtres, un agenda, et un assistant qui ne cite que les lieux de ses propres données.",
+        en: "What is there to do in Lyon tonight, or on Saturday with friends? The guide answers with a map, filters, a calendar, and an assistant that only names places from its own data.",
       },
     ],
     built: [
       {
-        fr: "791 bars et clubs, dont 776 géocodés, sur une carte Mapbox, avec regroupement des marqueurs. Des filtres par type, musique, prix, arrondissement, note et « ouvert ce soir », un comparateur de trois lieux, et un agenda d'événements.",
-        en: "791 bars and clubs, 776 of them geocoded, on a Mapbox map, with marker clustering. Filters by type, music, price, district, rating and \"open tonight\", a comparison of three venues, and an events calendar.",
+        fr: "**Les adresses.** 624 lieux du soir et 2 645 adresses de jour, réunis à partir d'OpenStreetMap, des données ouvertes de l'office de tourisme et de la base SIRENE. Un même lieu décrit par deux sources ne donne qu'une fiche, qui garde ses sources et leur date. Quand deux prix se contredisent sans source datée, le chiffre est retiré.",
+        en: "**The places.** 624 evening venues and 2,645 daytime places, built from OpenStreetMap, the tourist office's open data and the SIRENE register. A place described by two sources gives one record, which keeps its sources and their date. When two prices disagree and no dated source settles it, the figure is removed.",
       },
       {
-        fr: "**L'assistant.** Il lit les critères dans toute la conversation (type de lieu, quartier, prix, thème) et s'en sert pour filtrer les lieux locaux, puis Gemini 3.5 Flash rédige en streaming une réponse limitée à ces lieux, avec GPT-4o-mini en repli. Chaque lieu cité s'affiche en fiche cliquable.",
-        en: "**The assistant.** It reads the criteria in the whole conversation (venue type, area, price, theme) and uses them to filter the local venues, then Gemini 3.5 Flash streams an answer limited to those venues, with GPT-4o-mini as a fallback. Each venue it names appears as a clickable card.",
+        fr: "**L'assistant.** Il lit les critères dans toute la conversation (type de lieu, cuisine, quartier, thème) et s'en sert pour filtrer le guide, puis Gemini 3.5 Flash rédige en streaming une réponse limitée aux lieux trouvés, avec GPT-4o-mini en repli.",
+        en: "**The assistant.** It reads the criteria in the whole conversation (type of place, cuisine, area, theme) and uses them to filter the guide, then Gemini 3.5 Flash streams an answer limited to the places found, with GPT-4o-mini as a fallback.",
       },
       {
-        fr: "**Les données.** L'agenda est collecté chaque lundi par une GitHub Action. Les lieux sont lus depuis des fichiers JSON : la démo et les tests tournent sans base de données, et Supabase sert aux comptes, aux favoris et aux groupes.",
-        en: "**The data.** The calendar is collected every Monday by a GitHub Action. Venues are read from JSON files: the demo and the tests run without a database, and Supabase handles accounts, favourites and groups.",
+        fr: "**Les sorties entre amis.** Un lien suffit, sans compte : les invités votent pour une date, disent qui apporte quoi et discutent. La photo du ticket de caisse est lue pour partager l'addition. Tout s'efface 30 jours après la date.",
+        en: "**Outings with friends.** One link is enough, without an account: guests vote for a date, say who brings what and talk it over. A photo of the receipt is read to split the bill. Everything is erased 30 days after the date.",
       },
     ],
     resultsTitle: { fr: "Comment c'est testé", en: "How it is tested" },
     results: [
       {
-        fr: "206 tests unitaires avec Vitest, des tests de bout en bout avec Playwright sur le build de production, et un parcours joué sur la démo en ligne, qui vérifie que la console reste sans erreur.",
-        en: "206 unit tests with Vitest, end-to-end tests with Playwright on the production build, and a walkthrough run against the online demo, which checks that the console stays free of errors.",
-      },      {
-        fr: "La recherche de l'assistant a été mesurée sur 22 questions gardées à part pendant la mise au point : la part des lieux renvoyés qui respectent tous les critères passe de 17 % à 98 %. Le jeu est petit et a été écrit par l'auteur de la recherche, pas par de vrais utilisateurs ; la mesure porte sur la recherche, pas sur le texte rédigé par le modèle.",
-        en: "The assistant's search was measured on 22 questions kept aside during development: the share of returned venues that meet every criterion goes from 17% to 98%. The set is small and was written by the author of the search, not by real users; the measurement covers the search, not the text written by the model.",
+        fr: "La recherche de l'assistant est mesurée sur 65 questions annotées : 34 ont servi à la mise au point, 31 ont été gardées pour un passage final unique. Sur ces 31, 94 % des lieux renvoyés respectent tous les critères, contre 16 % pour le champ de recherche du site. Les questions ont été écrites par l'auteur de la recherche, pas par de vrais utilisateurs ; la mesure porte sur la recherche, pas sur le texte rédigé par le modèle.",
+        en: "The assistant's search is measured on 65 annotated questions: 34 were used during development, 31 were kept for a single final run. On those 31, 94% of the places returned meet every criterion, against 16% for the site's search field. The questions were written by the author of the search, not by real users; the measurement covers the search, not the text written by the model.",
       },
-
+      {
+        fr: "444 tests unitaires avec Vitest, et des tests de bout en bout avec Playwright sur le build de production.",
+        en: "444 unit tests with Vitest, and end-to-end tests with Playwright on the production build.",
+      },
     ],
     figure: {
       after: "built",
       src: lyonExplorer,
-      width: 1400,
-      height: 875,
+      width: 1440,
+      height: 900,
       alt: {
-        fr: "Page Explorer : filtres par type, musique, prix et arrondissement, et fiches des lieux",
-        en: "The Explore page: filters by type, music, price and district, and the venue cards",
+        fr: "Page Explorer : neuf rubriques, des filtres, les fiches des lieux et le plan des arrondissements",
+        en: "The Explore page: nine sections, filters, the place cards and the map of the districts",
       },
       caption: { fr: "La page Explorer et ses filtres.", en: "The Explore page and its filters (in French)." },
     },
@@ -437,7 +502,7 @@ export const studies = {
     },
     cover: {
       src: aiguilleurOverview,
-      width: 1400,
+      width: 1261,
       height: 788,
       alt: {
         fr: "Vue d'ensemble d'Aiguilleur : schéma de la passerelle entre applications, Redis, Cassandra et fournisseurs, et trois mesures de charge",
@@ -517,8 +582,8 @@ export const studies = {
     },
     cover: {
       src: pointCloudDemo,
-      width: 1200,
-      height: 750,
+      width: 1440,
+      height: 900,
       alt: {
         fr: "Deux vues d'une même zone de Paris en points colorés par classe : l'annotation à gauche, la prédiction de Point Transformer V3 à droite, presque identiques",
         en: "Two views of the same zone of Paris as points coloured by class: the annotation on the left, the Point Transformer V3 prediction on the right, almost identical",

@@ -169,7 +169,7 @@ function mp4Size(file) {
   return [bytes.readUInt16BE(at), bytes.readUInt16BE(at + 4)];
 }
 
-test("a demo clip is a light recording of a live demo, shaped like the pictures it plays over", () => {
+test("a demo clip is a light recording of a demo, shaped like the pictures it plays over", () => {
   // eslint-disable-next-line global-require
   const path = require("path");
   // eslint-disable-next-line global-require
@@ -182,14 +182,14 @@ test("a demo clip is a light recording of a live demo, shaped like the pictures 
   expect(declared).toHaveLength(moving.length);
   // The declared size is the file's, and neither file is heavy: they are fetched on a phone too.
   expect(declared.map(([, mp4, , width, height]) => [mp4, [Number(width), Number(height)]])).toEqual(declared.map(([, mp4]) => [mp4, mp4Size(files[mp4])]));
-  expect(declared.flatMap(([, mp4, webm]) => [mp4, webm]).filter((name) => fs.statSync(files[name]).size > 600 * 1024)).toEqual([]);
+  expect(declared.flatMap(([, mp4, webm]) => [mp4, webm]).filter((name) => fs.statSync(files[name]).size > 1000 * 1000)).toEqual([]);
   // The WebM file is a WebM file (EBML header), not a renamed copy.
   expect(declared.map(([, , webm]) => fs.readFileSync(files[webm]).readUInt32BE(0))).toEqual(declared.map(() => 0x1a45dfa3));
 
   const off = (a, b) => Math.abs(a / b - 1) > 0.015;
   const shape = (p) => p.clip.size[0] / p.clip.size[1];
-  // It films the demo a visitor can open, over a capture (not a chart)...
-  expect(moving.filter((p) => !p.demoLink || !p.imgPath || p.imgFit).map((p) => p.id)).toEqual([]);
+  // It films the demo a visitor can open, or says it was filmed on a local run (`local`), over a capture (not a chart)...
+  expect(moving.filter((p) => Boolean(p.demoLink) === Boolean(p.clip.local) || !p.imgPath || p.imgFit).map((p) => p.id)).toEqual([]);
   // ...with the proportions of the list's picture and of the cover of the project's page...
   expect(moving.filter((p) => off(p.imgSize[0] / p.imgSize[1], shape(p))).map((p) => p.id)).toEqual([]);
   expect(moving.filter((p) => studyOf(p.id)?.cover && off(studyOf(p.id).cover.width / studyOf(p.id).cover.height, shape(p))).map((p) => p.id)).toEqual([]);

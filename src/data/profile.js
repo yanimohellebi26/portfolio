@@ -190,7 +190,7 @@ export const skills = [
       fr: "LangGraph, LangChain, serveurs MCP, RAG agentique, recherche hybride et re-ranking, évaluation (précision, rappel, juges LLM), Langfuse, Azure OpenAI, LiteLLM",
       en: "LangGraph, LangChain, MCP servers, agentic RAG, hybrid search and re-ranking, evaluation (precision, recall, LLM judges), Langfuse, Azure OpenAI, LiteLLM",
     },
-    proof: ["hemicycle-12", "course-assistant-m1", "aiguilleur", "lyon"],
+    proof: ["hemicycle-12", "course-assistant-m1", "aiguilleur", "verified-cypher"],
   },
   {
     id: "ml",
@@ -334,6 +334,18 @@ export const research = [
       en: "Twelve LLM jurors given the temperaments of the 1957 film deliberate a murder trial, without naming the film or scripting switches. Across 10 Gemini 3.5 Flash juries (12 rounds, 1,560 calls), the trajectory moves closer to the film (DTW 7.6 versus 20.5 for a heuristic baseline, Spearman 0.88 on switching order), though no jury reaches unanimity.",
     },
     stack: ["Python", "LiteLLM", "Vertex AI", "SciPy", "NetworkX"],
+  },
+  {
+    id: "cypher",
+    project: "verified-cypher",
+    title: { fr: "Vérifier une requête réécrite par un LLM", en: "Checking a query rewritten by an LLM" },
+    kind: { fr: "Étude personnelle, trois pilotes", en: "Personal study, three pilots" },
+    when: "2026",
+    text: {
+      fr: "Un LLM accélère des requêtes Cypher, mais rendre les mêmes lignes sur la base cible ne prouve pas qu'elles sont équivalentes : 44 à 55 % des réécritures fausses passent ce contrôle sur LDBC SNB BI. Des graphes proposés par un modèle et confirmés par l'exécution ont repéré les 18 réécritures fausses réservées au test.",
+      en: "An LLM speeds up Cypher queries, but returning the same rows on the target database does not prove they are equivalent: 44 to 55% of the wrong rewrites pass that check on LDBC SNB BI. Graphs proposed by a model and confirmed by execution caught all 18 wrong rewrites held out for the test.",
+    },
+    stack: ["Neo4j", "Cypher", "Vertex AI", "MCP"],
   },
   {
     id: "xai",

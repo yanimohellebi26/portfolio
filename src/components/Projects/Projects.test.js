@@ -228,12 +228,13 @@ test("details unfolded by the visitor are still open when the list is shown agai
 });
 
 test("a picture without a page of its own opens larger, and closes again", () => {
-  renderPage();
-  const p = projects.find((x) => x.imgPath && !pageOf(x) && !x.clip);
-  const card = cardOf(nameOf(p));
-  fireEvent.click(within(card).getByRole("button", { name: `Enlarge the picture: ${nameOf(p)}, preview` }));
-  const dialog = screen.getByRole("dialog", { name: `${nameOf(p)}, preview` });
-  expect(within(dialog).getByRole("img")).toHaveAttribute("src", p.imgPath);
+  // Every pictured project has a recording at the moment: a card without one is made here.
+  const name = "Chart";
+  render(<ProjectCard title={`${name} — A still picture`} description={"One chart.\n\n**Tech stack:** Python"} imgPath="chart.webp" imgSize={[800, 500]} />);
+  const card = cardOf(name);
+  fireEvent.click(within(card).getByRole("button", { name: `Enlarge the picture: ${name}, preview` }));
+  const dialog = screen.getByRole("dialog", { name: `${name}, preview` });
+  expect(within(dialog).getByRole("img")).toHaveAttribute("src", "chart.webp");
   fireEvent.click(within(dialog).getByRole("button", { name: "Close the picture" }));
   expect(screen.queryByRole("dialog")).toBeNull();
 });
