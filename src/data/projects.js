@@ -1012,8 +1012,8 @@ export const projects = [
       en: "Two-person university project adapting greedy and DSATUR to tone colouring: each vertex gets b colours, and two vertices at distance d share fewer than d of them. An independent checker validates every colouring, and a seeded benchmark runs all algorithms on the same graphs. On 20 random graphs of 100 vertices (50% density, b = 2), DSATUR uses 38.5 colours on average against 42.35 for greedy. JUnit tests, CI.\n\n**Tech stack:** Java, Maven, JUnit 5, GitHub Actions",
       fr: "Projet universitaire à deux qui adapte le glouton et DSATUR à la coloration par tons : chaque sommet reçoit b couleurs, et deux sommets à distance d en partagent moins de d. Un contrôleur indépendant valide chaque coloration, et un benchmark à graines fixes lance tous les algorithmes sur les mêmes graphes. Sur 20 graphes aléatoires de 100 sommets (densité 50 %, b = 2), DSATUR utilise en moyenne 38,5 couleurs contre 42,35 pour le glouton. Tests JUnit, CI.\n\n**Technologies utilisées :** Java, Maven, JUnit 5, GitHub Actions",
     },
+    ghLink: "https://github.com/yanimohellebi26/coloration-tons-graph",
     demoLink: "https://coloration-tons.vercel.app",
-    privateRepo: true,
   },
   {
     id: "oracle-bd",
@@ -1034,7 +1034,7 @@ export const projects = [
       en: "Measures when Oracle's cost-based optimiser drops an index for a full table scan. On 10,000 rows with scattered values, the switch comes at 0.66% of the rows when they are short (100-byte comment) and at 9.18% when they are long (2,000 bytes); with values stored in key order it moves to 27–37%. These thresholds come from the optimiser's estimated cost, not from run times. Also compares B-Tree and bitmap index sizes on six columns, and how AND/OR predicates combine indexes. One command recreates the database in Docker and replays every script; GitHub Actions checks the plans and the measurements.\n\n**Tech stack:** Oracle Database, PL/SQL, SQL*Plus, DBMS_XPLAN, AUTOTRACE, Docker, Bash, Python, GitHub Actions",
       fr: "Mesure le moment où l'optimiseur d'Oracle abandonne un index pour lire toute la table. Sur 10 000 lignes aux valeurs dispersées, la bascule se fait à 0,66 % des lignes si elles sont courtes (commentaire de 100 octets) et à 9,18 % si elles sont longues (2 000 octets) ; avec des valeurs rangées dans l'ordre de la clé, elle recule à 27–37 %. Ces seuils viennent du coût estimé par l'optimiseur, pas d'un temps d'exécution. Compare aussi la taille des index B-Tree et bitmap sur six colonnes, et la combinaison des index par les prédicats AND/OR. Une commande recrée la base dans Docker et rejoue tous les scripts ; GitHub Actions vérifie les plans et les mesures.\n\n**Technologies utilisées :** Oracle Database, PL/SQL, SQL*Plus, DBMS_XPLAN, AUTOTRACE, Docker, Bash, Python, GitHub Actions",
     },
-    privateRepo: true,
+    ghLink: "https://github.com/yanimohellebi26/oracle-plans-execution",
   },
   {
     id: "mind",
