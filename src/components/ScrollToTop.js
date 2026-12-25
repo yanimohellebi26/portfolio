@@ -6,6 +6,7 @@ import { useLocation, useNavigationType } from "react-router-dom";
  * - new navigation (link click): start at the top, before the new page is painted, or at the
  *   place the link names (/research#w-whypath) when the page has it;
  * - back / forward: come back to where the visitor was on that page;
+ *   The title of the new page takes the focus, which makes a screen reader announce the page;
  * - same page, address rewritten in place (a filter of the projects list): stay put.
  */
 const positions = new Map();
@@ -47,6 +48,11 @@ function ScrollToTop() {
       const place = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
       if (place?.scrollIntoView) place.scrollIntoView({ block: "start" });
       else window.scrollTo(0, 0);
+      const title = !place && !samePage && navigationType !== "POP" && document.querySelector("#main-content h1");
+      if (title) {
+        title.tabIndex = -1;
+        title.focus({ preventScroll: true });
+      }
     }
   }, [location.key, location.pathname, location.hash, navigationType]);
 

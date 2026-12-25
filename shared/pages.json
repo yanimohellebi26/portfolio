@@ -6,7 +6,8 @@
     "title": "Projets | Yani Mohellebi",
     "description": "40 projets : agents LLM, RAG, machine learning, applications web, avec démos et code.",
     "image": "https://www.yanimohellebi.tech/portfolio-preview.png",
-    "imageAlt": "Yani Mohellebi, ingénieur IA : agents LLM, RAG, évaluation. Disponible en septembre 2027."
+    "imageAlt": "Yani Mohellebi, ingénieur IA : agents LLM, RAG, évaluation. Disponible en septembre 2027.",
+    "lead": "hemicycle-12.webp"
   },
   {
     "path": "/research",
@@ -33,7 +34,11 @@
     "title": "CV | Yani Mohellebi",
     "description": "CV d'une page de Yani Mohellebi, ingénieur IA, en PDF, en français et en anglais.",
     "image": "https://www.yanimohellebi.tech/portfolio-preview.png",
-    "imageAlt": "Yani Mohellebi, ingénieur IA : agents LLM, RAG, évaluation. Disponible en septembre 2027."
+    "imageAlt": "Yani Mohellebi, ingénieur IA : agents LLM, RAG, évaluation. Disponible en septembre 2027.",
+    "lead": {
+      "fr": "cv-fr.webp",
+      "en": "cv-en.webp"
+    }
   },
   {
     "path": "/contact",
@@ -52,7 +57,8 @@
     "description": "Douze commissaires IA débattent et votent des projets de loi. Résultat pilote : le modèle ne devine pas le vote d'après le profil seul, il le déduit d'une opinion voisine.",
     "image": "https://www.yanimohellebi.tech/share/hemicycle-12.jpg",
     "imageAlt": "Séance enregistrée : les douze commissaires en hémicycle, colorés selon leur vote, le décompte du tour et le début d'une intervention",
-    "cover": "hemicycle-12.webp"
+    "cover": "hemicycle-12.webp",
+    "lead": "hemicycle-12.webp"
   },
   {
     "path": "/project/course-assistant-m1",
@@ -62,7 +68,8 @@
     "description": "RAG sur les cours du master 1, réponses sourcées. Sur 80 questions publiques, la recherche porte la complétude de 88,7 % à 100 %, mais l'hybride ne bat pas la sémantique seule.",
     "image": "https://www.yanimohellebi.tech/share/course-assistant-m1.jpg",
     "imageAlt": "Une question de cours, la réponse avec sa citation, et le passage source surligné à côté",
-    "cover": "rag-master1-evaluation.webp"
+    "cover": "rag-master1-evaluation.webp",
+    "lead": "rag-master1-evaluation.webp"
   },
   {
     "path": "/project/aiguilleur",
@@ -72,7 +79,8 @@
     "description": "Passerelle compatible OpenAI sur Redis et Cassandra : quotas, budgets, cache, repli, traces d'agents. Elle ajoute 6,9 ms par appel (médiane, un client, fournisseurs simulés).",
     "image": "https://www.yanimohellebi.tech/share/aiguilleur.jpg",
     "imageAlt": "Vue d'ensemble d'Aiguilleur : schéma de la passerelle entre applications, Redis, Cassandra et fournisseurs, et chiffres du trafic rejoué",
-    "cover": "aiguilleur-overview-wide.webp"
+    "cover": "aiguilleur-overview-wide.webp",
+    "lead": "aiguilleur-overview-wide.webp"
   },
   {
     "path": "/project/verified-cypher",
@@ -82,7 +90,8 @@
     "description": "Un modèle de langage réécrit des requêtes Cypher lentes ; un vérificateur cherche un petit graphe qui prouve l'erreur. Il a repéré les 18 réécritures fausses réservées au test.",
     "image": "https://www.yanimohellebi.tech/share/verified-cypher.jpg",
     "imageAlt": "Démo de CypherTune : deux requêtes Cypher côte à côte et le petit graphe sur lequel elles ne rendent pas les mêmes lignes",
-    "cover": "verified-cypher.webp"
+    "cover": "verified-cypher.webp",
+    "lead": "verified-cypher.webp"
   },
   {
     "path": "/project/point-cloud-3d",
@@ -92,7 +101,8 @@
     "description": "Donne sa classe à chaque point d'un relevé lidar. Sur Paris, après entraînement à Lille seulement : 91,2 % de mIoU pour Point Transformer V3, contre 58,1 % pour PointNet++.",
     "image": "https://www.yanimohellebi.tech/share/point-cloud-3d.jpg",
     "imageAlt": "Une zone de Lille en nuage de points, coupée par une ligne : à gauche, l'annotation colorée par classe ; à droite, les points justes en gris et les rares erreurs de Point Transformer V3 en rouge",
-    "cover": "point-cloud-3d.webp"
+    "cover": "point-cloud-3d.webp",
+    "lead": "point-cloud-3d.webp"
   },
   {
     "path": "/project/xai-graph",
@@ -102,7 +112,8 @@
     "description": "Sept façons d'expliquer une prédiction de lien sur un graphe Neo4j de films, face à deux modèles. La qualité d'une explication dépend d'abord du nombre de chemins vers le film.",
     "image": "https://www.yanimohellebi.tech/share/xai-graph.jpg",
     "imageAlt": "Explorateur de la démo : les chemins qui relient une personne au film American Beauty ; trois faisceaux en rose, gardés seuls, laissent le film à la 7e place",
-    "cover": "xai-graph-demo.webp"
+    "cover": "xai-graph-demo.webp",
+    "lead": "xai-graph-demo.webp"
   },
   {
     "path": "/project/ais",
@@ -112,7 +123,8 @@
     "description": "Plateforme de trafic maritime, réalisée à neuf. Ma part : frontend, comptes et prédiction de route, 4,2 km d'erreur après une heure contre 5,3 à vitesse constante.",
     "image": "https://www.yanimohellebi.tech/share/ais.jpg",
     "imageAlt": "Carte marine de l'entrée d'un port : la route estimée d'un cargo en pointillés, sa route réelle en trait plein, et l'erreur à 10, 20 et 30 minutes",
-    "cover": "ais-map.webp"
+    "cover": "ais-map.webp",
+    "lead": "ais-map.webp"
   },
   {
     "path": "/project/lyon",
@@ -122,6 +134,7 @@
     "description": "3 269 adresses à Lyon, une carte, un agenda et un assistant : sur 31 questions mises de côté, 94 % des lieux renvoyés respectent tous les critères.",
     "image": "https://www.yanimohellebi.tech/share/lyon.jpg",
     "imageAlt": "Plan des rues de Lyon avec les lignes de métro, le nombre d'adresses par quartier et la liste des lieux",
-    "cover": "lyonbynight-map.webp"
+    "cover": "lyonbynight-map.webp",
+    "lead": "lyonbynight-map.webp"
   }
 ]

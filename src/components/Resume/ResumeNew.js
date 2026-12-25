@@ -31,7 +31,7 @@ export default function ResumeNew() {
 
       <section className="band" aria-label={t({ fr: "Téléchargement et aperçu", en: "Download and preview" })}>
         <div className="page grid gap-x-12 gap-y-8 lg:grid-cols-[15rem_minmax(0,1fr)]">
-          <div className="flex flex-wrap items-center gap-3 lg:sticky lg:top-24 lg:flex-col lg:items-stretch lg:self-start">
+          <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:sticky lg:top-24 lg:flex-col lg:items-stretch lg:self-start">
             <a href={mine.pdf} download={mine.file} className="btn btn-primary">
               {t({ fr: "Télécharger le PDF", en: "Download the PDF" })}
             </a>

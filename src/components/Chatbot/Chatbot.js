@@ -276,20 +276,21 @@ export default function Chatbot() {
   const suggestions = (SUGGESTIONS[language] || SUGGESTIONS.en).filter((question) => !messages.some((message) => message.text === question));
 
   if (!open) {
-    // A discreet pill in the corner on desktop so visitors actually notice the AI assistant;
+    // A discreet pill in the corner on desktop so visitors actually notice the AI assistant, its icon
+    // alone where the margin is too narrow for the words;
     // on phones there is no margin to put it in, so it stays in the menu and the footer.
     return (
       <button
         ref={launcherRef}
         type="button"
         onClick={openPanel}
-        className="no-print fixed bottom-6 right-6 z-30 hidden h-11 items-center gap-2.5 rounded-full border border-edge bg-lit px-4 text-[0.9rem] font-medium text-ink shadow-[0_6px_22px_rgb(var(--shadow)/0.22)] transition-[background-color,border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-ink hover:bg-wash md:inline-flex"
+        className="no-print fixed bottom-6 right-6 z-30 hidden h-11 w-11 items-center justify-center gap-2.5 rounded-full border border-edge bg-lit text-[0.9rem] font-medium text-ink shadow-[0_6px_22px_rgb(var(--shadow)/0.22)] transition-[background-color,border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-ink hover:bg-wash md:inline-flex xl:w-auto xl:px-4"
         aria-haspopup="dialog"
         aria-label={t({ fr: "Assistant IA, poser une question", en: "AI assistant, ask a question" })}
       >
-        <span className="h-2 w-2 rounded-full bg-signal" aria-hidden="true" />
+        <span className="hidden h-2 w-2 rounded-full bg-signal xl:inline" aria-hidden="true" />
         <FiMessageSquare aria-hidden="true" className="text-[1rem]" />
-        <span>{t({ fr: "Assistant IA", en: "AI assistant" })}</span>
+        <span className="hidden xl:inline">{t({ fr: "Assistant IA", en: "AI assistant" })}</span>
       </button>
     );
   }

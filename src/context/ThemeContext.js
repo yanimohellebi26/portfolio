@@ -4,12 +4,11 @@ const STORAGE_KEY = "portfolio-theme";
 
 const ThemeContext = createContext({ theme: "dark", toggleTheme: () => {} });
 
-/** A visitor's own choice wins; otherwise follow the OS light preference, or open on the blue (dark) theme. */
+/** A visitor's own choice wins; otherwise the site opens on its blue (dark) theme, whatever the system prefers. */
 export function initialTheme() {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored === "light" || stored === "dark") return stored;
-    if (typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: light)").matches) return "light";
   } catch {
     /* storage unavailable */
   }

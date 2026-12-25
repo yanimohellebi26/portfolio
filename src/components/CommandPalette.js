@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FiArrowRight, FiCopy, FiDownload, FiFolder, FiGithub, FiGlobe, FiLinkedin, FiMessageSquare, FiMoon, FiSearch } from "react-icons/fi";
+import { FiArrowRight, FiCopy, FiDownload, FiFolder, FiGithub, FiGlobe, FiLinkedin, FiMessageSquare, FiMoon, FiSearch, FiX } from "react-icons/fi";
 import pdfEn from "../Assets/CV.pdf";
 import pdfFr from "../Assets/CV-fr.pdf";
 import { useLanguage } from "../context/LanguageContext";
@@ -63,14 +63,15 @@ export default function CommandPalette() {
 
   const items = useMemo(() => {
     const go = (to) => () => navigate(to);
+    // Third item: searched but not shown, in both languages, what a visitor would type to reach the page.
     const pages = [
       ["/", fr ? "Accueil" : "Home"],
-      ["/project", fr ? "Projets" : "Projects"],
-      ["/research", fr ? "Recherche" : "Research"],
-      ["/about", fr ? "Parcours" : "Background"],
-      ["/resume", fr ? "CV" : "Résumé"],
-      ["/contact", "Contact"],
-    ].map(([to, label]) => ({ group: groups.pages, icon: FiArrowRight, label, run: go(to) }));
+      ["/project", fr ? "Projets" : "Projects", "demo code github"],
+      ["/research", fr ? "Recherche" : "Research", "these phd article paper whypath"],
+      ["/about", fr ? "Parcours" : "Background", "siemens alternance apprenticeship stage internship le2i formation education master dauphine experience competences skills"],
+      ["/resume", fr ? "CV" : "Résumé", "cv resume pdf"],
+      ["/contact", "Contact", "disponibilite availability cdi poste job hire email"],
+    ].map(([to, label, keywords]) => ({ group: groups.pages, icon: FiArrowRight, label, keywords, run: go(to) }));
     const actions = [
       {
         icon: FiDownload,
@@ -114,8 +115,8 @@ export default function CommandPalette() {
         icon: FiFolder,
         label: text.name,
         hint: text.tagline,
-        // Searched but not shown: "pytorch" or "agents" finds the projects that use or belong to it.
-        keywords: `${text.stack.join(" ")} ${field ? field[fr ? "fr" : "en"] : ""}`,
+        // Searched but not shown: "pytorch", "lidar" or "agents" finds the projects that use, mention or belong to it.
+        keywords: `${text.summary} ${text.stack.join(" ")} ${field ? field[fr ? "fr" : "en"] : ""}`,
         run: go(projectHref(p)),
       };
     });
@@ -180,14 +181,23 @@ export default function CommandPalette() {
             className="h-14 min-w-0 flex-1 bg-transparent text-[1.0625rem] text-ink placeholder:text-soft focus:outline-none"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={t({ fr: "Une page, un projet, une technologie", en: "A page, a project, a technology" })}
+            placeholder={t({ fr: "Page, projet, technologie", en: "Page, project, technology" })}
             role="combobox"
             aria-expanded="true"
             aria-controls="cmd-list"
             aria-activedescendant={filtered[active] ? `cmd-item-${active}` : undefined}
             aria-label={t({ fr: "Rechercher une page, un projet, une technologie ou une action", en: "Search a page, a project, a technology or an action" })}
           />
-          <kbd className={key}>esc</kbd>
+          <kbd className={`${key} [@media(pointer:coarse)]:hidden`}>esc</kbd>
+          {/* On a touch screen there is no Escape key. */}
+          <button
+            type="button"
+            onClick={close}
+            className="-mr-2 hidden h-10 w-10 shrink-0 items-center justify-center rounded-md text-ink hover:bg-wash [@media(pointer:coarse)]:inline-flex"
+            aria-label={t({ fr: "Fermer la recherche", en: "Close the search" })}
+          >
+            <FiX aria-hidden="true" />
+          </button>
         </div>
         <ul className="flex-1 overflow-y-auto p-2" id="cmd-list" role="listbox">
           {filtered.length === 0 && (
@@ -222,11 +232,11 @@ export default function CommandPalette() {
             );
           })}
         </ul>
-        <div className="flex items-center gap-4 border-t border-line px-4 py-2 text-[0.8125rem] text-soft">
-          <span>
+        <div className={`flex items-center gap-4 border-t border-line px-4 py-2 text-[0.8125rem] text-soft ${toast ? "" : "[@media(pointer:coarse)]:hidden"}`}>
+          <span className="[@media(pointer:coarse)]:hidden">
             <kbd className={key}>↑↓</kbd> {t({ fr: "choisir", en: "choose" })}
           </span>
-          <span>
+          <span className="[@media(pointer:coarse)]:hidden">
             <kbd className={key}>↵</kbd> {t({ fr: "ouvrir", en: "open" })}
           </span>
           {toast && (

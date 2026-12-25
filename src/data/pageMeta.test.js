@@ -3,7 +3,7 @@ import path from "path";
 import { SITE_URL } from "./profile";
 import { studies } from "./studies";
 import { META, staticPages } from "./pageMeta";
-import { withHead } from "../../scripts/pages";
+import { withHead, withLead } from "../../scripts/pages";
 
 const at = (file) => path.resolve(__dirname, "../..", file);
 const PAGES = at("shared/pages.json");
@@ -43,4 +43,41 @@ test.each(pages.map((page) => [page.path, page]))("the HTML of %s names that pag
   // A project is shared with its own picture, the other pages with the site's card.
   const [, , id] = address.split("/");
   expect(page.image).toBe(`${SITE_URL}/${id ? `share/${id}.jpg` : "portfolio-preview.png"}`);
+});
+
+describe("the picture a page opens on is asked for by its HTML", () => {
+  const files = { "static/media/a.webp": "/static/media/a.1.webp", "static/media/b.webp": "/static/media/b.2.webp" };
+  const head = "<html><head></head><body></body></html>";
+
+  test("one picture is a preload link to its file in the build", () => {
+    expect(withLead(head, { path: "/x", lead: "a.webp" }, files)).toContain('<link rel="preload" as="image" href="/static/media/a.1.webp"');
+    expect(withLead(head, { path: "/x" }, files)).toBe(head);
+    expect(() => withLead(head, { path: "/x", lead: "gone.webp" }, files)).toThrow(/gone\.webp/);
+  });
+
+  test("a picture per language is chosen from the language of the page", () => {
+    const html = withLead(head, { path: "/x", lead: { fr: "a.webp", en: "b.webp" } }, files);
+    expect(html).toContain('lang === "fr" ? "/static/media/a.1.webp" : "/static/media/b.2.webp"');
+  });
+
+  test("the list, the résumé and every write-up name theirs, and the file exists", () => {
+    const leads = Object.fromEntries(pages.map((page) => [page.path, page.lead]));
+    expect(Object.keys(leads["/resume"])).toEqual(["fr", "en"]);
+    Object.values(leads["/resume"]).forEach((file) => expect(fs.existsSync(at(`src/Assets/${file}`))).toBe(true));
+    [leads["/project"], ...Object.keys(studies).map((id) => leads[`/project/${id}`])].forEach((file) => expect(fs.existsSync(at(`src/Assets/Projects/real/${file}`))).toBe(true));
+  });
+});
+
+test("the head of the page opens on the blue theme, and in the language the link asks for", () => {
+  const script = /<script>([\s\S]*?)<\/script>/.exec(template)[1];
+  const run = (search, stored = {}) => {
+    const root = { dataset: {} };
+    const page = { documentElement: root, querySelector: () => null };
+    // eslint-disable-next-line no-new-func -- the script as the browser runs it, with a page of our own.
+    new Function("document", "location", "localStorage", "navigator", "window", script)(page, { search }, { getItem: (key) => stored[key] || null }, { language: "en-GB" }, { matchMedia: () => ({ matches: true }) });
+    return [root.dataset.theme, root.lang];
+  };
+  expect(run("")).toEqual(["dark", "en"]);
+  expect(run("", { "portfolio-theme": "light", "portfolio-language": "fr" })).toEqual(["light", "fr"]);
+  expect(run("?lang=en", { "portfolio-language": "fr" })).toEqual(["dark", "en"]);
 });

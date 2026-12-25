@@ -1,8 +1,11 @@
 import React, { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import emailjs from "emailjs-com";
 import { useT } from "../../i18n";
 import { Ext, PageHeader, PageLink } from "../ui";
 import { links, person } from "../../data/profile";
+import { projects } from "../../data/projects";
+import { projectName } from "../../data/projectText";
 
 /* EmailJS identifiers (public by design: the service only accepts this site's template). */
 const EMAILJS = { service: "service_a091azb", template: "template_hq93ohv", key: "w6zAF_jeZxe0ft_gA" };
@@ -29,7 +32,12 @@ function CopyEmail() {
 
 export default function Contact() {
   const t = useT();
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  // A project's page sends here with its id: the message starts with the project it is about.
+  const [params] = useSearchParams();
+  const [form, setForm] = useState(() => {
+    const about = projects.find((p) => p.id === params.get("projet"));
+    return { name: "", email: "", message: about ? t({ fr: `À propos de ${projectName(about, "fr")} : `, en: `About ${projectName(about, "en")}: ` }) : "" };
+  });
   const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
 
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });

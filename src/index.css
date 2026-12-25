@@ -154,7 +154,9 @@
     outline-offset: 3px;
     border-radius: 2px;
   }
-  #main-content:focus {
+  /* The title of a page takes the focus when the page opens (ScrollToTop): it is read out, not framed. */
+  #main-content:focus,
+  #main-content h1[tabindex="-1"]:focus {
     outline: none;
   }
 }
@@ -803,6 +805,16 @@ dialog.zoom::backdrop {
   width: var(--natural);
   max-width: 100%;
   min-width: min(var(--natural), 52rem);
+}
+/* A recording is watched whole: only a chart is worth scrolling through at its reading size. */
+video.zoom-img {
+  min-width: 0;
+}
+/* The open menu of a phone scrolls by itself (landscape), not the page behind it. */
+@media (max-width: 767px) {
+  html:has(#mobile-menu) {
+    overflow: hidden;
+  }
 }
 html:has(dialog.zoom[open]) {
   overflow: hidden;

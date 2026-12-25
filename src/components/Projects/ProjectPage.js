@@ -134,7 +134,7 @@ export default function ProjectPage() {
           title={projectName(next, t.language)}
           more={[
             { to: "/project", label: { fr: `Les ${projects.length} projets`, en: `All ${projects.length} projects` } },
-            { to: "/contact", label: { fr: "Me poser une question sur ce projet", en: "Ask me about this project" } },
+            { to: `/contact?projet=${project.id}`, label: { fr: "Me poser une question sur ce projet", en: "Ask me about this project" } },
           ]}
         >
           {t(projectText(next, t.language).tagline)}

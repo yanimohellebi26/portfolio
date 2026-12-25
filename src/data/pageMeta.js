@@ -1,5 +1,5 @@
 import { SITE_URL, person } from "./profile";
-import { projects } from "./projects";
+import { FEATURED_IDS, projects } from "./projects";
 import { projectText } from "./projectText";
 import { studies } from "./studies";
 
@@ -52,6 +52,12 @@ export function shareImage(address) {
   return studies[id] ? { image: `${SITE_URL}/share/${id}.jpg`, imageAlt: studies[id].cover.alt.fr } : PREVIEW;
 }
 
+/* The picture each page opens on, fetched before the JavaScript asks for it (a name per language when it differs). */
+const LEAD = {
+  "/project": projects.find((project) => project.id === FEATURED_IDS[0]).imgPath,
+  "/resume": { fr: "cv-fr.webp", en: "cv-en.webp" },
+};
+
 /**
  * What the HTML file of each page says before any JavaScript runs (see scripts/pages.js), in
  * French, the language of the site's address. The home page is public/index.html itself.
@@ -70,5 +76,6 @@ export const staticPages = () =>
         description,
         ...shareImage(address),
         ...(cover && { cover }),
+        ...((LEAD[address] || cover) && { lead: LEAD[address] || cover }),
       };
     });

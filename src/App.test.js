@@ -121,6 +121,48 @@ test("a link can ask for a language", () => {
   window.localStorage.removeItem("portfolio-language");
 });
 
+test("the site opens on its blue theme, even where the system prefers a light one", () => {
+  const original = window.matchMedia;
+  window.matchMedia = (query) => ({ matches: query.includes("light"), media: query, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+  try {
+    render(<App />);
+    expect(screen.getByRole("button", { name: "Switch to the light theme" })).toBeInTheDocument();
+  } finally {
+    window.matchMedia = original;
+  }
+});
+
+test("a page opened from a link gives its title the focus; the landing page and a way back do not", async () => {
+  renderAt("/project");
+  expect(screen.getByRole("heading", { level: 1 })).not.toHaveFocus();
+  fireEvent.click(within(screen.getByRole("navigation", { name: "Main navigation" })).getByRole("link", { name: "Research" }));
+  expect(screen.getByRole("heading", { level: 1, name: "Research" })).toHaveFocus();
+  window.history.back();
+  await screen.findByRole("heading", { level: 1, name: "Projects" });
+  expect(screen.getByRole("heading", { level: 1, name: "Projects" })).not.toHaveFocus();
+});
+
+test("a question about a project starts with its name", () => {
+  const project = projects.find((p) => p.id === "verified-cypher");
+  renderAt("/project/verified-cypher");
+  fireEvent.click(screen.getByRole("link", { name: "Ask me about this project" }));
+  expect(screen.getByRole("textbox", { name: "Message" })).toHaveValue(`About ${projectName(project, "en")}: `);
+});
+
+test.each([
+  ["siemens", "Background"],
+  ["alternance", "Background"],
+  ["disponib", "Contact"],
+  ["lidar", "3D Vision on Point Clouds"],
+])("the search finds %s", (words, name) => {
+  render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: /^Search a page or project/ }));
+  fireEvent.change(screen.getByRole("combobox"), { target: { value: words } });
+  expect(screen.getAllByRole("option").some((option) => option.textContent.startsWith(name))).toBe(true);
+  fireEvent.click(screen.getByRole("button", { name: "Close the search" }));
+  expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+});
+
 test("the assistant opens from the phone menu, the footer and the home page, where it has no button of its own on a phone", () => {
   render(<App />);
   const panel = () => screen.queryByRole("dialog", { name: "Site assistant" });
@@ -129,7 +171,7 @@ test("the assistant opens from the phone menu, the footer and the home page, whe
 
   // From the menu of a phone: the menu closes and the panel opens.
   fireEvent.click(screen.getByRole("button", { name: "Open the menu" }));
-  fireEvent.click(within(screen.getByRole("banner")).getByRole("button", { name: "Ask a question" }));
+  fireEvent.click(within(screen.getByRole("banner")).getByRole("button", { name: "Ask the AI assistant" }));
   expect(panel()).toBeInTheDocument();
   expect(screen.queryByRole("navigation", { name: "Menu" })).not.toBeInTheDocument();
   closePanel();

@@ -4,7 +4,8 @@
  * Runs after `react-scripts build`: gives every page its own HTML file (build/project/index.html,
  * build/project/<id>/index.html...), the application's page with the title, description, canonical
  * address and share picture of that page. LinkedIn, Slack or Teams read these without running
- * JavaScript; for a visitor nothing changes, the same application starts.
+ * JavaScript; for a visitor the same application starts, and the picture the page opens on is
+ * asked for with the first files, not after the JavaScript has run.
  *
  * The list is shared/pages.json, generated from the site's data (npm run prompt).
  */
@@ -36,17 +37,34 @@ function withHead(html, page) {
   ].reduce((source, [pattern, value]) => replace(source, pattern, value), html);
 }
 
+/** The HTML with the early request of the picture the page opens on; `files` maps the name of a file to its address in the build. */
+function withLead(html, { path: address, lead }, files) {
+  if (!lead) return html;
+  const at = (name) => {
+    const url = files[`static/media/${name}`];
+    if (!url) throw new Error(`${address}: ${name} is not in the build`);
+    return url;
+  };
+  // Two languages: the head has already chosen one (public/index.html), only its picture is asked for.
+  const tag =
+    typeof lead === "string"
+      ? `<link rel="preload" as="image" href="${at(lead)}" fetchpriority="high" />`
+      : `<script>(function () { var link = document.createElement("link"); link.rel = "preload"; link.as = "image"; link.setAttribute("fetchpriority", "high"); link.href = document.documentElement.lang === "fr" ? "${at(lead.fr)}" : "${at(lead.en)}"; document.head.appendChild(link); })();</script>`;
+  return html.replace("</head>", () => `${tag}</head>`);
+}
+
 function write(build) {
   const pages = JSON.parse(fs.readFileSync(path.join(__dirname, "../shared/pages.json"), "utf8"));
   const html = fs.readFileSync(path.join(build, "index.html"), "utf8");
+  const { files } = JSON.parse(fs.readFileSync(path.join(build, "asset-manifest.json"), "utf8"));
   pages.forEach((page) => {
     const folder = path.join(build, page.path);
     fs.mkdirSync(folder, { recursive: true });
-    fs.writeFileSync(path.join(folder, "index.html"), withHead(html, page));
+    fs.writeFileSync(path.join(folder, "index.html"), withLead(withHead(html, page), page, files));
   });
   return pages.length;
 }
 
-module.exports = { withHead };
+module.exports = { withHead, withLead };
 
 if (require.main === module) console.log(`${write(path.join(__dirname, "../build"))} pages with their own HTML.`);

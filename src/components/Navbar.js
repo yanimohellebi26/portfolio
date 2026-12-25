@@ -112,7 +112,7 @@ export default function Navbar() {
       <div className="page flex h-16 items-center gap-4">
         <Link
           to="/"
-          className="relative mr-auto inline-flex items-center rounded-sm py-2 font-display text-[1.5rem] leading-none tracking-[-0.01em]"
+          className="relative mr-auto inline-flex items-center rounded-sm py-2 font-display text-[1.5rem] leading-none tracking-[-0.01em] md:whitespace-nowrap"
           aria-label={brandShown ? undefined : `YM, ${person.name}`}
         >
           {/* Only the shown mark is visible text, so the accessible name starts with what is read on screen. */}
@@ -127,7 +127,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label={t({ fr: "Navigation principale", en: "Main navigation" })}>
+        <nav className="hidden items-center gap-4 md:flex lg:gap-7" aria-label={t({ fr: "Navigation principale", en: "Main navigation" })}>
           {NAV.map(({ to, label }) => (
             <NavLink key={to} to={to} className={linkClass}>
               {t(label)}
@@ -163,7 +163,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="menu-in border-t border-line bg-lit md:hidden">
+        <div id="mobile-menu" className="menu-in max-h-[calc(100vh-4rem)] overflow-y-auto overscroll-contain border-t border-line bg-lit supports-[height:100dvh]:max-h-[calc(100dvh-4rem)] md:hidden">
           <nav className="page flex flex-col py-2" aria-label="Menu">
             {[{ to: "/", label: { fr: "Accueil", en: "Home" } }, ...NAV].map(({ to, label }) => (
               <NavLink
@@ -196,7 +196,7 @@ export default function Navbar() {
               }}
             >
               <FiMessageSquare aria-hidden="true" />
-              {t({ fr: "Poser une question", en: "Ask a question" })}
+              {t({ fr: "Interroger l'assistant IA", en: "Ask the AI assistant" })}
             </button>
             <div className="mt-3 flex items-center justify-between">
               <LanguageSwitch />

@@ -10,19 +10,20 @@
   <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
   <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
-  <!-- Theme and language are set before the first paint: a visitor's own choice, else OS preference (defaulting to the blue theme) and the browser's language. -->
+  <!-- Theme and language are set before the first paint, as the application will set them (src/context):
+       a visitor's own choice, else the blue theme; the language the link asks for (?lang=en), else
+       the visitor's own choice, else the browser's language. -->
   <script>
     (function () {
       var root = document.documentElement;
       try {
         var theme = localStorage.getItem("portfolio-theme");
-        if (theme !== "light" && theme !== "dark") {
-          theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        }
+        if (theme !== "light" && theme !== "dark") theme = "dark";
         root.dataset.theme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute("content", theme === "dark" ? "#083e66" : "#ffffff");
-        var language = localStorage.getItem("portfolio-language");
+        var asked = /[?&]lang=(fr|en)(&|$)/.exec(location.search);
+        var language = asked ? asked[1] : localStorage.getItem("portfolio-language");
         if (language !== "fr" && language !== "en") language = /^fr/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "fr" : "en";
         root.lang = language;
       } catch (e) {
