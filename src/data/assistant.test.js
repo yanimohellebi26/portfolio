@@ -42,6 +42,15 @@ test("the prompt knows every detailed project and notable AI/ML project", () => 
   expect(prompt).toContain("SHIELD");
 });
 
+test("the prompt dates the projects that have a page, and gives their English names", () => {
+  const prompt = buildSystemPrompt();
+  const line = prompt.split("\n").find((text) => text.startsWith("- Vision 3D"));
+  expect(line).toContain("décembre 2026");
+  expect(line).toContain("3D Vision on Point Clouds");
+  // The language rule closes the prompt, in English: that is where it is followed best.
+  expect(prompt.split("\n").pop()).toMatch(/language of the last question/);
+});
+
 test("the prompt states the current education, role and availability", () => {
   const prompt = buildSystemPrompt();
   expect(prompt).toContain("Paris Dauphine-PSL");

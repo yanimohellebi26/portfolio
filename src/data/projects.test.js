@@ -1,6 +1,6 @@
 import { projects, CATEGORIES, FEATURED_IDS, publicRepoLinks } from "./projects";
 import { studyOf } from "./studies";
-import { cardText, projectName, projectText, splitTitle } from "./projectText";
+import { cardText, demoLabel, projectName, projectText, splitTitle } from "./projectText";
 import { LIVE_DEMOS } from "../components/ui";
 
 const categoryIds = CATEGORIES.map((c) => c.id);
@@ -114,6 +114,18 @@ test("project names are unique in each language (they are headings and search re
 test.each(projects.filter((p) => p.demoLabel).map((p) => [p.id, p]))("%s names its demo link in both languages", (_, p) => {
   expect(p.demoLink).toEqual(expect.any(String));
   expect(p.demoLabel).toEqual({ en: expect.any(String), fr: expect.any(String) });
+});
+
+test("the English link of a demo that speaks only French says so", () => {
+  const french = projects.filter((p) => p.demoLang);
+  expect(french.length).toBeGreaterThan(0);
+  french.forEach((p) => {
+    expect(p.demoLang).toBe("fr");
+    expect(p.demoLink).toEqual(expect.any(String));
+    expect(demoLabel(p).en).toMatch(/\(in French\)$/);
+    expect(demoLabel(p).fr).not.toMatch(/French/);
+  });
+  expect(demoLabel({})).toEqual({ fr: "Démo en ligne", en: "Live demo" });
 });
 
 test.each(projects.flatMap((p) => (p.moreLinks || []).map((link) => [p.id, link])))("%s has a labelled, secure extra link", (_, link) => {

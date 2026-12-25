@@ -71,8 +71,8 @@ export const studies = {
         en: "The same code base has simulated citizens debate: profiles drawn from the INSEE census, with their household, their network and press articles.",
       },
       {
-        fr: "La démo en ligne rejoue deux séances enregistrées, sans clé ni installation : l'une avec douze modèles différents et des documents, l'autre avec un seul modèle (Qwen3-235B, hébergé par DeepInfra), sans document. Il n'y a qu'une séance par configuration : l'écart entre les deux scrutins ne mesure l'effet ni des modèles ni des documents.",
-        en: "The online demo replays two recorded sessions, with no key and nothing to install: one with twelve different models and documents, one with a single model (Qwen3-235B, hosted by DeepInfra) and no documents. There is only one session per configuration: the gap between the two votes measures neither the effect of the models nor that of the documents.",
+        fr: "La démo en ligne rejoue deux séances enregistrées, sans installation : l'une avec douze modèles différents et des documents, l'autre avec un seul modèle (Qwen3-235B, hébergé par DeepInfra), sans document. Il n'y a qu'une séance par configuration : l'écart entre les deux scrutins ne mesure l'effet ni des modèles ni des documents. Un visiteur peut aussi lancer une séance en direct sur l'un de cinq projets de loi, jouée par Gemini 3.5 Flash, sans document et dans la limite de quotas.",
+        en: "The online demo replays two recorded sessions, with nothing to install: one with twelve different models and documents, one with a single model (Qwen3-235B, hosted by DeepInfra) and no documents. There is only one session per configuration: the gap between the two votes measures neither the effect of the models nor that of the documents. Visitors can also start a live session on one of five bills, played by Gemini 3.5 Flash, without documents and within quotas.",
       },
     ],
     resultsTitle: { fr: "Premiers résultats", en: "First results" },
@@ -147,8 +147,8 @@ export const studies = {
         en: "**Version 2, multi-agent (RAG-M1).** An LLM orchestrator hands each question to one of six specialised agents: course, notes, exercises, quizzes, Angular, research. The bge-m3 embeddings are stored in Qdrant, with cross-encoder re-ranking.",
       },
       {
-        fr: "La démo en ligne cherche avec BM25 dans trois fiches d'exemple, puis Gemini 3.5 Flash-Lite rédige la réponse en citant ces fiches. Si le modèle est indisponible, elle affiche les passages les mieux classés.",
-        en: "The online demo searches three sample sheets with BM25, then Gemini 3.5 Flash-Lite writes the answer and cites those sheets. If the model is unavailable, it shows the best-ranked passages.",
+        fr: "La démo en ligne ne porte pas sur les cours, qui ne peuvent pas être publiés, mais sur les 82 articles de Wikipédia du banc d'essai. Elle y cherche par le sens, dans 339 passages, puis Gemini 3.5 Flash-Lite rédige la réponse, et chaque phrase renvoie à son passage. Si le modèle est indisponible, elle affiche les passages les mieux classés.",
+        en: "The online demo does not use the course files, which cannot be published, but the 82 Wikipedia articles of the benchmark. It searches their 339 passages by meaning, then Gemini 3.5 Flash-Lite writes the answer, and each sentence points to its passage. If the model is unavailable, it shows the best-ranked passages.",
       },
     ],
     results: [
@@ -157,30 +157,30 @@ export const studies = {
         en: "The public benchmark has 80 questions over 10 subjects and 82 Wikipedia articles: 60 are answered in the corpus, 20 are not. Four set-ups are compared on it with Gemini 3.5 Flash and graded by Gemini 3.8 Flash.",
       },
       {
-        fr: "**La recherche aide.** La complétude passe de 88,7 % sans recherche à 100 % avec la recherche hybride (écart de 11,3 points, intervalle à 95 % de 5,2 à 18,3), pour une fidélité au contexte de 98,8 %.",
-        en: "**Retrieval helps.** Completeness goes from 88.7% without retrieval to 100% with hybrid search (an 11.3-point gap, 95% interval 5.2 to 18.3), with 98.8% faithfulness to the context.",
+        fr: "Chercher dans le corpus avant de répondre fait passer la complétude de 88,7 % à **100 %** avec la recherche hybride (écart de 11,3 points, intervalle à 95 % de 5,2 à 18,3), pour une fidélité au contexte de 98,8 %.",
+        en: "Searching the corpus before answering raises completeness from 88.7% to **100%** with hybrid search (an 11.3-point gap, 95% interval 5.2 to 18.3), with 98.8% faithfulness to the context.",
       },
       {
-        fr: "**L'hybride ne gagne pas.** Son rappel à 10 passages égale celui de la recherche sémantique seule (98,3 %), mais elle classe moins bien le bon passage (MRR de 0,792 contre 0,906). BM25 seul reste derrière (85,0 % et 0,596).",
-        en: "**Hybrid does not win.** Its recall at 10 passages equals that of semantic search alone (98.3%), but it ranks the right passage lower (MRR 0.792 against 0.906). BM25 alone is behind (85.0% and 0.596).",
+        fr: "La recherche hybride n'apporte pourtant rien de plus que la recherche par le sens. Son rappel à 10 passages égale celui de la recherche sémantique seule (98,3 %), mais elle classe moins bien le bon passage (MRR de 0,792 contre 0,906). BM25 seul reste derrière (85,0 % et 0,596).",
+        en: "Hybrid search still adds nothing to semantic search. Its recall at 10 passages equals that of semantic search alone (98.3%), but it ranks the right passage lower (MRR 0.792 against 0.906). BM25 alone is behind (85.0% and 0.596).",
       },
       {
         fr: "**Le routage de la version 2.** Sur 72 demandes étiquetées, l'orchestrateur choisit le bon agent 72 fois, contre 40 pour une règle par mots-clés. Ces demandes ont été rédigées par un LLM : elles sont plus nettes que de vraies questions.",
         en: "**Routing in version 2.** On 72 labelled requests, the orchestrator picks the right agent 72 times, against 40 for a keyword rule. These requests were written by an LLM: they are clearer than real questions.",
       },
       {
-        fr: "**Six agents ne battent pas un seul prompt.** Sur ces 72 demandes, un juge LLM à l'aveugle préfère le multi-agents 29 fois, le prompt unique 31 fois, avec 12 égalités. Le multi-agents l'emporte sur les fiches et la recherche documentaire, perd sur les questions de cours, et fait 3,7 fois plus d'appels.",
-        en: "**Six agents do not beat a single prompt.** On these 72 requests, a blind LLM judge prefers the multi-agent system 29 times and the single prompt 31 times, with 12 ties. The agents win on revision notes and literature search, lose on course questions, and make 3.7 times as many calls.",
+        fr: "**Six agents contre un seul prompt.** Sur ces 72 demandes, un juge LLM à l'aveugle préfère le multi-agents 29 fois, le prompt unique 31 fois, avec 12 égalités. Le multi-agents l'emporte sur les fiches et la recherche documentaire, perd sur les questions de cours, et fait 3,7 fois plus d'appels.",
+        en: "**Six agents against a single prompt.** On these 72 requests, a blind LLM judge prefers the multi-agent system 29 times and the single prompt 31 times, with 12 ties. The agents win on revision notes and literature search, lose on course questions, and make 3.7 times as many calls.",
       },
     ],
     limits: [
       {
-        fr: "**Le juge est de la même famille que le générateur** (Gemini), et aucune note n'a été vérifiée systématiquement par un humain. Noter cinq fois les mêmes réponses change la complétude de 1 réponse sur 40 et la fidélité de 2 sur 20.",
-        en: "**The judge belongs to the same family as the generator** (Gemini), and no human has systematically checked the grades. Grading the same answers five times changes completeness for 1 answer in 40 and faithfulness for 2 in 20.",
+        fr: "Le juge est de la même famille que le générateur (Gemini), et aucune note n'a été vérifiée systématiquement par un humain. Noter cinq fois les mêmes réponses change la complétude de 1 réponse sur 40 et la fidélité de 2 sur 20.",
+        en: "The judge belongs to the same family as the generator (Gemini), and no human has systematically checked the grades. Grading the same answers five times changes completeness for 1 answer in 40 and faithfulness for 2 in 20.",
       },
       {
-        fr: "**Un défaut pénalise la version 2.** Son routeur limite souvent la recherche à un type de document (27 demandes sur 72), ce qui cache la plupart des articles du corpus. Il est décrit dans le dépôt, mais pas encore corrigé.",
-        en: "**A flaw holds version 2 back.** Its router often restricts the search to one document type (27 requests out of 72), which hides most of the articles in the corpus. The repository describes it; it is not fixed yet.",
+        fr: "Un défaut pénalise la version 2 : son routeur limite souvent la recherche à un type de document (27 demandes sur 72), ce qui cache la plupart des articles du corpus. Il est décrit dans le dépôt, mais pas encore corrigé.",
+        en: "A flaw holds version 2 back: its router often restricts the search to one document type (27 requests out of 72), which hides most of the articles in the corpus. The repository describes it; it is not fixed yet.",
       },
       {
         fr: "Les questions ont été écrites par un agent IA et contrôlées par script, pas par un enseignant. Les notes sont proches du maximum : la complétude ne départage pas les recherches entre elles.",
@@ -189,10 +189,6 @@ export const studies = {
       {
         fr: "Quand le corpus ne contient pas la réponse, l'assistant ne le signale que dans 80 à 85 % des cas selon la variante, mesuré sur 20 questions seulement.",
         en: "When the corpus does not hold the answer, the assistant says so in only 80 to 85% of cases depending on the set-up, measured on just 20 questions.",
-      },
-      {
-        fr: "Rien ne montre encore que les six agents de la version 2 répondent mieux qu'un seul prompt : la comparaison est prête, mais pas mesurée.",
-        en: "Nothing shows yet that the six agents of version 2 answer better than a single prompt: the comparison is ready but not measured.",
       },
     ],
     figure: {
@@ -241,8 +237,8 @@ export const studies = {
         en: "**A rewriting loop.** CypherTune takes a read-only Cypher query, asks a model for faster formulations, then keeps a rewrite only if it returns the same rows on the target database, resists the search for counterexamples and is measurably faster. It runs from the command line or as an MCP server.",
       },
       {
-        fr: "**Trois recherches de contre-exemples.** De petits graphes conformes au schéma sont tirés au hasard, construits à partir des motifs des deux requêtes, ou proposés par un modèle de langage. Un graphe proposé ne compte que si Neo4j, en exécutant les deux requêtes dessus, rend des lignes différentes : le modèle suggère, l'exécution tranche.",
-        en: "**Three searches for counterexamples.** Small graphs that follow the schema are drawn at random, built from the patterns of both queries, or proposed by a language model. A proposed graph counts only if Neo4j, running both queries on it, returns different rows: the model suggests, execution decides.",
+        fr: "**Trois recherches de contre-exemples.** De petits graphes conformes au schéma sont tirés au hasard, construits à partir des motifs des deux requêtes, ou proposés par un modèle de langage. Un graphe proposé ne compte que si Neo4j, en exécutant les deux requêtes dessus, rend des lignes différentes.",
+        en: "**Three searches for counterexamples.** Small graphs that follow the schema are drawn at random, built from the patterns of both queries, or proposed by a language model. A proposed graph counts only if Neo4j, running both queries on it, returns different rows.",
       },
       {
         fr: "**Des critères écrits avant les résultats.** Les cas du troisième pilote ont été figés avant que les détecteurs n'existent, et leur empreinte est dans le dépôt. L'intégration continue rejoue les 24 cas de la démo dans Neo4j.",
@@ -251,19 +247,23 @@ export const studies = {
     ],
     results: [
       {
-        fr: "**La vitesse est là.** Sur le banc d'essai LDBC SNB BI, 4 des 5 requêtes correctes mais lentes ont reçu une réécriture au moins 2 fois plus rapide, à résultats égaux.",
-        en: "**The speed is there.** On the LDBC SNB BI benchmark, 4 of the 5 correct but slow queries received a rewrite at least 2 times faster, with equal results.",
+        fr: "**Le gain de vitesse.** Sur le banc d'essai LDBC SNB BI, 4 des 5 requêtes correctes mais lentes ont reçu une réécriture au moins 2 fois plus rapide, à résultats égaux.",
+        en: "**The speed-up.** On the LDBC SNB BI benchmark, 4 of the 5 correct but slow queries received a rewrite at least 2 times faster, with equal results.",
       },
       {
-        fr: "**Des résultats égaux ne suffisent pas.** Comparer les lignes sur la base entière laissait passer 55 % des réécritures fausses dans le deuxième pilote, et 44 % dans le troisième. L'une d'elles venait du premier pilote, où elle avait été acceptée : elle se trompe dès qu'une personne a deux villes.",
-        en: "**Equal results are not enough.** Comparing the rows on the full database let through 55% of the wrong rewrites in the second pilot, and 44% in the third. One of them came from the first pilot, where it had been accepted: it goes wrong as soon as a person has two cities.",
+        fr: "Comparer les lignes sur la base entière ne suffit pas : ce contrôle laissait passer 55 % des réécritures fausses dans le deuxième pilote, et 44 % dans le troisième. L'une d'elles venait du premier pilote, où elle avait été acceptée : elle se trompe dès qu'une personne a deux villes.",
+        en: "Comparing the rows on the full database is not enough: that check let through 55% of the wrong rewrites in the second pilot, and 44% in the third. One of them came from the first pilot, where it had been accepted: it goes wrong as soon as a person has two cities.",
       },
       {
-        fr: "**Le modèle trouve ce que le hasard manque.** Sur les 18 réécritures fausses du troisième pilote, les graphes au hasard en repèrent 56 %, et 72 % avec les graphes construits à partir des requêtes. Les graphes proposés par Gemini 3.8 Flash les repèrent toutes, ceux de gpt-oss-120b aussi, sans fausse alerte sur les 6 réécritures correctes.",
-        en: "**The model finds what chance misses.** Of the 18 wrong rewrites of the third pilot, random graphs catch 56%, and 72% together with the graphs built from the queries. The graphs proposed by Gemini 3.8 Flash catch them all, and so do those of gpt-oss-120b, with no false alarm on the 6 correct rewrites.",
+        fr: "**La recherche de contre-exemples.** Sur les 18 réécritures fausses du troisième pilote, les graphes au hasard en repèrent 56 %, et 72 % avec les graphes construits à partir des requêtes. Les graphes proposés par Gemini 3.8 Flash les repèrent toutes, ceux de gpt-oss-120b aussi, sans fausse alerte sur les 6 réécritures correctes.",
+        en: "**The search for counterexamples.** Of the 18 wrong rewrites of the third pilot, random graphs catch 56%, and 72% together with the graphs built from the queries. The graphs proposed by Gemini 3.8 Flash catch them all, and so do those of gpt-oss-120b, with no false alarm on the 6 correct rewrites.",
       },
     ],
     limits: [
+      {
+        fr: "Trois critères fixés à l'avance n'ont pas été atteints : la part de requêtes trop lentes parmi celles qu'écrit un modèle (17 à 22 %, au lieu de 25 %) et deux recherches de contre-exemples sans modèle. Les réécritures du premier pilote viennent d'un assistant non versionné, l'une des quatre n'a pas été faite à l'aveugle, et la cinquième requête n'a pas été essayée.",
+        en: "Three criteria set in advance were not met: the share of overly slow queries among those a model writes (17 to 22%, instead of 25%) and two searches for counterexamples without a model. The rewrites of the first pilot come from an unversioned assistant, one of the four was not made blind, and the fifth query was not attempted.",
+      },
       {
         fr: "Ne pas trouver de contre-exemple n'est pas une preuve d'équivalence. L'outil parle de requête « testée », jamais de requête prouvée.",
         en: "Finding no counterexample is not a proof of equivalence. The tool says a query was \"tested\", never that it was proved.",
@@ -349,7 +349,7 @@ export const studies = {
       },
       caption: {
         fr: "Nécessité (en haut) et suffisance (en bas) des explications sur les utilisateurs de test de MovieLens, selon le nombre effectif de chemins entre l'utilisateur et le film.",
-        en: "Necessity (top) and sufficiency (bottom) of the explanations for the MovieLens test users, by the effective number of paths between the user and the film.",
+        en: "Necessity (top) and sufficiency (bottom) of the explanations for the MovieLens test users, by the effective number of paths between the user and the film (in French).",
       },
     },
   },
@@ -369,8 +369,8 @@ export const studies = {
         en: "Nautical chart of a port entrance: a cargo ship's estimated route as a dashed line, its actual route as a solid line, and the error after 10, 20 and 30 minutes",
       },
       caption: {
-        fr: "La démo compare la route d'un cargo à une estimation à vitesse et cap constants, sans le modèle (interface en anglais).",
-        en: "The demo compares a cargo ship's route with an estimate at constant speed and course, without the model.",
+        fr: "La route d'un cargo dans la démo, à côté d'une estimation à vitesse et cap constants (interface en anglais). Pour 50 autres navires, la démo y ajoute la route prédite par le modèle.",
+        en: "A cargo ship's route in the demo, beside an estimate at constant speed and course. For 50 other ships, the demo adds the route predicted by the model.",
       },
     },
     questionTitle: { fr: "Le problème", en: "The problem" },
@@ -434,7 +434,7 @@ export const studies = {
       },
       caption: {
         fr: "Premier entraînement : la perte à gauche, l'erreur de déplacement en validation à droite.",
-        en: "First training run: the loss on the left, the displacement error on validation on the right.",
+        en: "First training run: the loss on the left, the displacement error on validation on the right (in French).",
       },
     },
   },
@@ -585,12 +585,12 @@ export const studies = {
       width: 1440,
       height: 900,
       alt: {
-        fr: "Deux vues d'une même zone de Paris en points colorés par classe : l'annotation à gauche, la prédiction de Point Transformer V3 à droite, presque identiques",
-        en: "Two views of the same zone of Paris as points coloured by class: the annotation on the left, the Point Transformer V3 prediction on the right, almost identical",
+        fr: "Une zone de Lille en nuage de points, coupée par une ligne : à gauche, l'annotation colorée par classe ; à droite, les points justes en gris et les rares erreurs de Point Transformer V3 en rouge",
+        en: "A zone of Lille as a point cloud, cut by a line: on the left, the annotation coloured by class; on the right, correct points in grey and the few errors of Point Transformer V3 in red",
       },
       caption: {
-        fr: "Une zone de la rue de test de Paris dans la démo : l'annotation à gauche, la prédiction à droite.",
-        en: "A zone of the Paris test street in the demo: the annotation on the left, the prediction on the right (in French).",
+        fr: "Une zone de la rue de test de Lille dans la démo : l'annotation à gauche, les erreurs du modèle en rouge à droite.",
+        en: "A zone of the Lille test street in the demo: the annotation on the left, the model's errors in red on the right (in French).",
       },
     },
     question: [

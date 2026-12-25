@@ -1,12 +1,11 @@
 import React from "react";
 import { FiLock } from "react-icons/fi";
 import { useT } from "../../i18n";
-import { cardText } from "../../data/projectText";
+import { cardText, demoLabel as demoLabelOf } from "../../data/projectText";
 import { Ext, PageLink, Rich, Stack, Zoomable, lift, useClip } from "../ui";
 
 const COPY = {
   page: { fr: "Le projet en détail", en: "The project in detail" },
-  demo: { fr: "Démo en ligne", en: "Live demo" },
   code: { fr: "Code", en: "Code" },
   privateRepo: { fr: "Dépôt privé", en: "Private repository" },
   privateRepos: { fr: "Dépôts privés", en: "Private repositories" },
@@ -26,7 +25,7 @@ const STACK_SHOWN = 6;
 const unfolded = new Set();
 
 /** Where a project can be checked: its page on this site, its demo, its code, its report. */
-export function ProjectLinks({ name, to, ghLink, privateRepo, repos, demoLink, demoLabel, moreLinks, className = "" }) {
+export function ProjectLinks({ name, to, ghLink, privateRepo, repos, demoLink, demoLabel, demoLang, moreLinks, className = "" }) {
   const t = useT();
   const publicRepos = (repos || []).filter((repo) => repo.ghLink);
   const privateRepos = (repos || []).filter((repo) => repo.privateRepo);
@@ -50,7 +49,7 @@ export function ProjectLinks({ name, to, ghLink, privateRepo, repos, demoLink, d
       {demoLink && (
         <li>
           <Ext href={demoLink} className={to ? "link" : "link font-medium"}>
-            {t(demoLabel || COPY.demo)}
+            {t(demoLabelOf({ demoLabel, demoLang }))}
           </Ext>
         </li>
       )}
@@ -166,6 +165,7 @@ export default function ProjectCard({
   repos,
   demoLink,
   demoLabel,
+  demoLang,
   moreLinks,
   status,
   image = "lazy",
@@ -233,6 +233,7 @@ export default function ProjectCard({
           repos={repos}
           demoLink={demoLink}
           demoLabel={demoLabel}
+          demoLang={demoLang}
           moreLinks={moreLinks}
         />
 

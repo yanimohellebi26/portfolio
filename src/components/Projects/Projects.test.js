@@ -3,7 +3,7 @@ import { MemoryRouter, useLocation } from "react-router-dom";
 import Projects from "./Projects";
 import ProjectCard from "./ProjectCards";
 import { pageOf, projects } from "../../data/projects";
-import { projectName, projectText } from "../../data/projectText";
+import { demoLabel, projectName, projectText } from "../../data/projectText";
 
 const renderPage = (address = "/project") =>
   render(
@@ -148,7 +148,7 @@ test("a demo link says what it is when it is not a live demo", () => {
     const link = within(cardOf(nameOf(p)))
       .getAllByRole("link")
       .find((a) => a.getAttribute("href") === p.demoLink);
-    expect(link).toHaveAccessibleName(p.demoLabel ? p.demoLabel.en : "Live demo");
+    expect(link).toHaveAccessibleName(demoLabel(p).en);
   }
 });
 

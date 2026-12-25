@@ -69,7 +69,7 @@
     "url": "https://www.yanimohellebi.tech/project/aiguilleur",
     "type": "article",
     "title": "Aiguilleur | Yani Mohellebi",
-    "description": "Passerelle compatible OpenAI sur Redis et Cassandra : quotas, budgets, cache, routage au moins cher avec repli. Des essais de charge mesurent le temps qu'elle ajoute, avec des fournisseurs simulés.",
+    "description": "Passerelle compatible OpenAI sur Redis et Cassandra : quotas, budgets, cache, repli, traces d'agents. Elle ajoute 6,9 ms par appel (médiane, un client, fournisseurs simulés).",
     "image": "https://www.yanimohellebi.tech/share/aiguilleur.jpg",
     "imageAlt": "Vue d'ensemble d'Aiguilleur : schéma de la passerelle entre applications, Redis, Cassandra et fournisseurs, et chiffres du trafic rejoué",
     "cover": "aiguilleur-overview-wide.webp"
@@ -91,7 +91,7 @@
     "title": "Vision 3D sur nuages de points | Yani Mohellebi",
     "description": "Donne sa classe à chaque point d'un relevé lidar. Sur Paris, après entraînement à Lille seulement : 91,2 % de mIoU pour Point Transformer V3, contre 58,1 % pour PointNet++.",
     "image": "https://www.yanimohellebi.tech/share/point-cloud-3d.jpg",
-    "imageAlt": "Deux vues d'une même zone de Paris en points colorés par classe : l'annotation à gauche, la prédiction de Point Transformer V3 à droite, presque identiques",
+    "imageAlt": "Une zone de Lille en nuage de points, coupée par une ligne : à gauche, l'annotation colorée par classe ; à droite, les points justes en gris et les rares erreurs de Point Transformer V3 en rouge",
     "cover": "point-cloud-3d.webp"
   },
   {

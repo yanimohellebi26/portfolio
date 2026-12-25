@@ -19,6 +19,14 @@ export function projectName(project, language = "en") {
 }
 
 /**
+ * Name of a card's demo link, { fr, en }. The English one says when the demo speaks only French
+ * (`demoLang: "fr"`).
+ */
+export function demoLabel({ demoLabel: label = { fr: "Démo en ligne", en: "Live demo" }, demoLang }) {
+  return demoLang === "fr" ? { ...label, en: `${label.en} (in French)` } : label;
+}
+
+/**
  * Pieces of a card, from texts already chosen in one language:
  *   name, tagline   from the title
  *   summary         the line shown in lists (the card's own summary, else its first sentence)

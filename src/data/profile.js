@@ -58,8 +58,8 @@ export const person = {
     {
       label: { fr: "Poste", en: "Role" },
       text: {
-        fr: "Ingénieur R&D IA en alternance chez Siemens Digital Industries Software, à Lyon, jusqu'en septembre 2027.",
-        en: "Apprentice AI R&D engineer at Siemens Digital Industries Software in Lyon, until September 2027.",
+        fr: "Ingénieur R&D IA en alternance chez Siemens Digital Industries Software, à Lyon. Développeur principal de la chaîne de revue d'AI GitLab Reviewer, qui relit les merge requests de 14 équipes de développement.",
+        en: "Apprentice AI R&D engineer at Siemens Digital Industries Software in Lyon. Lead developer of the review pipeline in AI GitLab Reviewer, the merge-request reviewer used by 14 development teams.",
       },
     },
     {
@@ -190,7 +190,7 @@ export const skills = [
       fr: "LangGraph, LangChain, serveurs MCP, RAG agentique, recherche hybride et re-ranking, évaluation (précision, rappel, juges LLM), Langfuse, Azure OpenAI, LiteLLM",
       en: "LangGraph, LangChain, MCP servers, agentic RAG, hybrid search and re-ranking, evaluation (precision, recall, LLM judges), Langfuse, Azure OpenAI, LiteLLM",
     },
-    proof: ["hemicycle-12", "course-assistant-m1", "aiguilleur", "verified-cypher"],
+    proof: ["hemicycle-12", "course-assistant-m1", "aiguilleur", "verified-cypher", "cine-agent"],
   },
   {
     id: "ml",
@@ -330,8 +330,8 @@ export const research = [
     kind: { fr: "Étude expérimentale multi-agents", en: "Multi-agent experimental study" },
     when: "2026",
     text: {
-      fr: "Douze jurés LLM dotés des tempéraments du film de 1957 délibèrent sur un procès pour meurtre, sans jamais nommer le film ni dicter les bascules. Sur 10 jurys Gemini 3.5 Flash (12 tours, 1 560 appels), la trajectoire se rapproche du film (DTW 7,6 contre 20,5 pour une référence heuristique, corrélation de Spearman 0,88 sur l'ordre de bascule), mais aucun jury n'atteint l'unanimité.",
-      en: "Twelve LLM jurors given the temperaments of the 1957 film deliberate a murder trial, without naming the film or scripting switches. Across 10 Gemini 3.5 Flash juries (12 rounds, 1,560 calls), the trajectory moves closer to the film (DTW 7.6 versus 20.5 for a heuristic baseline, Spearman 0.88 on switching order), though no jury reaches unanimity.",
+      fr: "Douze jurés LLM dotés des tempéraments du film de 1957 délibèrent sur un procès pour meurtre, sans jamais nommer le film ni dicter les bascules. Sur 10 jurys Gemini 3.5 Flash (12 tours, 1 560 appels), la trajectoire se rapproche du film (DTW 7,6 contre 20,5 pour une référence heuristique, corrélation de Spearman 0,88 sur l'ordre de bascule, contre 0,75 pour la référence), mais aucun jury n'atteint l'unanimité. L'expérience ne sépare pas l'effet de la délibération de ce que le modèle sait déjà du film.",
+      en: "Twelve LLM jurors given the temperaments of the 1957 film deliberate a murder trial, without naming the film or scripting switches. Across 10 Gemini 3.5 Flash juries (12 rounds, 1,560 calls), the trajectory moves closer to the film (DTW 7.6 versus 20.5 for a heuristic baseline, Spearman 0.88 on switching order, versus 0.75 for the baseline), though no jury reaches unanimity. The experiment does not separate the effect of the deliberation from what the model already knows about the film.",
     },
     stack: ["Python", "LiteLLM", "Vertex AI", "SciPy", "NetworkX"],
   },

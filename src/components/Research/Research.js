@@ -4,7 +4,7 @@ import { Band, Entry, Ext, Onward, PageHeader, PageLink, Stack, lift } from "../
 import { ProjectPicture } from "../Projects/ProjectCards";
 import { person, research, researchThemes } from "../../data/profile";
 import { pageOf, projectHref, projects, publicRepoLinks } from "../../data/projects";
-import { projectName } from "../../data/projectText";
+import { demoLabel, projectName } from "../../data/projectText";
 
 const projectOf = (work) => (work.project ? projects.find((p) => p.id === work.project) : null);
 
@@ -13,7 +13,7 @@ function WorkLinks({ work }) {
   const t = useT();
   const project = projectOf(work);
   const items = [];
-  if (project?.demoLink) items.push({ href: project.demoLink, label: t(project.demoLabel || { fr: "Démo en ligne", en: "Live demo" }) });
+  if (project?.demoLink) items.push({ href: project.demoLink, label: t(demoLabel(project)) });
   const repos = project ? publicRepoLinks(project) : [];
   if (repos.length === 1) items.push({ href: repos[0], label: "Code" });
   else if (project?.repos) {
