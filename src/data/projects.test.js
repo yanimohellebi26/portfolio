@@ -169,6 +169,29 @@ test("each picture is declared with the size of its file, so the page keeps its 
   expect(declared.map(([name, size]) => [name, size])).toEqual(declared.map(([name]) => [name, webpSize(path.join(__dirname, "..", files[name]))]));
 });
 
+test("each line of the list has a light thumbnail, made from its current picture (python3 scripts/thumbs.py)", () => {
+  // eslint-disable-next-line global-require
+  const fs = require("fs");
+  // eslint-disable-next-line global-require
+  const path = require("path");
+  // eslint-disable-next-line global-require
+  const { createHash } = require("crypto");
+  const root = path.join(__dirname, "../..");
+  const source = fs.readFileSync(path.join(__dirname, "projects.js"), "utf8");
+  const files = Object.fromEntries([...source.matchAll(/^import (\w+) from "\.\.\/([^"]+\.webp)";$/gm)].map((m) => [m[1], m[2]]));
+  const pictures = Object.fromEntries([...source.matchAll(/^ {4}id: "([\w-]+)",\n {4}imgPath: (\w+),$/gm)].map((m) => [m[1], files[m[2]]]));
+  const rows = projects.filter((p) => p.imgPath && !studyOf(p.id));
+  const made = JSON.parse(fs.readFileSync(path.join(root, "shared/thumbs.json"), "utf8"));
+  expect(Object.keys(made).sort()).toEqual(rows.map((p) => p.id).sort());
+  const fingerprint = (id) => createHash("sha256").update(fs.readFileSync(path.join(__dirname, "..", pictures[id]))).digest("hex");
+  expect(rows.filter((p) => made[p.id] !== fingerprint(p.id)).map((p) => p.id)).toEqual([]);
+  rows.forEach((p) => {
+    const file = path.join(root, `public/thumbs/${p.id}.webp`);
+    expect(webpSize(file)).toEqual([320, Math.round((p.imgSize[1] * 320) / p.imgSize[0])]);
+    expect(fs.statSync(file).size).toBeLessThan(30 * 1024);
+  });
+});
+
 /** Width and height of an MP4 file's picture, read from its track header. */
 function mp4Size(file) {
   // eslint-disable-next-line global-require

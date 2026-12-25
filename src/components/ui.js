@@ -463,9 +463,10 @@ function LargeClip({ clip, name, src, width, height, startAt = 0 }) {
  * `compact` its small button, for a thumbnail; `loading` and `fetchpriority` are passed to the image.
  * With a clip, the larger view plays the recording in its own size (see LargeClip). `thumb` is for
  * a picture too small to hold a button: a play mark says that the larger view moves, and a mouse
- * resting on it still previews the clip.
+ * resting on it still previews the clip. `small` is a light file of the same picture for it: `src`
+ * is then fetched only with the larger view.
  */
-export function Zoomable({ src, width, height, alt, fit, frame = "", imgClassName = "h-auto w-full", clip, name, compact, thumb = false, children, ...imageProps }) {
+export function Zoomable({ src, small, width, height, alt, fit, frame = "", imgClassName = "h-auto w-full", clip, name, compact, thumb = false, children, ...imageProps }) {
   const t = useT();
   const [open, setOpen] = useState(false);
   const [startAt, setStartAt] = useState(0);
@@ -513,7 +514,7 @@ export function Zoomable({ src, width, height, alt, fit, frame = "", imgClassNam
           } ${frame}`}
         >
           <img
-            src={src}
+            src={small || src}
             alt={alt}
             width={width}
             height={height}

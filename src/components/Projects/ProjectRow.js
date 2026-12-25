@@ -78,6 +78,7 @@ export default function ProjectRow({ project, number, open = false, headingLevel
           <Zoomable
             thumb
             src={imgPath}
+            small={`/thumbs/${id}.webp`}
             width={imgSize[0]}
             height={imgSize[1]}
             alt={`${name}, ${t(COPY.preview)}`}
