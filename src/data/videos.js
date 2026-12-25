@@ -6,8 +6,8 @@
  * The videos are spoken in English, so the French words say so.
  */
 export const videos = {
-  "hemicycle-12": { file: "hemicycle-12", seconds: 48 },
-  "course-assistant-m1": { file: "rag-m1", seconds: 45 },
+  "hemicycle-12": { file: "hemicycle-12", seconds: 48, youtube: "QL7o5op4VnA" },
+  "course-assistant-m1": { file: "rag-m1", seconds: 45, youtube: "1Pz43SXewfU" },
   aiguilleur: { file: "aiguilleur", seconds: 43 },
   "verified-cypher": { file: "verified-cypher", seconds: 47 },
   pulseroute: { file: "pulseroute", seconds: 42 },
@@ -49,7 +49,10 @@ export function videoOf(id, list = videos) {
     youtube: video.youtube || null,
     file: `${FILES}/${video.file}.mp4`,
     href: video.youtube ? `https://www.youtube.com/shorts/${video.youtube}` : null,
-    label: { fr: `Voir la vidéo (${video.seconds} s, en anglais)`, en: `Watch the video (${video.seconds} s)` },
+    // The words name YouTube once the video is there.
+    label: video.youtube
+      ? { fr: `Voir la vidéo YouTube (${video.seconds} s, en anglais)`, en: `Watch the YouTube video (${video.seconds} s)` }
+      : { fr: `Voir la vidéo (${video.seconds} s, en anglais)`, en: `Watch the video (${video.seconds} s)` },
     short: { fr: `Vidéo (${video.seconds} s)`, en: `Video (${video.seconds} s)` },
   };
 }

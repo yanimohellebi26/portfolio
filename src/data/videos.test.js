@@ -15,7 +15,7 @@ test("a video on YouTube gives its address, and one that is not there yet its fi
   expect(videoOf("shield", list)).toMatchObject({
     youtube: "abcdefghijk",
     href: "https://www.youtube.com/shorts/abcdefghijk",
-    label: { fr: "Voir la vidéo (47 s, en anglais)", en: "Watch the video (47 s)" },
+    label: { fr: "Voir la vidéo YouTube (47 s, en anglais)", en: "Watch the YouTube video (47 s)" },
   });
   expect(videoOf("lyon", list)).toMatchObject({ youtube: null, href: null, file: expect.stringMatching(/\/lyon\.mp4$/) });
   expect(videoOf("ais", list)).toBeNull();
