@@ -11,8 +11,9 @@
   <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
   <!-- Theme and language are set before the first paint, as the application will set them (src/context):
-       a visitor's own choice, else the blue theme; the language the link asks for (?lang=en), else
-       the visitor's own choice, else the browser's language. -->
+       a visitor's own choice, else the blue theme; the language the link asks for (?lang=en, or an
+       address under /en), else the visitor's own choice, else French for a search engine, else the
+       browser's language. -->
   <script>
     (function () {
       var root = document.documentElement;
@@ -23,8 +24,8 @@
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute("content", theme === "dark" ? "#083e66" : "#ffffff");
         var asked = /[?&]lang=(fr|en)(&|$)/.exec(location.search);
-        var language = asked ? asked[1] : localStorage.getItem("portfolio-language");
-        if (language !== "fr" && language !== "en") language = /^fr/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "fr" : "en";
+        var language = asked ? asked[1] : /^\/en(\/|$)/.test(location.pathname) ? "en" : localStorage.getItem("portfolio-language");
+        if (language !== "fr" && language !== "en") language = /bot\b|crawler|spider/i.test(navigator.userAgent) || /^fr/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "fr" : "en";
         root.lang = language;
       } catch (e) {
         root.dataset.theme = "dark";
@@ -102,6 +103,9 @@
   <meta name="description" content="Ingénieur R&amp;D IA en alternance chez Siemens Digital Industries Software à Lyon et étudiant en master 2 IASD à l'Université Paris Dauphine-PSL. Agents LLM, RAG, évaluation et explicabilité sur graphes. Disponible en septembre 2027.">
   <meta name="author" content="Yani Mohellebi">
   <link rel="canonical" href="https://www.yanimohellebi.tech/">
+  <link rel="alternate" hreflang="fr" href="https://www.yanimohellebi.tech/">
+  <link rel="alternate" hreflang="en" href="https://www.yanimohellebi.tech/en">
+  <link rel="alternate" hreflang="x-default" href="https://www.yanimohellebi.tech/">
 
   <!-- Open Graph (LinkedIn, WhatsApp, Slack…) -->
   <meta property="og:type" content="profile">

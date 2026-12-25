@@ -31,7 +31,8 @@ test("public/llms.txt is generated from the site's data and follows llmstxt.org 
   if (process.env.UPDATE_PROMPT) fs.writeFileSync(LLMS_FILE, expected);
   expect(fs.readFileSync(LLMS_FILE, "utf8")).toBe(expected);
   expect(expected).toMatch(/^# Yani Mohellebi\n/);
-  expect(expected).toContain("https://www.yanimohellebi.tech/project/aiguilleur");
+  // Written in English, it leads to the English pages.
+  expect(expected).toContain("https://www.yanimohellebi.tech/en/project/aiguilleur");
 });
 
 test("the prompt knows every detailed project and notable AI/ML project", () => {
@@ -97,6 +98,11 @@ test("every suggested question has an answer without the model", () => {
       expect(localAnswer(question, language)).not.toBe(UNKNOWN[language]);
     }
   }
+});
+
+test("an answer without the model leads to the page in its own language", () => {
+  expect(localAnswer("Sur quoi porte sa recherche ?", "fr")).toContain("https://www.yanimohellebi.tech/research");
+  expect(localAnswer("What is his research about?", "en")).toContain("https://www.yanimohellebi.tech/en/research");
 });
 
 test("a question outside the facts gets an honest answer with the email address", () => {

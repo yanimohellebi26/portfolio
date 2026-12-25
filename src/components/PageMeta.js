@@ -1,10 +1,9 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
-import { SITE_URL, person } from "../data/profile";
-import { META, shareImage } from "../data/pageMeta";
+import { person } from "../data/profile";
+import { META, alternates, shareImage } from "../data/pageMeta";
 
-const SITE = SITE_URL;
 const NAME = person.name;
 
 function setMeta(selector, attr, value) {
@@ -21,10 +20,11 @@ export default function PageMeta() {
 
   useEffect(() => {
     const known = Boolean(META[pathname]);
-    const entry = META[pathname] || META["/"];
-    const [pageTitle, description] = entry[language] || entry.fr;
+    const page = known ? pathname : "/";
+    const [pageTitle, description] = META[page][language];
     const title = known ? pageTitle : language === "fr" ? `Page introuvable | ${NAME}` : `Page not found | ${NAME}`;
-    const url = SITE + (known ? pathname : "/");
+    const urls = alternates(page);
+    const { image, imageAlt } = shareImage(page, language);
     document.title = title;
     // Unknown URLs render the 404 page: keep them out of search results.
     let robots = document.head.querySelector('meta[name="robots"]');
@@ -37,13 +37,20 @@ export default function PageMeta() {
       robots.remove();
     }
     setMeta('meta[name="description"]', "content", description);
-    setMeta('link[rel="canonical"]', "href", url);
-    setMeta('meta[property="og:url"]', "content", url);
+    setMeta('link[rel="canonical"]', "href", urls[language]);
+    setMeta('link[hreflang="fr"]', "href", urls.fr);
+    setMeta('link[hreflang="en"]', "href", urls.en);
+    setMeta('link[hreflang="x-default"]', "href", urls.fr);
+    setMeta('meta[property="og:url"]', "content", urls[language]);
+    setMeta('meta[property="og:locale"]', "content", language === "fr" ? "fr_FR" : "en_GB");
+    setMeta('meta[property="og:locale:alternate"]', "content", language === "fr" ? "en_GB" : "fr_FR");
     setMeta('meta[property="og:title"]', "content", title);
     setMeta('meta[property="og:description"]', "content", description);
-    setMeta('meta[property="og:image"]', "content", shareImage(pathname).image);
+    setMeta('meta[property="og:image"]', "content", image);
+    setMeta('meta[property="og:image:alt"]', "content", imageAlt);
     setMeta('meta[name="twitter:title"]', "content", title);
     setMeta('meta[name="twitter:description"]', "content", description);
+    setMeta('meta[name="twitter:image"]', "content", image);
   }, [pathname, language]);
 
   return null;

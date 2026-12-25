@@ -2,6 +2,7 @@ import { SITE_URL, person } from "./profile";
 import { FEATURED_IDS, projects } from "./projects";
 import { projectText } from "./projectText";
 import { studies } from "./studies";
+import { addressIn } from "./addresses";
 
 const NAME = person.name;
 
@@ -44,13 +45,20 @@ projects
     META[`/project/${project.id}`] = { fr: entry("fr"), en: entry("en") };
   });
 
-const PREVIEW = { image: `${SITE_URL}/portfolio-preview.png`, imageAlt: `${NAME}, ingénieur IA : agents LLM, RAG, évaluation. Disponible en septembre 2027.` };
+/* The site's card, in each language (the English one is made by scripts/card-en.html). */
+const PREVIEW = {
+  fr: { image: `${SITE_URL}/portfolio-preview.png`, imageAlt: `${NAME}, ingénieur IA : agents LLM, RAG, évaluation. Disponible en septembre 2027.` },
+  en: { image: `${SITE_URL}/portfolio-preview-en.png`, imageAlt: `${NAME}, AI engineer: LLM agents, RAG, evaluation. Available from September 2027.` },
+};
 
 /** The picture a link to a page is shared with: the cover of a project's page (made by scripts/share.py), else the site's card. */
-export function shareImage(address) {
-  const id = address.split("/")[2];
-  return studies[id] ? { image: `${SITE_URL}/share/${id}.jpg`, imageAlt: studies[id].cover.alt.fr } : PREVIEW;
+export function shareImage(page, language) {
+  const id = page.split("/")[2];
+  return studies[id] ? { image: `${SITE_URL}/share/${id}.jpg`, imageAlt: studies[id].cover.alt[language] } : PREVIEW[language];
 }
+
+/** The full address of a page in each language, for the search engines to pair them. */
+export const alternates = (page) => ({ fr: SITE_URL + addressIn("fr", page), en: SITE_URL + addressIn("en", page) });
 
 /* The picture each page opens on, fetched before the JavaScript asks for it (a name per language when it differs). */
 const LEAD = {
@@ -59,23 +67,28 @@ const LEAD = {
 };
 
 /**
- * What the HTML file of each page says before any JavaScript runs (see scripts/pages.js), in
- * French, the language of the site's address. The home page is public/index.html itself.
+ * What the HTML file of each address says before any JavaScript runs (see scripts/pages.js): the
+ * French pages, then the English ones under /en. The French home page is public/index.html itself.
  */
 export const staticPages = () =>
-  Object.keys(META)
-    .filter((address) => address !== "/")
-    .map((address) => {
-      const [title, description] = META[address].fr;
-      const cover = studies[address.split("/")[2]]?.cover.src;
-      return {
-        path: address,
-        url: SITE_URL + address,
-        type: cover ? "article" : "website",
-        title,
-        description,
-        ...shareImage(address),
-        ...(cover && { cover }),
-        ...((LEAD[address] || cover) && { lead: LEAD[address] || cover }),
-      };
-    });
+  ["fr", "en"].flatMap((language) =>
+    Object.keys(META)
+      .filter((page) => language === "en" || page !== "/")
+      .map((page) => {
+        const [title, description] = META[page][language];
+        const cover = studies[page.split("/")[2]]?.cover.src;
+        const lead = LEAD[page] || cover;
+        return {
+          path: addressIn(language, page),
+          language,
+          alternates: alternates(page),
+          type: cover ? "article" : page === "/" ? "profile" : "website",
+          title,
+          description,
+          ...shareImage(page, language),
+          ...(cover && { cover }),
+          // A French address opens in English for an English browser: it keeps the choice of the two pictures.
+          ...(lead && { lead: language === "en" && lead.en ? lead.en : lead }),
+        };
+      }),
+  );

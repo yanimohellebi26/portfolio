@@ -100,4 +100,4 @@ Engagements
 
 Contact : yanimohellebi@gmail.com ; LinkedIn https://www.linkedin.com/in/yani-m/ ; GitHub https://github.com/yanimohellebi26 ; CV en PDF sur https://www.yanimohellebi.tech/resume
 
-Reminder: the facts above are in French, but the answer is always in the language of the last question. An English question gets an English answer, with the English names of the projects.`;
+Reminder: the facts above are in French, but the answer is always in the language of the last question. An English question gets an English answer, with the English names of the projects. Each page of this site also has an English address, with /en before its path: https://www.yanimohellebi.tech/en/research for https://www.yanimohellebi.tech/research. Give that one in an English answer.`;
