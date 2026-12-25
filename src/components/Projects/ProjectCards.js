@@ -2,6 +2,7 @@ import React from "react";
 import { FiLock } from "react-icons/fi";
 import { useT } from "../../i18n";
 import { cardText, demoLabel as demoLabelOf } from "../../data/projectText";
+import { videoOf } from "../../data/videos";
 import { Ext, PageLink, Rich, Stack, Zoomable, lift, useClip } from "../ui";
 
 const COPY = {
@@ -24,9 +25,10 @@ const STACK_SHOWN = 6;
 /* Entries whose details the visitor unfolded: they stay open when the list is shown again (Back). */
 const unfolded = new Set();
 
-/** Where a project can be checked: its page on this site, its demo, its code, its report. */
-export function ProjectLinks({ name, to, ghLink, privateRepo, repos, demoLink, demoLinkEn, demoLabel, demoLang, moreLinks, className = "" }) {
+/** Where a project can be checked: its page on this site, its demo, its video, its code, its report. */
+export function ProjectLinks({ id, name, to, ghLink, privateRepo, repos, demoLink, demoLinkEn, demoLabel, demoLang, moreLinks, className = "" }) {
   const t = useT();
+  const video = videoOf(id);
   const publicRepos = (repos || []).filter((repo) => repo.ghLink);
   const privateRepos = (repos || []).filter((repo) => repo.privateRepo);
   const privateNote =
@@ -51,6 +53,11 @@ export function ProjectLinks({ name, to, ghLink, privateRepo, repos, demoLink, d
           <Ext href={t({ fr: demoLink, en: demoLinkEn || demoLink })} className={to ? "link" : "link font-medium"}>
             {t(demoLabelOf({ demoLabel, demoLang }))}
           </Ext>
+        </li>
+      )}
+      {video && (
+        <li>
+          <Ext href={video.href}>{t(video.label)}</Ext>
         </li>
       )}
       {ghLink && (
@@ -230,6 +237,7 @@ export default function ProjectCard({
 
         <ProjectLinks
           className="mt-3"
+          id={id}
           name={name}
           to={to}
           ghLink={ghLink}

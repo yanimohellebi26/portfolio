@@ -10,6 +10,7 @@ import { addressIn } from "./addresses";
 import { SITE_URL, education, engagements, experience, links, person, research, skills, spoken } from "./profile";
 import { FEATURED_IDS, pageOf, projects, publicRepoLinks, studied } from "./projects";
 import { studyOf } from "./studies";
+import { videoOf } from "./videos";
 import { projectName, projectText } from "./projectText";
 
 /* The full address of a page of the site, in a language. */
@@ -22,7 +23,7 @@ const of = (value, language) => (typeof value === "string" ? value : value[langu
 
 function projectLine(project, language) {
   const text = projectText(project, language);
-  const where = [project.demoLink, ...publicRepoLinks(project)].filter(Boolean);
+  const where = [project.demoLink, videoOf(project.id)?.href, ...publicRepoLinks(project)].filter(Boolean);
   // The project's own page on the site, which the assistant can send the visitor to.
   const page = pageOf(project) ? ` Page détaillée : ${SITE_URL}${pageOf(project)}` : "";
   // The name a visitor reads on the English pages, when it is another one.

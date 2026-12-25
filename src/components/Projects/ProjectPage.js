@@ -79,6 +79,7 @@ export default function ProjectPage() {
   const next = pages[(pages.findIndex((p) => p.id === project.id) + 1) % pages.length];
   const links = (
     <ProjectLinks
+      id={project.id}
       name={text.name}
       ghLink={project.ghLink}
       privateRepo={project.privateRepo}
