@@ -8,8 +8,9 @@ if (demos.length < 20) throw new Error(`Only ${demos.length} demo links found: h
 
 /* Follows redirects as a browser does, cookies kept: a Streamlit app sends its visitors through a sign-in page that loops without them. */
 async function visit(url) {
-    const cookies = new Map();
+    const jars = {}; // one per host: the sign-in page and the application give the same name to different cookies
     for (let step = 0; step < 10; step++) {
+        const cookies = (jars[new URL(url).host] ||= new Map());
         const cookie = [...cookies].map((pair) => pair.join('=')).join('; ');
         const answer = await fetch(url, { redirect: 'manual', headers: cookie ? { cookie } : {}, signal: AbortSignal.timeout(30000) });
         const next = answer.status >= 300 && answer.status < 400 && answer.headers.get('location');
