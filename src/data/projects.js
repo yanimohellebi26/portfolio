@@ -183,7 +183,7 @@ export const CATEGORIES = [
  * WhyPath joins once its supervisor agrees, SHIELD once its RL and LLM part is done,
  * Amazigh Odyssey once it has a demo video.
  */
-export const FEATURED_IDS = ["hemicycle-12", "course-assistant-m1", "aiguilleur", "verified-cypher", "point-cloud-3d"];
+export const FEATURED_IDS = ["course-assistant-m1", "aiguilleur", "verified-cypher", "point-cloud-3d", "hemicycle-12"];
 
 /** Address of a project's own page, for the projects that have a write-up (undefined for the others). */
 export const pageOf = (project) => (studies[project.id] ? `/project/${project.id}` : undefined);

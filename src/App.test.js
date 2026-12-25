@@ -47,7 +47,7 @@ test("the selected projects of the home page lead to their own pages", () => {
   });
 });
 
-test("the selected projects come right after the first screen, each with its picture", () => {
+test("the current role comes right after the first screen, then the selected projects, each with its picture", () => {
   render(<App />);
   const band = screen.getByRole("region", { name: "Selected projects" });
   const shown = within(band)
@@ -55,7 +55,7 @@ test("the selected projects come right after the first screen, each with its pic
     .map((img) => img.getAttribute("src"));
   expect(shown).toEqual(FEATURED_IDS.map((id) => projects.find((p) => p.id === id).imgPath));
   const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-  expect(headings.slice(0, 3)).toEqual(["Selected projects", "Try it now", "Current role"]);
+  expect(headings.slice(0, 3)).toEqual(["Current role", "Selected projects", "Try it now"]);
   // The thumbnails have the small play button: the play mark and the length.
   within(band)
     .queryAllByRole("button", { name: /^Play the demo/ })
@@ -74,17 +74,16 @@ test("three apps can be tried at once: each opens its demo and leads to how it w
   });
 });
 
-test("the home page sums up the current role in one paragraph; its points are on the background page", () => {
+test("the home page sums up the current role in one line per tool; its points are on the background page", () => {
   const job = experience.find((entry) => entry.current);
   const shown = (text) => typo(text.replace(/\*\*/g, ""), "en");
   const { unmount } = render(<App />);
   const band = screen.getByRole("region", { name: "Current role" });
-  expect(band).toHaveTextContent(shown(job.brief.en));
-  expect(within(band).queryByRole("list")).toBeNull();
+  expect(within(band).getAllByRole("listitem").map((item) => item.textContent)).toEqual(job.brief.map((line) => shown(line.en)));
   expect(within(band).getByRole("link", { name: "Full background" })).toHaveAttribute("href", "/en/about");
   // The figures of the short version are the ones of the points.
   const all = job.points.map((point) => point.en).join(" ");
-  job.brief.en.match(/\d[\d,]*/g).forEach((figure) => expect(all).toContain(figure));
+  job.brief.flatMap((line) => line.en.match(/\d[\d,]*/g)).forEach((figure) => expect(all).toContain(figure));
   unmount();
   renderAt("/about");
   job.points.forEach((point) => expect(screen.getByRole("main")).toHaveTextContent(shown(point.en)));
@@ -104,7 +103,7 @@ test.each(Object.keys(studies))("the page of %s shows its write-up, its links an
   const hrefs = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
   expect(hrefs).toEqual(expect.arrayContaining([project.demoLinkEn || project.demoLink, project.ghLink].filter(Boolean)));
   expect(screen.getByRole("navigation", { name: "Where to go next" })).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "All projects" })).toHaveAttribute("href", "/en/project");
+  screen.getAllByRole("link", { name: "All projects" }).forEach((link) => expect(link).toHaveAttribute("href", "/en/project"));
 });
 
 test("a project without a write-up has no page of its own: its address shows its entry in the list", () => {

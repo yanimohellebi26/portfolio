@@ -11,7 +11,7 @@
     "description": "40 projets : agents LLM, RAG, machine learning, applications web, avec démos et code.",
     "image": "https://www.yanimohellebi.tech/portfolio-preview.png",
     "imageAlt": "Yani Mohellebi, ingénieur IA : agents LLM, RAG, évaluation. Disponible en septembre 2027.",
-    "lead": "hemicycle-12.webp"
+    "lead": "rag-master1-evaluation.webp"
   },
   {
     "path": "/research",
@@ -65,7 +65,7 @@
     },
     "type": "website",
     "title": "Contact | Yani Mohellebi",
-    "description": "Pour un poste, une thèse ou une question sur un projet, écrivez-moi. Je réponds en français ou en anglais.",
+    "description": "Pour un poste ou une question sur un projet, écrivez-moi. Je réponds en français ou en anglais.",
     "image": "https://www.yanimohellebi.tech/portfolio-preview.png",
     "imageAlt": "Yani Mohellebi, ingénieur IA : agents LLM, RAG, évaluation. Disponible en septembre 2027."
   },
@@ -214,7 +214,7 @@
     "description": "40 projects: LLM agents, RAG, machine learning and web apps, with demos and code.",
     "image": "https://www.yanimohellebi.tech/portfolio-preview-en.png",
     "imageAlt": "Yani Mohellebi, AI engineer: LLM agents, RAG, evaluation. Available from September 2027.",
-    "lead": "hemicycle-12.webp"
+    "lead": "rag-master1-evaluation.webp"
   },
   {
     "path": "/en/research",
@@ -265,7 +265,7 @@
     },
     "type": "website",
     "title": "Contact | Yani Mohellebi",
-    "description": "For a position, a PhD or a question about a project, write to me. I answer in French or English.",
+    "description": "For a position or a question about a project, write to me. I answer in French or English.",
     "image": "https://www.yanimohellebi.tech/portfolio-preview-en.png",
     "imageAlt": "Yani Mohellebi, AI engineer: LLM agents, RAG, evaluation. Available from September 2027."
   },

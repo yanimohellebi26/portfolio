@@ -61,8 +61,7 @@ function Hero() {
       label: { fr: "Projets", en: "Projects" },
       text: (
         <>
-          <NamedProjects items={featured.slice(0, 3)} />
-          {t({ fr: `, parmi ${projects.length}.`, en: `, out of ${projects.length}.` })}
+          <NamedProjects items={featured.slice(0, 3)} />.
         </>
       ),
     },
@@ -133,10 +132,26 @@ export default function Home() {
       <Hero />
 
       <Band
+        id="role"
+        title={t({ fr: "Poste actuel", en: "Current role" })}
+        aside={<PageLink to="/about">{t({ fr: "Tout le parcours", en: "Full background" })}</PageLink>}
+      >
+        <Entry title={job.title} org={job.org} place={job.place} when={job.when}>
+          <ul className="space-y-3">
+            {job.brief.map((line) => (
+              <li key={line.en}>
+                <Rich>{line}</Rich>
+              </li>
+            ))}
+          </ul>
+        </Entry>
+      </Band>
+
+      <Band
         wide
         id="projects"
         title={t({ fr: "Projets choisis", en: "Selected projects" })}
-        aside={<PageLink to="/project">{t({ fr: `Les ${projects.length} projets`, en: `All ${projects.length} projects` })}</PageLink>}
+        aside={<PageLink to="/project">{t({ fr: "Tous les projets", en: "All projects" })}</PageLink>}
       >
         <ul className="cards divide-y divide-line [--row-bottom:2.5rem] [--row-top:2.5rem]">
           {featured.map((project, index) => (
@@ -165,18 +180,6 @@ export default function Home() {
         aside={<span className="text-soft">{t({ fr: "Sans compte, sur téléphone ou ordinateur", en: "No account needed, on a phone or a computer" })}</span>}
       >
         <TryNow />
-      </Band>
-
-      <Band
-        id="role"
-        title={t({ fr: "Poste actuel", en: "Current role" })}
-        aside={<PageLink to="/about">{t({ fr: "Tout le parcours", en: "Full background" })}</PageLink>}
-      >
-        <Entry title={job.title} org={job.org} place={job.place} when={job.when}>
-          <p>
-            <Rich>{job.brief}</Rich>
-          </p>
-        </Entry>
       </Band>
 
       <Band

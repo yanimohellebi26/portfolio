@@ -17,7 +17,7 @@ export const links = {
 export const person = {
   name: "Yani Mohellebi",
   role: { fr: "Ingénieur IA", en: "AI engineer" },
-  location: { fr: "Paris et Lyon", en: "Paris and Lyon, France" },
+  location: { fr: "Paris ou Lyon", en: "Paris or Lyon, France" },
   // The line under the name.
   tagline: {
     fr: "Ingénieur IA. Je construis des agents LLM et je mesure ce qu'ils valent.",
@@ -29,8 +29,8 @@ export const person = {
     en: "Apprentice AI R&D engineer at Siemens Digital Industries Software in Lyon and Master 2 IASD student at Université Paris Dauphine-PSL. LLM agents, RAG, evaluation and explainability on graphs. Available from September 2027.",
   },
   availability: {
-    fr: "Disponible en septembre 2027 pour un CDI, un graduate programme ou une thèse.",
-    en: "Available from September 2027 for a permanent position, a graduate programme or a PhD.",
+    fr: "Disponible à partir de septembre 2027.",
+    en: "Available from September 2027.",
   },
   bio: {
     fr: "Depuis octobre 2025, je travaille chez Siemens Digital Industries Software à Lyon, dans l'équipe Simcenter AI Services, en alternance avec mon master. Je termine le master 2 IASD de Paris Dauphine-PSL en septembre 2027.",
@@ -40,26 +40,26 @@ export const person = {
     fr: "Je travaille sur deux sujets : l'explicabilité de l'apprentissage sur graphes et les systèmes multi-agents LLM. Je cherche aussi une thèse, CIFRE comprise, à partir de septembre 2027.",
     en: "I work on two subjects: explainability of machine learning on graphs, and multi-agent LLM systems. I am also looking for a PhD, industry-funded ones included, from September 2027.",
   },
-  // Shown as the last line of the summary on the home page, the date highlighted.
+  // The first line of the summary on the home page, the date highlighted.
   availabilityRow: {
     label: { fr: "Disponibilité", en: "Availability" },
     when: { fr: "Septembre 2027", en: "September 2027" },
     rest: {
-      fr: ", pour un CDI, un graduate programme ou une thèse.",
-      en: ", for a permanent position, a graduate programme or a PhD.",
+      fr: ", à Paris ou à Lyon.",
+      en: ", in Paris or Lyon, France.",
     },
   },
   contactLine: {
-    fr: "Pour un poste, une thèse ou une question sur un projet, écrivez-moi. Je réponds en français ou en anglais.",
-    en: "For a position, a PhD or a question about a project, write to me. I answer in French or English.",
+    fr: "Pour un poste ou une question sur un projet, écrivez-moi. Je réponds en français ou en anglais.",
+    en: "For a position or a question about a project, write to me. I answer in French or English.",
   },
   // The three lines under the tagline, read like the header of a résumé.
   summary: [
     {
       label: { fr: "Poste", en: "Role" },
       text: {
-        fr: "Ingénieur R&D IA en alternance chez Siemens Digital Industries Software, à Lyon. Développeur principal de la chaîne de revue d'AI GitLab Reviewer, qui relit les merge requests de 14 équipes de développement.",
-        en: "Apprentice AI R&D engineer at Siemens Digital Industries Software in Lyon. Lead developer of the review pipeline in AI GitLab Reviewer, the merge-request reviewer used by 14 development teams.",
+        fr: "Ingénieur R&D IA en alternance chez Siemens Digital Industries Software, à Lyon. J'y développe des agents de revue de code, de recherche dans les documents d'équipe et de support.",
+        en: "Apprentice AI R&D engineer at Siemens Digital Industries Software in Lyon. I build agents for code review, search in team documents and user support.",
       },
     },
     {
@@ -114,11 +114,21 @@ export const experience = [
     org: "Siemens Digital Industries Software",
     place: { fr: "Lyon", en: "Lyon, France" },
     when: { fr: "oct. 2025 – sept. 2027", en: "Oct 2025 – Sep 2027" },
-    // The home page's short version: words taken from the points below, nothing they do not say.
-    brief: {
-      fr: "Développeur principal de la chaîne de revue d'**AI GitLab Reviewer**, qui relit les merge requests de **14 équipes de développement**. Seul développeur de **Team Agent** (RAG agentique). Développement d'un **bot de support** et d'un **serveur MCP Microsoft 365**.",
-      en: "Lead developer of the review pipeline in **AI GitLab Reviewer**, the merge-request reviewer used by **14 development teams**. Sole developer of **Team Agent** (agentic RAG). Built a **support bot** and a **Microsoft 365 MCP server**.",
-    },
+    // The home page's short version, one line per tool: words taken from the points below, nothing they do not say.
+    brief: [
+      {
+        fr: "**AI GitLab Reviewer** relit les merge requests de **14 équipes de développement**. Je suis le développeur principal de sa chaîne de revue.",
+        en: "**AI GitLab Reviewer** reviews the merge requests of **14 development teams**. I am the lead developer of its review pipeline.",
+      },
+      {
+        fr: "Le **bot de support** que j'ai développé sert **plus de 3 000 utilisateurs** dans deux canaux Teams.",
+        en: "The **support bot** I built serves **more than 3,000 users** in two Teams channels.",
+      },
+      {
+        fr: "**Team Agent** répond aux questions sur les réunions, tickets, documents et code de l'équipe, avec **89 % de précision** sur un jeu de test. J'en suis le seul développeur.",
+        en: "**Team Agent** answers questions on the team's meetings, tickets, documents and code, with **89% precision** on a test set. I am its sole developer.",
+      },
+    ],
     points: siemensPoints,
     stack: ["TypeScript", "Python", "LangGraph", "MCP", "Azure OpenAI", "Codex CLI", "FastAPI", "Docker", "GitLab CI"],
   },

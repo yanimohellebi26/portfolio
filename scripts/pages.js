@@ -19,7 +19,7 @@ const ENGLISH = [
   [/(<html lang=")fr(")/, "en"],
   [/(<meta property="og:locale" content=")[^"]*(")/, "en_GB"],
   [/(<meta property="og:locale:alternate" content=")[^"]*(")/, "fr_FR"],
-  [/(<p>)Ingénieur IA\.[^<]*(<\/p>)/, "AI engineer. LLM agents, RAG, evaluation. Available from September 2027 for a permanent position, a graduate programme or a PhD."],
+  [/(<p>)Ingénieur IA\.[^<]*(<\/p>)/, "AI engineer. LLM agents, RAG, evaluation. Available from September 2027, in Paris or Lyon."],
   [/(<p>)Ce site a besoin de JavaScript[^<]*(<a )/, "This site needs JavaScript to show its pages. Without it: "],
 ];
 

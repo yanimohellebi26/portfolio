@@ -6,7 +6,7 @@ import previewFr from "../../Assets/cv-fr.webp";
 import { useT } from "../../i18n";
 import { Onward, PageHeader, PageLink } from "../ui";
 import { cvUpdated, links } from "../../data/profile";
-import { projects, studied } from "../../data/projects";
+import { studied } from "../../data/projects";
 
 /* Both files come from ../cv (make site): a one-page PDF per language and its picture. */
 export const CV = {
@@ -76,8 +76,8 @@ export default function ResumeNew() {
         ]}
       >
         {t({
-          fr: `${projects.length} projets avec leur code et leurs démos, dont ${studied().length} avec une page détaillée.`,
-          en: `${projects.length} projects with their code and demos, ${studied().length} of them with a detailed page.`,
+          fr: `Leur code et leurs démos ; ${studied().length} ont une page détaillée.`,
+          en: `Their code and demos; ${studied().length} have a detailed page.`,
         })}
       </Onward>
     </>
