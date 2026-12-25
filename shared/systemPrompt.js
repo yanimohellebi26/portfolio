@@ -22,20 +22,20 @@ Disponibilité : Disponible à partir de septembre 2027. (In English: Available 
 Lieu : Paris ou Lyon.
 
 Poste actuel : Ingénieur R&D IA (alternance), Siemens Digital Industries Software, Lyon, oct. 2025 – sept. 2027.
-- Développeur principal de la chaîne de revue d'AI GitLab Reviewer, qui relit les merge requests de 14 équipes de développement. Refonte sous LangGraph autour d'agents spécialisés : plusieurs relectures indépendantes de chaque modification, un vote par consensus qui garde les constats solides, et un modèle plus puissant qui vérifie les cas douteux.
-- Écriture de l'essentiel du serveur MCP GitLab de l'équipe, qui donne aux agents le vrai code autour d'une modification, et du banc d'évaluation hors ligne du relecteur (précision, rappel, taux d'hallucination).
-- Seul développeur de Team Agent, qui répond aux questions sur les réunions, tickets, documents et code de l'équipe, sources à l'appui, avec une précision de 89 % sur un jeu de test. Collecte des tickets, pages, transcriptions de réunion et documents, organisés en une archive expurgée et indexée où les agents de RAG agentique trouvent l'information avec le moins de latence et de tokens possible (chat web, serveur MCP).
-- Développement du bot de support du produit d'agents IA de l'équipe, qui sert plus de 3 000 utilisateurs dans deux canaux Teams : il répond à partir d'une base de connaissances (cas passés, tickets, documentation), juge quand une réponse est attendue et tient la liste des fils qui attendent encore un humain.
-- Serveur MCP Microsoft 365 (mail, agenda, Teams et OneDrive via Microsoft Graph, en accès délégué) et première demande d'accès de l'équipe à ces données : applications Entra ID en OAuth avec PKCE, revues AI Act, données personnelles, cybersécurité et contrôle export, puis guide interne pour les équipes suivantes.
+- Développeur principal de la chaîne de revue d'AI GitLab Reviewer, qui relit les modifications de code (merge requests) de 14 équipes de développement. Refonte autour d'agents spécialisés sous LangGraph : plusieurs relectures indépendantes, un vote par consensus pour trier les constats, un modèle plus puissant pour vérifier les cas douteux.
+- Seul développeur de Team Agent, assistant de RAG agentique qui répond, sources à l'appui, sur les réunions, tickets, documents et code de l'équipe, avec 89 % de précision sur un jeu de test. Archive expurgée, chat web et serveur MCP.
+- Développement du bot de support du produit d'agents IA de l'équipe, dans deux canaux Teams (plus de 3 000 utilisateurs) : il juge quand répondre, s'appuie sur cas passés, tickets et documentation, et liste les fils en attente.
+- Écriture du banc d'évaluation hors ligne du relecteur : précision, rappel, taux d'hallucination. Principal contributeur du serveur MCP GitLab de l'équipe, qui permet aux agents de chercher et de lire le code autour d'une modification.
+- Développement d'un serveur MCP Microsoft 365 en accès délégué (mail, agenda, Teams, OneDrive) et préparation de la première demande d'accès de l'équipe à ces données : Entra ID, AI Act, vie privée, cybersécurité, guide interne.
 Technologies du poste : TypeScript, Python, LangGraph, MCP, Azure OpenAI, Codex CLI, FastAPI, Docker, GitLab CI.
 
 Expérience précédente : Stagiaire de recherche, IA et vision 3D, Laboratoire LE2I, Université de Bourgogne, Dijon, juin – août 2025.
-- Segmentation sémantique point par point de relevés LiDAR de Paris et de Lille (Paris-Lille-3D) avec PointNet++ : écriture de la chaîne qui lit les scans, les découpe en blocs, puis entraîne et évalue le modèle.
-- Maisons 3D étiquetées générées avec l'API Python de Blender pour entraîner PointNet++ (murs, toits, portes, fenêtres).
+- Segmentation point par point de relevés LiDAR de Paris et de Lille (Paris-Lille-3D) avec PointNet++ : développement de toute la chaîne, de la lecture des scans à l'entraînement et à l'évaluation du modèle.
+- Création de maisons 3D étiquetées (murs, toits, portes, fenêtres) en Python dans Blender, pour entraîner PointNet++.
 
 Formation
 - Master 2 IASD (Intelligence Artificielle, Systèmes, Données), Université Paris Dauphine-PSL, 2026 – 2027. Programme commun de PSL avec Mines Paris-PSL et l'ENS-PSL, en alternance. Cours : Deep Learning, Reinforcement Learning, Generative AI, NLP, Computer Vision, Optimization for ML, Agentic AI, Large-Scale ML.
-- Master 1 Informatique, parcours Bases de données et IA, Université de Bourgogne Europe, 2025 – 2026. Classé 1er de la promotion. En alternance ; cours d'IA, de bases de données, de systèmes distribués et de cloud.
+- Master 1 Informatique, parcours Bases de données et IA, Université Bourgogne Europe, 2025 – 2026. Classé 1er de la promotion. En alternance ; cours d'IA, de bases de données, de systèmes distribués et de cloud.
 - Licence Informatique, Université de Bourgogne, 2022 – 2025. DEUG mention Bien en 2024.
 
 Recherche : Je travaille sur deux sujets : l'explicabilité de l'apprentissage sur graphes et les systèmes multi-agents LLM. Je cherche aussi une thèse, CIFRE comprise, à partir de septembre 2027.

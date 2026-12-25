@@ -85,24 +85,24 @@ export const person = {
  */
 const siemensPoints = [
   {
-    fr: "Développeur principal de la chaîne de revue d'**AI GitLab Reviewer**, qui relit les merge requests de **14 équipes de développement**. Refonte sous LangGraph autour d'agents spécialisés : plusieurs relectures indépendantes de chaque modification, un vote par consensus qui garde les constats solides, et un modèle plus puissant qui vérifie les cas douteux.",
-    en: "Lead developer of the review pipeline in **AI GitLab Reviewer**, the merge-request reviewer used by **14 development teams**. Rebuilt it in LangGraph around specialist agents: each change gets independent review passes, a consensus vote keeps the findings that hold, and a stronger model verifies the uncertain ones.",
+    fr: "Développeur principal de la chaîne de revue d'**AI GitLab Reviewer**, qui relit les modifications de code (merge requests) de **14 équipes de développement**. Refonte autour d'agents spécialisés sous LangGraph : plusieurs relectures indépendantes, un vote par consensus pour trier les constats, un modèle plus puissant pour vérifier les cas douteux.",
+    en: "Lead developer of the review pipeline in **AI GitLab Reviewer**, which reviews merge requests for **14 development teams**. Rebuilt it around specialist agents in LangGraph: several independent passes over each change, a consensus vote to filter the findings, a stronger model to check the uncertain ones.",
   },
   {
-    fr: "Écriture de l'essentiel du serveur MCP GitLab de l'équipe, qui donne aux agents le vrai code autour d'une modification, et du banc d'évaluation hors ligne du relecteur (précision, rappel, taux d'hallucination).",
-    en: "Wrote most of the team's GitLab MCP server, whose code-search and file-reading tools give the agents the real code around a change, and the offline benchmark that measures the reviewer's precision, recall and hallucination rate.",
+    fr: "Seul développeur de **Team Agent**, assistant de **RAG agentique** qui répond, sources à l'appui, sur les réunions, tickets, documents et code de l'équipe, avec **89 % de précision** sur un jeu de test. Archive expurgée, chat web et serveur MCP.",
+    en: "Sole developer of **Team Agent**, an **agentic RAG** assistant that answers questions on the team's meetings, tickets, documents and code and cites its sources, with **89% precision** on a test set. Redacted archive, web chat, MCP server.",
   },
   {
-    fr: "Seul développeur de **Team Agent**, qui répond aux questions sur les réunions, tickets, documents et code de l'équipe, sources à l'appui, avec une précision de 89 % sur un jeu de test. Collecte des tickets, pages, transcriptions de réunion et documents, organisés en une archive expurgée et indexée où les agents de **RAG agentique** trouvent l'information avec le moins de latence et de tokens possible (chat web, serveur MCP).",
-    en: "Sole developer of **Team Agent**, an assistant that answers questions on the team's meetings, tickets, documents and code, citing its sources, with 89% precision on a test set. Collected the tickets, pages, meeting transcripts and documents and organised them into a redacted, indexed archive where the **agentic RAG** agents find what they need with as little latency and as few tokens as possible; served as a web chat and MCP server.",
+    fr: "Développement du **bot de support** du produit d'agents IA de l'équipe, dans deux canaux Teams (**plus de 3 000 utilisateurs**) : il juge quand répondre, s'appuie sur cas passés, tickets et documentation, et liste les fils en attente.",
+    en: "Built the **support bot** for the team's AI agent product, in two Teams channels (**more than 3,000 users**): it judges when to reply, answers from past cases, tickets and documentation, and lists the threads still waiting for a human.",
   },
   {
-    fr: "Développement du **bot de support** du produit d'agents IA de l'équipe, qui sert **plus de 3 000 utilisateurs** dans deux canaux Teams : il répond à partir d'une base de connaissances (cas passés, tickets, documentation), juge quand une réponse est attendue et tient la liste des fils qui attendent encore un humain.",
-    en: "Built the **support bot** of the team's AI agent product, which serves **more than 3,000 users** in two Teams channels: it answers from a knowledge base of past cases, tickets and documentation, judges when a reply is expected and tracks the threads still waiting for a human.",
+    fr: "Écriture du **banc d'évaluation hors ligne** du relecteur : précision, rappel, taux d'hallucination. Principal contributeur du serveur MCP GitLab de l'équipe, qui permet aux agents de chercher et de lire le code autour d'une modification.",
+    en: "Wrote the **offline benchmark** that measures the reviewer's precision, recall and hallucination rate. Main contributor to the team's GitLab MCP server, which lets the agents search and read the code around a change.",
   },
   {
-    fr: "**Serveur MCP Microsoft 365** (mail, agenda, Teams et OneDrive via Microsoft Graph, en accès délégué) et première demande d'accès de l'équipe à ces données : applications Entra ID en OAuth avec PKCE, revues AI Act, données personnelles, cybersécurité et contrôle export, puis guide interne pour les équipes suivantes.",
-    en: "Built a **Microsoft 365 MCP server** (mail, calendar, Teams and OneDrive through Microsoft Graph, delegated access only) and prepared the team's first request to read that data: Entra ID apps with OAuth and PKCE, EU AI Act, privacy, cybersecurity and export-control reviews, and an internal guide for the teams that follow.",
+    fr: "Développement d'un **serveur MCP Microsoft 365** en accès délégué (mail, agenda, Teams, OneDrive) et préparation de la première demande d'accès de l'équipe à ces données : Entra ID, AI Act, vie privée, cybersécurité, guide interne.",
+    en: "Built a **Microsoft 365 MCP server** with delegated access (mail, calendar, Teams, OneDrive) and prepared the team's first request to read that data: Entra ID apps, EU AI Act, privacy and cybersecurity submissions, internal guide.",
   },
 ];
 
@@ -140,12 +140,12 @@ export const experience = [
     when: { fr: "juin – août 2025", en: "Jun – Aug 2025" },
     points: [
       {
-        fr: "Segmentation sémantique point par point de relevés LiDAR de Paris et de Lille (Paris-Lille-3D) avec PointNet++ : écriture de la chaîne qui lit les scans, les découpe en blocs, puis entraîne et évalue le modèle.",
-        en: "Per-point semantic segmentation of urban LiDAR scans of Paris and Lille (Paris-Lille-3D) with PointNet++: wrote the pipeline that parses the scans, cuts them into blocks, then trains and evaluates the model.",
+        fr: "Segmentation point par point de relevés LiDAR de Paris et de Lille (Paris-Lille-3D) avec PointNet++ : développement de toute la chaîne, de la lecture des scans à l'entraînement et à l'évaluation du modèle.",
+        en: "Segmented LiDAR scans of Paris and Lille (Paris-Lille-3D) point by point with PointNet++; wrote the whole pipeline, from parsing the scans to training and evaluating the model.",
       },
       {
-        fr: "Maisons 3D étiquetées générées avec l'API Python de Blender pour entraîner PointNet++ (murs, toits, portes, fenêtres).",
-        en: "Generated labelled 3D houses with Blender's Python API to train PointNet++ on walls, roofs, doors and windows.",
+        fr: "Création de maisons 3D étiquetées (murs, toits, portes, fenêtres) en Python dans Blender, pour entraîner PointNet++.",
+        en: "Generated labelled 3D houses (walls, roofs, doors, windows) with Blender's Python API to train PointNet++.",
       },
     ],
     stack: ["Python", "PyTorch", "PointNet++", "Blender"],
@@ -173,7 +173,7 @@ export const education = [
       fr: "Master 1 Informatique, parcours Bases de données et IA",
       en: "Master 1 Computer Science, Databases and AI track",
     },
-    org: "Université de Bourgogne Europe",
+    org: "Université Bourgogne Europe",
     when: "2025 – 2026",
     text: {
       fr: "**Classé 1er de la promotion.** En alternance ; cours d'IA, de bases de données, de systèmes distribués et de cloud.",
@@ -317,7 +317,7 @@ export const research = [
       fr: "Explications de prédictions de liens sur des graphes, vérifiées auprès du modèle : chacune doit être nécessaire et suffisante. Étude sur 3 graphes et 4 prédicteurs, dont R-GCN et LightGCN. Le code (bibliothèque Python, plugin Neo4j, serveur MCP) reste privé jusqu'à la prépublication.",
       en: "Explains link predictions on graphs and verifies with the model that each explanation is necessary and sufficient. Studied on 3 graphs and 4 predictors, including R-GCN and LightGCN. The code (Python library, Neo4j plugin, MCP server) stays private until the preprint.",
     },
-    stack: ["PyTorch", "Neo4j GDS", "Java"],
+    stack: ["PyTorch", "Neo4j", "Java"],
   },
   {
     id: "hemicycle",

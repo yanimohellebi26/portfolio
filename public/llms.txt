@@ -7,7 +7,7 @@
 - [Home](https://www.yanimohellebi.tech/en): Overview, current role, selected projects and availability.
 - [Projects](https://www.yanimohellebi.tech/en/project): 40 AI, ML, systems and web projects with code and live demos.
 - [Research](https://www.yanimohellebi.tech/en/research): Graph learning explainability, multi-agent LLM systems and ML reproductions.
-- [Background](https://www.yanimohellebi.tech/en/about): Experience at Siemens DISW and LE2I lab, education and skills.
+- [Background](https://www.yanimohellebi.tech/en/about): Experience at Siemens Digital Industries Software and the LE2I lab, education and skills.
 - [Résumé](https://www.yanimohellebi.tech/en/resume): One-page PDF résumé in English and French.
 - [Contact](https://www.yanimohellebi.tech/en/contact): Email (yanimohellebi@gmail.com), LinkedIn and GitHub.
 

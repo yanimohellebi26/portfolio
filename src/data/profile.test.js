@@ -66,15 +66,19 @@ test("the Siemens entry holds its five points and the names of the résumé, and
   expect([...new Set(named)].sort()).toEqual([
     "14 development teams",
     "14 équipes de développement",
+    "89 % de précision",
+    "89% precision",
     "AI GitLab Reviewer",
     "Microsoft 365 MCP server",
     "RAG agentique",
-    "Serveur MCP Microsoft 365",
     "Team Agent",
     "agentic RAG",
+    "banc d'évaluation hors ligne",
     "bot de support",
     "more than 3,000 users",
-    "plus de 3 000 utilisateurs",
+    "offline benchmark",
+    "plus de 3 000 utilisateurs",
+    "serveur MCP Microsoft 365",
     "support bot",
   ]);
   expect(siemens.stack).toEqual(["TypeScript", "Python", "LangGraph", "MCP", "Azure OpenAI", "Codex CLI", "FastAPI", "Docker", "GitLab CI"]);

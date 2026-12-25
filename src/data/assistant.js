@@ -113,7 +113,7 @@ export function buildLlmsTxt() {
     `- [Home](${siteUrl("en", "/")}): Overview, current role, selected projects and availability.`,
     `- [Projects](${siteUrl("en", "/project")}): ${projects.length} AI, ML, systems and web projects with code and live demos.`,
     `- [Research](${siteUrl("en", "/research")}): Graph learning explainability, multi-agent LLM systems and ML reproductions.`,
-    `- [Background](${siteUrl("en", "/about")}): Experience at Siemens DISW and LE2I lab, education and skills.`,
+    `- [Background](${siteUrl("en", "/about")}): Experience at Siemens Digital Industries Software and the LE2I lab, education and skills.`,
     `- [Résumé](${siteUrl("en", "/resume")}): One-page PDF résumé in English and French.`,
     `- [Contact](${siteUrl("en", "/contact")}): Email (${links.email}), LinkedIn and GitHub.`,
     "",
