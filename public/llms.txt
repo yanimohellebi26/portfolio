@@ -40,7 +40,7 @@
 - [MovieCard](https://moviecard-seven.vercel.app/visiteur): 341 films, and a collectible card for each one watched. On 50 questions, the assistant's search puts 98% of the expected films in its top 5.
 - [Movie Quote Catcher](https://movie-quote-catcher.vercel.app): A shortcut captures the last 30 seconds of a film in Chrome, and Gemini names it. On 50 excerpts of old films: 9 right titles, 17 wrong, 24 unanswered.
 - [Welcome to Lyon](https://welcome-to-lyon.vercel.app): For international students arriving in Lyon: 21 steps from the visa to housing aid, weekly meet-ups, 107 associations and a bilingual events calendar.
-- [Paris by Night](https://paris-by-night-umber.vercel.app): Guide to 17 places to dance in Paris, printed as posters on a turning Morris column, with a map and a price comparison. Everything runs in the browser.
+- [Paris by Night](https://paris-by-night-umber.vercel.app): 2,129 bars, clubs and music venues in Paris on a street map, hour by hour. A place only shows as open if its hours were checked within a year.
 - [Portfolio](https://www.yanimohellebi.tech): This site. Its pages and its assistant draw on the same data, and a test fails as soon as the assistant falls behind.
 - [Campus Connect](https://campusconnect-tawny-six.vercel.app): Students find a project team, an event or an internship. The search only shows items that exist; 28 end-to-end tests cover the API.
 - [SHIELD](https://shield-game-five.vercel.app): 2 to 8 players, online or against the computer. The server decides: each player receives only what they may see.

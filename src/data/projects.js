@@ -839,7 +839,7 @@ export const projects = [
     ghLink: "https://github.com/yanimohellebi26/detecteur-spam",
     // The model runs in the browser: nothing is sent to a server.
     demoLink: "https://detecteur-spam.vercel.app",
-    demoLang: "fr",
+    demoLinkEn: "https://detecteur-spam.vercel.app/en/",
   },
   /* ── Products and web ──────────────────────────────── */
   {
@@ -1044,26 +1044,26 @@ export const projects = [
       size: [1280, 800],
       seconds: 15,
       shows: {
-        en: "The poster column turns with the list of 17 bars, filters sort them by price, the map opens a bar's page and a table compares 3 bars.",
-        fr: "La colonne d'affiches tourne avec la liste des 17 bars, les filtres les trient par prix, la carte ouvre la fiche d'un bar et un tableau en compare 3.",
+        en: "On a Saturday evening set for the recording: the hour slides from 9 pm to 2 am and the count of open places follows, then the map, a night planned in two stops and the Pigalle page.",
+        fr: "Un samedi soir choisi pour l'enregistrement : l'heure glisse de 21 h à 2 h et le nombre de lieux ouverts suit, puis la carte, une soirée composée en deux étapes et la page de Pigalle.",
       },
     },
     category: "web",
     title: {
-      en: "Paris by Night — Bars and clubs on a poster column",
-      fr: "Paris by Night — Bars et clubs sur une colonne Morris",
+      en: "Paris by Night — Which bars are open now",
+      fr: "Paris by Night — Les bars ouverts, heure par heure",
     },
     summary: {
-      en: "Guide to 17 places to dance in Paris, printed as posters on a turning Morris column, with a map and a price comparison. Everything runs in the browser.",
-      fr: "Guide de 17 lieux où danser à Paris, imprimés en affiches sur une colonne Morris qui tourne, avec une carte et un comparateur de prix, le tout dans le navigateur.",
+      en: "2,129 bars, clubs and music venues in Paris on a street map, hour by hour. A place only shows as open if its hours were checked within a year.",
+      fr: "2 129 bars, clubs et salles de concert de Paris sur une carte des rues, heure par heure. « Ouvert » suppose des horaires de moins d'un an.",
     },
     description: {
-      en: "Guide to 17 bars, clubs and lounges where you can dance in Paris. Each place has its poster on a Morris column drawn on a canvas: the column turns from one district to the next as the list scrolls. Search by name, district or music, filters by price, search around a district, a Leaflet map and a comparison of two or three bars. The first interface was generated with Figma Make, then the code and the design were redone. Prices and opening hours were noted in early 2026 and have not been checked with the venues.\n\n**Tech stack:** React 18, TypeScript, Vite, Canvas, Leaflet, GitHub Actions",
-      fr: "Guide de 17 bars, clubs et lounges où danser à Paris. Chaque lieu a son affiche sur une colonne Morris dessinée dans un canvas : la colonne tourne d'un quartier à l'autre quand la liste défile. Recherche par nom, quartier ou musique, filtres par prix, recherche autour d'un quartier, carte Leaflet et comparateur de deux ou trois bars. La première interface a été générée avec Figma Make, puis le code et l'habillage ont été refaits. Les prix et les horaires ont été relevés début 2026 et n'ont pas été vérifiés auprès des établissements.\n\n**Technologies utilisées :** React 18, TypeScript, Vite, Canvas, Leaflet, GitHub Actions",
+      en: "Guide to Paris at night, in French and English: 2,129 bars, pubs, clubs and music venues from OpenStreetMap, on a street map. Move the hour along the evening to see what stays open, plan a night in two stops with the last metros, and send friends an invitation that fits in a link. I compared the data with the venues' own websites before correcting it: 16 of the 27 opening hours I could compare were wrong on at least one day. So the site only says \"open\" for the 298 places whose hours were checked within a year, and shows the others as to be confirmed. That does not remove every error: 7 of 20 checked places still differed on at least one evening. It is a static site, with no account and no server.\n\n**Tech stack:** React 18, TypeScript, Vite, MapLibre GL, OpenStreetMap, GitHub Actions",
+      fr: "Guide de Paris la nuit, en français et en anglais : 2 129 bars, pubs, clubs et salles de concert tirés d'OpenStreetMap, sur une carte des rues. On fait glisser l'heure pour voir ce qui reste ouvert, on compose une soirée en deux étapes avec les derniers métros, et on envoie à ses amis une invitation qui tient dans un lien. J'ai comparé les données aux sites des lieux avant de les corriger : 16 des 27 horaires comparables étaient faux au moins un jour. Le site ne dit donc « ouvert » que pour les 298 lieux dont les horaires ont été contrôlés depuis moins d'un an, et affiche les autres « à confirmer ». Il reste des erreurs : 7 lieux contrôlés sur 20 s'écartaient encore un soir au moins. C'est un site statique, sans compte ni serveur.\n\n**Technologies utilisées :** React 18, TypeScript, Vite, MapLibre GL, OpenStreetMap, GitHub Actions",
     },
     ghLink: "https://github.com/yanimohellebi26/paris",
     demoLink: "https://paris-by-night-umber.vercel.app",
-    demoLang: "fr",
+    demoLinkEn: "https://paris-by-night-umber.vercel.app/en",
   },
   {
     id: "portfolio",

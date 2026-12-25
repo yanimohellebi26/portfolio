@@ -23,6 +23,7 @@ export const videos = {
   "linkedin-chat": { file: "linkedin-chat", seconds: 40 },
   "book-rec": { file: "book-rec", seconds: 41 },
   cheat: { file: "cheat", seconds: 38 },
+  spam: { file: "spam", seconds: 43 },
   lyon: { file: "lyon", seconds: 59 },
   nutrimind: { file: "nutrimind", seconds: 42 },
   serie: { file: "serie", seconds: 40 },
