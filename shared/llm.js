@@ -20,7 +20,7 @@ function vertexBaseURL(project, location) {
 
 /*
  * Gemini thinks before answering and its thinking counts against max_tokens: left on, it spent
- * the whole 320-token budget and the answer was cut off. The value that turns it off differs by
+ * the whole budget (320 tokens at the time) and the answer was cut off. The value that turns it off differs by
  * model (measured on 2026-12-14): "none" for gemini-3.5-flash-lite, "minimal" for gemini-3.5-flash.
  */
 function reasoningOff(model) {

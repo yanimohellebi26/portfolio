@@ -25,6 +25,15 @@ const COPY = {
   close: { fr: "Fermer l'assistant", en: "Close the assistant" },
   writing: { fr: "L'assistant écrit", en: "The assistant is writing" },
   suggestions: { fr: "Exemples de questions", en: "Example questions" },
+  // Under an answer that is not a whole answer of the model.
+  prepared: {
+    fr: "Le modèle ne répond pas pour le moment : ce texte vient directement des pages du site.",
+    en: "The model is not answering at the moment: this text comes straight from the site's pages.",
+  },
+  cut: {
+    fr: "Réponse raccourcie : posez une question plus précise pour la suite.",
+    en: "Shortened answer: ask a more precise question for the rest.",
+  },
 };
 
 const EMAIL = /^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/;
@@ -32,61 +41,104 @@ const EMAIL = /^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/;
 /** A keyboard and a mouse: the question field can take the focus without a screen keyboard covering the panel. */
 const finePointer = () => typeof window !== "undefined" && Boolean(window.matchMedia?.("(hover: hover) and (pointer: fine)").matches);
 
+const INLINE = new RegExp(
+  [
+    /\[[^\]\n]+\]\([^()\s]+\)/, // [text](address)
+    /\*\*[^*]+\*\*/,
+    /`[^`]+`/,
+    /\*[^*\s](?:[^*]*[^*\s])?\*/,
+    /https?:\/\/[^\s)]+[^\s).,;:]/,
+    /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/,
+  ]
+    .map((pattern) => pattern.source)
+    .join("|"),
+  "g",
+);
+
+/** A link of an answer: a page of this site opens in place, any other web address in a new tab. */
+function AnswerLink({ href, label, onNavigate }) {
+  if (href === SITE_URL || href.startsWith(`${SITE_URL}/`) || /^\/(?!\/)/.test(href)) {
+    return (
+      <PageLink to={(href.startsWith(SITE_URL) ? href.slice(SITE_URL.length) : href) || "/"} className="link break-words" onClick={onNavigate}>
+        {label}
+      </PageLink>
+    );
+  }
+  const web = /^https?:\/\//.test(href);
+  if (!web && !/^mailto:/.test(href)) return label;
+  return (
+    <a href={href} {...(web ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="link break-words">
+      {label}
+    </a>
+  );
+}
+
+function inline(text, language, onNavigate) {
+  const nodes = [];
+  let from = 0;
+  for (const match of text.matchAll(INLINE)) {
+    const part = match[0];
+    const key = match.index;
+    if (key > from) nodes.push(typo(text.slice(from, key), language));
+    from = key + part.length;
+    if (part.startsWith("[")) {
+      const [, label, href] = part.match(/^\[(.+)\]\((.+)\)$/);
+      nodes.push(<AnswerLink key={key} href={href} label={typo(label.replace(/\*\*|`/g, ""), language)} onNavigate={onNavigate} />);
+    } else if (part.startsWith("**")) nodes.push(<strong key={key}>{inline(part.slice(2, -2), language, onNavigate)}</strong>);
+    else if (part.startsWith("`")) {
+      nodes.push(
+        <code key={key} className="rounded bg-paper/70 px-1 py-0.5 font-mono text-[0.875em]">
+          {part.slice(1, -1)}
+        </code>,
+      );
+    } else if (part.startsWith("*")) nodes.push(<em key={key}>{inline(part.slice(1, -1), language, onNavigate)}</em>);
+    else if (EMAIL.test(part)) nodes.push(<AnswerLink key={key} href={`mailto:${part}`} label={part} />);
+    else nodes.push(<AnswerLink key={key} href={part} label={part.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} onNavigate={onNavigate} />);
+  }
+  if (from < text.length) nodes.push(typo(text.slice(from), language));
+  return nodes;
+}
+
 /**
- * Assistant answers may hold **strong** and *emphasised* passages (a title, a project's name), web and
- * e-mail addresses; the rest gets the site's typography. An address of this site opens in place,
- * without a new tab (`onNavigate` is called then).
+ * Assistant answers are light Markdown: **strong** and *emphasised* passages, `code`, titles, lists,
+ * [links](address), bare web and e-mail addresses. The rest gets the site's typography. An address of
+ * this site opens in place, without a new tab (`onNavigate` is called then).
  */
 export function Formatted({ text, language, onNavigate }) {
-  return text.split("\n").map((line, i) => (
-    // eslint-disable-next-line react/no-array-index-key
-    <span key={i} className="block">
-      {line.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*\s](?:[^*]*[^*\s])?\*|https?:\/\/[^\s)]+[^\s).,;:]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g).map((part, j) => {
-        if (part.startsWith("**") && part.endsWith("**")) {
+  const blocks = [];
+  text.split("\n").forEach((raw) => {
+    const line = raw.trim();
+    if (!line) return;
+    const bullet = line.match(/^[*\-•]\s+(.+)$/);
+    const numbered = line.match(/^\d{1,2}[.)]\s+(.+)$/);
+    const kind = (bullet && "ul") || (numbered && "ol") || "text";
+    const content = (bullet || numbered || [])[1] || line;
+    const last = blocks[blocks.length - 1];
+    if (kind !== "text" && last?.kind === kind) last.items.push(content);
+    else blocks.push({ kind, items: [content] });
+  });
+  return blocks.map(({ kind, items }, i) => {
+    if (kind === "text") {
+      const title = items[0].match(/^#{1,6}\s+(.+)$/);
+      const content = inline(title ? title[1] : items[0], language, onNavigate);
+      return (
+        // eslint-disable-next-line react/no-array-index-key
+        <span key={i} className="block">
+          {title ? <strong>{content}</strong> : content}
+        </span>
+      );
+    }
+    const List = kind;
+    return (
+      // eslint-disable-next-line react/no-array-index-key
+      <List key={i} className={`space-y-1 pl-5 ${kind === "ul" ? "list-disc" : "list-decimal"}`}>
+        {items.map((item, j) => (
           // eslint-disable-next-line react/no-array-index-key
-          return <strong key={j}>{typo(part.slice(2, -2), language)}</strong>;
-        }
-        if (part.length > 2 && part.startsWith("`") && part.endsWith("`")) {
-          return (
-            // eslint-disable-next-line react/no-array-index-key
-            <code key={j} className="rounded bg-paper/70 px-1 py-0.5 font-mono text-[0.875em]">
-              {part.slice(1, -1)}
-            </code>
-          );
-        }
-        if (part.length > 2 && part.startsWith("*") && part.endsWith("*")) {
-          // eslint-disable-next-line react/no-array-index-key
-          return <em key={j}>{typo(part.slice(1, -1), language)}</em>;
-        }
-        if (EMAIL.test(part)) {
-          return (
-            // eslint-disable-next-line react/no-array-index-key
-            <a key={j} href={`mailto:${part}`} className="link break-all">
-              {part}
-            </a>
-          );
-        }
-        if (/^https?:\/\//.test(part)) {
-          const label = part.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-          if (part === SITE_URL || part.startsWith(`${SITE_URL}/`)) {
-            return (
-              // eslint-disable-next-line react/no-array-index-key
-              <PageLink key={j} to={part.slice(SITE_URL.length) || "/"} className="link break-all" onClick={onNavigate}>
-                {label}
-              </PageLink>
-            );
-          }
-          return (
-            // eslint-disable-next-line react/no-array-index-key
-            <a key={j} href={part} target="_blank" rel="noopener noreferrer" className="link break-all">
-              {label}
-            </a>
-          );
-        }
-        return typo(part, language);
-      })}
-    </span>
-  ));
+          <li key={j}>{inline(item, language, onNavigate)}</li>
+        ))}
+      </List>
+    );
+  });
 }
 
 function restore() {
@@ -182,11 +234,12 @@ export default function Chatbot() {
     async (raw) => {
       const question = raw.trim().slice(0, MAX_LENGTH);
       if (!question || loading) return;
-      const history = messages.slice(-10);
+      const history = messages.slice(-10).map(({ sender, text }) => ({ sender, text }));
       setMessages((prev) => [...prev, { sender: "user", text: question }]);
       setInput("");
       setLoading(true);
       let reply;
+      let note;
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
@@ -194,12 +247,15 @@ export default function Chatbot() {
           body: JSON.stringify({ message: question, history }),
         });
         if (!res.ok) throw new Error(`status ${res.status}`);
-        reply = (await res.json()).reply;
+        const answer = await res.json();
+        reply = answer.reply;
         if (!reply) throw new Error("empty reply");
+        if (answer.cut) note = "cut";
       } catch {
         reply = localAnswer(question, language);
+        note = "prepared";
       }
-      setMessages((prev) => [...prev, { sender: "bot", text: reply }]);
+      setMessages((prev) => [...prev, { sender: "bot", text: reply, note }]);
       setLoading(false);
     },
     [language, loading, messages],
@@ -268,6 +324,7 @@ export default function Chatbot() {
             // eslint-disable-next-line react/no-array-index-key
             <div key={index} data-answer className="max-w-[92%] space-y-1 break-words rounded-lg rounded-tl-sm bg-wash px-3 py-2">
               <Formatted text={message.text} language={language} onNavigate={leaveForPage} />
+              {COPY[message.note] && <p className="pt-1 text-[0.8125rem] text-soft">{t(COPY[message.note])}</p>}
             </div>
           ),
         )}

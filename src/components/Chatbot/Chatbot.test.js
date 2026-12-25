@@ -1,4 +1,6 @@
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { SITE_URL } from "../../data/profile";
 import { Formatted } from "./Chatbot";
 
 test("an answer shows the model's bold, italic and inline code passages cleanly", () => {
@@ -14,4 +16,26 @@ test("an answer shows the model's bold, italic and inline code passages cleanly"
   expect(answer).not.toHaveTextContent(/\*WhyPath|\*\*|`/);
   // A lone asterisk between spaces is not emphasis.
   expect(answer).toHaveTextContent("2 * 3 = 6.");
+});
+
+test("lists, titles and links written in Markdown are shown as such", () => {
+  const onNavigate = jest.fn();
+  render(
+    <MemoryRouter>
+      <div data-testid="answer">
+        <Formatted
+          text={`### Projets\n*   **Hémicycle 12** : [la démo](https://hemicycle-12.vercel.app)\n    - *WhyPath*\n\n1. [Recherche](${SITE_URL}/research)\n2. deux\n[non](file:///x)`}
+          language="fr"
+          onNavigate={onNavigate}
+        />
+      </div>
+    </MemoryRouter>,
+  );
+  const answer = screen.getByTestId("answer");
+  expect(screen.getAllByRole("list")).toHaveLength(2);
+  expect(screen.getAllByRole("listitem")).toHaveLength(4);
+  expect(screen.getByRole("link", { name: "la démo" })).toHaveAttribute("href", "https://hemicycle-12.vercel.app");
+  expect(screen.getByRole("link", { name: "Recherche" })).toHaveAttribute("href", "/research");
+  expect(screen.getAllByRole("link")).toHaveLength(2);
+  expect(answer).not.toHaveTextContent(/[*#[\]]/);
 });
