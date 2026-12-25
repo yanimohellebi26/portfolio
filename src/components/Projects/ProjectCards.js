@@ -144,6 +144,8 @@ export const mainLinks = (project) => (project.repos ? { repos: project.repos.sl
  * and the picture opens larger. Under a mouse the whole entry is the target of the one or the
  * other (see `lift` in ui.js); an entry with neither stays flat.
  *
+ * `large` gives the picture a little more than half of the entry (the home page).
+ *
  * `className` is for the list the entry sits in (its air above and below, see `.row`).
  *
  * Every entry with a picture has it at the same size, beside the text on a wide screen, except the
@@ -171,6 +173,7 @@ export default function ProjectCard({
   status,
   image = "lazy",
   cover,
+  large = false,
   open,
   headingLevel = 3,
   className = "",
@@ -193,7 +196,7 @@ export default function ProjectCard({
       id={id ? `p-${id}` : undefined}
       tabIndex={id ? -1 : undefined}
       className={`card row grid gap-x-10 focus:outline-none ${block.className || ""} ${className} gap-y-4 ${
-        picture && !cover ? "md:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_17rem]" : ""
+        !picture || cover ? "" : large ? "md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:items-center" : "md:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_17rem]"
       }`}
     >
       <div className="min-w-0">

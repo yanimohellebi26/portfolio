@@ -1,11 +1,11 @@
 import React from "react";
 import { useT } from "../../i18n";
 import { Band, Entry, Ext, PageLink, Rich, lift } from "../ui";
+import TryNow from "./TryNow";
 import ProjectCard, { mainLinks } from "../Projects/ProjectCards";
 import { experience, links, person, research, researchThemes } from "../../data/profile";
 import { FEATURED_IDS, pageOf, projectHref, projects } from "../../data/projects";
 import { projectName } from "../../data/projectText";
-import { studyOf } from "../../data/studies";
 import portrait288 from "../../Assets/portrait-288.webp";
 import portrait384 from "../../Assets/portrait-384.webp";
 import portrait576 from "../../Assets/portrait-576.webp";
@@ -53,9 +53,11 @@ function Hero() {
     },
     { to: "/about", label: role.label, text: t(role.text) },
     { to: "/about#education", label: studies.label, text: t(studies.text) },
-    { to: "/research", label: researchRow.label, text: t(researchRow.text) },
+    // The next two are said again further down: a phone goes to the first project sooner without them.
+    { to: "/research", label: researchRow.label, text: t(researchRow.text), extra: true },
     {
       to: "/project",
+      extra: true,
       label: { fr: "Projets", en: "Projects" },
       text: (
         <>
@@ -71,7 +73,7 @@ function Hero() {
 
   return (
     <div className="ground hero-ground">
-      <section className="hero page pb-14 pt-10 sm:pb-20 sm:pt-16" aria-labelledby="hero-title">
+      <section className="hero page pb-9 pt-8 sm:pb-20 sm:pt-16" aria-labelledby="hero-title">
         <div className="hero-head pb-8">
           <h1 className="display" id="hero-title">
             {person.name}
@@ -98,7 +100,7 @@ function Hero() {
           className="hero-portrait"
           src={portrait384}
           srcSet={`${portrait288} 288w, ${portrait384} 384w, ${portrait576} 576w, ${portrait768} 768w`}
-          sizes="(min-width: 1024px) 24rem, (min-width: 768px) 10rem, 9rem"
+          sizes="(min-width: 1024px) 24rem, (min-width: 768px) 10rem, 11rem"
           width="768"
           height="958"
           alt={t({ fr: `Portrait de ${person.name}`, en: `Portrait of ${person.name}` })}
@@ -106,7 +108,7 @@ function Hero() {
 
         <dl className="hero-facts max-w-measure border-t border-line">
           {rows.map((row) => (
-            <div key={row.to} {...line} className={`${ROW} ${line.className}`}>
+            <div key={row.to} {...line} className={`${ROW} ${line.className} ${row.extra ? "max-sm:hidden" : ""}`}>
               <dt className="links">
                 <PageLink to={row.to} data-main className="link marker text-soft">
                   {t(row.label)}
@@ -131,6 +133,7 @@ export default function Home() {
       <Hero />
 
       <Band
+        wide
         id="projects"
         title={t({ fr: "Projets choisis", en: "Selected projects" })}
         aside={<PageLink to="/project">{t({ fr: `Les ${projects.length} projets`, en: `All ${projects.length} projects` })}</PageLink>}
@@ -143,7 +146,8 @@ export default function Home() {
                 id={undefined}
                 {...mainLinks(project)}
                 to={pageOf(project)}
-                cover={index === 0 ? studyOf(project.id)?.cover : undefined}
+                large
+                image={index === 0 ? "eager" : "lazy"}
                 title={t(project.title)}
                 description={t(project.description)}
                 summary={project.summary ? t(project.summary) : undefined}
@@ -151,6 +155,15 @@ export default function Home() {
             </li>
           ))}
         </ul>
+      </Band>
+
+      <Band
+        wide
+        id="try"
+        title={t({ fr: "À essayer maintenant", en: "Try it now" })}
+        aside={<span className="text-soft">{t({ fr: "Sans compte, sur téléphone ou ordinateur", en: "No account needed, on a phone or a computer" })}</span>}
+      >
+        <TryNow />
       </Band>
 
       <Band

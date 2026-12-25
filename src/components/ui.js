@@ -106,15 +106,16 @@ export function PageHeader({ title, children }) {
  * A ruled section of a page. On wide screens its heading sits in a side column, like the section
  * names of a résumé, and stays in view while the section scrolls; `aside` is a link placed under it.
  */
-export function Band({ id, title, aside, children, className = "" }) {
+/** `wide` puts the title above the content, which then takes the whole column: for large pictures. */
+export function Band({ id, title, aside, wide = false, children, className = "" }) {
   return (
     <section className={`band ${className}`} aria-labelledby={id ? `${id}-title` : undefined} id={id}>
-      <div className="page grid gap-x-12 gap-y-7 lg:grid-cols-[15rem_minmax(0,1fr)]">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 lg:sticky lg:top-24 lg:block lg:self-start">
+      <div className={`page grid gap-x-12 gap-y-7 ${wide ? "" : "lg:grid-cols-[15rem_minmax(0,1fr)]"}`}>
+        <div className={`flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 ${wide ? "" : "lg:sticky lg:top-24 lg:block lg:self-start"}`}>
           <h2 className="title" id={id ? `${id}-title` : undefined}>
             {title}
           </h2>
-          {aside && <p className="links text-[0.975rem] lg:mt-3">{aside}</p>}
+          {aside && <p className={`links text-[0.975rem] ${wide ? "" : "lg:mt-3"}`}>{aside}</p>}
         </div>
         <div className="min-w-0">{children}</div>
       </div>

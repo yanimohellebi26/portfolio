@@ -685,7 +685,7 @@
  * on a wide screen the drafting grid reaches down around the shoulders (.hero-ground), faintly.
  */
 .hero {
-  --portrait: 9rem;
+  --portrait: 11rem;
   display: grid;
   grid-template-columns: minmax(0, 42rem);
   grid-template-areas: "head" "facts";

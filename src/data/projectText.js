@@ -22,7 +22,7 @@ export function projectName(project, language = "en") {
  * Name of a card's demo link, { fr, en }. The English one says when the demo speaks only French
  * (`demoLang: "fr"`).
  */
-export function demoLabel({ demoLabel: label = { fr: "Démo en ligne", en: "Live demo" }, demoLang }) {
+export function demoLabel({ demoLabel: label = { fr: "Démo", en: "Demo" }, demoLang }) {
   return demoLang === "fr" ? { ...label, en: `${label.en} (in French)` } : label;
 }
 

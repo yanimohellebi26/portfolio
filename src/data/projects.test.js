@@ -125,7 +125,7 @@ test("the English link of a demo that speaks only French says so", () => {
     expect(demoLabel(p).en).toMatch(/\(in French\)$/);
     expect(demoLabel(p).fr).not.toMatch(/French/);
   });
-  expect(demoLabel({})).toEqual({ fr: "Démo en ligne", en: "Live demo" });
+  expect(demoLabel({})).toEqual({ fr: "Démo", en: "Demo" });
 });
 
 test.each(projects.flatMap((p) => (p.moreLinks || []).map((link) => [p.id, link])))("%s has a labelled, secure extra link", (_, link) => {

@@ -241,7 +241,7 @@ export const projects = [
     demoLink: "https://hemicycle-12.vercel.app",
     // The pages are translated, the debates stay in the language they were held in.
     demoLinkEn: "https://hemicycle-12.vercel.app/en.html",
-    demoLabel: { en: "Demo: Hémicycle 12 (debates in French)", fr: "Démo : Hémicycle 12" },
+    demoLabel: { en: "Demo (debates in French)", fr: "Démo" },
     demoNote: {
       en: "The online demo replays two recorded sessions: one with twelve models and documents, one with a single model (Qwen3-235B, hosted by DeepInfra) and no documents. Visitors can also start a live session on one of five bills, played by Gemini 3.5 Flash, without documents and within quotas.",
       fr: "La démo en ligne rejoue deux séances enregistrées : l'une avec douze modèles et des documents, l'autre avec un seul modèle (Qwen3-235B, hébergé par DeepInfra), sans document. On peut aussi y lancer une séance en direct sur l'un de cinq projets de loi, jouée par Gemini 3.5 Flash, sans document et dans la limite de quotas.",
@@ -286,7 +286,6 @@ export const projects = [
     ],
     // Semantic search over the 339 passages of the public benchmark, answer written by Gemini 3.5 Flash-Lite.
     demoLink: "https://rag-master1.vercel.app",
-    demoLabel: { en: "Live demo", fr: "Démo en ligne" },
     demoNote: {
       en: "The online demo searches 82 Wikipedia articles by meaning, not the course files, and Gemini 3.5 Flash-Lite writes an answer in which each sentence points to its passage.",
       fr: "La démo en ligne cherche par le sens dans 82 articles de Wikipédia, pas dans les cours, et Gemini 3.5 Flash-Lite rédige une réponse dont chaque phrase renvoie à son passage.",
@@ -424,7 +423,6 @@ export const projects = [
     },
     demoLink: "https://segmentation-semantique.vercel.app",
     demoLang: "fr",
-    demoLabel: { en: "Demo: city", fr: "Démo : ville" },
     moreLinks: [
       { label: { en: "Demo: cubes (in French)", fr: "Démo : cubes" }, href: "https://segmentation-face-cube.vercel.app" },
       { label: { en: "Demo: houses (in French)", fr: "Démo : maisons" }, href: "https://maisons-3d.vercel.app" },
@@ -641,7 +639,6 @@ export const projects = [
     // Web export of Face B: no model call.
     demoLink: "https://amazigh-odyssey.vercel.app",
     demoLang: "fr",
-    demoLabel: { en: "Playable demo", fr: "Démo jouable" },
     moreLinks: [
       // Eleven sequences edited together, silent; no AI answer in them.
       { label: { en: "Earlier version, video (88 s)", fr: "Version précédente, vidéo (88 s)" }, href: "https://www.yanimohellebi.tech/videos/amazigh-odyssey-gameplay.mp4" },
@@ -682,7 +679,6 @@ export const projects = [
     // Same origin: React page + FastAPI in a Vercel function, Gemini key server-side, per-IP and daily limits.
     demoLink: "https://neutraview.vercel.app",
     demoLang: "fr",
-    demoLabel: { en: "NeutraView demo", fr: "Démo NeutraView" },
     moreLinks: [
       // Same code as docker compose: static SvelteKit + FastAPI in a Vercel function, ephemeral SQLite, no key.
       { label: { en: "RAWVIEW demo (in French)", fr: "Démo RAWVIEW" }, href: "https://rawview-kappa.vercel.app" },
@@ -718,7 +714,6 @@ export const projects = [
     ghLink: "https://github.com/yanimohellebi26/instagram-video",
     demoLink: "https://subsense-six.vercel.app",
     demoLang: "fr",
-    demoLabel: { en: "Live demo", fr: "Démo en direct" },
   },
   {
     id: "linkedin-chat",
@@ -1131,7 +1126,6 @@ export const projects = [
     // Visitor mode on invented data; accounts are open too.
     demoLink: "https://campusconnect-tawny-six.vercel.app",
     demoLang: "fr",
-    demoLabel: { en: "Visitor demo", fr: "Démo visiteur" },
   },
   /* ── Games and algorithms ──────────────────────────── */
   {

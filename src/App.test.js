@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import App from "./App";
 import { typo } from "./i18n";
 import { SITE_URL, experience, person } from "./data/profile";
-import { FEATURED_IDS, pageOf, projects } from "./data/projects";
+import { FEATURED_IDS, pageOf, projectHref, projects } from "./data/projects";
 import { projectName } from "./data/projectText";
 import { studies } from "./data/studies";
 
@@ -47,22 +47,31 @@ test("the selected projects of the home page lead to their own pages", () => {
   });
 });
 
-test("the selected projects come right after the first screen, the first one with a larger picture", () => {
+test("the selected projects come right after the first screen, each with its picture", () => {
   render(<App />);
   const band = screen.getByRole("region", { name: "Selected projects" });
   const shown = within(band)
     .getAllByRole("img")
     .map((img) => img.getAttribute("src"));
-  // The larger file of the first project, then the thumbnail of each of the others.
-  const [first, ...others] = FEATURED_IDS.map((id) => projects.find((p) => p.id === id));
-  expect(shown).toEqual([studies[first.id].cover.src, ...others.map((p) => p.imgPath)]);
+  expect(shown).toEqual(FEATURED_IDS.map((id) => projects.find((p) => p.id === id).imgPath));
   const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-  expect(headings.slice(0, 2)).toEqual(["Selected projects", "Current role"]);
+  expect(headings.slice(0, 3)).toEqual(["Selected projects", "Try it now", "Current role"]);
   // The thumbnails have the small play button: the play mark and the length.
   within(band)
     .queryAllByRole("button", { name: /^Play the demo/ })
-    .slice(1)
     .forEach((button) => expect(button).toHaveTextContent(/^\d+ s$/));
+});
+
+test("three apps can be tried at once: each opens its demo and leads to how it was made", () => {
+  render(<App />);
+  const band = screen.getByRole("region", { name: "Try it now" });
+  ["lyon", "cine-agent", "serie"].forEach((id) => {
+    const project = projects.find((p) => p.id === id);
+    const targets = within(band)
+      .getAllByRole("link", { name: new RegExp(projectName(project, "en").replace(".", "\\.")) })
+      .map((link) => link.getAttribute("href"));
+    expect(targets).toEqual([project.demoLink, projectHref(project).replace(/^/, "/en")]);
+  });
 });
 
 test("the home page sums up the current role in one paragraph; its points are on the background page", () => {

@@ -284,13 +284,13 @@ export default function Chatbot() {
         ref={launcherRef}
         type="button"
         onClick={openPanel}
-        className="no-print fixed bottom-6 right-6 z-30 hidden h-11 w-11 items-center justify-center gap-2.5 rounded-full border border-edge bg-lit text-[0.9rem] font-medium text-ink shadow-[0_6px_22px_rgb(var(--shadow)/0.22)] transition-[background-color,border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-ink hover:bg-wash md:inline-flex xl:w-auto xl:px-4"
+        className="no-print fixed bottom-6 right-4 z-30 hidden h-11 w-11 items-center justify-center gap-2.5 rounded-full border border-edge bg-lit text-[0.9rem] font-medium text-ink shadow-[0_6px_22px_rgb(var(--shadow)/0.22)] transition-[background-color,border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-ink hover:bg-wash min-[1240px]:inline-flex min-[1500px]:w-auto min-[1500px]:px-4"
         aria-haspopup="dialog"
         aria-label={t({ fr: "Assistant IA, poser une question", en: "AI assistant, ask a question" })}
       >
-        <span className="hidden h-2 w-2 rounded-full bg-signal xl:inline" aria-hidden="true" />
+        <span className="hidden h-2 w-2 rounded-full bg-signal min-[1500px]:inline" aria-hidden="true" />
         <FiMessageSquare aria-hidden="true" className="text-[1rem]" />
-        <span className="hidden xl:inline">{t({ fr: "Assistant IA", en: "AI assistant" })}</span>
+        <span className="hidden min-[1500px]:inline">{t({ fr: "Assistant IA", en: "AI assistant" })}</span>
       </button>
     );
   }
