@@ -20,7 +20,7 @@
 - [3D Vision on Point Clouds](https://www.yanimohellebi.tech/en/project/point-cloud-3d): Gives each point of a lidar survey its class. On Paris, after training on Lille only: 91.2% mIoU for Point Transformer V3, against 58.1% for PointNet++.
 - [XAI on Graphs](https://www.yanimohellebi.tech/en/project/xai-graph): Seven ways of explaining a link prediction on a Neo4j graph of films, against two models. Explanation quality depends first on how many paths link the user to the film.
 - [Sea Sight](https://www.yanimohellebi.tech/en/project/ais): Ship traffic platform, team of nine. My part: front-end setup, accounts and a route prediction model, 4.2 km off after an hour against 5.3 at constant speed and course.
-- [Lyon Night Guide](https://www.yanimohellebi.tech/en/project/lyon): 3,269 places in Lyon, a map, an events calendar and an assistant: on 31 held-out questions, 94% of the places returned meet every criterion.
+- [Lyon Night Guide](https://www.yanimohellebi.tech/en/project/lyon): About 3,200 places in Lyon, a map, an events calendar and an assistant: on 31 held-out questions, 92% of the places returned meet every criterion.
 
 ## Other Notable Projects
 
@@ -36,13 +36,13 @@
 - [Exam Proctoring Assistant](https://detection-triche.vercel.app): Lists the passages of an exam video to check, without ever concluding. Head turned: recall of 0.96, on laboratory photos.
 - [SMS Spam Detector](https://detecteur-spam.vercel.app): Two SMS spam models. The 2011 one catches only 8% of English scams from 2022-2024; the second, trained on more recent scams, catches 77%.
 - [NUTRI-MIND](https://muscule-ia.vercel.app): Meals, shopping and workouts within a budget. In free-text requests, 1 exclusion out of 27 is missed, against 5 for Gemini alone.
-- [SÉRIE.](https://gym-static-kohl.vercel.app/?visiteur): 646 exercises, routines and records on a phone. Recognises a gym machine from a photo: 91% right on 106 photos, mostly labelled by an AI. Online, only the visitor mode is open: sign-up is being repaired, and the photo analyses are recorded answers.
+- [SÉRIE.](https://gym-static-kohl.vercel.app/?visiteur): 646 exercises, routines and records, on phone and desktop. Recognises a gym machine from a photo: 91% right on 106 photos, mostly labelled by an AI. The site works without an account: the notebook stays on the device. The link opens a sample notebook, and sign-up is closed for now.
 - [MovieCard](https://moviecard-seven.vercel.app/visiteur): 341 films, and a collectible card for each one watched. On 50 questions, the assistant's search puts 98% of the expected films in its top 5.
-- [Movie Quote Catcher](https://movie-quote-catcher.vercel.app): A shortcut captures the last 30 seconds of a film in Chrome, and Gemini finds the line. Accuracy not measured yet.
+- [Movie Quote Catcher](https://movie-quote-catcher.vercel.app): A shortcut captures the last 30 seconds of a film in Chrome, and Gemini names it. On 50 excerpts of old films: 9 right titles, 17 wrong, 24 unanswered.
 - [Welcome to Lyon](https://welcome-to-lyon.vercel.app): For international students arriving in Lyon: 21 steps from the visa to housing aid, weekly meet-ups, 107 associations and a bilingual events calendar.
 - [Paris by Night](https://paris-by-night-umber.vercel.app): Guide to 17 places to dance in Paris, printed as posters on a turning Morris column, with a map and a price comparison. Everything runs in the browser.
 - [Portfolio](https://www.yanimohellebi.tech): This site. Its pages and its assistant draw on the same data, and a test fails as soon as the assistant falls behind.
-- [Campus Connect](https://campusconnect-tawny-six.vercel.app): Students find a project team, an event or an internship. The search only shows items that exist; 22 end-to-end tests cover the API.
+- [Campus Connect](https://campusconnect-tawny-six.vercel.app): Students find a project team, an event or an internship. The search only shows items that exist; 28 end-to-end tests cover the API.
 - [SHIELD](https://shield-game-five.vercel.app): 2 to 8 players, online or against the computer. The server decides: each player receives only what they may see.
 - [Pontifex](https://solitaire-pontifex.vercel.app): Bruce Schneier's playing-card cipher, animated step by step, and an assistant that answers from the original paper. The web demo shows the cipher. The assistant and the full keystream analysis are in the Streamlit app, which takes about a minute to wake up.
 - [The Mind](https://the-mind-maree.vercel.app): The robot wins 38.0% of simulated games, against 11.6% with a fixed rule. A plain average of your pace does as well.
