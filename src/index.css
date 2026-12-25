@@ -237,13 +237,22 @@
   }
 
   /* Links that stand alone (a row of links, a label, a way back), as opposed to links in a sentence.
-     On a touch screen each one gets more room to be hit; the highlight stays on the words. */
+     Each one can be hit over 36 pixels of height, by a mouse or a finger, and the rows of a list
+     that wraps touch; the highlight stays on the words. */
+  ul.links,
+  p.links {
+    row-gap: 0;
+  }
+  .links .link:not(.marker) {
+    @apply -mx-1 inline-block bg-clip-content px-1 py-[0.45rem];
+  }
+  /* The label of a line that is a target as a whole under a mouse (.lift-row): for a finger only. */
   @media (pointer: coarse) {
-    .links {
-      row-gap: 0;
-    }
-    .links .link {
+    .links .link.marker {
       @apply -mx-1 inline-block bg-clip-content px-1 py-[0.45rem];
+    }
+    .title-link {
+      @apply py-0.5;
     }
   }
 
@@ -320,7 +329,7 @@
     @apply text-[0.875rem] leading-[1.4] text-soft sm:text-[0.9375rem] sm:leading-[1.5];
   }
   .part-toggle {
-    @apply -my-1 inline cursor-pointer rounded-sm py-1 text-left;
+    @apply -my-1.5 inline cursor-pointer rounded-sm py-1.5 text-left;
   }
   .part-chevron {
     @apply ml-1.5 inline-block h-[0.8em] w-[0.8em] align-baseline text-soft transition-transform duration-150;

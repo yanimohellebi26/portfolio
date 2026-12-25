@@ -191,7 +191,7 @@ export default function Home() {
       <Band id="contact" title={t({ fr: "Me joindre", en: "Get in touch" })}>
         <p className="max-w-measure">{t(person.contactLine)}</p>
         <p className="mt-5">
-          <a href={`mailto:${links.email}`} className="link break-all font-display text-[1.6rem] leading-tight sm:text-[2.1rem]">
+          <a href={`mailto:${links.email}`} className="link inline-block break-all bg-clip-content py-1 font-display text-[1.6rem] leading-tight sm:text-[2.1rem]">
             {links.email}
           </a>
         </p>
@@ -201,7 +201,7 @@ export default function Home() {
           <PageLink to="/contact">{t({ fr: "Formulaire de contact", en: "Contact form" })}</PageLink>
         </p>
         <p className="note mt-6 max-w-measure">
-          <button type="button" className="link" onClick={() => window.dispatchEvent(new CustomEvent("portfolio:ask"))}>
+          <button type="button" className="link bg-clip-content py-[0.45rem]" onClick={() => window.dispatchEvent(new CustomEvent("portfolio:ask"))}>
             {t({ fr: "L'assistant du site", en: "The site assistant" })}
           </button>
           {t({

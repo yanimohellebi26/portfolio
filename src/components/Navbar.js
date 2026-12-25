@@ -34,7 +34,7 @@ function LanguageSwitch() {
           aria-pressed={language === code}
           aria-label={`${short}, ${full}`}
           onClick={() => setLanguage(code)}
-          className={`h-8 rounded px-2 text-[0.85rem] font-medium transition-colors duration-150 ${
+          className={`h-9 rounded px-2 text-[0.85rem] font-medium transition-colors duration-150 ${
             language === code ? "bg-ink text-paper" : "text-soft hover:text-ink"
           }`}
         >
@@ -97,7 +97,7 @@ export default function Navbar() {
   }, [open]);
 
   const linkClass = ({ isActive }) =>
-    `rounded-sm py-1 text-[0.975rem] underline-offset-[0.45em] transition-colors duration-150 ${
+    `rounded-sm py-2 text-[0.975rem] underline-offset-[0.45em] transition-colors duration-150 ${
       isActive ? "text-ink underline decoration-2" : "text-soft hover:text-ink"
     }`;
 
