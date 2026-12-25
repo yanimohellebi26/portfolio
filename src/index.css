@@ -256,6 +256,14 @@
     }
   }
 
+  .links .video-link svg {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin-right: 0.4em;
+    fill: currentColor;
+  }
+
   /* Names of the projects that have their own page: a faint rule, and the signal colour under the pointer. */
   .title-link {
     @apply rounded-sm underline decoration-line decoration-1 underline-offset-[0.16em] transition-colors duration-150 hover:bg-signal hover:text-onsignal hover:decoration-transparent;
@@ -270,6 +278,18 @@
   }
   .btn-quiet {
     @apply border border-edge text-ink hover:bg-wash;
+  }
+
+  /* The way into a demo, in the long list of projects: seen at once, without a column of yellow. */
+  .btn-small {
+    @apply min-h-[2.5rem] border-signal px-3 text-[0.9375rem] hover:bg-signal hover:text-onsignal;
+  }
+  /* The same way in, beside a large picture. */
+  .btn-large {
+    @apply min-h-[3rem] px-5 text-[1.0625rem];
+  }
+  .demo-item {
+    @apply py-1;
   }
 
   /* Filter and mode switches. */
@@ -367,7 +387,7 @@
   }
   @media (min-width: 1024px) {
     .part {
-      grid-template-columns: 1.4rem 11rem minmax(0, 1fr) 7.25rem 5.25rem;
+      grid-template-columns: 1.4rem 11rem minmax(0, 1fr) 9.75rem 5.25rem;
       grid-template-areas: "mark name result links picture" ". details details details details";
     }
     .part-head {
@@ -806,6 +826,17 @@ dialog.zoom[open] {
 dialog.zoom > :last-child {
   flex: 1 1 auto;
   min-height: 0;
+}
+/* A vertical video, as tall as the window allows. */
+dialog.zoom-video {
+  width: min(24rem, calc(100vw - 1.5rem), calc((100dvh - 6rem) * 9 / 16));
+}
+dialog.zoom-video > :last-child {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border: 0;
+  background: #000;
 }
 dialog.zoom::backdrop {
   background: rgb(0 24 43 / 0.62);

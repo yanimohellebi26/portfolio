@@ -1,3 +1,4 @@
+import { videos } from "../../data/videos";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import Projects from "./Projects";
@@ -43,7 +44,7 @@ test("a project that has its own page leads to it by its name, its picture and a
     const toPage = within(card)
       .getAllByRole("link")
       .filter((a) => a.getAttribute("href") === `/project/${p.id}`);
-    expect(toPage.map((a) => a.textContent)).toEqual(expect.arrayContaining([nameOf(p), `The project in detail, ${nameOf(p)}`]));
+    expect(toPage.map((a) => a.textContent)).toEqual(expect.arrayContaining([nameOf(p), `How it works, ${nameOf(p)}`]));
     expect(within(card).queryByRole("group")).toBeNull();
     expect(within(card).queryByRole("button", { expanded: false })).toBeNull();
   }
@@ -142,13 +143,13 @@ test("an entry shows its title in two parts, one line of summary and its technol
   expect(within(disclosure).getByText("Second sentence.")).toBeInTheDocument();
 });
 
-test("a demo link says what it is when it is not a live demo", () => {
+test("the button of a demo says what to do there, and for which project", () => {
   renderPage();
   for (const p of projects.filter((x) => x.demoLink)) {
     const link = within(cardOf(nameOf(p)))
       .getAllByRole("link")
       .find((a) => a.getAttribute("href") === (p.demoLinkEn || p.demoLink));
-    expect(link).toHaveAccessibleName(demoLabel(p).en);
+    expect(link).toHaveTextContent(`${demoLabel(p).en}, ${nameOf(p)}`);
   }
 });
 
@@ -350,7 +351,7 @@ test("a project whose work cannot run online plays a demo drawn in the page, its
   }
 });
 
-describe("a mouse resting on a picture", () => {
+describe("a mouse resting on a project", () => {
   const original = window.matchMedia;
   const answer = (yes) => (query) => ({ matches: yes(query), media: query, addEventListener() {}, removeEventListener() {} });
   beforeEach(() => jest.useFakeTimers());
@@ -359,7 +360,7 @@ describe("a mouse resting on a picture", () => {
     window.matchMedia = original;
   });
   const rest = (card, ms = 300) => {
-    fireEvent.mouseEnter(within(card).getByRole("img"));
+    fireEvent.mouseEnter(card);
     act(() => {
       jest.advanceTimersByTime(ms);
     });
@@ -370,12 +371,12 @@ describe("a mouse resting on a picture", () => {
     renderPage();
     const [p] = moving;
     const card = cardOf(nameOf(p));
-    // Crossing the picture is not resting on it.
+    // Crossing the entry is not resting on it.
     rest(card, 50);
     expect(card).not.toContainHTML(mp4Of(p));
     rest(card);
     expect(card).toContainHTML(mp4Of(p));
-    fireEvent.mouseLeave(within(card).getByRole("img"));
+    fireEvent.mouseLeave(card);
     expect(card).not.toContainHTML(mp4Of(p));
   });
 
@@ -389,7 +390,7 @@ describe("a mouse resting on a picture", () => {
     firstImage(card);
     fireEvent.click(within(card).getByRole("button", { name: playName(p) }));
     expect(within(card).getByRole("button", { name: `Stop the demo: ${nameOf(p)}` })).toBeInTheDocument();
-    fireEvent.mouseLeave(within(card).getByRole("img"));
+    fireEvent.mouseLeave(card);
     expect(card).toContainHTML(mp4Of(p));
   });
 
@@ -398,13 +399,13 @@ describe("a mouse resting on a picture", () => {
     renderPage();
     const [p] = moving;
     const card = cardOf(nameOf(p));
-    // The pointer arrives on the picture and clicks the button before the clip has started on its own.
-    fireEvent.mouseEnter(within(card).getByRole("img"));
+    // The pointer arrives on the entry and clicks the button before the clip has started on its own.
+    fireEvent.mouseEnter(card);
     fireEvent.click(within(card).getByRole("button", { name: /^Play the demo/ }));
     act(() => {
       jest.advanceTimersByTime(300);
     });
-    fireEvent.mouseLeave(within(card).getByRole("img"));
+    fireEvent.mouseLeave(card);
     expect(card).toContainHTML(mp4Of(p));
   });
 
@@ -530,4 +531,34 @@ describe("under a mouse, a whole entry is the target of what it opens", () => {
 test("an entry with nothing to open stays flat", () => {
   render(<ProjectCard title="Short" description="One sentence." />);
   expect(screen.getByRole("article")).not.toHaveClass("lift");
+});
+
+describe("the video of a project", () => {
+  const known = videos.serie;
+  afterEach(() => {
+    videos.serie = known;
+  });
+  const openVideo = () => {
+    renderPage();
+    const card = cardOf(nameOf(projects.find((p) => p.id === "serie")));
+    expect(screen.queryByTitle(/^Video: /)).toBeNull();
+    fireEvent.click(within(card).getByRole("button", { name: /^Video \(40 s\)/ }));
+    return card;
+  };
+
+  test("opens over the page from YouTube, without its cookies, and only when asked", () => {
+    videos.serie = { ...known, youtube: "abcdefghijk" };
+    const card = openVideo();
+    expect(screen.getByTitle(/^Video: /)).toHaveAttribute("src", expect.stringContaining("https://www.youtube-nocookie.com/embed/abcdefghijk?"));
+    expect(within(card).getByRole("link", { name: "Open on YouTube" })).toHaveAttribute("href", "https://www.youtube.com/shorts/abcdefghijk");
+    fireEvent.click(within(card).getByRole("button", { name: "Close the video" }));
+    expect(screen.queryByTitle(/^Video: /)).toBeNull();
+  });
+
+  test("plays from its own file while it is not on YouTube", () => {
+    videos.serie = { file: "serie", seconds: 40 };
+    const card = openVideo();
+    expect(within(card).getByLabelText(/^Video: /, { selector: "video" })).toHaveAttribute("src", expect.stringMatching(/\/serie\.mp4$/));
+    expect(within(card).queryByRole("link", { name: "Open on YouTube" })).toBeNull();
+  });
 });

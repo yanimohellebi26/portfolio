@@ -3,10 +3,10 @@ import { FiLock } from "react-icons/fi";
 import { useT } from "../../i18n";
 import { cardText, demoLabel as demoLabelOf } from "../../data/projectText";
 import { videoOf } from "../../data/videos";
-import { Ext, PageLink, Rich, Stack, Zoomable, lift, useClip } from "../ui";
+import { Ext, PageLink, Rich, Stack, VideoButton, Zoomable, lift, useClip } from "../ui";
 
 const COPY = {
-  page: { fr: "Le projet en détail", en: "The project in detail" },
+  page: { fr: "Comment c'est fait", en: "How it works" },
   code: { fr: "Code", en: "Code" },
   privateRepo: { fr: "Dépôt privé", en: "Private repository" },
   privateRepos: { fr: "Dépôts privés", en: "Private repositories" },
@@ -25,8 +25,8 @@ const STACK_SHOWN = 6;
 /* Entries whose details the visitor unfolded: they stay open when the list is shown again (Back). */
 const unfolded = new Set();
 
-/** Where a project can be checked: its page on this site, its demo, its video, its code, its report. */
-export function ProjectLinks({ id, name, to, ghLink, privateRepo, repos, demoLink, demoLinkEn, demoLabel, demoLang, moreLinks, className = "" }) {
+/** What to do with a project: try it first (a button), then read how it is made, watch it, check its code and its report. */
+export function ProjectLinks({ id, name, to, ghLink, privateRepo, repos, demoLink, demoLinkEn, demoLabel, demoLang, moreLinks, quiet = false, className = "" }) {
   const t = useT();
   const video = videoOf(id);
   const publicRepos = (repos || []).filter((repo) => repo.ghLink);
@@ -40,6 +40,14 @@ export function ProjectLinks({ id, name, to, ghLink, privateRepo, repos, demoLin
 
   return (
     <ul className={`links flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[0.975rem] ${className}`}>
+      {demoLink && (
+        <li className="demo-item">
+          <Ext href={t({ fr: demoLink, en: demoLinkEn || demoLink })} className={`btn ${quiet ? "btn-quiet btn-small" : "btn-primary btn-large"}`}>
+            {t(demoLabelOf({ id, demoLabel, demoLang }))}
+            <span className="sr-only">, {name}</span>
+          </Ext>
+        </li>
+      )}
       {to && (
         <li>
           <PageLink to={to} className="link font-medium">
@@ -48,16 +56,9 @@ export function ProjectLinks({ id, name, to, ghLink, privateRepo, repos, demoLin
           </PageLink>
         </li>
       )}
-      {demoLink && (
-        <li>
-          <Ext href={t({ fr: demoLink, en: demoLinkEn || demoLink })} className={to ? "link" : "link font-medium"}>
-            {t(demoLabelOf({ demoLabel, demoLang }))}
-          </Ext>
-        </li>
-      )}
       {video && (
         <li>
-          <Ext href={video.href}>{t(video.label)}</Ext>
+          <VideoButton video={video} name={name} short={quiet} />
         </li>
       )}
       {ghLink && (
@@ -151,6 +152,7 @@ export const mainLinks = (project) => (project.repos ? { repos: project.repos.sl
  * and the picture opens larger. Under a mouse the whole entry is the target of the one or the
  * other (see `lift` in ui.js); an entry with neither stays flat.
  *
+ * `videoId` names the project when the entry has no anchor of its own (`id` undefined).
  * `large` gives the picture a little more than half of the entry (the home page).
  *
  * `className` is for the list the entry sits in (its air above and below, see `.row`).
@@ -181,6 +183,7 @@ export default function ProjectCard({
   image = "lazy",
   cover,
   large = false,
+  videoId = id,
   open,
   headingLevel = 3,
   className = "",
@@ -200,6 +203,7 @@ export default function ProjectCard({
   return (
     <article
       {...block}
+      data-clip-area=""
       id={id ? `p-${id}` : undefined}
       tabIndex={id ? -1 : undefined}
       className={`card row grid gap-x-10 focus:outline-none ${block.className || ""} ${className} gap-y-4 ${
@@ -236,8 +240,8 @@ export default function ProjectCard({
         <Stack items={stack} more={text.stack.length - stack.length} className={`mt-2 max-w-measure ${to ? "hidden sm:block" : ""}`} />
 
         <ProjectLinks
-          className="mt-3"
-          id={id}
+          className="mt-4"
+          id={videoId}
           name={name}
           to={to}
           ghLink={ghLink}

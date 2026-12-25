@@ -247,14 +247,20 @@ function hoverPlays() {
  * and the button, `video` to place in the frame after the image, `control` to place beside the
  * frame, and `stop`.
  */
+/* A finger has no hover: there, the clip of a large picture plays while the picture is in the middle of the screen. */
+function touchPlays() {
+  return !stillWanted() && window.matchMedia("(hover: none)").matches && typeof IntersectionObserver === "function";
+}
+
 export function useClip(clip, name, { compact = false } = {}) {
   const t = useT();
-  const [mode, setMode] = useState(null); // null, "hover" or "button"
+  const [mode, setMode] = useState(null); // null, "hover", "view" or "button"
   const [shown, setShown] = useState(false);
   const [failed, setFailed] = useState(false);
   const modeRef = useRef(null);
   const timer = useRef(null);
   const holder = useRef(null);
+  const dismissed = useRef(false); // stopped by hand: it does not start again on its own
   const videoRef = useRef(null);
   const describedBy = useRef(null);
   if (!describedBy.current) {
@@ -305,6 +311,40 @@ export function useClip(clip, name, { compact = false } = {}) {
     return () => observer.disconnect();
   }, [mode, stop]);
 
+  // Inside an entry marked `data-clip-area`, the whole entry starts the clip, not its picture alone.
+  useEffect(() => {
+    const picture = holder.current;
+    const area = clip && picture?.closest("[data-clip-area]");
+    if (!area) return undefined;
+    if (touchPlays()) {
+      const middle = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting && !modeRef.current && !dismissed.current && picture.offsetWidth > 240) start("view");
+          else if (!entry.isIntersecting && modeRef.current === "view") stop();
+        },
+        { rootMargin: "-42% 0px -42% 0px" },
+      );
+      middle.observe(picture);
+      return () => middle.disconnect();
+    }
+    const enter = () => {
+      if (modeRef.current || !hoverPlays()) return;
+      window.clearTimeout(timer.current);
+      // A pointer that only crosses the entry starts nothing.
+      timer.current = window.setTimeout(() => !modeRef.current && start("hover"), 150);
+    };
+    const leave = () => {
+      window.clearTimeout(timer.current);
+      if (modeRef.current === "hover") stop();
+    };
+    area.addEventListener("mouseenter", enter);
+    area.addEventListener("mouseleave", leave);
+    return () => {
+      area.removeEventListener("mouseenter", enter);
+      area.removeEventListener("mouseleave", leave);
+    };
+  }, [clip, start, stop]);
+
   // Where the recording is, for the larger view to go on from there.
   const time = () => (modeRef.current && videoRef.current ? videoRef.current.currentTime : 0);
 
@@ -313,12 +353,13 @@ export function useClip(clip, name, { compact = false } = {}) {
   const bind = {
     ref: holder,
     onMouseEnter: () => {
-      if (modeRef.current || !hoverPlays()) return;
+      if (modeRef.current || !hoverPlays() || holder.current?.closest("[data-clip-area]")) return;
       window.clearTimeout(timer.current);
       // A pointer that only crosses the picture starts nothing.
       timer.current = window.setTimeout(() => !modeRef.current && start("hover"), 150);
     },
     onMouseLeave: () => {
+      if (holder.current?.closest("[data-clip-area]")) return;
       window.clearTimeout(timer.current);
       if (modeRef.current === "hover") stop();
     },
@@ -351,7 +392,7 @@ export function useClip(clip, name, { compact = false } = {}) {
   );
 
   // The button changes only for a clip it started: during a preview, a click still means "play".
-  const pinned = mode === "button";
+  const pinned = mode === "button" || mode === "view";
   const state = !pinned ? "play" : shown ? "stop" : "loading";
   const colon = t({ fr: " : ", en: ": " });
   const length = `${clip.seconds} s`;
@@ -363,7 +404,12 @@ export function useClip(clip, name, { compact = false } = {}) {
         aria-label={`${t(CLIP.names[state])}${state === "play" ? `, ${length}` : ""}${colon}${name}`}
         aria-describedby={describedBy.current}
         aria-busy={state === "loading" || undefined}
-        onClick={() => (modeRef.current === "button" ? stop() : start("button"))}
+        onClick={() => {
+          const playing = modeRef.current === "button" || modeRef.current === "view";
+          dismissed.current = playing;
+          if (playing) stop();
+          else start("button");
+        }}
       >
         {pinned ? <FiSquare aria-hidden="true" /> : <FiPlay aria-hidden="true" />}
         {state !== "play" && t(CLIP[state])}
@@ -563,6 +609,70 @@ export function Zoomable({ src, small, width, height, alt, fit, frame = "", imgC
 }
 
 /** A picture with its caption, as used on a project page; `clip` and `name` as for Zoomable. */
+/**
+ * The spoken video of a project, opened over the page. The player comes from YouTube, without its
+ * cookies, with a link to the video there; a video that is not on YouTube yet plays from its own
+ * file. Nothing is loaded before the button is pressed.
+ */
+export function VideoButton({ video, name, short = false }) {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return undefined;
+    // jsdom has no showModal: the open attribute is enough for the tests.
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    const onClose = () => setOpen(false);
+    dialog.addEventListener("close", onClose);
+    return () => dialog.removeEventListener("close", onClose);
+  }, [open]);
+
+  const close = () => {
+    if (typeof dialogRef.current?.close === "function") dialogRef.current.close();
+    else setOpen(false);
+  };
+  const title = t({ fr: `Vidéo : ${name}`, en: `Video: ${name}` });
+
+  return (
+    <>
+      <button type="button" className="link video-link" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        <FiPlay aria-hidden="true" />
+        {t(short ? video.short : video.label)}
+        <span className="sr-only">, {name}</span>
+      </button>
+      {open && (
+        // A click on the backdrop lands on the dialog itself: it closes.
+        // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
+        <dialog ref={dialogRef} className="zoom zoom-video" aria-label={title} onClick={(event) => event.target === dialogRef.current && close()}>
+          <div className="flex items-center justify-between gap-4 border-b border-line py-1 pl-4 pr-2">
+            <p className="links note min-w-0">
+              {video.href ? <Ext href={video.href}>{t({ fr: "Ouvrir sur YouTube", en: "Open on YouTube" })}</Ext> : name}
+            </p>
+            <button type="button" onClick={close} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md hover:bg-wash" aria-label={t({ fr: "Fermer la vidéo", en: "Close the video" })}>
+              <FiX aria-hidden="true" />
+            </button>
+          </div>
+          {video.youtube ? (
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${video.youtube}?autoplay=1&rel=0&playsinline=1`}
+              title={title}
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          ) : (
+            // eslint-disable-next-line jsx-a11y/media-has-caption -- the words are written in the picture
+            <video src={video.file} aria-label={title} controls autoPlay playsInline />
+          )}
+        </dialog>
+      )}
+    </>
+  );
+}
+
 export function Figure({ picture, clip, name, priority = false, className = "" }) {
   const t = useT();
   const { src, width, height, fit } = picture;

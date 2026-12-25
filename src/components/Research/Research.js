@@ -25,7 +25,7 @@ function WorkLinks({ work }) {
   [...(project?.moreLinks || []), ...(work.links || [])].forEach((link) => items.push({ href: link.href, label: t(link.label) }));
   if (items.length === 0 && !project) return null;
   const pageLabel = pageOf(project || {})
-    ? { fr: "Le projet en détail", en: "The project in detail" }
+    ? { fr: "Comment c'est fait", en: "How it works" }
     : repos.length > 1
       ? { fr: "Code et détails du projet", en: "Code and project details" }
       : { fr: "Détails du projet", en: "Project details" };

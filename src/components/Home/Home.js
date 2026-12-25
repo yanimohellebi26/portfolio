@@ -144,6 +144,7 @@ export default function Home() {
               <ProjectCard
                 {...project}
                 id={undefined}
+                videoId={project.id}
                 {...mainLinks(project)}
                 to={pageOf(project)}
                 large

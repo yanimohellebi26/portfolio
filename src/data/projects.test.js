@@ -1,3 +1,4 @@
+import { actions } from "./actions";
 import { projects, CATEGORIES, FEATURED_IDS, publicRepoLinks } from "./projects";
 import { studyOf } from "./studies";
 import { cardText, demoLabel, projectName, projectText, splitTitle } from "./projectText";
@@ -246,4 +247,9 @@ test("a demo drawn in the page is one the site has, plays over its project's pic
   expect(drawn.filter((p) => !(p.clip.seconds >= 4 && p.clip.seconds <= 15)).map((p) => p.id)).toEqual([]);
   const sentence = (text) => typeof text === "string" && text.length >= 40 && text.length <= 220 && text.endsWith(".");
   expect(drawn.filter((p) => !sentence(p.clip.shows?.en) || !sentence(p.clip.shows?.fr)).map((p) => p.id)).toEqual([]);
+});
+
+test("every live demo has its own words for its button, and no other project has any", () => {
+  const demos = projects.filter((p) => p.demoLink).map((p) => p.id);
+  expect(Object.keys(actions).sort()).toEqual([...demos].sort());
 });

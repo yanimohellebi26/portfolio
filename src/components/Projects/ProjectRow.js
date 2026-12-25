@@ -72,7 +72,7 @@ export default function ProjectRow({ project, number, open = false, headingLevel
       <p className="part-result">
         <Rich>{text.summary}</Rich>
       </p>
-      <ProjectLinks className="part-links lg:flex-col lg:!items-start" name={name} {...project} />
+      <ProjectLinks quiet className="part-links lg:flex-col lg:!items-start" name={name} {...project} />
       {imgPath && (
         <div className="part-picture">
           <Zoomable

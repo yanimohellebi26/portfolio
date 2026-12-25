@@ -1,3 +1,5 @@
+import { actions } from "./actions";
+
 /*
  * Reading helpers for the project cards. The data keeps one free-text description per language
  * ("text, then **Tech stack:** a, b, c"); lists need three smaller pieces out of it.
@@ -22,7 +24,7 @@ export function projectName(project, language = "en") {
  * Name of a card's demo link, { fr, en }. The English one says when the demo speaks only French
  * (`demoLang: "fr"`).
  */
-export function demoLabel({ demoLabel: label = { fr: "Démo", en: "Demo" }, demoLang }) {
+export function demoLabel({ id, demoLabel: label = actions[id] || { fr: "Démo", en: "Demo" }, demoLang }) {
   return demoLang === "fr" ? { ...label, en: `${label.en} (in French)` } : label;
 }
 

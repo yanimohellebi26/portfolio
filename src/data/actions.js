@@ -1,0 +1,42 @@
+/**
+ * What a visitor does first on each live demo, as the words of its button: a verb and an object.
+ * One entry per project with a `demoLink`, checked on the site itself; when a site changes its first
+ * action, its words change here. `demoLang: "fr"` on the project adds "(in French)" in English.
+ */
+export const actions = {
+  "hemicycle-12": { fr: "Suivre un débat", en: "Watch a debate" },
+  "course-assistant-m1": { fr: "Poser une question", en: "Ask a question" },
+  aiguilleur: { fr: "Suivre un appel", en: "Follow a call" },
+  "verified-cypher": { fr: "Comparer deux requêtes", en: "Compare two queries" },
+  pulseroute: { fr: "Décrire une situation", en: "Describe a situation" },
+  "point-cloud-3d": { fr: "Explorer une rue en 3D", en: "Explore a street in 3D" },
+  "xai-graph": { fr: "Voir les explications", en: "See the explanations" },
+  ais: { fr: "Suivre les navires", en: "Follow the ships" },
+  "topk-smoothing": { fr: "Régler le bruit", en: "Tune the noise" },
+  "angry-repro": { fr: "Suivre le procès", en: "Follow the trial" },
+  "cine-agent": { fr: "Écrire une fin", en: "Write an ending" },
+  hackathon: { fr: "Jouer", en: "Play" },
+  "unbiased-reviews": { fr: "Chercher un film", en: "Look up a film" },
+  subsense: { fr: "Lire une voix", en: "Read a voice" },
+  "linkedin-chat": { fr: "Écrire un message", en: "Write a message" },
+  "book-rec": { fr: "Trouver un livre", en: "Find a book" },
+  cheat: { fr: "Analyser une vidéo", en: "Analyse a video" },
+  spam: { fr: "Tester un SMS", en: "Test a text message" },
+  lyon: { fr: "Ouvrir le guide", en: "Open the guide" },
+  nutrimind: { fr: "Composer ma semaine", en: "Plan my week" },
+  serie: { fr: "Ouvrir le carnet", en: "Open the log" },
+  "movie-card": { fr: "Voir la collection", en: "See the collection" },
+  "movie-quotes": { fr: "Reconnaître un film", en: "Recognise a film" },
+  "welcome-to-lyon": { fr: "Préparer mon arrivée", en: "Prepare my arrival" },
+  paris: { fr: "Voir les bars ouverts", en: "See which bars are open" },
+  portfolio: { fr: "Voir l'accueil", en: "See the home page" },
+  "campus-connect": { fr: "Visiter le campus", en: "Visit the campus" },
+  shield: { fr: "Jouer", en: "Play" },
+  pontifex: { fr: "Chiffrer un message", en: "Encrypt a message" },
+  mind: { fr: "Jouer", en: "Play" },
+  "monde-de-yani": { fr: "Prendre la voiture", en: "Take the car" },
+  "graph-color": { fr: "Dessiner un graphe", en: "Draw a graph" },
+  drol: { fr: "Jouer", en: "Play" },
+  ecommerce: { fr: "Visiter la boutique", en: "Visit the shop" },
+  "poisson-gl": { fr: "Nourrir le poisson", en: "Feed the fish" },
+};
