@@ -509,12 +509,12 @@ export const studies = {
       width: 1440,
       height: 900,
       alt: {
-        fr: "Vue d'ensemble d'Aiguilleur : schéma de la passerelle entre applications, Redis, Cassandra et fournisseurs, et chiffres du trafic rejoué",
-        en: "Overview of Aiguilleur: diagram of the gateway between applications, Redis, Cassandra and providers, and figures of the replayed traffic",
+        fr: "Un appel rejoué dans Aiguilleur : ses étapes dans Redis et Cassandra, la panne d'Anthropic, le relais d'OpenAI et la réponse reçue",
+        en: "A call replayed in Aiguilleur: its steps in Redis and Cassandra, the Anthropic failure, OpenAI taking over and the answer received",
       },
       caption: {
-        fr: "La vue d'ensemble du site de relecture : l'architecture et le trafic rejoué.",
-        en: "The replay site overview: the architecture and the replayed traffic (in French).",
+        fr: "Un appel enregistré, étape par étape : Anthropic ne répond pas, OpenAI prend le relais.",
+        en: "A recorded call, step by step: Anthropic does not answer, OpenAI takes over (in French).",
       },
     },
     question: [
@@ -533,8 +533,8 @@ export const studies = {
         en: "**OpenAI-compatible API and agent traces.** An HTTP API exposes `/v1/chat/completions`, `/v1/models`, sessions and agent traces (tree of steps, model calls and tool calls, Gantt view). The gateway picks the cheapest allowed model for the task with automatic failover on provider errors; connectors handle OpenAI and Anthropic Messages protocols, with simulated providers by default so no paid call can happen by accident.",
       },
       {
-        fr: "**Vérification et vitrine.** Le dépôt rassemble 11 scénarios d'intégration (S1 à S11), 6 expériences (E1 à E6), 5 études d'architecture distribuée (D1 à D5), 90 tests pytest, une interface Streamlit et un site statique sur Vercel qui rejoue une exécution locale enregistrée sans serveur ni clé.",
-        en: "**Verification and showcase.** The repository includes 11 integration scenarios (S1 to S11), 6 experiments (E1 to E6), 5 distributed architecture studies (D1 to D5), 90 pytest tests, a Streamlit interface and a static Vercel site that replays a recorded local run with no server and no key.",
+        fr: "**Vérification et vitrine.** Le dépôt rassemble 11 scénarios d'intégration (S1 à S11), 6 expériences (E1 à E6), 5 études d'architecture distribuée (D1 à D5), 117 tests pytest, une interface Streamlit et un site statique sur Vercel qui rejoue une exécution locale enregistrée sans serveur ni clé.",
+        en: "**Verification and showcase.** The repository includes 11 integration scenarios (S1 to S11), 6 experiments (E1 to E6), 5 distributed architecture studies (D1 to D5), 117 pytest tests, a Streamlit interface and a static Vercel site that replays a recorded local run with no server and no key.",
       },
     ],
     results: [

@@ -110,7 +110,7 @@
     "title": "Aiguilleur | Yani Mohellebi",
     "description": "Passerelle compatible OpenAI sur Redis et Cassandra : quotas, budgets, cache, repli, traces d'agents. Elle ajoute 6,9 ms par appel (médiane, un client, fournisseurs simulés).",
     "image": "https://www.yanimohellebi.tech/share/aiguilleur.jpg",
-    "imageAlt": "Vue d'ensemble d'Aiguilleur : schéma de la passerelle entre applications, Redis, Cassandra et fournisseurs, et chiffres du trafic rejoué",
+    "imageAlt": "Un appel rejoué dans Aiguilleur : ses étapes dans Redis et Cassandra, la panne d'Anthropic, le relais d'OpenAI et la réponse reçue",
     "cover": "aiguilleur-overview-wide.webp",
     "lead": "aiguilleur-overview-wide.webp"
   },
@@ -310,7 +310,7 @@
     "title": "Aiguilleur | Yani Mohellebi",
     "description": "OpenAI-compatible gateway on Redis and Cassandra: quotas, budgets, cache, failover, agent traces. It adds 6.9 ms per call (median, one client, simulated providers).",
     "image": "https://www.yanimohellebi.tech/share/aiguilleur.jpg",
-    "imageAlt": "Overview of Aiguilleur: diagram of the gateway between applications, Redis, Cassandra and providers, and figures of the replayed traffic",
+    "imageAlt": "A call replayed in Aiguilleur: its steps in Redis and Cassandra, the Anthropic failure, OpenAI taking over and the answer received",
     "cover": "aiguilleur-overview-wide.webp",
     "lead": "aiguilleur-overview-wide.webp"
   },
