@@ -49,7 +49,7 @@ export default function About() {
                 </ul>
                 <Stack items={job.stack} className="mt-4" />
                 {job.project && (
-                  <p className="mt-3 text-[0.975rem]">
+                  <p className="links mt-3 text-[0.975rem]">
                     <PageLink to={hrefOf(job.project)}>{t({ fr: "Le projet, repris en décembre 2026", en: "The project, taken up again in December 2026" })}</PageLink>
                   </p>
                 )}

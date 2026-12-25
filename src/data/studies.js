@@ -71,8 +71,8 @@ export const studies = {
         en: "The same code base has simulated citizens debate: profiles drawn from the INSEE census, with their household, their network and press articles.",
       },
       {
-        fr: "La démo en ligne rejoue deux séances enregistrées, sans installation : l'une avec douze modèles différents et des documents, l'autre avec un seul modèle (Qwen3-235B, hébergé par DeepInfra), sans document. Il n'y a qu'une séance par configuration : l'écart entre les deux scrutins ne mesure l'effet ni des modèles ni des documents. Un visiteur peut aussi lancer une séance en direct sur l'un de cinq projets de loi, jouée par Gemini 3.5 Flash, sans document et dans la limite de quotas.",
-        en: "The online demo replays two recorded sessions, with nothing to install: one with twelve different models and documents, one with a single model (Qwen3-235B, hosted by DeepInfra) and no documents. There is only one session per configuration: the gap between the two votes measures neither the effect of the models nor that of the documents. Visitors can also start a live session on one of five bills, played by Gemini 3.5 Flash, without documents and within quotas.",
+        fr: "La démo en ligne rejoue deux séances enregistrées, sans installation : l'une avec douze modèles différents et des documents, l'autre avec un seul modèle (Qwen3-235B, hébergé par DeepInfra), sans document. Rejouée trois fois à l'identique, la commission donne 6 ou 7 « pour » avec un seul modèle, et de 3 à 6 avec douze : l'écart entre les deux scrutins publiés peut venir du hasard. Un visiteur peut aussi lancer une séance en direct sur l'un de cinq projets de loi, jouée par Gemini 3.5 Flash, sans document et dans la limite de quotas.",
+        en: "The online demo replays two recorded sessions, with nothing to install: one with twelve different models and documents, one with a single model (Qwen3-235B, hosted by DeepInfra) and no documents. Replayed three times with nothing changed, the committee gives 6 or 7 votes in favour with a single model, and 3 to 6 with twelve: the gap between the two published votes may be down to chance. Visitors can also start a live session on one of five bills, played by Gemini 3.5 Flash, without documents and within quotas.",
       },
     ],
     resultsTitle: { fr: "Premiers résultats", en: "First results" },
@@ -217,12 +217,12 @@ export const studies = {
       width: 1440,
       height: 900,
       alt: {
-        fr: "Démo de CypherTune : deux requêtes Cypher côte à côte et le petit graphe sur lequel elles ne rendent pas les mêmes lignes",
-        en: "CypherTune demo: two Cypher queries side by side and the small graph on which they do not return the same rows",
+        fr: "Démo de CypherTune : une requête Cypher avec la ligne que la réécriture a changée, le graphe de 5 nœuds qui donne 1 d'un côté et 2 de l'autre, et les contrôles qui l'ont vu",
+        en: "CypherTune demo: a Cypher query with the line the rewrite changed, the graph of 5 nodes that gives 1 on one side and 2 on the other, and the checks that noticed",
       },
       caption: {
-        fr: "Une des 24 paires de la démo : la requête d'origine, sa réécriture, et le graphe qui les sépare.",
-        en: "One of the 24 pairs in the demo: the original query, its rewrite, and the graph that separates them.",
+        fr: "Une des 24 paires de la démo : la ligne changée par la réécriture, et le graphe qui sépare les deux requêtes (interface en anglais).",
+        en: "One of the 24 pairs in the demo: the line the rewrite changed, and the graph that separates the two queries.",
       },
     },
     question: [
@@ -458,8 +458,8 @@ export const studies = {
     ],
     built: [
       {
-        fr: "**Les adresses.** 624 lieux du soir et 2 645 adresses de jour, réunis à partir d'OpenStreetMap, des données ouvertes de l'office de tourisme et de la base SIRENE. Un même lieu décrit par deux sources ne donne qu'une fiche, qui garde ses sources et leur date. Quand deux prix se contredisent sans source datée, le chiffre est retiré.",
-        en: "**The places.** 624 evening venues and 2,645 daytime places, built from OpenStreetMap, the tourist office's open data and the SIRENE register. A place described by two sources gives one record, which keeps its sources and their date. When two prices disagree and no dated source settles it, the figure is removed.",
+        fr: "**Les adresses.** Environ 3 200 lieux, de jour comme de nuit, réunis à partir d'OpenStreetMap, des données ouvertes de l'office de tourisme et de la base SIRENE. Un même lieu décrit par deux sources ne donne qu'une fiche, qui garde ses sources et leur date. Quand deux prix se contredisent sans source datée, le chiffre est retiré.",
+        en: "**The places.** About 3,200 places for day and night, built from OpenStreetMap, the tourist office's open data and the SIRENE register. A place described by two sources gives one record, which keeps its sources and their date. When two prices disagree and no dated source settles it, the figure is removed.",
       },
       {
         fr: "**L'assistant.** Il lit les critères dans toute la conversation (type de lieu, cuisine, quartier, thème) et s'en sert pour filtrer le guide, puis Gemini 3.5 Flash rédige en streaming une réponse limitée aux lieux trouvés, avec GPT-4o-mini en repli.",
@@ -473,12 +473,16 @@ export const studies = {
     resultsTitle: { fr: "Comment c'est testé", en: "How it is tested" },
     results: [
       {
-        fr: "La recherche de l'assistant est mesurée sur 65 questions annotées : 34 ont servi à la mise au point, 31 ont été gardées pour un passage final unique. Sur ces 31, 94 % des lieux renvoyés respectent tous les critères, contre 16 % pour le champ de recherche du site. Les questions ont été écrites par l'auteur de la recherche, pas par de vrais utilisateurs ; la mesure porte sur la recherche, pas sur le texte rédigé par le modèle.",
-        en: "The assistant's search is measured on 65 annotated questions: 34 were used during development, 31 were kept for a single final run. On those 31, 94% of the places returned meet every criterion, against 16% for the site's search field. The questions were written by the author of the search, not by real users; the measurement covers the search, not the text written by the model.",
+        fr: "La recherche de l'assistant est mesurée sur 65 questions annotées : 34 ont servi à la mise au point, 31 ont été gardées pour un passage final unique. Sur ces 31, 92 % des lieux renvoyés respectent tous les critères, contre 17 % pour le champ de recherche du site. Les questions ont été écrites par l'auteur de la recherche, pas par de vrais utilisateurs ; la mesure porte sur la recherche, pas sur le texte rédigé par le modèle.",
+        en: "The assistant's search is measured on 65 annotated questions: 34 were used during development, 31 were kept for a single final run. On those 31, 92% of the places returned meet every criterion, against 17% for the site's search field. The questions were written by the author of the search, not by real users; the measurement covers the search, not the text written by the model.",
       },
       {
-        fr: "444 tests unitaires avec Vitest, et des tests de bout en bout avec Playwright sur le build de production.",
-        en: "444 unit tests with Vitest, and end-to-end tests with Playwright on the production build.",
+        fr: "Les adresses aussi ont été contrôlées. Sur 150 lieux tirés au sort le 25 décembre 2026, environ 11 % envoyaient le visiteur au mauvais endroit ou au mauvais moment. Les erreurs trouvées ont été corrigées ; le reste du guide en contient sans doute encore.",
+        en: "The places were checked too. Of 150 drawn at random on 25 December 2026, about 11% sent the visitor to the wrong place or at the wrong time. The errors found were corrected; the rest of the guide probably still holds some.",
+      },
+      {
+        fr: "1 024 tests unitaires avec Vitest, et des tests de bout en bout avec Playwright sur le build de production.",
+        en: "1,024 unit tests with Vitest, and end-to-end tests with Playwright on the production build.",
       },
     ],
     figure: {

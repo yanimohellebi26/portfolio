@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import PointerLight from "./components/PointerLight";
@@ -10,7 +10,9 @@ import PageMeta from "./components/PageMeta";
 import NotFound from "./components/NotFound";
 import ProjectPage from "./components/Projects/ProjectPage";
 import { SITE_URL, person } from "./data/profile";
-import { LanguageProvider } from "./context/LanguageContext";
+import { addressIn } from "./data/addresses";
+import { LanguageProvider, useLanguage } from "./context/LanguageContext";
+import LanguageRouter from "./context/LanguageRouter";
 import { ThemeProvider } from "./context/ThemeContext";
 import { aliases, pages } from "./routes";
 
@@ -20,6 +22,7 @@ import { aliases, pages } from "./routes";
  */
 function AnimatedRoutes() {
   const location = useLocation();
+  const { language } = useLanguage();
   const landingPath = useRef(location.pathname);
   const navigated = useRef(false);
   if (location.pathname !== landingPath.current) navigated.current = true;
@@ -29,7 +32,7 @@ function AnimatedRoutes() {
       {location.pathname !== "/" && (
         <p className="page hidden pt-6 text-[0.9rem] text-soft print:block">
           {person.name}, {SITE_URL.replace(/^https?:\/\//, "")}
-          {location.pathname.replace(/\/+$/, "")}
+          {addressIn(language, location.pathname.replace(/\/+$/, ""))}
         </p>
       )}
       <Routes location={location}>
@@ -50,7 +53,7 @@ function App() {
   return (
     <ThemeProvider>
       <LanguageProvider>
-        <Router>
+        <LanguageRouter>
           <Navbar />
           <ScrollToTop />
           <PageMeta />
@@ -61,7 +64,7 @@ function App() {
           <PointerLight />
           <Chatbot />
           <CommandPalette />
-        </Router>
+        </LanguageRouter>
       </LanguageProvider>
     </ThemeProvider>
   );

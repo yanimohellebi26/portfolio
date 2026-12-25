@@ -23,7 +23,7 @@ test("the main pages are one click away, and the content can be reached without 
   render(<App />);
   const nav = screen.getByRole("navigation", { name: "Main navigation" });
   const links = within(nav).getAllByRole("link");
-  expect(links.map((a) => a.getAttribute("href"))).toEqual(["/project", "/research", "/about", "/resume", "/contact"]);
+  expect(links.map((a) => a.getAttribute("href"))).toEqual(["/en/project", "/en/research", "/en/about", "/en/resume", "/en/contact"]);
   expect(screen.getByRole("link", { name: "Skip to content" })).toHaveAttribute("href", "#main-content");
 });
 
@@ -33,9 +33,9 @@ test("the first screen leads to every page: each line of the summary is a link",
   const targets = within(hero)
     .getAllByRole("link")
     .map((a) => a.getAttribute("href"));
-  expect(targets).toEqual(expect.arrayContaining(["/resume", "/contact", "/about", "/about#education", "/research", "/project"]));
+  expect(targets).toEqual(expect.arrayContaining(["/en/resume", "/en/contact", "/en/about", "/en/about#education", "/en/research", "/en/project"]));
   // The first selected projects are named, each a link to its own page.
-  FEATURED_IDS.slice(0, 3).forEach((id) => expect(targets).toContain(`/project/${id}`));
+  FEATURED_IDS.slice(0, 3).forEach((id) => expect(targets).toContain(`/en/project/${id}`));
 });
 
 test("the selected projects of the home page lead to their own pages", () => {
@@ -43,7 +43,7 @@ test("the selected projects of the home page lead to their own pages", () => {
   const band = screen.getByRole("region", { name: "Selected projects" });
   FEATURED_IDS.forEach((id) => {
     const project = projects.find((p) => p.id === id);
-    expect(within(band).getByRole("link", { name: projectName(project, "en") })).toHaveAttribute("href", `/project/${id}`);
+    expect(within(band).getByRole("link", { name: projectName(project, "en") })).toHaveAttribute("href", `/en/project/${id}`);
   });
 });
 
@@ -72,7 +72,7 @@ test("the home page sums up the current role in one paragraph; its points are on
   const band = screen.getByRole("region", { name: "Current role" });
   expect(band).toHaveTextContent(shown(job.brief.en));
   expect(within(band).queryByRole("list")).toBeNull();
-  expect(within(band).getByRole("link", { name: "Full background" })).toHaveAttribute("href", "/about");
+  expect(within(band).getByRole("link", { name: "Full background" })).toHaveAttribute("href", "/en/about");
   // The figures of the short version are the ones of the points.
   const all = job.points.map((point) => point.en).join(" ");
   job.brief.en.match(/\d[\d,]*/g).forEach((figure) => expect(all).toContain(figure));
@@ -95,13 +95,13 @@ test.each(Object.keys(studies))("the page of %s shows its write-up, its links an
   const hrefs = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
   expect(hrefs).toEqual(expect.arrayContaining([project.demoLinkEn || project.demoLink, project.ghLink].filter(Boolean)));
   expect(screen.getByRole("navigation", { name: "Where to go next" })).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "All projects" })).toHaveAttribute("href", "/project");
+  expect(screen.getByRole("link", { name: "All projects" })).toHaveAttribute("href", "/en/project");
 });
 
 test("a project without a write-up has no page of its own: its address shows its entry in the list", () => {
   const plain = projects.find((p) => !pageOf(p));
   renderAt(`/project/${plain.id}`);
-  expect(window.location.pathname).toBe("/project");
+  expect(window.location.pathname).toBe("/en/project");
   expect(window.location.hash).toBe(`#p-${plain.id}`);
   expect(screen.getByRole("heading", { level: 1, name: "Projects" })).toBeInTheDocument();
 });
@@ -114,11 +114,42 @@ test("an unknown project address is a page not found", () => {
   expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute("content", "noindex");
 });
 
-test("a link can ask for a language", () => {
-  window.localStorage.setItem("portfolio-language", "en");
-  renderAt("/research?lang=fr");
-  expect(screen.getByRole("heading", { level: 1, name: "Recherche" })).toBeInTheDocument();
-  window.localStorage.removeItem("portfolio-language");
+describe("each language has its address", () => {
+  const address = () => window.location.pathname + window.location.search + window.location.hash;
+  const mainLink = (name) => within(screen.getByRole("navigation", { name: /^(Navigation principale|Main navigation)$/ })).getByRole("link", { name });
+  afterEach(() => window.localStorage.removeItem("portfolio-language"));
+
+  test("a link can ask for a language, and the address then says it by itself", () => {
+    window.localStorage.setItem("portfolio-language", "en");
+    renderAt("/en/research?lang=fr&x=1#works");
+    expect(screen.getByRole("heading", { level: 1, name: "Recherche" })).toBeInTheDocument();
+    expect(address()).toBe("/research?x=1#works");
+  });
+
+  test("an English address opens in English whatever was chosen before, and does not change that choice", () => {
+    window.localStorage.setItem("portfolio-language", "fr");
+    renderAt("/en/research");
+    expect(screen.getByRole("heading", { level: 1, name: "Research" })).toBeInTheDocument();
+    expect(address()).toBe("/en/research");
+    expect(window.localStorage.getItem("portfolio-language")).toBe("fr");
+  });
+
+  test("the switch rewrites the address of the same page, the links follow, and Back stays in the chosen language", async () => {
+    window.localStorage.setItem("portfolio-language", "fr");
+    renderAt("/project?cat=web");
+    fireEvent.click(mainLink("Recherche"));
+    expect(address()).toBe("/research");
+    const entries = window.history.length;
+    fireEvent.click(screen.getAllByRole("button", { name: /English|^EN$/ })[0]);
+    expect(screen.getByRole("heading", { level: 1, name: "Research" })).toBeInTheDocument();
+    expect(address()).toBe("/en/research");
+    expect(window.history).toHaveLength(entries);
+    expect(window.localStorage.getItem("portfolio-language")).toBe("en");
+    expect(mainLink("Contact")).toHaveAttribute("href", "/en/contact");
+    window.history.back();
+    await screen.findByRole("heading", { level: 1, name: "Projects" });
+    expect(address()).toBe("/en/project?cat=web");
+  });
 });
 
 test("the site opens on its blue theme, even where the system prefers a light one", () => {
@@ -188,7 +219,7 @@ test("the assistant opens from the phone menu, the footer and the home page, whe
 });
 
 test("an answer of the assistant that names a page of the site links to it in place", async () => {
-  const page = pageOf(projects.find((p) => p.id === FEATURED_IDS[0]));
+  const page = `/en${pageOf(projects.find((p) => p.id === FEATURED_IDS[0]))}`;
   const fetchMock = jest.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve({ reply: `The details are on ${SITE_URL}${page}.` }) }));
   global.fetch = fetchMock;
   render(<App />);
@@ -231,18 +262,18 @@ test("under a mouse, a research work and the block of the next page are one targ
   try {
     renderAt("/research");
     // A work whose project has a page: a click beside its link opens that page.
-    const project = projects.find((p) => pageOf(p) && screen.queryAllByRole("link").some((a) => a.hasAttribute("data-main") && a.getAttribute("href") === pageOf(p)));
-    const link = screen.getAllByRole("link").find((a) => a.hasAttribute("data-main") && a.getAttribute("href") === pageOf(project));
+    const project = projects.find((p) => pageOf(p) && screen.queryAllByRole("link").some((a) => a.hasAttribute("data-main") && a.getAttribute("href") === `/en${pageOf(p)}`));
+    const link = screen.getAllByRole("link").find((a) => a.hasAttribute("data-main") && a.getAttribute("href") === `/en${pageOf(project)}`);
     // eslint-disable-next-line testing-library/no-node-access -- the list item around the link is the block.
     fireEvent.click(link.closest("li"));
-    expect(window.location.pathname).toBe(pageOf(project));
+    expect(window.location.pathname).toBe(`/en${pageOf(project)}`);
 
     // The block that names what comes next, at the foot of a page: a click on it, beside its link.
     const next = within(screen.getByRole("navigation", { name: "Where to go next" }))
       .getAllByRole("link")
       .find((a) => a.hasAttribute("data-main"));
     const target = next.getAttribute("href");
-    expect(target).not.toBe(pageOf(project));
+    expect(target).not.toBe(`/en${pageOf(project)}`);
     // eslint-disable-next-line testing-library/no-node-access -- the block around the link.
     fireEvent.click(next.closest(".lift"));
     expect(window.location.pathname).toBe(target);

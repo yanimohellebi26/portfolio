@@ -13,7 +13,7 @@ WIDTH, HEIGHT = 1200, 630
 
 (ROOT / "public/share").mkdir(exist_ok=True)
 for page in json.loads((ROOT / "shared/pages.json").read_text(encoding="utf-8")):
-    if "cover" not in page:
+    if "cover" not in page or page["language"] != "fr":  # The two languages share one picture.
         continue
     picture = Image.open(ROOT / "src/Assets/Projects/real" / page["cover"]).convert("RGB")
     picture = picture.resize((WIDTH, round(picture.height * WIDTH / picture.width)), Image.LANCZOS)

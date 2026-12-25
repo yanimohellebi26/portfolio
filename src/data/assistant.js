@@ -6,11 +6,14 @@
  *                         when it is out of date (`npm run prompt` rewrites it).
  *   localAnswer()         answer by topic, used when the model cannot be reached.
  */
+import { addressIn } from "./addresses";
 import { SITE_URL, education, engagements, experience, links, person, research, skills, spoken } from "./profile";
 import { FEATURED_IDS, pageOf, projects, publicRepoLinks, studied } from "./projects";
 import { studyOf } from "./studies";
 import { projectName, projectText } from "./projectText";
 
+/* The full address of a page of the site, in a language. */
+const siteUrl = (language, page) => SITE_URL + addressIn(language, page);
 const plain = (text) => text.replace(/\*\*|`/g, "");
 const featured = FEATURED_IDS.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
 const job = experience.find((entry) => entry.current);
@@ -84,7 +87,7 @@ export function buildSystemPrompt() {
     "",
     `Contact : ${links.email} ; LinkedIn ${links.linkedin} ; GitHub ${links.github} ; CV en PDF sur ${SITE_URL}/resume`,
     "",
-    "Reminder: the facts above are in French, but the answer is always in the language of the last question. An English question gets an English answer, with the English names of the projects.",
+    `Reminder: the facts above are in French, but the answer is always in the language of the last question. An English question gets an English answer, with the English names of the projects. Each page of this site also has an English address, with /en before its path: ${siteUrl("en", "/research")} for ${siteUrl("fr", "/research")}. Give that one in an English answer.`,
   ].join("\n");
 }
 
@@ -96,7 +99,7 @@ export function buildLlmsTxt() {
   const active = projects.filter((p) => !detailedIds.has(p.id) && !p.earlier);
   const linkOf = (project) => {
     const text = projectText(project, "en");
-    const target = pageOf(project) ? `${SITE_URL}${pageOf(project)}` : project.demoLink || publicRepoLinks(project)[0] || `${SITE_URL}/project#p-${project.id}`;
+    const target = pageOf(project) ? siteUrl("en", pageOf(project)) : project.demoLink || publicRepoLinks(project)[0] || `${siteUrl("en", "/project")}#p-${project.id}`;
     return `- [${text.name}](${target}): ${plain(text.summary)}${project.demoNote ? ` ${en(project.demoNote)}` : ""}`;
   };
   return [
@@ -106,12 +109,12 @@ export function buildLlmsTxt() {
     "",
     "## Pages",
     "",
-    `- [Home](${SITE_URL}/): Overview, current role, selected projects and availability.`,
-    `- [Projects](${SITE_URL}/project): ${projects.length} AI, ML, systems and web projects with code and live demos.`,
-    `- [Research](${SITE_URL}/research): Graph learning explainability, multi-agent LLM systems and ML reproductions.`,
-    `- [Background](${SITE_URL}/about): Experience at Siemens DISW and LE2I lab, education and skills.`,
-    `- [Résumé](${SITE_URL}/resume): One-page PDF résumé in English and French.`,
-    `- [Contact](${SITE_URL}/contact): Email (${links.email}), LinkedIn and GitHub.`,
+    `- [Home](${siteUrl("en", "/")}): Overview, current role, selected projects and availability.`,
+    `- [Projects](${siteUrl("en", "/project")}): ${projects.length} AI, ML, systems and web projects with code and live demos.`,
+    `- [Research](${siteUrl("en", "/research")}): Graph learning explainability, multi-agent LLM systems and ML reproductions.`,
+    `- [Background](${siteUrl("en", "/about")}): Experience at Siemens DISW and LE2I lab, education and skills.`,
+    `- [Résumé](${siteUrl("en", "/resume")}): One-page PDF résumé in English and French.`,
+    `- [Contact](${siteUrl("en", "/contact")}): Email (${links.email}), LinkedIn and GitHub.`,
     "",
     "## Selected Projects (Detailed Write-ups)",
     "",
@@ -177,7 +180,7 @@ const TOPICS = [
     id: "research",
     keywords: ["recherche", "research", "whypath", "these", "phd", "doctorat", "explicab", "explainab", "graphe", "graphes", "graph", "graphs", "article", "paper", "publication", "memoire", "thesis"],
     answer: (l) =>
-      `${of(person.researchLine, l)} ${l === "fr" ? "Ses travaux" : "His works"}: ${list(research.map((work) => of(work.title, l)), l)}. ${l === "fr" ? "Détails sur la page Recherche" : "Details on the Research page"}: ${SITE_URL}/research`,
+      `${of(person.researchLine, l)} ${l === "fr" ? "Ses travaux" : "His works"}: ${list(research.map((work) => of(work.title, l)), l)}. ${l === "fr" ? "Détails sur la page Recherche" : "Details on the Research page"}: ${siteUrl(l, "/research")}`,
   },
   {
     id: "job",
@@ -195,7 +198,7 @@ const TOPICS = [
     answer: (l) =>
       `${l === "fr" ? "Les projets mis en avant" : "The selected projects"}: ${list(featured.map((p) => projectText(p, l).name), l)}. ${
         l === "fr" ? `Les ${projects.length} projets, avec leurs démos et leur code, sont sur` : `All ${projects.length} projects, with demos and code, are on`
-      } ${SITE_URL}/project`,
+      } ${siteUrl(l, "/project")}`,
   },
   {
     id: "languages",
@@ -220,7 +223,7 @@ const TOPICS = [
   {
     id: "who",
     keywords: ["qui", "who", "presente", "presentation", "about", "yani", "introduce", "resume", "cv", "profil", "profile"],
-    answer: (l) => `${of(person.intro, l)} ${l === "fr" ? "Son CV en PDF" : "His résumé as a PDF"}: ${SITE_URL}/resume`,
+    answer: (l) => `${of(person.intro, l)} ${l === "fr" ? "Son CV en PDF" : "His résumé as a PDF"}: ${siteUrl(l, "/resume")}`,
   },
 ];
 

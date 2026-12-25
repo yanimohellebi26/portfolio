@@ -1,7 +1,11 @@
 [
   {
     "path": "/project",
-    "url": "https://www.yanimohellebi.tech/project",
+    "language": "fr",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project",
+      "en": "https://www.yanimohellebi.tech/en/project"
+    },
     "type": "website",
     "title": "Projets | Yani Mohellebi",
     "description": "40 projets : agents LLM, RAG, machine learning, applications web, avec démos et code.",
@@ -11,7 +15,11 @@
   },
   {
     "path": "/research",
-    "url": "https://www.yanimohellebi.tech/research",
+    "language": "fr",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/research",
+      "en": "https://www.yanimohellebi.tech/en/research"
+    },
     "type": "website",
     "title": "Recherche | Yani Mohellebi",
     "description": "Je travaille sur deux sujets : l'explicabilité de l'apprentissage sur graphes et les systèmes multi-agents LLM. Je cherche aussi une thèse, CIFRE comprise, à partir de septembre 2027.",
@@ -20,7 +28,11 @@
   },
   {
     "path": "/about",
-    "url": "https://www.yanimohellebi.tech/about",
+    "language": "fr",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/about",
+      "en": "https://www.yanimohellebi.tech/en/about"
+    },
     "type": "website",
     "title": "Parcours | Yani Mohellebi",
     "description": "Expérience chez Siemens et au laboratoire LE2I, formation, compétences et engagements.",
@@ -29,7 +41,11 @@
   },
   {
     "path": "/resume",
-    "url": "https://www.yanimohellebi.tech/resume",
+    "language": "fr",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/resume",
+      "en": "https://www.yanimohellebi.tech/en/resume"
+    },
     "type": "website",
     "title": "CV | Yani Mohellebi",
     "description": "CV d'une page de Yani Mohellebi, ingénieur IA, en PDF, en français et en anglais.",
@@ -42,7 +58,11 @@
   },
   {
     "path": "/contact",
-    "url": "https://www.yanimohellebi.tech/contact",
+    "language": "fr",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/contact",
+      "en": "https://www.yanimohellebi.tech/en/contact"
+    },
     "type": "website",
     "title": "Contact | Yani Mohellebi",
     "description": "Pour un poste, une thèse ou une question sur un projet, écrivez-moi. Je réponds en français ou en anglais.",
@@ -51,7 +71,11 @@
   },
   {
     "path": "/project/hemicycle-12",
-    "url": "https://www.yanimohellebi.tech/project/hemicycle-12",
+    "language": "fr",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project/hemicycle-12",
+      "en": "https://www.yanimohellebi.tech/en/project/hemicycle-12"
+    },
     "type": "article",
     "title": "Hémicycle 12 | Yani Mohellebi",
     "description": "Douze commissaires IA débattent et votent des projets de loi. Résultat pilote : le modèle ne devine pas le vote d'après le profil seul, il le déduit d'une opinion voisine.",
@@ -62,7 +86,11 @@
   },
   {
     "path": "/project/course-assistant-m1",
-    "url": "https://www.yanimohellebi.tech/project/course-assistant-m1",
+    "language": "fr",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project/course-assistant-m1",
+      "en": "https://www.yanimohellebi.tech/en/project/course-assistant-m1"
+    },
     "type": "article",
     "title": "Assistant de cours M1 | Yani Mohellebi",
     "description": "RAG sur les cours du master 1, réponses sourcées. Sur 80 questions publiques, la recherche porte la complétude de 88,7 % à 100 %, mais l'hybride ne bat pas la sémantique seule.",
@@ -73,7 +101,11 @@
   },
   {
     "path": "/project/aiguilleur",
-    "url": "https://www.yanimohellebi.tech/project/aiguilleur",
+    "language": "fr",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project/aiguilleur",
+      "en": "https://www.yanimohellebi.tech/en/project/aiguilleur"
+    },
     "type": "article",
     "title": "Aiguilleur | Yani Mohellebi",
     "description": "Passerelle compatible OpenAI sur Redis et Cassandra : quotas, budgets, cache, repli, traces d'agents. Elle ajoute 6,9 ms par appel (médiane, un client, fournisseurs simulés).",
@@ -84,18 +116,26 @@
   },
   {
     "path": "/project/verified-cypher",
-    "url": "https://www.yanimohellebi.tech/project/verified-cypher",
+    "language": "fr",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project/verified-cypher",
+      "en": "https://www.yanimohellebi.tech/en/project/verified-cypher"
+    },
     "type": "article",
     "title": "CypherTune | Yani Mohellebi",
     "description": "Un modèle de langage réécrit des requêtes Cypher lentes ; un vérificateur cherche un petit graphe qui prouve l'erreur. Il a repéré les 18 réécritures fausses réservées au test.",
     "image": "https://www.yanimohellebi.tech/share/verified-cypher.jpg",
-    "imageAlt": "Démo de CypherTune : deux requêtes Cypher côte à côte et le petit graphe sur lequel elles ne rendent pas les mêmes lignes",
+    "imageAlt": "Démo de CypherTune : une requête Cypher avec la ligne que la réécriture a changée, le graphe de 5 nœuds qui donne 1 d'un côté et 2 de l'autre, et les contrôles qui l'ont vu",
     "cover": "verified-cypher.webp",
     "lead": "verified-cypher.webp"
   },
   {
     "path": "/project/point-cloud-3d",
-    "url": "https://www.yanimohellebi.tech/project/point-cloud-3d",
+    "language": "fr",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project/point-cloud-3d",
+      "en": "https://www.yanimohellebi.tech/en/project/point-cloud-3d"
+    },
     "type": "article",
     "title": "Vision 3D sur nuages de points | Yani Mohellebi",
     "description": "Donne sa classe à chaque point d'un relevé lidar. Sur Paris, après entraînement à Lille seulement : 91,2 % de mIoU pour Point Transformer V3, contre 58,1 % pour PointNet++.",
@@ -106,7 +146,11 @@
   },
   {
     "path": "/project/xai-graph",
-    "url": "https://www.yanimohellebi.tech/project/xai-graph",
+    "language": "fr",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project/xai-graph",
+      "en": "https://www.yanimohellebi.tech/en/project/xai-graph"
+    },
     "type": "article",
     "title": "XAI sur graphe | Yani Mohellebi",
     "description": "Sept façons d'expliquer une prédiction de lien sur un graphe Neo4j de films, face à deux modèles. La qualité d'une explication dépend d'abord du nombre de chemins vers le film.",
@@ -117,7 +161,11 @@
   },
   {
     "path": "/project/ais",
-    "url": "https://www.yanimohellebi.tech/project/ais",
+    "language": "fr",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project/ais",
+      "en": "https://www.yanimohellebi.tech/en/project/ais"
+    },
     "type": "article",
     "title": "Sea Sight | Yani Mohellebi",
     "description": "Plateforme de trafic maritime, réalisée à neuf. Ma part : frontend, comptes et prédiction de route, 4,2 km d'erreur après une heure contre 5,3 à vitesse constante.",
@@ -128,12 +176,216 @@
   },
   {
     "path": "/project/lyon",
-    "url": "https://www.yanimohellebi.tech/project/lyon",
+    "language": "fr",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project/lyon",
+      "en": "https://www.yanimohellebi.tech/en/project/lyon"
+    },
     "type": "article",
     "title": "Lyon Night Guide | Yani Mohellebi",
-    "description": "3 269 adresses à Lyon, une carte, un agenda et un assistant : sur 31 questions mises de côté, 94 % des lieux renvoyés respectent tous les critères.",
+    "description": "Environ 3 200 lieux à Lyon, une carte, un agenda et un assistant : sur 31 questions mises de côté, 92 % des lieux renvoyés respectent tous les critères.",
     "image": "https://www.yanimohellebi.tech/share/lyon.jpg",
     "imageAlt": "Plan des rues de Lyon avec les lignes de métro, le nombre d'adresses par quartier et la liste des lieux",
+    "cover": "lyonbynight-map.webp",
+    "lead": "lyonbynight-map.webp"
+  },
+  {
+    "path": "/en",
+    "language": "en",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/",
+      "en": "https://www.yanimohellebi.tech/en"
+    },
+    "type": "profile",
+    "title": "Yani Mohellebi | AI engineer",
+    "description": "Apprentice AI R&D engineer at Siemens Digital Industries Software in Lyon and Master 2 IASD student at Université Paris Dauphine-PSL. LLM agents, RAG, evaluation and explainability on graphs. Available from September 2027.",
+    "image": "https://www.yanimohellebi.tech/portfolio-preview-en.png",
+    "imageAlt": "Yani Mohellebi, AI engineer: LLM agents, RAG, evaluation. Available from September 2027."
+  },
+  {
+    "path": "/en/project",
+    "language": "en",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project",
+      "en": "https://www.yanimohellebi.tech/en/project"
+    },
+    "type": "website",
+    "title": "Projects | Yani Mohellebi",
+    "description": "40 projects: LLM agents, RAG, machine learning and web apps, with demos and code.",
+    "image": "https://www.yanimohellebi.tech/portfolio-preview-en.png",
+    "imageAlt": "Yani Mohellebi, AI engineer: LLM agents, RAG, evaluation. Available from September 2027.",
+    "lead": "hemicycle-12.webp"
+  },
+  {
+    "path": "/en/research",
+    "language": "en",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/research",
+      "en": "https://www.yanimohellebi.tech/en/research"
+    },
+    "type": "website",
+    "title": "Research | Yani Mohellebi",
+    "description": "I work on two subjects: explainability of machine learning on graphs, and multi-agent LLM systems. I am also looking for a PhD, industry-funded ones included, from September 2027.",
+    "image": "https://www.yanimohellebi.tech/portfolio-preview-en.png",
+    "imageAlt": "Yani Mohellebi, AI engineer: LLM agents, RAG, evaluation. Available from September 2027."
+  },
+  {
+    "path": "/en/about",
+    "language": "en",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/about",
+      "en": "https://www.yanimohellebi.tech/en/about"
+    },
+    "type": "website",
+    "title": "Background | Yani Mohellebi",
+    "description": "Experience at Siemens and the LE2I lab, education, skills and activities.",
+    "image": "https://www.yanimohellebi.tech/portfolio-preview-en.png",
+    "imageAlt": "Yani Mohellebi, AI engineer: LLM agents, RAG, evaluation. Available from September 2027."
+  },
+  {
+    "path": "/en/resume",
+    "language": "en",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/resume",
+      "en": "https://www.yanimohellebi.tech/en/resume"
+    },
+    "type": "website",
+    "title": "Résumé | Yani Mohellebi",
+    "description": "One-page résumé of Yani Mohellebi, AI engineer, as a PDF in English and French.",
+    "image": "https://www.yanimohellebi.tech/portfolio-preview-en.png",
+    "imageAlt": "Yani Mohellebi, AI engineer: LLM agents, RAG, evaluation. Available from September 2027.",
+    "lead": "cv-en.webp"
+  },
+  {
+    "path": "/en/contact",
+    "language": "en",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/contact",
+      "en": "https://www.yanimohellebi.tech/en/contact"
+    },
+    "type": "website",
+    "title": "Contact | Yani Mohellebi",
+    "description": "For a position, a PhD or a question about a project, write to me. I answer in French or English.",
+    "image": "https://www.yanimohellebi.tech/portfolio-preview-en.png",
+    "imageAlt": "Yani Mohellebi, AI engineer: LLM agents, RAG, evaluation. Available from September 2027."
+  },
+  {
+    "path": "/en/project/hemicycle-12",
+    "language": "en",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project/hemicycle-12",
+      "en": "https://www.yanimohellebi.tech/en/project/hemicycle-12"
+    },
+    "type": "article",
+    "title": "Hémicycle 12 | Yani Mohellebi",
+    "description": "Twelve AI commissioners debate and vote on bills. Pilot result: the model does not guess a citizen's vote from the profile alone, it infers it from a neighbouring opinion.",
+    "image": "https://www.yanimohellebi.tech/share/hemicycle-12.jpg",
+    "imageAlt": "A recorded session: the twelve commissioners in a half circle, coloured by vote, the count of the round and the start of a speech",
+    "cover": "hemicycle-12.webp",
+    "lead": "hemicycle-12.webp"
+  },
+  {
+    "path": "/en/project/course-assistant-m1",
+    "language": "en",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project/course-assistant-m1",
+      "en": "https://www.yanimohellebi.tech/en/project/course-assistant-m1"
+    },
+    "type": "article",
+    "title": "M1 Course Assistant | Yani Mohellebi",
+    "description": "RAG over Master 1 courses, with cited answers. On 80 public questions, retrieval raises completeness from 88.7% to 100%, but hybrid search does not beat semantic search alone.",
+    "image": "https://www.yanimohellebi.tech/share/course-assistant-m1.jpg",
+    "imageAlt": "A course question, the answer with its citation, and the source passage highlighted beside it",
+    "cover": "rag-master1-evaluation.webp",
+    "lead": "rag-master1-evaluation.webp"
+  },
+  {
+    "path": "/en/project/aiguilleur",
+    "language": "en",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project/aiguilleur",
+      "en": "https://www.yanimohellebi.tech/en/project/aiguilleur"
+    },
+    "type": "article",
+    "title": "Aiguilleur | Yani Mohellebi",
+    "description": "OpenAI-compatible gateway on Redis and Cassandra: quotas, budgets, cache, failover, agent traces. It adds 6.9 ms per call (median, one client, simulated providers).",
+    "image": "https://www.yanimohellebi.tech/share/aiguilleur.jpg",
+    "imageAlt": "Overview of Aiguilleur: diagram of the gateway between applications, Redis, Cassandra and providers, and figures of the replayed traffic",
+    "cover": "aiguilleur-overview-wide.webp",
+    "lead": "aiguilleur-overview-wide.webp"
+  },
+  {
+    "path": "/en/project/verified-cypher",
+    "language": "en",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project/verified-cypher",
+      "en": "https://www.yanimohellebi.tech/en/project/verified-cypher"
+    },
+    "type": "article",
+    "title": "CypherTune | Yani Mohellebi",
+    "description": "A language model rewrites slow Cypher queries; a checker looks for a small graph that proves the rewrite wrong. It caught all 18 wrong rewrites set aside for the test.",
+    "image": "https://www.yanimohellebi.tech/share/verified-cypher.jpg",
+    "imageAlt": "CypherTune demo: a Cypher query with the line the rewrite changed, the graph of 5 nodes that gives 1 on one side and 2 on the other, and the checks that noticed",
+    "cover": "verified-cypher.webp",
+    "lead": "verified-cypher.webp"
+  },
+  {
+    "path": "/en/project/point-cloud-3d",
+    "language": "en",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project/point-cloud-3d",
+      "en": "https://www.yanimohellebi.tech/en/project/point-cloud-3d"
+    },
+    "type": "article",
+    "title": "3D Vision on Point Clouds | Yani Mohellebi",
+    "description": "Gives each point of a lidar survey its class. On Paris, after training on Lille only: 91.2% mIoU for Point Transformer V3, against 58.1% for PointNet++.",
+    "image": "https://www.yanimohellebi.tech/share/point-cloud-3d.jpg",
+    "imageAlt": "A zone of Lille as a point cloud, cut by a line: on the left, the annotation coloured by class; on the right, correct points in grey and the few errors of Point Transformer V3 in red",
+    "cover": "point-cloud-3d.webp",
+    "lead": "point-cloud-3d.webp"
+  },
+  {
+    "path": "/en/project/xai-graph",
+    "language": "en",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project/xai-graph",
+      "en": "https://www.yanimohellebi.tech/en/project/xai-graph"
+    },
+    "type": "article",
+    "title": "XAI on Graphs | Yani Mohellebi",
+    "description": "Seven ways of explaining a link prediction on a Neo4j graph of films, against two models. Explanation quality depends first on how many paths link the user to the film.",
+    "image": "https://www.yanimohellebi.tech/share/xai-graph.jpg",
+    "imageAlt": "The demo's explorer: the paths that link a person to the film American Beauty; three bundles in pink, kept alone, leave the film in 7th place",
+    "cover": "xai-graph-demo.webp",
+    "lead": "xai-graph-demo.webp"
+  },
+  {
+    "path": "/en/project/ais",
+    "language": "en",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project/ais",
+      "en": "https://www.yanimohellebi.tech/en/project/ais"
+    },
+    "type": "article",
+    "title": "Sea Sight | Yani Mohellebi",
+    "description": "Ship traffic platform, team of nine. My part: front-end setup, accounts and a route prediction model, 4.2 km off after an hour against 5.3 at constant speed and course.",
+    "image": "https://www.yanimohellebi.tech/share/ais.jpg",
+    "imageAlt": "Nautical chart of a port entrance: a cargo ship's estimated route as a dashed line, its actual route as a solid line, and the error after 10, 20 and 30 minutes",
+    "cover": "ais-map.webp",
+    "lead": "ais-map.webp"
+  },
+  {
+    "path": "/en/project/lyon",
+    "language": "en",
+    "alternates": {
+      "fr": "https://www.yanimohellebi.tech/project/lyon",
+      "en": "https://www.yanimohellebi.tech/en/project/lyon"
+    },
+    "type": "article",
+    "title": "Lyon Night Guide | Yani Mohellebi",
+    "description": "About 3,200 places in Lyon, a map, an events calendar and an assistant: on 31 held-out questions, 92% of the places returned meet every criterion.",
+    "image": "https://www.yanimohellebi.tech/share/lyon.jpg",
+    "imageAlt": "Street map of Lyon with the metro lines, the number of places in each area and the list of places",
     "cover": "lyonbynight-map.webp",
     "lead": "lyonbynight-map.webp"
   }
