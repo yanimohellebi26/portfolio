@@ -109,7 +109,7 @@ export default function Navbar() {
       >
         {t({ fr: "Aller au contenu", en: "Skip to content" })}
       </a>
-      <div className="page flex h-16 items-center gap-4">
+      <div className="page flex h-16 items-center gap-4 md:gap-3 lg:gap-4">
         <Link
           to="/"
           className="relative mr-auto inline-flex items-center rounded-sm py-2 font-display text-[1.5rem] leading-none tracking-[-0.01em] md:whitespace-nowrap"
@@ -127,7 +127,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-4 md:flex lg:gap-7" aria-label={t({ fr: "Navigation principale", en: "Main navigation" })}>
+        <nav className="hidden items-center gap-3 md:flex lg:gap-7" aria-label={t({ fr: "Navigation principale", en: "Main navigation" })}>
           {NAV.map(({ to, label }) => (
             <NavLink key={to} to={to} className={linkClass}>
               {t(label)}
@@ -135,7 +135,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-1 md:ml-3">
+        <div className="flex items-center gap-1 lg:ml-3">
           <button
             type="button"
             onClick={openPalette}
