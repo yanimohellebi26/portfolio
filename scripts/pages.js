@@ -62,6 +62,9 @@ function write(build) {
     fs.mkdirSync(folder, { recursive: true });
     fs.writeFileSync(path.join(folder, "index.html"), withLead(withHead(html, page), page, files));
   });
+  // The résumés also at addresses that do not change, to give to someone: the ones of the page carry a hash.
+  fs.copyFileSync(path.join(__dirname, "../src/Assets/CV-fr.pdf"), path.join(build, "cv-yani-mohellebi-fr.pdf"));
+  fs.copyFileSync(path.join(__dirname, "../src/Assets/CV.pdf"), path.join(build, "cv-yani-mohellebi-en.pdf"));
   return pages.length;
 }
 

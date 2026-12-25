@@ -80,10 +80,8 @@ export const person = {
 };
 
 /*
- * My manager at Siemens agreed in December 2026 to these points being published. The repository
- * is public: no internal URL, ticket number, colleague's name, registration ID or team code goes
- * here, not even in a comment or a test. Every claim comes from ~/Projets/siemens-projects-2026.md.
- * The same sentences are in the résumé (cv/cv.tex): change both together.
+ * The points of the current role, as they are in the résumé (cv/cv.tex): change both together.
+ * src/data/profile.test.js holds their number and the names they put in bold.
  */
 const siemensPoints = [
   {

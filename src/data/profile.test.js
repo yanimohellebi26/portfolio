@@ -58,10 +58,8 @@ test("the profile says the same thing as the résumé on the points recruiters c
   expect(current[0].when.en).toBe("Oct 2025 – Sep 2027");
 });
 
-// My manager agreed to these points being published. The repository is public: a new point or a
-// new tool name in this entry is a decision to take with the employer, so the test fails until it
-// is updated on purpose.
-test("the Siemens entry holds what the employer agreed to publish, and nothing internal", () => {
+// A new point or a new name in this entry is added on purpose: the test fails until it is updated too.
+test("the Siemens entry holds its five points and the names of the résumé, and nothing internal", () => {
   const siemens = experience.find((job) => job.id === "siemens");
   expect(siemens.points).toHaveLength(5);
   const named = siemens.points.flatMap((point) => [...`${point.fr} ${point.en}`.matchAll(/\*\*([^*]+)\*\*/g)].map((m) => m[1]));
