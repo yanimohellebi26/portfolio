@@ -13,7 +13,7 @@ function WorkLinks({ work }) {
   const t = useT();
   const project = projectOf(work);
   const items = [];
-  if (project?.demoLink) items.push({ href: project.demoLink, label: t(demoLabel(project)) });
+  if (project?.demoLink) items.push({ href: t({ fr: project.demoLink, en: project.demoLinkEn || project.demoLink }), label: t(demoLabel(project)) });
   const repos = project ? publicRepoLinks(project) : [];
   if (repos.length === 1) items.push({ href: repos[0], label: "Code" });
   else if (project?.repos) {

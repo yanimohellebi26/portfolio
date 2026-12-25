@@ -239,8 +239,9 @@ export const projects = [
     ],
     // Two recorded sessions replayed, and a live one by Gemini in a Vercel function, within quotas.
     demoLink: "https://hemicycle-12.vercel.app",
-    demoLang: "fr",
-    demoLabel: { en: "Demo: Hémicycle 12", fr: "Démo : Hémicycle 12" },
+    // The pages are translated, the debates stay in the language they were held in.
+    demoLinkEn: "https://hemicycle-12.vercel.app/en.html",
+    demoLabel: { en: "Demo: Hémicycle 12 (debates in French)", fr: "Démo : Hémicycle 12" },
     demoNote: {
       en: "The online demo replays two recorded sessions: one with twelve models and documents, one with a single model (Qwen3-235B, hosted by DeepInfra) and no documents. Visitors can also start a live session on one of five bills, played by Gemini 3.5 Flash, without documents and within quotas.",
       fr: "La démo en ligne rejoue deux séances enregistrées : l'une avec douze modèles et des documents, l'autre avec un seul modèle (Qwen3-235B, hébergé par DeepInfra), sans document. On peut aussi y lancer une séance en direct sur l'un de cinq projets de loi, jouée par Gemini 3.5 Flash, sans document et dans la limite de quotas.",

@@ -84,6 +84,7 @@ export default function ProjectPage() {
       privateRepo={project.privateRepo}
       repos={project.repos}
       demoLink={project.demoLink}
+      demoLinkEn={project.demoLinkEn}
       demoLabel={project.demoLabel}
       demoLang={project.demoLang}
       moreLinks={project.moreLinks}

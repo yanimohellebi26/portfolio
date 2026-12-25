@@ -25,7 +25,7 @@ const STACK_SHOWN = 6;
 const unfolded = new Set();
 
 /** Where a project can be checked: its page on this site, its demo, its code, its report. */
-export function ProjectLinks({ name, to, ghLink, privateRepo, repos, demoLink, demoLabel, demoLang, moreLinks, className = "" }) {
+export function ProjectLinks({ name, to, ghLink, privateRepo, repos, demoLink, demoLinkEn, demoLabel, demoLang, moreLinks, className = "" }) {
   const t = useT();
   const publicRepos = (repos || []).filter((repo) => repo.ghLink);
   const privateRepos = (repos || []).filter((repo) => repo.privateRepo);
@@ -48,7 +48,7 @@ export function ProjectLinks({ name, to, ghLink, privateRepo, repos, demoLink, d
       )}
       {demoLink && (
         <li>
-          <Ext href={demoLink} className={to ? "link" : "link font-medium"}>
+          <Ext href={t({ fr: demoLink, en: demoLinkEn || demoLink })} className={to ? "link" : "link font-medium"}>
             {t(demoLabelOf({ demoLabel, demoLang }))}
           </Ext>
         </li>
@@ -164,6 +164,7 @@ export default function ProjectCard({
   privateRepo,
   repos,
   demoLink,
+  demoLinkEn,
   demoLabel,
   demoLang,
   moreLinks,
@@ -232,6 +233,7 @@ export default function ProjectCard({
           privateRepo={privateRepo}
           repos={repos}
           demoLink={demoLink}
+          demoLinkEn={demoLinkEn}
           demoLabel={demoLabel}
           demoLang={demoLang}
           moreLinks={moreLinks}

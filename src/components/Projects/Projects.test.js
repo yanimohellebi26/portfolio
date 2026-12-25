@@ -147,7 +147,7 @@ test("a demo link says what it is when it is not a live demo", () => {
   for (const p of projects.filter((x) => x.demoLink)) {
     const link = within(cardOf(nameOf(p)))
       .getAllByRole("link")
-      .find((a) => a.getAttribute("href") === p.demoLink);
+      .find((a) => a.getAttribute("href") === (p.demoLinkEn || p.demoLink));
     expect(link).toHaveAccessibleName(demoLabel(p).en);
   }
 });

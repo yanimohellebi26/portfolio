@@ -38,7 +38,7 @@ test.each(projects.map((p) => [p.id, p]))("%s has consistent links", (_, p) => {
   expect(Boolean(p.ghLink && p.privateRepo)).toBe(false);
   // Collaboration links open issues, which only exist on public repositories.
   expect(Boolean(p.collabLink && publicRepoLinks(p).length === 0)).toBe(false);
-  const urls = [...publicRepoLinks(p), p.demoLink, p.collabLink].filter(Boolean);
+  const urls = [...publicRepoLinks(p), p.demoLink, p.demoLinkEn, p.collabLink].filter(Boolean);
   expect(urls.filter((url) => !url.startsWith("https://"))).toEqual([]);
 });
 
