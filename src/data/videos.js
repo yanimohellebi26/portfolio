@@ -16,7 +16,7 @@ export const videos = {
   ais: { file: "ais", seconds: 47 },
   "topk-smoothing": { file: "topk-smoothing", seconds: 44 },
   "angry-repro": { file: "angry-repro", seconds: 52 },
-  "cine-agent": { file: "cineagent", seconds: 44 },
+  "cine-agent": { file: "cineagent", seconds: 44, youtube: "iXE-aQvDlm8" },
   hackathon: { file: "amazigh-odyssey", seconds: 42 },
   "unbiased-reviews": { file: "neutraview", seconds: 43 },
   subsense: { file: "subsense", seconds: 42 },
