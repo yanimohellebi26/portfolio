@@ -623,16 +623,20 @@ export const studies = {
     ],
     results: [
       {
-        fr: "**Paris est le test le plus dur** : le modèle n'y a appris que sur des rues de Lille. Point Transformer V3 y garde 91,2 % de mIoU, alors que PointNet++ tombe de 72,5 % à Lille à 58,1 % à Paris.",
-        en: "**Paris is the harder test**: the model has only learnt from streets in Lille. Point Transformer V3 keeps 91.2% mIoU there, while PointNet++ falls from 72.5% in Lille to 58.1% in Paris.",
+        fr: "**Paris est le test le plus dur** : le modèle n'y a appris que sur des rues de Lille. Point Transformer V3 y garde 89,1 % de mIoU, alors que PointNet++ tombe de 72,4 % à Lille à 58,4 % à Paris. Ce sont des moyennes sur trois entraînements.",
+        en: "**Paris is the harder test**: the model has only learnt from streets in Lille. Point Transformer V3 keeps 89.1% mIoU there, while PointNet++ falls from 72.4% in Lille to 58.4% in Paris. These are means over three trainings.",
       },
       {
-        fr: "L'écart se creuse sur les petits objets. À Paris, l'IoU des piétons est de 94,8 % contre 7,5 %, et celle des poubelles de 54,9 % contre 11,3 % : c'est aussi la classe la plus faible du meilleur modèle.",
-        en: "The gap widens on small objects. In Paris, pedestrian IoU is 94.8% against 7.5%, and bin IoU 54.9% against 11.3%: bins are also the best model's weakest class.",
+        fr: "L'écart se creuse sur les petits objets. À Paris, l'IoU des piétons est de 94,7 % contre 9,9 %, et celle des poubelles de 49,3 % contre 11,2 % : c'est aussi la classe la plus faible du meilleur modèle.",
+        en: "The gap widens on small objects. In Paris, pedestrian IoU is 94.7% against 9.9%, and bin IoU 49.3% against 11.2%: bins are also the best model's weakest class.",
+      },
+      {
+        fr: "**Les poids pré-entraînés comptent surtout quand la ville change.** Sans eux, à budget égal, le même réseau descend à 78,9 % de mIoU à Paris, mais reste à 87,2 % à Lille, un écart proche de la variation d'un entraînement à l'autre.",
+        en: "**The pretrained weights matter most when the city changes.** Without them, on the same budget, the same network drops to 78.9% mIoU in Paris but stays at 87.2% in Lille, a gap close to the spread between trainings.",
       },
     ],
     table: {
-      caption: { fr: "Scores des deux modèles sur chaque ville de test, en entier.", en: "Scores of both models on each test city, scored whole." },
+      caption: { fr: "Scores sur chaque ville de test, en entier : moyenne de trois entraînements, un seul sans pré-entraînement.", en: "Scores on each test city, scored whole: mean of three trainings, a single one without pretraining." },
       columns: [
         { fr: "Modèle", en: "Model" },
         { fr: "mIoU", en: "mIoU" },
@@ -643,27 +647,29 @@ export const studies = {
         {
           title: { fr: "Paris, 38 332 543 points, appris sur trois rues de Lille", en: "Paris, 38,332,543 points, trained on three streets in Lille" },
           rows: [
-            { name: "Point Transformer V3", values: [91.2, 99.0, 92.8] },
-            { name: "PointNet++", values: [58.1, 94.9, 62.3] },
+            { name: "Point Transformer V3 + Utonia", values: [89.1, 98.8, 90.9] },
+            { name: "Point Transformer V3", values: [78.9, 97.0, 83.5] },
+            { name: "PointNet++", values: [58.4, 94.9, 62.4] },
           ],
         },
         {
           title: { fr: "Lille, 21 402 421 points, appris sur deux rues de Lille et Paris", en: "Lille, 21,402,421 points, trained on two streets in Lille and Paris" },
           rows: [
-            { name: "Point Transformer V3", values: [91.0, 99.1, 95.3] },
-            { name: "PointNet++", values: [72.5, 97.6, 80.2] },
+            { name: "Point Transformer V3 + Utonia", values: [89.3, 98.9, 94.4] },
+            { name: "Point Transformer V3", values: [87.2, 98.5, 91.8] },
+            { name: "PointNet++", values: [72.4, 97.7, 80.3] },
           ],
         },
       ],
     },
     limits: [
       {
-        fr: "**L'écart ne vient pas de la seule architecture.** Il mêle l'architecture, les poids pré-entraînés et la taille des zones. L'apport propre des poids Utonia n'est pas encore mesuré : il faudrait entraîner le même modèle sans eux, à budget égal.",
-        en: "**The gap does not come from the architecture alone.** It mixes the architecture, the pretrained weights and the size of the zones. What the Utonia weights bring on their own has not been measured yet: the same model would have to be trained without them, on the same budget.",
+        fr: "**L'écart ne vient pas de la seule architecture.** Il mêle l'architecture, les poids pré-entraînés et la taille des zones. L'essai sans les poids Utonia isole leur part, mais sur un seul entraînement par ville ; le reste mêle encore architecture et taille des zones.",
+        en: "**The gap does not come from the architecture alone.** It mixes the architecture, the pretrained weights and the size of the zones. The run without the Utonia weights isolates their share, but with a single training per city; the rest still mixes architecture and zone size.",
       },
       {
-        fr: "Il n'y a qu'un entraînement par découpage : l'écart d'une graine à l'autre n'est pas mesuré, et la référence PointNet++ n'a pas été réglée.",
-        en: "There is only one training run per split: the spread from one seed to another has not been measured, and the PointNet++ baseline has not been tuned.",
+        fr: "D'un entraînement à l'autre, le mIoU de Point Transformer V3 varie de 1,5 point à Lille et de 1,9 point à Paris (écart-type sur trois graines). La référence PointNet++ n'a pas été réglée.",
+        en: "From one training to the next, the mIoU of Point Transformer V3 varies by 1.5 points in Lille and 1.9 points in Paris (standard deviation over three seeds). The PointNet++ baseline has not been tuned.",
       },
       {
         fr: "La précision globale flatte les deux modèles, car le sol et les bâtiments font 72,5 % des points notés à Paris et 90,6 % à Lille. Le mIoU, qui pèse autant un potelet qu'une façade, est le chiffre à retenir.",
@@ -677,15 +683,15 @@ export const studies = {
     figure: {
       src: pointCloudIou,
       width: 1080,
-      height: 744,
+      height: 960,
       fit: "figure",
       alt: {
-        fr: "Barres de l'IoU par classe des deux modèles, sur Lille puis sur Paris : l'écart est faible pour le sol et les bâtiments, grand pour les piétons, les potelets et les poubelles de Paris",
-        en: "Bars of per-class IoU for both models, on Lille then on Paris: the gap is small for ground and buildings, large for the pedestrians, bollards and bins of Paris",
+        fr: "Barres de l'IoU par classe de Point Transformer V3, avec et sans pré-entraînement, et de PointNet++, sur Lille puis sur Paris : l'écart est faible pour le sol et les bâtiments, grand pour les piétons, les potelets et les poubelles de Paris",
+        en: "Bars of per-class IoU for Point Transformer V3, with and without pretraining, and PointNet++, on Lille then on Paris: the gap is small for ground and buildings, large for the pedestrians, bollards and bins of Paris",
       },
       caption: {
-        fr: "IoU par classe sur chaque ville de test : Point Transformer V3 en bleu, PointNet++ en gris.",
-        en: "Per-class IoU on each test city: Point Transformer V3 in blue, PointNet++ in grey (in French).",
+        fr: "IoU par classe sur chaque ville de test : Point Transformer V3 en bleu, le même sans pré-entraînement en bleu clair, PointNet++ en gris. Traits noirs : écart-type.",
+        en: "Per-class IoU on each test city: Point Transformer V3 in blue, the same without pretraining in light blue, PointNet++ in grey. Black lines: standard deviation (in French).",
       },
     },
   },
