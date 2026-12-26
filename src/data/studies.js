@@ -473,8 +473,8 @@ export const studies = {
     resultsTitle: { fr: "Comment c'est testé", en: "How it is tested" },
     results: [
       {
-        fr: "La recherche de l'assistant est mesurée sur 65 questions annotées : 34 ont servi à la mise au point, 31 ont été gardées pour un passage final unique. Sur ces 31, 92 % des lieux renvoyés respectent tous les critères, contre 17 % pour le champ de recherche du site. Les questions ont été écrites par l'auteur de la recherche, pas par de vrais utilisateurs ; la mesure porte sur la recherche, pas sur le texte rédigé par le modèle.",
-        en: "The assistant's search is measured on 65 annotated questions: 34 were used during development, 31 were kept for a single final run. On those 31, 92% of the places returned meet every criterion, against 17% for the site's search field. The questions were written by the author of the search, not by real users; the measurement covers the search, not the text written by the model.",
+        fr: "La recherche de l'assistant est mesurée sur 65 questions annotées : 34 ont servi à la mise au point, 31 ont été tenues à l'écart des réglages. Sur ces 31, 92 % des lieux renvoyés respectent tous les critères, contre 17 % pour le champ de recherche du site. Les questions ont été écrites par l'auteur de la recherche, pas par de vrais utilisateurs ; la mesure porte sur la recherche, pas sur le texte rédigé par le modèle.",
+        en: "The assistant's search is measured on 65 annotated questions: 34 were used during development, 31 were kept out of the tuning. On those 31, 92% of the places returned meet every criterion, against 17% for the site's search field. The questions were written by the author of the search, not by real users; the measurement covers the search, not the text written by the model.",
       },
       {
         fr: "Les adresses aussi ont été contrôlées. Sur 150 lieux tirés au sort le 25 décembre 2026, environ 11 % envoyaient le visiteur au mauvais endroit ou au mauvais moment. Les erreurs trouvées ont été corrigées ; le reste du guide en contient sans doute encore.",
