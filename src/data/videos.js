@@ -24,7 +24,7 @@ export const videos = {
   "book-rec": { file: "book-rec", seconds: 41 },
   cheat: { file: "cheat", seconds: 38 },
   spam: { file: "spam", seconds: 43 },
-  lyon: { file: "lyon", seconds: 59 },
+  lyon: { file: "lyon", seconds: 59, youtube: "xLT1flQoSmI" },
   nutrimind: { file: "nutrimind", seconds: 42 },
   serie: { file: "serie", seconds: 40 },
   "movie-card": { file: "movie-card", seconds: 38 },

@@ -22,7 +22,7 @@ function WorkLinks({ work }) {
       .slice(0, 1)
       .forEach((repo) => items.push({ href: repo.ghLink, label: t({ fr: `Code : ${t(repo.label)}`, en: `Code: ${t(repo.label)}` }) }));
   }
-  [...(project?.moreLinks || []), ...(work.links || [])].forEach((link) => items.push({ href: link.href, label: t(link.label) }));
+  [...(project?.moreLinks || []), ...(work.links || [])].forEach((link) => items.push({ href: t({ fr: link.href, en: link.hrefEn || link.href }), label: t(link.label) }));
   if (items.length === 0 && !project) return null;
   const pageLabel = pageOf(project || {})
     ? { fr: "Comment c'est fait", en: "How it works" }

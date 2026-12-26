@@ -124,6 +124,7 @@ test("the English link of a demo that speaks only French says so", () => {
     expect(p.demoLang).toBe("fr");
     expect(p.demoLink).toEqual(expect.any(String));
     expect(demoLabel(p).en).toMatch(/\(in French\)$/);
+    expect(p.demoLinkEn).toBeUndefined();
     expect(demoLabel(p).fr).not.toMatch(/French/);
   });
   expect(demoLabel({})).toEqual({ fr: "Démo", en: "Demo" });
@@ -131,6 +132,9 @@ test("the English link of a demo that speaks only French says so", () => {
 
 test.each(projects.flatMap((p) => (p.moreLinks || []).map((link) => [p.id, link])))("%s has a labelled, secure extra link", (_, link) => {
   expect(link.href).toMatch(/^https:\/\//);
+  expect(link.hrefEn || link.href).toMatch(/^https:\/\//);
+  // A link that opens an English page does not say "in French".
+  expect(Boolean(link.hrefEn) && /French/.test(link.label.en)).toBe(false);
   expect(link.label).toEqual({ en: expect.any(String), fr: expect.any(String) });
 });
 

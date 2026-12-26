@@ -70,7 +70,7 @@ test("three apps can be tried at once: each opens its demo and leads to how it w
     const targets = within(band)
       .getAllByRole("link", { name: new RegExp(projectName(project, "en").replace(".", "\\.")) })
       .map((link) => link.getAttribute("href"));
-    expect(targets).toEqual([project.demoLink, projectHref(project).replace(/^/, "/en")]);
+    expect(targets).toEqual([project.demoLinkEn || project.demoLink, projectHref(project).replace(/^/, "/en")]);
   });
 });
 

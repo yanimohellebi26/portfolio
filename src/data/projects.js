@@ -36,7 +36,7 @@
  *   demoLang    "fr" when the demo speaks only French: the English link says "(in French)"
  *   demoNote    optional { en, fr } sentence saying how the demo differs from the project; the site
  *               assistant and llms.txt repeat it, the description and the project's page say it too
- *   moreLinks   optional [{ label: { en, fr }, href }], e.g. a report
+ *   moreLinks   optional [{ label: { en, fr }, href, hrefEn? }], e.g. a report; hrefEn is its English page
  *   collabLink  "open an issue" link, only for public repositories
  *
  * Texts:
@@ -248,7 +248,7 @@ export const projects = [
     },
     moreLinks: [
       // Static replay of three recorded 12-agent geopolitical debates: no key, no backend.
-      { label: { en: "Demo: 12 Angry Agents (v1, in French)", fr: "Démo : 12 Angry Agents (v1)" }, href: "https://12-angry-agents.vercel.app" },
+      { label: { en: "Demo: 12 Angry Agents (v1)", fr: "Démo : 12 Angry Agents (v1)" }, href: "https://12-angry-agents.vercel.app", hrefEn: "https://12-angry-agents.vercel.app/en.html" },
     ],
   },
   {
@@ -286,6 +286,7 @@ export const projects = [
     ],
     // Semantic search over the 339 passages of the public benchmark, answer written by Gemini 3.5 Flash-Lite.
     demoLink: "https://rag-master1.vercel.app",
+    demoLinkEn: "https://rag-master1.vercel.app/?lang=en",
     demoNote: {
       en: "The online demo searches 82 Wikipedia articles by meaning, not the course files, and Gemini 3.5 Flash-Lite writes an answer in which each sentence points to its passage.",
       fr: "La démo en ligne cherche par le sens dans 82 articles de Wikipédia, pas dans les cours, et Gemini 3.5 Flash-Lite rédige une réponse dont chaque phrase renvoie à son passage.",
@@ -422,10 +423,10 @@ export const projects = [
       fr: "Trois projets de segmentation sémantique point par point, commencés pendant un stage de recherche (LE2I, Université de Bourgogne).\n**Ville :** relevés lidar de rues de Paris et de Lille (Paris-Lille-3D, version du benchmark), chaque point rangé dans l'une de 9 classes, sol compris. Point Transformer V3, initialisé avec les poids pré-entraînés Utonia, est affiné sur trois rues et noté sur la quatrième, entière : 91,2 % de mIoU sur Paris après un entraînement sur Lille seulement, contre 58,1 % pour le PointNet++ de 2025 réentraîné sur les mêmes rues. La démo en ligne fait tourner des zones des deux rues de test : vérité terrain, prédictions des deux modèles et erreurs.\n**Maisons :** PointNet et PointNet++ étiquettent chaque point de maisons 3D générées avec l'API Python de Blender en mur, porte, fenêtre ou toit (100 maisons à plan rectangulaire, en L ou en U, et 185 maisons « italiennes ») ; PointNet++ est réécrit en PyTorch pur. Sur les 29 maisons « italiennes » de test, il classe bien 88,3 % des points, contre 68,2 % pour PointNet (moyenne de trois entraînements). La démo en ligne démonte huit de ces maisons selon la pièce prédite ; un notebook Colab entraîne le modèle sans rien installer.\n**Cubes :** banc d'essai synthétique (bruit, rotations aléatoires) pour PointNet avec T-Net et un KPConv écrit à la main. La première version restait proche du hasard : les faces étaient étiquetées avant la rotation, et un cube a 24 symétries. Étiqueté après la rotation, PointNet atteint 83,1 ± 9,6 % sur trois graines (93,9 % pour la meilleure, celle de la démo) et KPConv 91,6 ± 0,7 % ; un simple ajustement géométrique fait 97,7 %. La démo en ligne tourne dans le navigateur avec ONNX Runtime Web.\n\n**Technologies utilisées :** Python, PyTorch, Point Transformer V3, PointNet, PointNet++, KPConv, ONNX Runtime Web, Blender (API Python), NumPy, Matplotlib, pytest, GitHub Actions",
     },
     demoLink: "https://segmentation-semantique.vercel.app",
-    demoLang: "fr",
+    demoLinkEn: "https://segmentation-semantique.vercel.app/en/",
     moreLinks: [
-      { label: { en: "Demo: cubes (in French)", fr: "Démo : cubes" }, href: "https://segmentation-face-cube.vercel.app" },
-      { label: { en: "Demo: houses (in French)", fr: "Démo : maisons" }, href: "https://maisons-3d.vercel.app" },
+      { label: { en: "Demo: cubes", fr: "Démo : cubes" }, href: "https://segmentation-face-cube.vercel.app", hrefEn: "https://segmentation-face-cube.vercel.app/en.html" },
+      { label: { en: "Demo: houses", fr: "Démo : maisons" }, href: "https://maisons-3d.vercel.app", hrefEn: "https://maisons-3d.vercel.app/en/" },
       {
         label: { en: "Houses: Colab notebook", fr: "Maisons : notebook Colab" },
         href: "https://colab.research.google.com/github/yanimohellebi26/reconnaissance_maison-nuage-de-points/blob/main/notebooks/demo_colab.ipynb",
@@ -475,7 +476,7 @@ export const projects = [
     ],
     // On Vercel: GitHub Pages under yanimohellebi26.github.io redirects to this site's domain.
     demoLink: "https://xai-graph-neo4j.vercel.app",
-    demoLang: "fr",
+    demoLinkEn: "https://xai-graph-neo4j.vercel.app/en/",
   },
   {
     id: "ais",
@@ -536,7 +537,7 @@ export const projects = [
       fr: "Reproduction et ablations de Master 2 de l'article de Garcin, Servajean, Joly et Salmon, « Stochastic smoothing of the top-K calibrated hinge loss for deep imbalanced classification » (ICML 2022), en PyTorch CUDA (bf16). Chaque précision citée ici est un score de test d'un ResNet-32, avec une à trois graines : un écart de quelques dixièmes ne veut rien dire. DenseNet-BC 40-40 ne sert qu'à mesurer la parcimonie du gradient et le temps de calcul.\n**Lissage (CIFAR-100, B = 10, 40 époques, 1 graine) :** la précision top-5 est de 6,5 % sans bruit, 82,7 % à ε = 0,1 et 87,0 % à ε = 1, la meilleure valeur. Sur DenseNet avec B = 3, au plus 3,8 coordonnées du gradient sur 100 sont actives, contre presque toutes pour l'entropie croisée.\n**Coût (DenseNet) :** environ 28,4 s par époque quel que soit K, alors que la perte de Berrada passe de 34,0 s à K = 5 à 49,5 s à K = 50.\n**Bruit d'étiquettes (45 époques, ε = 1, 3 graines) :** en top-5, 1,6 point derrière l'entropie croisée sur des étiquettes justes (87,8 % contre 89,4 %), à égalité quand 40 % des étiquettes sont fausses (82,4 % contre 82,2 %). L'entropie croisée garde 6 à 11 points d'avance en top-1 à chaque niveau de bruit.\n**Classes déséquilibrées (CIFAR-100-LT, facteur 100, 200 époques, 2 graines) :** 65,7 % de top-5 macro pour la perte lissée, devant LDAM (63,2 %) mais derrière l'entropie croisée (66,7 %) et deux références absentes de l'article, LDAM-DRW (68,2 %) et Logit Adjustment (71,0 %).\nLa page en ligne recalcule la perte et son gradient quand on déplace le curseur de bruit. Un guide de 56 pages explique l'article et ses preuves.\n\n**Technologies utilisées :** Python, PyTorch, CUDA, NumPy, Matplotlib, LaTeX, Jupyter Notebook",
     },
     demoLink: "https://topk-smoothing.vercel.app",
-    demoLang: "fr",
+    demoLinkEn: "https://topk-smoothing.vercel.app/en/",
     ghLink: "https://github.com/yanimohellebi26/topk-smoothing",
     moreLinks: [
       {
@@ -678,10 +679,10 @@ export const projects = [
     ],
     // Same origin: React page + FastAPI in a Vercel function, Gemini key server-side, per-IP and daily limits.
     demoLink: "https://neutraview.vercel.app",
-    demoLang: "fr",
+    demoLinkEn: "https://neutraview.vercel.app/en/",
     moreLinks: [
       // Same code as docker compose: static SvelteKit + FastAPI in a Vercel function, ephemeral SQLite, no key.
-      { label: { en: "RAWVIEW demo (in French)", fr: "Démo RAWVIEW" }, href: "https://rawview-kappa.vercel.app" },
+      { label: { en: "RAWVIEW demo", fr: "Démo RAWVIEW" }, href: "https://rawview-kappa.vercel.app", hrefEn: "https://rawview-kappa.vercel.app/en/" },
     ],
   },
   {
@@ -806,7 +807,7 @@ export const projects = [
     },
     ghLink: "https://github.com/yanimohellebi26/detection_triche",
     demoLink: "https://detection-triche.vercel.app",
-    demoLang: "fr",
+    demoLinkEn: "https://detection-triche.vercel.app/en/",
     collabLink: "https://github.com/yanimohellebi26/detection_triche/issues/new?assignees=&labels=collaboration&template=collaboration_request.md",
   },
   {
@@ -872,6 +873,7 @@ export const projects = [
     ghLink: "https://github.com/yanimohellebi26/LyonByNight",
     // The site picks the visitor's language from this address.
     demoLink: "https://lyon-inky.vercel.app",
+    demoLinkEn: "https://lyon-inky.vercel.app/en",
   },
   {
     id: "nutrimind",
@@ -903,7 +905,6 @@ export const projects = [
     ghLink: "https://github.com/yanimohellebi26/muscule_ia",
     // Opens filled with a fictional profile from "Voir un exemple"; /api/coach runs on Gemini 3.5 Flash-Lite.
     demoLink: "https://muscule-ia.vercel.app",
-    demoLang: "fr",
   },
   {
     id: "serie",
@@ -936,6 +937,7 @@ export const projects = [
     // Opens a sample notebook (nothing saved), in the browser's language. The note goes once
     // sign-up is open again.
     demoLink: "https://gym-static-kohl.vercel.app/?visiteur",
+    demoLinkEn: "https://gym-static-kohl.vercel.app/?visiteur&lang=en",
     demoNote: {
       en: "The site works without an account: the notebook stays on the device. The link opens a sample notebook, and sign-up is closed for now.",
       fr: "Le site marche sans compte : le carnet reste sur l'appareil. Le lien ouvre un carnet d'exemple, et les inscriptions sont fermées pour l'instant.",
@@ -971,7 +973,6 @@ export const projects = [
     ghLink: "https://github.com/yanimohellebi26/MovieCard",
     // Signs in as the read-only demo account (visitor mode) and opens its collection.
     demoLink: "https://moviecard-seven.vercel.app/visiteur",
-    demoLang: "fr",
   },
   {
     id: "movie-quotes",
@@ -1033,6 +1034,7 @@ export const projects = [
     },
     ghLink: "https://github.com/yanimohellebi26/welcome-to-lyon",
     demoLink: "https://welcome-to-lyon.vercel.app",
+    demoLinkEn: "https://welcome-to-lyon.vercel.app/en",
   },
   {
     id: "paris",
@@ -1188,6 +1190,7 @@ export const projects = [
     },
     ghLink: "https://github.com/yanimohellebi26/crypto",
     demoLink: "https://solitaire-pontifex.vercel.app",
+    demoLinkEn: "https://solitaire-pontifex.vercel.app/?lang=en",
     demoNote: {
       en: "The web demo shows the cipher. The assistant and the full keystream analysis are in the Streamlit app, which takes about a minute to wake up.",
       fr: "La démo web montre le chiffre. L'assistant et l'analyse complète du flux sont dans l'application Streamlit, qui met environ une minute à se réveiller.",
@@ -1255,6 +1258,7 @@ export const projects = [
     },
     ghLink: "https://github.com/yanimohellebi26/monde-de-yani",
     demoLink: "https://monde-de-yani.vercel.app",
+    demoLinkEn: "https://monde-de-yani.vercel.app/?lang=en",
   },
   {
     id: "question2",
@@ -1316,7 +1320,7 @@ export const projects = [
     },
     ghLink: "https://github.com/yanimohellebi26/coloration-tons-graph",
     demoLink: "https://coloration-tons.vercel.app",
-    demoLang: "fr",
+    demoLinkEn: "https://coloration-tons.vercel.app/en",
   },
   {
     id: "drol",
@@ -1506,7 +1510,7 @@ export const projects = [
     },
     ghLink: "https://github.com/yanimohellebi26/poisson-OPENGL",
     demoLink: "https://poisson-3d.vercel.app",
-    demoLang: "fr",
+    demoLinkEn: "https://poisson-3d.vercel.app/?lang=en",
   },
   {
     id: "legendes",

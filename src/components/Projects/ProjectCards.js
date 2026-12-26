@@ -73,7 +73,7 @@ export function ProjectLinks({ id, name, to, ghLink, privateRepo, repos, demoLin
       ))}
       {(moreLinks || []).map((link) => (
         <li key={link.href}>
-          <Ext href={link.href}>{t(link.label)}</Ext>
+          <Ext href={t({ fr: link.href, en: link.hrefEn || link.href })}>{t(link.label)}</Ext>
         </li>
       ))}
       {privateNote && (
